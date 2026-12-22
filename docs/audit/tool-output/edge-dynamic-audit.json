@@ -1,0 +1,52 @@
+{
+  "externalRequestsAttempted": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  ],
+  "externalRequestsCount": 1,
+  "desktopLoadMs": 5912,
+  "mockSupabaseRequestsTotal": 578,
+  "pollRequestsIn5_5sWindow": 36,
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "http4xx5xx": [
+    {
+      "url": "http://127.0.0.1:63490/rest/v1/menu_items?select=*&order=name.asc",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:63490/rest/v1/menu_items?select=*&order=name.asc",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:63490/rest/v1/menu_items?select=*&order=name.asc",
+      "status": 404
+    }
+  ],
+  "desktopAudit": {
+    "viewportMeta": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover",
+    "innerWidth": 1280,
+    "scrollWidth": 1280,
+    "hScroll": false,
+    "totalButtons": 12,
+    "smallButtonsCount": 0,
+    "sampleSmallButtons": [],
+    "imgs": [],
+    "inputsWithoutLabel": 0,
+    "title": "TCN Operations Suite | Pool, Snooker & Cafe CRM",
+    "rootText": "TCN\nTCN Operations Suite\n\nEnter your 4-digit terminal PIN to continue\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\nClear\n0\nAuthorized staff & management terminal only"
+  },
+  "mobileAudit": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "hScroll": false,
+    "smallButtonsHeightLt44": 0,
+    "sampleSmall": []
+  },
+  "tabClicks": {},
+  "bookingsScrollCheck": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "hScroll": false
+  }
+}

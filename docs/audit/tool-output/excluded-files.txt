@@ -1,0 +1,105 @@
+﻿.agents/skills/apple-ui-design/SKILL.md | 3591 bytes
+.agents/skills/gsap-core/SKILL.md | 15046 bytes
+.agents/skills/gsap-frameworks/SKILL.md | 10887 bytes
+.agents/skills/gsap-master/README.md | 7273 bytes
+.agents/skills/gsap-master/SKILL.md | 23662 bytes
+.agents/skills/gsap-master/references/DEBUG_CHECKLIST.md | 5282 bytes
+.agents/skills/gsap-master/references/GSAP_CORE.md | 13409 bytes
+.agents/skills/gsap-master/references/GSAP_RECIPES.md | 4562 bytes
+.agents/skills/gsap-master/references/GSDEVTOOLS.md | 7952 bytes
+.agents/skills/gsap-master/references/NEXTJS_REACT_PATTERNS.md | 8191 bytes
+.agents/skills/gsap-master/references/PHYSICS_PLUGINS.md | 7487 bytes
+.agents/skills/gsap-master/references/TEXT_ANIMATIONS.md | 15905 bytes
+.agents/skills/gsap-master/references/UI_INTERACTIONS.md | 20656 bytes
+.agents/skills/gsap-master/scripts/make-gsap-starter.sh | 1223 bytes
+.agents/skills/gsap-performance/SKILL.md | 4218 bytes
+.agents/skills/gsap-plugins/SKILL.md | 22012 bytes
+.agents/skills/gsap-react/SKILL.md | 6700 bytes
+.agents/skills/gsap-scrolltrigger/SKILL.md | 18686 bytes
+.agents/skills/gsap-timeline/SKILL.md | 4501 bytes
+.agents/skills/gsap-utils/SKILL.md | 12377 bytes
+.agents/skills/taste-skill/README.md | 5426 bytes
+.agents/skills/taste-skill/SKILL.md | 38987 bytes
+.agents/skills/taste-skill/assets/app.css | 16134 bytes
+.agents/skills/taste-skill/assets/base.css | 6625 bytes
+.agents/skills/taste-skill/assets/base.js | 2199 bytes
+.agents/skills/taste-skill/assets/charts.js | 59322 bytes
+.agents/skills/taste-skill/assets/scenes/stage.css | 1169 bytes
+.agents/skills/taste-skill/assets/scenes/stage.js | 7655 bytes
+.agents/skills/taste-skill/evals/evals.json | 8274 bytes
+.agents/skills/taste-skill/library/app.json | 75556 bytes
+.agents/skills/taste-skill/library/directions.json | 62543 bytes
+.agents/skills/taste-skill/library/heroes.json | 109326 bytes
+.agents/skills/taste-skill/library/motions.json | 9125 bytes
+.agents/skills/taste-skill/library/palettes.json | 36237 bytes
+.agents/skills/taste-skill/library/photos.json | 167871 bytes
+.agents/skills/taste-skill/library/sections.json | 280575 bytes
+.agents/skills/taste-skill/library/sites.json | 877423 bytes
+.agents/skills/taste-skill/library/type.json | 84313 bytes
+.agents/skills/taste-skill/references/app-screens.md | 86557 bytes
+.agents/skills/taste-skill/references/colour.md | 6994 bytes
+.agents/skills/taste-skill/references/copy.md | 9613 bytes
+.agents/skills/taste-skill/references/critique.md | 11339 bytes
+.agents/skills/taste-skill/references/imagery.md | 51816 bytes
+.agents/skills/taste-skill/references/layout.md | 18607 bytes
+.agents/skills/taste-skill/references/motion.md | 56380 bytes
+.agents/skills/taste-skill/references/research.md | 24618 bytes
+.agents/skills/taste-skill/references/scenes.md | 9991 bytes
+.agents/skills/taste-skill/references/tells.md | 7535 bytes
+.agents/skills/taste-skill/references/type.md | 8665 bytes
+.agents/skills/taste-skill/scripts/assets.mjs | 65387 bytes
+.agents/skills/taste-skill/scripts/draw.mjs | 54724 bytes
+.agents/skills/taste-skill/scripts/inspect.mjs | 28142 bytes
+.agents/skills/taste-skill/scripts/lib/app-draw.mjs | 14918 bytes
+.agents/skills/taste-skill/scripts/lib/cdp.mjs | 12168 bytes
+.agents/skills/taste-skill/scripts/lib/probe.mjs | 82189 bytes
+.agents/skills/taste-skill/scripts/lib/rules.mjs | 37527 bytes
+.agents/skills/taste-skill/scripts/lint.mjs | 11866 bytes
+.agents/skills/taste-skill/scripts/scenes.mjs | 9104 bytes
+images/47a085fd-3683-4abb-9ff0-ee30cbef6429.png | 2384621 bytes
+images/8V7oX-M24lVF7VHvTY9owu_TxUe7Hvep0Zd-JaHED7CyuslOevC60SbCEj9Rae_y5-X9reR2nK1gzJKgHhsvrs8fc8U0xeMbVggvdbpSHzmsjYZi_u6rrURl_MF_pGDmIFNuBz6MJ5lb-e5g74Q9DFGfOH74VXeyEUUiUJhnBzoUSXpeKMnZtcfwuR865abI.jpg | 471663 bytes
+images/Cinematic Overhead Pool Table Scene.png | 2384621 bytes
+images/Cinematic Snooker Hall Break Shot.png | 2109516 bytes
+images/Cinematic Snooker Hall Montage.png | 2141461 bytes
+images/Cinematic_Snooker_Hall_Break_Shot.png_20261024005214.jpg | 583295 bytes
+images/Cinematic_Snooker_Hall_Montage.png_20261024001903.jpg | 641802 bytes
+images/IMG_6098.PNG | 893582 bytes
+images/IMG_6514.JPG.jpeg | 558557 bytes
+images/Play Beyond Ordinary (1).png | 2007138 bytes
+images/Play Beyond Ordinary.png | 2007138 bytes
+images/The Cue Nation Pool Table Hero Shot.png | 2211898 bytes
+package-lock.json | 114542 bytes
+public/apple-touch-icon.png | 16079 bytes
+public/icons/apple-touch-icon-120x120.png | 9943 bytes
+public/icons/apple-touch-icon-152x152.png | 13225 bytes
+public/icons/apple-touch-icon-167x167.png | 14833 bytes
+public/icons/apple-touch-icon-180x180.png | 16079 bytes
+public/icons/icon-192.png | 17389 bytes
+public/icons/icon-512.png | 48856 bytes
+public/icons/icon-maskable-512.png | 48900 bytes
+public/images/47a085fd-3683-4abb-9ff0-ee30cbef6429.png | 2384621 bytes
+public/images/8V7oX-M24lVF7VHvTY9owu_TxUe7Hvep0Zd-JaHED7CyuslOevC60SbCEj9Rae_y5-X9reR2nK1gzJKgHhsvrs8fc8U0xeMbVggvdbpSHzmsjYZi_u6rrURl_MF_pGDmIFNuBz6MJ5lb-e5g74Q9DFGfOH74VXeyEUUiUJhnBzoUSXpeKMnZtcfwuR865abI.jpg | 471663 bytes
+public/images/Billiards_break_slow_motion_shot_1080p_20261024012413.mp4 | 4449148 bytes
+public/images/Billiards_opening_break_1080p_20261024013140.mp4 | 5002014 bytes
+public/images/Camera_pulling_back_from_pool_20261023232157.mp4 | 7545087 bytes
+public/images/Cinematic Overhead Pool Table Scene.png | 2384621 bytes
+public/images/Cinematic Snooker Hall Break Shot.png | 2109516 bytes
+public/images/Cinematic Snooker Hall Montage.png | 2141461 bytes
+public/images/Cinematic_Snooker_Hall_Break_Shot.png_20261024005214.jpg | 583295 bytes
+public/images/Cinematic_Snooker_Hall_Montage.png_20261024001903.jpg | 641802 bytes
+public/images/Cue_ball_striking_target_ball_1080p_20261024011554.mp4 | 6631241 bytes
+public/images/Cue_striking_ball_into_pocket_1080p_20261024011456.mp4 | 5558116 bytes
+public/images/Cue_striking_ball_into_pocket_1080p_20261024012053.mp4 | 5558116 bytes
+public/images/IMG_6098.PNG | 893582 bytes
+public/images/IMG_6514.JPG.jpeg | 558557 bytes
+public/images/Play Beyond Ordinary (1).png | 2007138 bytes
+public/images/Play Beyond Ordinary.png | 2007138 bytes
+public/images/Pool_cue_striking_white_ball_20261024004405.mp4 | 4194027 bytes
+public/images/Pool_table_FPV_drone_shot_20261024002038.mp4 | 7517903 bytes
+public/images/The Cue Nation Pool Table Hero Shot.png | 2211898 bytes
+public/images/play-beyond-ordinary.png | 2007138 bytes
+public/images/the_cue_nation_hero_motion_preview.mp4 | 3814007 bytes
+public/images/the_cue_nation_strike_logo_reveal.mp4 | 2989456 bytes
+public/images/till_the_4.3_seconds_the_20261024004756.mp4 | 3885959 bytes
+public/images/urban-cue-film-web.mp4 | 2020503 bytes
+public/pool-table.png | 424929 bytes

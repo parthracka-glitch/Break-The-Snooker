@@ -1,0 +1,11 @@
+﻿E:\The-Q-Nation\src\context\BillingContext.tsx:331: const invoiceNumber = `TCN-${new Date().getFullYear()}-${(bills.length + 1045).toString()}`;
+E:\The-Q-Nation\src\context\BillingContext.tsx:604: const invoiceNumber = `TCN-${new Date().getFullYear()}-${(bills.length + 1045).toString()}`;
+E:\The-Q-Nation\src\context\BillingContext.tsx:748: const invoiceNumber = `TCN-${year}-MAN-${(bills.length + 1045).toString()}`;
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:30: if (isLoading && bills.length === 0) {
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:102: ({adminRevenueFilter === 'per_day' ? `${todayBills.length} today` : `${overallBills.length} total`})
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:156: {bills.length > 0 && (
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:189: {filteredBills.length === 0 ? (
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:284: {filteredBills.length === 0 ? (
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:224: ? `${todayBills.length} bills today`
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:225: : `${overallBills.length} total bills`}
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:595: Across all {validBills.length} settled invoices

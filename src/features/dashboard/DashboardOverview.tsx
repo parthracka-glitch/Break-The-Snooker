@@ -1,0 +1,539 @@
+import React, { useMemo, useState } from 'react';
+import { useTables } from '../../context/TableContext';
+import { useBilling } from '../../context/BillingContext';
+import { useCafe } from '../../context/CafeContext';
+import { useAuth } from '../../context/AuthContext';
+import { BRANCHES } from '../../config/branches';
+import { loadFromBranchStorage } from '../../utils/storage';
+import { Bill } from '../../types/billing.types';
+import { Table, TableSession } from '../../types/table.types';
+import { formatINR, formatDateTime, getBillDateString, getLocalDateString } from '../../utils/formatters';
+import { getTableArea } from '../../utils/tableArea';
+import { ActiveNavTab } from '../../components/layout/SidebarNav';
+import { TableCard } from '../tables/TableCard';
+import { TableDetailModal } from '../tables/TableDetailModal';
+import { TransferTableModal } from '../tables/TransferTableModal';
+import { EndSessionConfirmModal } from '../tables/EndSessionConfirmModal';
+import { SettleBillModal } from '../billing/SettleBillModal';
+import { InvoiceReceipt } from '../billing/InvoiceReceipt';
+import {
+  Banknote,
+  Calendar,
+  Clock,
+  Grid,
+  ArrowRight,
+  AlertTriangle,
+  Receipt,
+  TrendingUp,
+  Eye,
+  EyeOff,
+  Building2,
+  Plus,
+} from 'lucide-react';
+import { useRevenueVisibility } from '../../hooks/useRevenueVisibility';
+
+interface DashboardOverviewProps {
+  onNavigate: (tab: ActiveNavTab) => void;
+}
+
+type LiveFilter = 'all' | 'pool' | 'snooker' | 'ac' | 'non_ac';
+
+export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate }) => {
+  const { tables, bookings, activeSessionsMap, openWalkInModal, pauseSession } = useTables();
+  const { bills, activeBillModal, setActiveBillModal } = useBilling();
+  const { lowStockItems, setSelectedTableId, setCartDestination } = useCafe();
+  const { isAdmin, isSuperAdmin, activeBranchId, switchBranch } = useAuth();
+  const { isRevenueHidden, toggleRevenueVisibility } = useRevenueVisibility();
+
+  const [liveFilter, setLiveFilter] = useState<LiveFilter>('all');
+  const [detailTable, setDetailTable] = useState<Table | null>(null);
+  const [transferModalTable, setTransferModalTable] = useState<Table | null>(null);
+  const [confirmEndTable, setConfirmEndTable] = useState<Table | null>(null);
+  const [settleModalState, setSettleModalState] = useState<{ table: Table; autoPaused: boolean } | null>(null);
+
+  const todayStr = getLocalDateString();
+  const currentMonthPrefix = todayStr.slice(0, 7);
+
+  const validBills = useMemo(
+    () => bills.filter((b) => !b.isDeleted && b.status !== 'voided'),
+    [bills]
+  );
+
+  const todayRevenue = useMemo(
+    () =>
+      validBills
+        .filter((b) => getBillDateString(b) === todayStr)
+        .reduce((sum, b) => sum + (b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0)), 0),
+    [validBills, todayStr]
+  );
+
+  const monthlyRevenue = useMemo(
+    () =>
+      validBills
+        .filter((b) => getBillDateString(b).startsWith(currentMonthPrefix))
+        .reduce((sum, b) => sum + (b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0)), 0),
+    [validBills, currentMonthPrefix]
+  );
+
+  const todaysBookings = useMemo(
+    () => bookings.filter((b) => b.bookingDate === todayStr && b.status !== 'cancelled'),
+    [bookings, todayStr]
+  );
+
+  const activeSessionsCount = Object.keys(activeSessionsMap).length;
+  const availableTablesCount = tables.filter((t) => t.status === 'available').length;
+  const poolFree = tables.filter((t) => t.type === 'pool' && t.status === 'available').length;
+  const snookerFree = tables.filter((t) => t.type === 'snooker' && t.status === 'available').length;
+
+  const filteredTables = useMemo(() => {
+    switch (liveFilter) {
+      case 'pool':
+        return tables.filter((t) => t.type === 'pool');
+      case 'snooker':
+        return tables.filter((t) => t.type === 'snooker');
+      case 'ac':
+        return tables.filter((t) => getTableArea(t) === 'ac');
+      case 'non_ac':
+        return tables.filter((t) => getTableArea(t) === 'non_ac');
+      default:
+        return tables;
+    }
+  }, [tables, liveFilter]);
+
+  const recentTransactions = useMemo(() => validBills.slice(0, 5), [validBills]);
+
+  const branchSummaries = useMemo(() => {
+    if (!isSuperAdmin) return [];
+    const currentActiveCount = Object.keys(activeSessionsMap).length;
+    return BRANCHES.map((branch) => {
+      if (branch.id === activeBranchId) {
+        return {
+          branch,
+          totalTables: tables.length,
+          activeTables: currentActiveCount,
+          todayRev: todayRevenue,
+        };
+      }
+      const bTables = loadFromBranchStorage<Table[]>(branch.id, 'brk_tables', []);
+      const bSessions = loadFromBranchStorage<TableSession[] | Record<string, TableSession>>(
+        branch.id,
+        'brk_sessions',
+        []
+      );
+      const sessionArr = Array.isArray(bSessions)
+        ? bSessions
+        : bSessions && typeof bSessions === 'object'
+        ? Object.values(bSessions)
+        : [];
+      const bActiveCount = sessionArr.filter(
+        (s) => s && s.status !== 'completed' && !(s as TableSession & { isDeleted?: boolean }).isDeleted
+      ).length;
+      const bBills = loadFromBranchStorage<Bill[]>(branch.id, 'brk_bills', []);
+      const bTodayRev = bBills
+        .filter((b) => !b.isDeleted && b.status !== 'voided' && getBillDateString(b) === todayStr)
+        .reduce((sum, b) => sum + (b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0)), 0);
+      return {
+        branch,
+        totalTables: bTables.length > 0 ? bTables.length : 6,
+        activeTables: bActiveCount,
+        todayRev: bTodayRev,
+      };
+    });
+  }, [isSuperAdmin, activeBranchId, tables.length, activeSessionsMap, todayRevenue, todayStr]);
+
+  const consolidatedTotals = useMemo(() => {
+    if (!isSuperAdmin) return { revenue: 0, activeTables: 0, totalTables: 0 };
+    return branchSummaries.reduce(
+      (acc, item) => ({
+        revenue: acc.revenue + item.todayRev,
+        activeTables: acc.activeTables + item.activeTables,
+        totalTables: acc.totalTables + item.totalTables,
+      }),
+      { revenue: 0, activeTables: 0, totalTables: 0 }
+    );
+  }, [isSuperAdmin, branchSummaries]);
+
+  const filterChips: { id: LiveFilter; label: string; count: number }[] = [
+    { id: 'all', label: 'All Tables', count: tables.length },
+    { id: 'pool', label: 'Pool', count: tables.filter((t) => t.type === 'pool').length },
+    { id: 'snooker', label: 'Snooker', count: tables.filter((t) => t.type === 'snooker').length },
+    { id: 'ac', label: 'AC', count: tables.filter((t) => getTableArea(t) === 'ac').length },
+    { id: 'non_ac', label: 'Non-AC', count: tables.filter((t) => getTableArea(t) === 'non_ac').length },
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* Compact 4-Stat Strip */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-1 text-[#9AA8A1] text-[11px] sm:text-[12px] font-medium">
+            <span className="truncate">Today&apos;s Revenue</span>
+            <div className="flex items-center gap-1.5">
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={toggleRevenueVisibility}
+                  title={isRevenueHidden ? 'Show revenue' : 'Hide revenue'}
+                  aria-label={isRevenueHidden ? 'Show revenue' : 'Hide revenue'}
+                  className="w-7 h-7 rounded-[7px] border border-[#26302C] bg-[#1D2421] hover:border-[#33413B] text-[#9AA8A1] hover:text-[#F1F5F3] flex items-center justify-center transition-colors"
+                >
+                  {isRevenueHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                </button>
+              )}
+              <span className="w-7 h-7 rounded-[7px] bg-[#155D43]/25 text-[#4ADE80] border border-[#22C55E]/25 flex items-center justify-center">
+                <Banknote className="w-4 h-4" />
+              </span>
+            </div>
+          </div>
+          <div className="text-[22px] sm:text-[24px] font-bold text-[#F1F5F3] mt-2 tabular-nums tracking-tight">
+            {isRevenueHidden ? '₹ ••••••' : formatINR(todayRevenue)}
+          </div>
+          <div className="text-[11px] text-[#819189] mt-1 flex items-center justify-between">
+            <span>Settled today</span>
+            <span className="font-mono text-[#9AA8A1]">
+              Mo: {isRevenueHidden ? '••••' : formatINR(monthlyRevenue)}
+            </span>
+          </div>
+        </div>
+
+        <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#9AA8A1] text-[12px] font-medium">
+            <span>Available Tables</span>
+            <span className="w-7 h-7 rounded-[7px] bg-[#22C55E]/15 text-[#4ADE80] border border-[#22C55E]/25 flex items-center justify-center">
+              <Grid className="w-4 h-4" />
+            </span>
+          </div>
+          <div className="text-[22px] sm:text-[24px] font-bold text-[#4ADE80] mt-2 tabular-nums tracking-tight">
+            {availableTablesCount} <span className="text-[15px] font-medium text-[#819189]">/ {tables.length}</span>
+          </div>
+          <div className="text-[11px] text-[#819189] mt-1">
+            {poolFree} Pool · {snookerFree} Snooker free
+          </div>
+        </div>
+
+        <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#9AA8A1] text-[12px] font-medium">
+            <span>Active Sessions</span>
+            <span className="w-7 h-7 rounded-[7px] bg-[#E07A2F]/15 text-[#F29D5C] border border-[#E07A2F]/30 flex items-center justify-center">
+              <Clock className="w-4 h-4" />
+            </span>
+          </div>
+          <div className="text-[22px] sm:text-[24px] font-bold text-[#F1F5F3] mt-2 tabular-nums tracking-tight">
+            {activeSessionsCount}
+          </div>
+          <div className="text-[11px] text-[#819189] mt-1">
+            {activeSessionsCount === 0 ? 'All tables idle' : 'Live timers running'}
+          </div>
+        </div>
+
+        <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#9AA8A1] text-[12px] font-medium">
+            <span>Today&apos;s Bookings</span>
+            <span className="w-7 h-7 rounded-[7px] bg-[#3B82F6]/15 text-[#60A5FA] border border-[#3B82F6]/25 flex items-center justify-center">
+              <Calendar className="w-4 h-4" />
+            </span>
+          </div>
+          <div className="text-[22px] sm:text-[24px] font-bold text-[#F1F5F3] mt-2 tabular-nums tracking-tight">
+            {todaysBookings.length}
+          </div>
+          <div className="text-[11px] text-[#819189] mt-1">
+            {bookings.filter((b) => b.status === 'pending_verification').length} pending PIN
+          </div>
+        </div>
+      </div>
+
+      {/* Low Stock Alert Strip */}
+      {lowStockItems.length > 0 && (
+        <div className="bg-[#E07A2F]/10 border border-[#E07A2F]/35 rounded-[12px] px-4 py-2.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-[13px] text-[#F1F5F3]">
+            <AlertTriangle className="w-4 h-4 text-[#E07A2F] shrink-0" />
+            <span>
+              <strong className="font-semibold text-[#F29D5C]">{lowStockItems.length} item(s)</strong> running low in stock.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('inventory')}
+            className="text-[12px] font-semibold text-[#F29D5C] hover:underline shrink-0"
+          >
+            Restock →
+          </button>
+        </div>
+      )}
+
+      {/* LIVE TABLES — Hero Focal Point */}
+      <section className="space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
+            <div>
+              <h2 className="text-[18px] font-semibold text-[#F1F5F3] flex items-center gap-2">
+                Live Tables
+                <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#1D2421] border border-[#26302C] text-[#9AA8A1]">
+                  {tables.length} total
+                </span>
+              </h2>
+              <p className="text-[12px] text-[#819189]">
+                3 Pool · 3 Snooker · Click any table for details and quick actions
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap gap-1.5 bg-[#121615] border border-[#232B28] p-1 rounded-[10px]">
+              {filterChips.map((chip) => {
+                const active = liveFilter === chip.id;
+                return (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => setLiveFilter(chip.id)}
+                    className={`px-3 py-1.5 rounded-[7px] text-[12px] font-medium transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-[#155D43] text-[#F1F5F3] font-semibold'
+                        : 'text-[#9AA8A1] hover:text-[#F1F5F3] hover:bg-[#1D2421]'
+                    }`}
+                  >
+                    {chip.label} <span className="text-[11px] opacity-75 font-mono">{chip.count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => openWalkInModal(null)}
+              className="min-h-[38px] px-3.5 rounded-[10px] bg-[#E07A2F] hover:bg-[#EB8B43] text-[#0E1110] text-[12px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5" /> Walk-in Session
+            </button>
+          </div>
+        </div>
+
+        {/* Status Legend */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#819189]">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#22C55E]" /> Available
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#EF4444]" /> Occupied
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#3B82F6]" /> Reserved
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#6B7280]" /> Maintenance
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('tables')}
+            className="text-[12px] font-semibold text-[#F29D5C] hover:text-[#FBBF24] inline-flex items-center gap-1"
+          >
+            Manage All Tables <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Clean Two-Column Desktop Grid for All 6 Live Tables */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          {filteredTables.map((table) => (
+            <TableCard
+              key={table.id}
+              table={table}
+              compact
+              onCardClick={(tbl) => setDetailTable(tbl)}
+              onStartSession={(tbl) => openWalkInModal(tbl.id)}
+              onTransfer={(tbl) => setTransferModalTable(tbl)}
+              onAddCafeOrder={(tbl) => {
+                setSelectedTableId(tbl.id);
+                setCartDestination('table');
+                onNavigate('cafe');
+              }}
+              onSettleBill={(tbl) => setConfirmEndTable(tbl)}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Bottom: Recent Transactions + Owner Branch Switcher */}
+      <div className={`grid grid-cols-1 ${isSuperAdmin ? 'xl:grid-cols-3' : ''} gap-4`}>
+        <div
+          className={`${isSuperAdmin ? 'xl:col-span-2' : ''} bg-[#161B19] border border-[#26302C] rounded-[14px] overflow-hidden flex flex-col`}
+        >
+          <div className="px-5 py-4 border-b border-[#232B28] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-[15px] font-semibold text-[#F1F5F3]">Recent Transactions</h3>
+              <p className="text-[12px] text-[#819189]">Latest settled bills</p>
+            </div>
+            <div className="flex items-center gap-4">
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('analytics')}
+                  className="text-[12px] font-semibold text-[#9AA8A1] hover:text-[#F1F5F3] inline-flex items-center gap-1"
+                >
+                  <TrendingUp className="w-3.5 h-3.5 text-[#E07A2F]" />
+                  <span>Analytics</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => onNavigate('billing')}
+                className="text-[12px] font-semibold text-[#4ADE80] hover:underline inline-flex items-center gap-1"
+              >
+                <span>All Bills</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {recentTransactions.length === 0 ? (
+            <div className="p-8 text-center text-[13px] text-[#819189] flex flex-col items-center justify-center flex-1">
+              <Receipt className="w-6 h-6 text-[#33413B] mb-2" />
+              No bills recorded yet.
+            </div>
+          ) : (
+            <div className="divide-y divide-[#232B28] text-[13px]">
+              {recentTransactions.map((bill) => (
+                <button
+                  key={bill.id}
+                  type="button"
+                  onClick={() => setActiveBillModal(bill)}
+                  className="w-full px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#1D2421] text-left transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="font-medium text-[#F1F5F3] truncate">
+                      {bill.customerName}{' '}
+                      <span className="text-[11px] font-mono text-[#819189]">· {bill.invoiceNumber}</span>
+                    </div>
+                    <div className="text-[11px] text-[#819189]">
+                      {bill.tableName || 'Café POS'} · {formatDateTime(bill.settledAt || bill.createdAt)}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="font-mono font-semibold text-[#4ADE80]">{formatINR(bill.finalTotal)}</div>
+                    <div className="text-[10px] uppercase text-[#819189]">{bill.paymentMethod}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Owner Multi-Branch Consolidated Summary & Switcher */}
+        {isSuperAdmin && (
+          <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="w-7 h-7 rounded-[7px] bg-[#1D2421] border border-[#2C3732] text-[#E07A2F] flex items-center justify-center shrink-0">
+                  <Building2 className="w-4 h-4" />
+                </span>
+                <div>
+                  <h3 className="text-[14px] font-semibold text-[#F1F5F3]">All 3 Branches</h3>
+                  <p className="text-[11px] text-[#819189]">Consolidated totals &amp; switcher</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('branches')}
+                className="text-[11px] font-semibold text-[#4ADE80] hover:underline whitespace-nowrap"
+              >
+                Manage →
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-2 rounded-[10px] bg-[#121615] border border-[#232B28] p-2.5 text-[11px]">
+              <div>
+                <div className="text-[#819189]">Network Today</div>
+                <div className="text-[14px] font-mono font-bold text-[#4ADE80] tabular-nums">
+                  {isRevenueHidden ? '₹ ••••' : formatINR(consolidatedTotals.revenue)}
+                </div>
+              </div>
+              <div>
+                <div className="text-[#819189]">Active Tables</div>
+                <div className="text-[14px] font-mono font-bold text-[#F1F5F3] tabular-nums">
+                  {consolidatedTotals.activeTables}/{consolidatedTotals.totalTables}
+                </div>
+              </div>
+            </div>
+            <div className="space-y-2">
+              {branchSummaries.map(({ branch, totalTables, activeTables, todayRev }) => {
+                const isCurrent = branch.id === activeBranchId;
+                return (
+                  <button
+                    key={branch.id}
+                    type="button"
+                    onClick={() => switchBranch(branch.id)}
+                    className={`w-full text-left p-3 rounded-[10px] border transition-colors ${
+                      isCurrent
+                        ? 'bg-[#155D43]/25 border-[#22C55E]/40 text-[#F1F5F3]'
+                        : 'bg-[#1D2421] border-[#26302C] hover:border-[#33413B] text-[#F1F5F3]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[13px] font-semibold">{branch.name}</span>
+                      <span
+                        className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                          isCurrent ? 'bg-[#E07A2F] text-[#0E1110]' : 'bg-[#121615] text-[#819189] border border-[#26302C]'
+                        }`}
+                      >
+                        {isCurrent ? 'Active' : 'Switch'}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between mt-1.5 text-[11px] text-[#9AA8A1]">
+                      <span>{activeTables}/{totalTables} active</span>
+                      <span className="font-mono font-semibold text-[#4ADE80]">
+                        {isRevenueHidden ? '₹ ••••' : formatINR(todayRev)}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Interactive Table Detail Modal (click any card on Overview) */}
+      <TableDetailModal
+        table={detailTable}
+        isOpen={Boolean(detailTable)}
+        onClose={() => setDetailTable(null)}
+        onBookNow={(tbl) => openWalkInModal(tbl.id)}
+        onTransfer={(tbl) => setTransferModalTable(tbl)}
+        onSettleBill={(tbl) => setConfirmEndTable(tbl)}
+      />
+
+      <EndSessionConfirmModal
+        table={confirmEndTable}
+        isOpen={Boolean(confirmEndTable)}
+        onClose={() => setConfirmEndTable(null)}
+        onConfirmProceedToBilling={(tbl) => {
+          const sess = activeSessionsMap[tbl.id];
+          const wasActive = sess?.status === 'active';
+          if (wasActive) pauseSession(tbl.id);
+          setConfirmEndTable(null);
+          setSettleModalState({ table: tbl, autoPaused: Boolean(wasActive) });
+        }}
+      />
+
+      <TransferTableModal
+        sourceTable={transferModalTable}
+        isOpen={Boolean(transferModalTable)}
+        onClose={() => setTransferModalTable(null)}
+      />
+
+      <SettleBillModal
+        table={settleModalState?.table || null}
+        isOpen={Boolean(settleModalState)}
+        autoPausedForPreview={Boolean(settleModalState?.autoPaused)}
+        onClose={() => setSettleModalState(null)}
+      />
+
+      <InvoiceReceipt
+        bill={activeBillModal}
+        isOpen={Boolean(activeBillModal)}
+        onClose={() => setActiveBillModal(null)}
+      />
+    </div>
+  );
+};

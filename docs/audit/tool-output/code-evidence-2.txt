@@ -1,0 +1,830 @@
+﻿=== src/services/db.ts (160-290) ===
+ 160: }
+ 161: 
+ 162: // Data Mappers from Supabase snake_case rows to TypeScript models
+ 163: function mapRowToTable(row: Record<string, any>): Table {
+ 164:   return {
+ 165:     id: String(row.id),
+ 166:     name: String(row.name || ''),
+ 167:     shortCode: String(row.short_code || row.name?.slice(0, 2) || 'T1'),
+ 168:     type: (row.type as 'pool' | 'snooker') || 'pool',
+ 169:     status: (row.status as any) || 'available',
+ 170:     ratePerHour: Number(row.rate_per_hour) || 240,
+ 171:     ratePerMinute: row.rate_per_minute !== undefined ? Number(row.rate_per_minute) : Number(((Number(row.rate_per_hour) || 240) / 60).toFixed(2)),
+ 172:     minMinutes: Number(row.min_minutes) || 0,
+ 173:     size: String(row.size || '8 ft English'),
+ 174:     clothColor: String(row.cloth_color || 'Tournament Green'),
+ 175:     currentSessionId: row.current_session_id ? String(row.current_session_id) : undefined,
+ 176:     locationZone: row.location_zone ? String(row.location_zone) : undefined,
+ 177:   };
+ 178: }
+ 179: 
+ 180: function mapRowToSession(row: Record<string, any>): TableSession {
+ 181:   let playerNames: string[] = [String(row.customer_name || 'Player 1')];
+ 182:   let linkedCafeOrderIds: string[] = [];
+ 183:   let userNotes: string | undefined = row.notes ? String(row.notes) : undefined;
+ 184:   let isDeleted = false;
+ 185:   let deletedAt: string | undefined = undefined;
+ 186:   let deletedBy: string | undefined = undefined;
+ 187:   let deleteReason: string | undefined = undefined;
+ 188: 
+ 189:   if (row.notes && typeof row.notes === 'string' && row.notes.trim().startsWith('{')) {
+ 190:     try {
+ 191:       const parsed = JSON.parse(row.notes);
+ 192:       if (parsed && typeof parsed === 'object') {
+ 193:         if (Array.isArray(parsed.playerNames) && parsed.playerNames.length > 0) {
+ 194:           playerNames = parsed.playerNames;
+ 195:         }
+ 196:         if (Array.isArray(parsed.linkedCafeOrderIds)) {
+ 197:           linkedCafeOrderIds = parsed.linkedCafeOrderIds;
+ 198:         }
+ 199:         if (parsed.isDeleted) isDeleted = true;
+ 200:         if (parsed.deletedAt) deletedAt = parsed.deletedAt;
+ 201:         if (parsed.deletedBy) deletedBy = parsed.deletedBy;
+ 202:         if (parsed.deleteReason) deleteReason = parsed.deleteReason;
+ 203:         userNotes = parsed.notes || undefined;
+ 204:       }
+ 205:     } catch {
+ 206:       // plain text note
+ 207:     }
+ 208:   } else if (Array.isArray(row.player_names)) {
+ 209:     playerNames = row.player_names;
+ 210:   }
+ 211: 
+ 212:   return {
+ 213:     id: String(row.id),
+ 214:     tableId: String(row.table_id || ''),
+ 215:     tableName: String(row.table_name || ''),
+ 216:     tableType: (row.table_type as 'pool' | 'snooker') || 'pool',
+ 217:     ratePerHour: Number(row.rate_per_hour) || 240,
+ 218:     ratePerMinute: row.rate_per_minute !== undefined ? Number(row.rate_per_minute) : Number(((Number(row.rate_per_hour) || 240) / 60).toFixed(2)),
+ 219:     startTime: String(row.start_time || new Date().toISOString()),
+ 220:     endTime: row.end_time ? String(row.end_time) : undefined,
+ 221:     pausedAt: row.paused_at ? String(row.paused_at) : undefined,
+ 222:     totalPausedDurationMs: Number(row.total_paused_duration_ms) || 0,
+ 223:     primaryCustomerName: String(row.customer_name || 'Walk-in Guest'),
+ 224:     primaryCustomerPhone: row.customer_phone ? String(row.customer_phone) : undefined,
+ 225:     customerId: row.customer_id ? String(row.customer_id) : undefined,
+ 226:     playersCount: Number(row.players_count) || 1,
+ 227:     playerNames,
+ 228:     status: (row.status as 'active' | 'paused' | 'completed') || 'active',
+ 229:     notes: userNotes,
+ 230:     linkedCafeOrderIds,
+ 231:     isDeleted,
+ 232:     deletedAt,
+ 233:     deletedBy,
+ 234:     deleteReason,
+ 235:   };
+ 236: }
+ 237: 
+ 238: function mapRowToBooking(row: Record<string, any>): TableBooking {
+ 239:   return {
+ 240:     id: String(row.id),
+ 241:     tableId: String(row.table_id || ''),
+ 242:     tableName: String(row.table_name || ''),
+ 243:     customerName: String(row.customer_name || ''),
+ 244:     customerPhone: String(row.customer_phone || ''),
+ 245:     bookingDate: String(row.booking_date || new Date().toISOString().split('T')[0]),
+ 246:     startTime: String(row.start_time || '18:00'),
+ 247:     durationMinutes: Number(row.duration_minutes) || 60,
+ 248:     advanceDeposit: Number(row.advance_deposit) || 0,
+ 249:     playersCount: Number(row.players_count) || 2,
+ 250:     status: (row.status as any) || 'confirmed',
+ 251:     notes: row.notes ? String(row.notes) : undefined,
+ 252:     createdAt: String(row.created_at || new Date().toISOString()),
+ 253:   };
+ 254: }
+ 255: 
+ 256: function mapRowToCustomer(row: Record<string, any>): Customer {
+ 257:   return {
+ 258:     id: String(row.id),
+ 259:     name: String(row.name || ''),
+ 260:     phone: String(row.phone || ''),
+ 261:     email: row.email ? String(row.email) : undefined,
+ 262:     tier: (row.tier as any) || 'standard',
+ 263:     walletBalance: Number(row.wallet_balance) || 0,
+ 264:     totalVisits: Number(row.total_visits) || 1,
+ 265:     totalSpent: Number(row.total_spent) || 0,
+ 266:     preferredGame: (row.preferred_game as any) || 'both',
+ 267:     memberSince: row.created_at ? String(row.created_at).split('T')[0] : new Date().toISOString().split('T')[0],
+ 268:     lastVisit: row.created_at ? String(row.created_at).split('T')[0] : new Date().toISOString().split('T')[0],
+ 269:     notes: row.notes ? String(row.notes) : undefined,
+ 270:   };
+ 271: }
+ 272: 
+ 273: function mapRowToBill(row: Record<string, any>): Bill {
+ 274:   let items: any[] = [];
+ 275:   let discountReason: string | undefined = row.discount_reason ? String(row.discount_reason) : undefined;
+ 276:   let splitDetails: any = undefined;
+ 277:   let sessionStartTime = String(row.created_at || new Date().toISOString());
+ 278:   let sessionEndTime = row.settled_at ? String(row.settled_at) : undefined;
+ 279:   let isManualEntry = false;
+ 280:   let notes: string | undefined = undefined;
+ 281:   let auditLog: any[] = [];
+ 282:   let updatedAt: string | undefined = row.updated_at ? String(row.updated_at) : undefined;
+ 283:   let isDeleted = false;
+ 284:   let deletedAt: string | undefined = undefined;
+ 285:   let deletedBy: string | undefined = undefined;
+ 286:   let deleteReason: string | undefined = undefined;
+ 287: 
+ 288:   if (row.discount_reason && typeof row.discount_reason === 'string' && row.discount_reason.trim().startsWith('{')) {
+ 289:     try {
+ 290:       const parsed = JSON.parse(row.discount_reason);
+=== src/services/db.ts (355-430) ===
+ 355:     items,
+ 356:     tableCharge: Number(row.table_charge) || 0,
+ 357:     cafeCharge: Number(row.cafe_charge) || 0,
+ 358:     subtotal: Number(row.subtotal) || 0,
+ 359:     discountAmount: Number(row.discount_amount) || 0,
+ 360:     discountReason,
+ 361:     taxGstAmount: Number(row.tax_gst_amount) || 0,
+ 362:     finalTotal: Number(row.final_total) || 0,
+ 363:     status: (row.status as any) || 'settled',
+ 364:     paymentMethod: (row.payment_method as any) || 'cash',
+ 365:     splitDetails,
+ 366:     createdAt: String(row.created_at || new Date().toISOString()),
+ 367:     settledAt: row.settled_at ? String(row.settled_at) : new Date().toISOString(),
+ 368:     updatedAt,
+ 369:     settledByStaff: String(row.settled_by || 'Floor Manager'),
+ 370:     isManualEntry: isManualEntry || undefined,
+ 371:     notes: notes || undefined,
+ 372:     auditLog: auditLog.length > 0 ? auditLog : undefined,
+ 373:     isDeleted,
+ 374:     deletedAt,
+ 375:     deletedBy,
+ 376:     deleteReason,
+ 377:   };
+ 378: }
+ 379: 
+ 380: function mapRowToOrder(row: Record<string, any>): CafeOrder {
+ 381:   let items: any[] = [];
+ 382:   let isDeleted = false;
+ 383:   let deletedAt: string | undefined = undefined;
+ 384:   let deletedBy: string | undefined = undefined;
+ 385:   let deleteReason: string | undefined = undefined;
+ 386:   let billId: string | undefined = row.bill_id ? String(row.bill_id) : undefined;
+ 387:   let servedAt: string | undefined = row.served_at ? String(row.served_at) : undefined;
+ 388: 
+ 389:   if (typeof row.items === 'string') {
+ 390:     try {
+ 391:       const parsed = JSON.parse(row.items);
+ 392:       if (parsed && typeof parsed === 'object') {
+ 393:         if (Array.isArray(parsed.items)) items = parsed.items;
+ 394:         else if (Array.isArray(parsed)) items = parsed;
+ 395:         if (parsed.isDeleted) isDeleted = true;
+ 396:         if (parsed.deletedAt) deletedAt = parsed.deletedAt;
+ 397:         if (parsed.deletedBy) deletedBy = parsed.deletedBy;
+ 398:         if (parsed.deleteReason) deleteReason = parsed.deleteReason;
+ 399:         if (parsed.billId) billId = parsed.billId;
+ 400:         if (parsed.servedAt) servedAt = parsed.servedAt;
+ 401:       }
+ 402:     } catch {
+ 403:       items = [];
+ 404:     }
+ 405:   } else if (Array.isArray(row.items)) {
+ 406:     items = row.items;
+ 407:   }
+ 408: 
+ 409:   return {
+ 410:     id: String(row.id),
+ 411:     orderNumber: String(row.order_number || ''),
+ 412:     destination: (row.destination as any) || 'table',
+ 413:     tableId: row.table_id ? String(row.table_id) : undefined,
+ 414:     tableName: row.table_name ? String(row.table_name) : undefined,
+ 415:     customerName: String(row.customer_name || 'Guest'),
+ 416:     items,
+ 417:     subtotal: Number(row.subtotal) || 0,
+ 418:     status: (row.status as any) || 'pending',
+ 419:     isBilled: Boolean(row.is_billed),
+ 420:     billId,
+ 421:     servedAt,
+ 422:     createdAt: String(row.created_at || new Date().toISOString()),
+ 423:     isDeleted,
+ 424:     deletedAt,
+ 425:     deletedBy,
+ 426:     deleteReason,
+ 427:   };
+ 428: }
+ 429: 
+ 430: /**
+=== src/context/TableContext.tsx (1-110) ===
+   1: /* Apple UI Design System â€“ Verified: 8pt Grid, SF Pro Typography, Material-Depth, Natural Spring Motion */
+   2: 
+   3: import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+   4: import { Table, TableSession, TableStatus, TableBooking } from '../types/table.types';
+   5: import { INITIAL_TABLES, INITIAL_SESSIONS, INITIAL_BOOKINGS } from '../data/initialTables';
+   6: import { loadFromStorage, saveToStorage, clearBookingsStorage } from '../utils/storage';
+   7: import { dbService } from '../services/db';
+   8: 
+   9: interface StartSessionParams {
+  10:   tableId: string;
+  11:   primaryCustomerName: string;
+  12:   primaryCustomerPhone?: string;
+  13:   customerId?: string;
+  14:   playersCount: number;
+  15:   playerNames: string[];
+  16:   notes?: string;
+  17: }
+  18: 
+  19: interface TableContextType {
+  20:   tables: Table[];
+  21:   sessions: TableSession[];
+  22:   activeSessionsMap: Record<string, TableSession>; // tableId -> TableSession
+  23:   bookings: TableBooking[];
+  24:   startSession: (params: StartSessionParams) => void;
+  25:   pauseSession: (tableId: string) => void;
+  26:   resumeSession: (tableId: string) => void;
+  27:   transferSession: (fromTableId: string, toTableId: string, reason?: string) => boolean;
+  28:   endSession: (tableId: string) => TableSession | null;
+  29:   softDeleteSession: (sessionId: string, reason: string, adminPin: string, staffName: string) => Promise<{ success: boolean; error?: string }>;
+  30:   linkCafeOrderToTable: (tableId: string, orderId: string) => void;
+  31:   setTableStatus: (tableId: string, status: TableStatus) => void;
+  32:   // Admin Table Studio Capabilities
+  33:   addTable: (tableData: Omit<Table, 'id' | 'status'>) => void;
+  34:   updateTable: (tableId: string, updates: Partial<Table>) => void;
+  35:   deleteTable: (tableId: string) => { success: boolean; message?: string };
+  36:   // Booking & Reservation Ledger
+  37:   addBooking: (bookingData: Omit<TableBooking, 'id' | 'status' | 'createdAt'>) => void;
+  38:   cancelBooking: (bookingId: string) => void;
+  39:   checkInBooking: (bookingId: string) => boolean;
+  40:   clearAllBookings: () => void;
+  41:   isNewBookingModalOpen: boolean;
+  42:   openNewBookingModal: () => void;
+  43:   closeNewBookingModal: () => void;
+  44:   tickCounter: number; // Incrementing counter every second to drive live timers
+  45:   isLoading: boolean;
+  46:   isSyncing: boolean;
+  47: }
+  48: 
+  49: const TableContext = createContext<TableContextType | undefined>(undefined);
+  50: 
+  51: export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  52:   const [tables, setTables] = useState<Table[]>(() =>
+  53:     loadFromStorage('tables', INITIAL_TABLES)
+  54:   );
+  55: 
+  56:   const [sessions, setSessions] = useState<TableSession[]>(() =>
+  57:     loadFromStorage('sessions', INITIAL_SESSIONS)
+  58:   );
+  59: 
+  60:   const [bookings, setBookings] = useState<TableBooking[]>(() => {
+  61:     // 1. Try primary storage 'bookings'
+  62:     const stored = loadFromStorage<TableBooking[]>('bookings', []);
+  63:     if (stored && stored.length > 0) return stored;
+  64: 
+  65:     // 2. Check for backup storage keys
+  66:     try {
+  67:       const backupRaw =
+  68:         localStorage.getItem('tcn_bookings_backup') ||
+  69:         localStorage.getItem('tcn_bookings_archive') ||
+  70:         localStorage.getItem('bookings_backup') ||
+  71:         localStorage.getItem('tcn_bookings') ||
+  72:         localStorage.getItem('bookings');
+  73:       if (backupRaw) {
+  74:         const parsed = JSON.parse(backupRaw);
+  75:         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+  76:       }
+  77:     } catch (e) {
+  78:       console.warn('[TableContext] Failed to load backup bookings:', e);
+  79:     }
+  80: 
+  81:     return INITIAL_BOOKINGS;
+  82:   });
+  83: 
+  84:   // Global new reservation modal state (accessible via footer CTA anywhere)
+  85:   const [isNewBookingModalOpen, setIsNewBookingModalOpen] = useState(false);
+  86:   const openNewBookingModal = () => setIsNewBookingModalOpen(true);
+  87:   const closeNewBookingModal = () => setIsNewBookingModalOpen(false);
+  88: 
+  89:   const [isLoading, setIsLoading] = useState<boolean>(true);
+  90:   const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  91: 
+  92:   // Heartbeat ticker for synchronized timer updates
+  93:   const [tickCounter, setTickCounter] = useState(0);
+  94: 
+  95:   useEffect(() => {
+  96:     const timer = setInterval(() => {
+  97:       setTickCounter((prev) => prev + 1);
+  98:     }, 1000);
+  99:     return () => clearInterval(timer);
+ 100:   }, []);
+ 101: 
+ 102:   // Real-time synchronization between Staff and Admin terminals
+ 103:   useEffect(() => {
+ 104:     // Initialize realtime WebSocket listener
+ 105:     const unsubRealtime = dbService.initRealtimeSubscription();
+ 106: 
+ 107:     const syncFromCloud = () => {
+ 108:       setIsSyncing(true);
+ 109:       Promise.all([
+ 110:         dbService.fetchTables().then((remoteTables) => {
+=== src/context/TableContext.tsx (540-620) ===
+ 540: 
+ 541:   // --- BOOKING & RESERVATION FUNCTIONS ---
+ 542:   const addBooking = (bookingData: Omit<TableBooking, 'id' | 'status' | 'createdAt'>) => {
+ 543:     const newBooking: TableBooking = {
+ 544:       ...bookingData,
+ 545:       id: `bkg_${Date.now()}`,
+ 546:       status: 'confirmed',
+ 547:       createdAt: new Date().toISOString(),
+ 548:     };
+ 549:     setBookings((prev) => [newBooking, ...prev]);
+ 550:     dbService.syncBooking(newBooking);
+ 551:   };
+ 552: 
+ 553:   const cancelBooking = (bookingId: string) => {
+ 554:     setBookings((prev) =>
+ 555:       prev.map((b) => {
+ 556:         if (b.id === bookingId) {
+ 557:           const updated = { ...b, status: 'cancelled' as const };
+ 558:           dbService.syncBooking(updated);
+ 559:           return updated;
+ 560:         }
+ 561:         return b;
+ 562:       })
+ 563:     );
+ 564:   };
+ 565: 
+ 566:   const checkInBooking = (bookingId: string): boolean => {
+ 567:     const booking = bookings.find((b) => b.id === bookingId);
+ 568:     if (!booking) return false;
+ 569: 
+ 570:     const targetTable = tables.find((t) => t.id === booking.tableId);
+ 571:     if (!targetTable || targetTable.status !== 'available') {
+ 572:       return false;
+ 573:     }
+ 574: 
+ 575:     // Start session on this table
+ 576:     startSession({
+ 577:       tableId: targetTable.id,
+ 578:       primaryCustomerName: booking.customerName,
+ 579:       primaryCustomerPhone: booking.customerPhone,
+ 580:       customerId: booking.customerId,
+ 581:       playersCount: booking.playersCount,
+ 582:       playerNames: [booking.customerName],
+ 583:       notes: `Checked in from Reservation #${booking.id.slice(-4)} (Advance Paid: â‚¹${booking.advanceDeposit}). ${booking.notes || ''}`,
+ 584:     });
+ 585: 
+ 586:     // Mark booking checked-in
+ 587:     setBookings((prev) =>
+ 588:       prev.map((b) => {
+ 589:         if (b.id === bookingId) {
+ 590:           const updated = { ...b, status: 'checked-in' as const };
+ 591:           dbService.syncBooking(updated);
+ 592:           return updated;
+ 593:         }
+ 594:         return b;
+ 595:       })
+ 596:     );
+ 597: 
+ 598:     return true;
+ 599:   };
+ 600: 
+ 601:   const clearAllBookings = () => {
+ 602:     setBookings([]);
+ 603:     clearBookingsStorage();
+ 604:     dbService.clearAllBookingsRemote();
+ 605:   };
+ 606: 
+ 607:   return (
+ 608:     <TableContext.Provider
+ 609:       value={{
+ 610:         tables,
+ 611:         sessions,
+ 612:         activeSessionsMap,
+ 613:         bookings,
+ 614:         startSession,
+ 615:         pauseSession,
+ 616:         resumeSession,
+ 617:         transferSession,
+ 618:         endSession,
+ 619:         softDeleteSession,
+ 620:         linkCafeOrderToTable,
+=== src/utils/exportBookings.ts (1-45) ===
+   1: /**
+   2:  * The Cue Nation - Bookings Audit Export Utilities
+   3:  * Provides RFC 4180 CSV (Excel compatible with UTF-8 BOM) and structured printable PDF audit reports.
+   4:  */
+   5: 
+   6: import { TableBooking } from '../types/table.types';
+   7: import { formatINR } from './formatters';
+   8: 
+   9: function escapeCsvField(value: string | number | undefined | null): string {
+  10:   if (value === undefined || value === null) return '""';
+  11:   const str = String(value).replace(/"/g, '""');
+  12:   return `"${str}"`;
+  13: }
+  14: 
+  15: function escapeHtml(str: string | undefined | null): string {
+  16:   if (!str) return '';
+  17:   return String(str)
+  18:     .replace(/&/g, '&amp;')
+  19:     .replace(/</g, '&lt;')
+  20:     .replace(/>/g, '&gt;')
+  21:     .replace(/"/g, '&quot;')
+  22:     .replace(/'/g, '&#39;');
+  23: }
+  24: 
+  25: /**
+  26:  * Exports all booking records into an Excel-friendly CSV file with UTF-8 BOM.
+  27:  */
+  28: export function exportBookingsToCSV(bookings: TableBooking[]): void {
+  29:   const headers = [
+  30:     'Booking Reference',
+  31:     'Customer Name',
+  32:     'Phone Number',
+  33:     'Table Name',
+  34:     'Booking Date',
+  35:     'Start Time',
+  36:     'Duration (Mins)',
+  37:     'Players Count',
+  38:     'Advance Deposit (INR)',
+  39:     'Status',
+  40:     'Notes',
+  41:     'Booked At',
+  42:   ];
+  43: 
+  44:   if (!bookings || bookings.length === 0) {
+  45:     const emptyNoticeRow = [
+=== src/utils/exportBookings.ts (165-230) ===
+ 165: 
+ 166:       return `
+ 167:       <tr>
+ 168:         <td class="text-muted text-center">${idx + 1}</td>
+ 169:         <td class="font-bold text-mono">${escapeHtml(b.id.slice(-8))}</td>
+ 170:         <td class="font-bold">${escapeHtml(b.customerName || 'Walk-in Guest')}</td>
+ 171:         <td class="text-mono">${escapeHtml(b.customerPhone || 'â€”')}</td>
+ 172:         <td><strong>${escapeHtml(b.tableName)}</strong></td>
+ 173:         <td>${escapeHtml(b.bookingDate)}</td>
+ 174:         <td class="text-mono">${escapeHtml(b.startTime)}</td>
+ 175:         <td class="text-center">${b.durationMinutes}m</td>
+ 176:         <td class="text-center">${b.playersCount}</td>
+ 177:         <td class="text-right font-bold text-mono">${b.advanceDeposit > 0 ? formatINR(b.advanceDeposit) : 'â€”'}</td>
+ 178:         <td class="text-center">${statusBadge}</td>
+ 179:         <td class="notes-cell">${escapeHtml(b.notes || 'â€”')}</td>
+ 180:       </tr>
+ 181:     `;
+ 182:     })
+ 183:     .join('');
+ 184: 
+ 185:   const html = `<!DOCTYPE html>
+ 186: <html lang="en">
+ 187: <head>
+ 188:   <meta charset="utf-8" />
+ 189:   <title>TCN Bookings Audit Ledger - ${exportTimestamp}</title>
+ 190:   <style>
+ 191:     @page {
+ 192:       size: A4 landscape;
+ 193:       margin: 12mm 10mm 12mm 10mm;
+ 194:     }
+ 195:     * {
+ 196:       box-sizing: border-box;
+ 197:       margin: 0;
+ 198:       padding: 0;
+ 199:       -webkit-print-color-adjust: exact !important;
+ 200:       print-color-adjust: exact !important;
+ 201:     }
+ 202:     body {
+ 203:       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ 204:       font-size: 11px;
+ 205:       line-height: 1.4;
+ 206:       color: #15191E;
+ 207:       background: #FFFFFF;
+ 208:       padding: 16px;
+ 209:     }
+ 210:     .header {
+ 211:       display: flex;
+ 212:       justify-content: space-between;
+ 213:       align-items: flex-start;
+ 214:       border-bottom: 2px solid #FF5900;
+ 215:       padding-bottom: 12px;
+ 216:       margin-bottom: 14px;
+ 217:     }
+ 218:     .brand-title {
+ 219:       font-size: 20px;
+ 220:       font-weight: 800;
+ 221:       color: #000000;
+ 222:       letter-spacing: 0.5px;
+ 223:       text-transform: uppercase;
+ 224:     }
+ 225:     .brand-sub {
+ 226:       font-size: 11px;
+ 227:       color: #60646C;
+ 228:       margin-top: 2px;
+ 229:     }
+ 230:     .doc-meta {
+=== src/context/CafeContext.tsx (85-160) ===
+  85: 
+  86:   useEffect(() => {
+  87:     // 1. Fetch live menu and orders from cloud
+  88:     const syncFromCloud = () => {
+  89:       setIsSyncing(true);
+  90:       Promise.all([
+  91:         dbService.fetchMenu().then((remoteMenu) => {
+  92:           if (remoteMenu && remoteMenu.length > 0) {
+  93:             setMenu(remoteMenu);
+  94:             saveToStorage('menu', remoteMenu);
+  95:           }
+  96:         }),
+  97:         dbService.fetchOrders().then((remoteOrders) => {
+  98:           if (remoteOrders) {
+  99:             setOrders(remoteOrders);
+ 100:             saveToStorage('orders', remoteOrders);
+ 101:           }
+ 102:         }),
+ 103:       ]).finally(() => {
+ 104:         setIsLoading(false);
+ 105:         setIsSyncing(false);
+ 106:       });
+ 107:     };
+ 108: 
+ 109:     // Initial mount sync
+ 110:     syncFromCloud();
+ 111: 
+ 112:     // Background 4-second cloud polling across all devices
+ 113:     const pollTimer = setInterval(syncFromCloud, 4000);
+ 114: 
+ 115:     // Listen to live cafe orders
+ 116:     const unsubOrder = dbService.onOrderChange((order, action) => {
+ 117:       if (action === 'DELETE') {
+ 118:         setOrders((prev) => {
+ 119:           const next = prev.filter((o) => o.id !== order.id);
+ 120:           saveToStorage('orders', next);
+ 121:           return next;
+ 122:         });
+ 123:       } else {
+ 124:         setOrders((prev) => {
+ 125:           const idx = prev.findIndex((o) => o.id === order.id);
+ 126:           let next: CafeOrder[];
+ 127:           if (idx > -1) {
+ 128:             next = [...prev];
+ 129:             next[idx] = order;
+ 130:           } else {
+ 131:             next = [order, ...prev];
+ 132:           }
+ 133:           saveToStorage('orders', next);
+ 134:           return next;
+ 135:         });
+ 136:       }
+ 137:     });
+ 138: 
+ 139:     // Listen to live menu changes
+ 140:     const unsubMenu = dbService.onMenuChange((newMenu) => {
+ 141:       if (newMenu && newMenu.length > 0) {
+ 142:         setMenu(newMenu);
+ 143:         saveToStorage('menu', newMenu);
+ 144:       }
+ 145:     });
+ 146: 
+ 147:     return () => {
+ 148:       clearInterval(pollTimer);
+ 149:       unsubOrder();
+ 150:       unsubMenu();
+ 151:     };
+ 152:   }, []);
+ 153: 
+ 154:   useEffect(() => {
+ 155:     saveToStorage('menu', menu);
+ 156:   }, [menu]);
+ 157: 
+ 158:   useEffect(() => {
+ 159:     saveToStorage('orders', orders);
+ 160:   }, [orders]);
+=== src/context/CustomerContext.tsx (45-100) ===
+  45:   const [isLoading, setIsLoading] = useState<boolean>(true);
+  46:   const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  47:   const [searchQuery, setSearchQuery] = useState('');
+  48: 
+  49:   useEffect(() => {
+  50:     const syncCustomersFromCloud = () => {
+  51:       setIsSyncing(true);
+  52:       dbService
+  53:         .fetchCustomers()
+  54:         .then((remoteCustomers) => {
+  55:           if (remoteCustomers) {
+  56:             setCustomers(remoteCustomers);
+  57:             saveToStorage('customers', remoteCustomers);
+  58:           }
+  59:         })
+  60:         .finally(() => {
+  61:           setIsLoading(false);
+  62:           setIsSyncing(false);
+  63:         });
+  64:     };
+  65: 
+  66:     // Initial fetch from cloud on mount
+  67:     syncCustomersFromCloud();
+  68: 
+  69:     // Background cloud polling every 4 seconds to guarantee multi-device live sync
+  70:     const pollTimer = setInterval(syncCustomersFromCloud, 4000);
+  71: 
+  72:     // Listen to live customer changes
+  73:     const unsubCustomer = dbService.onCustomerChange((cust, action) => {
+  74:       if (action === 'DELETE') {
+  75:         setCustomers((prev) => {
+  76:           const next = prev.filter((c) => c.id !== cust.id);
+  77:           saveToStorage('customers', next);
+  78:           return next;
+  79:         });
+  80:       } else {
+  81:         setCustomers((prev) => {
+  82:           const idx = prev.findIndex((c) => c.id === cust.id);
+  83:           let next: Customer[];
+  84:           if (idx > -1) {
+  85:             next = [...prev];
+  86:             next[idx] = { ...next[idx], ...cust };
+  87:           } else {
+  88:             next = [cust, ...prev];
+  89:           }
+  90:           saveToStorage('customers', next);
+  91:           return next;
+  92:         });
+  93:       }
+  94:     });
+  95: 
+  96:     return () => {
+  97:       clearInterval(pollTimer);
+  98:       unsubCustomer();
+  99:     };
+ 100:   }, []);
+=== src/features/billing/TransactionHistory.tsx (260-439) ===
+ 260:                   >
+ 261:                     <Trash2 className="w-4 h-4" />
+ 262:                   </button>
+ 263:                 </div>
+ 264:               </div>
+ 265:             ))
+ 266:           )}
+ 267:         </div>
+ 268: 
+ 269:         {/* Desktop Table View (>= md) */}
+ 270:         <div className="hidden md:block overflow-x-auto">
+ 271:           <table className="w-full min-w-[740px] text-left text-[13px]">
+ 272:             <thead className="bg-[#F3F3F7] text-[#60646C] font-medium border-b border-[#B9BBC6] text-[12px]">
+ 273:               <tr>
+ 274:                 <th className="p-4">Invoice</th>
+ 275:                 <th className="p-4">Date & Time</th>
+ 276:                 <th className="p-4">Customer / Table</th>
+ 277:                 <th className="p-4">Breakdown</th>
+ 278:                 <th className="p-4">Payment</th>
+ 279:                 <th className="p-4 text-right">Total</th>
+ 280:                 <th className="p-4 text-right">Actions</th>
+ 281:               </tr>
+ 282:             </thead>
+ 283:             <tbody className="divide-y divide-[#B9BBC6] text-[#15191E]">
+ 284:               {filteredBills.length === 0 ? (
+ 285:                 <tr>
+ 286:                   <td colSpan={7} className="p-8 text-center text-[#8B8D98]">
+ 287:                     No matching invoices found in register.
+ 288:                   </td>
+ 289:                 </tr>
+ 290:               ) : (
+ 291:                 filteredBills.map((bill) => (
+ 292:                   <tr key={bill.id} className="hover:bg-[#15191E]/[0.02] transition-colors">
+ 293:                     <td className="p-4 font-mono font-medium text-[#15191E]">
+ 294:                       <div>{bill.invoiceNumber}</div>
+ 295:                       {bill.status !== 'settled' && (
+ 296:                         <span className="text-[11px] uppercase text-[#FF3D00] font-sans">
+ 297:                           {bill.status}
+ 298:                         </span>
+ 299:                       )}
+ 300:                     </td>
+ 301:                     <td className="p-4 text-[#60646C] font-mono text-[12px]">
+ 302:                       <div>{formatDateTime(bill.settledAt || bill.createdAt)}</div>
+ 303:                       {bill.updatedAt && (
+ 304:                         <div className="text-[11px] text-[#0D9926] mt-0.5">
+ 305:                           Updated: {formatDateTime(bill.updatedAt)}
+ 306:                         </div>
+ 307:                       )}
+ 308:                     </td>
+ 309:                     <td className="p-4">
+ 310:                       <div className="font-medium text-[#15191E]">{bill.customerName}</div>
+ 311:                       {bill.customerPhone && (
+ 312:                         <div className="mt-0.5 inline-flex items-center gap-1 font-mono text-[12px] text-[#006EF5]">
+ 313:                           <Phone className="w-3 h-3 text-[#006EF5]" />
+ 314:                           {bill.customerPhone}
+ 315:                         </div>
+ 316:                       )}
+ 317:                       {bill.tableName && (
+ 318:                         <div className="text-[12px] text-[#60646C] mt-0.5">{bill.tableName}</div>
+ 319:                       )}
+ 320:                       {bill.notes && (
+ 321:                         <div className="text-[11px] text-[#8B8D98] truncate max-w-[200px]" title={bill.notes}>
+ 322:                           {bill.notes}
+ 323:                         </div>
+ 324:                       )}
+ 325:                     </td>
+ 326:                     <td className="p-4 text-[12px]">
+ 327:                       <div className="text-[#60646C]">
+ 328:                         Table: {formatINR(bill.tableCharge)} | CafÃ©: {formatINR(bill.cafeCharge)}
+ 329:                       </div>
+ 330:                       {bill.taxGstAmount > 0 && (
+ 331:                         <div className="text-[11px] text-[#60646C]">
+ 332:                           Tax / GST: +{formatINR(bill.taxGstAmount)}
+ 333:                         </div>
+ 334:                       )}
+ 335:                       {bill.discountAmount > 0 && (
+ 336:                         <div className="text-[11px] text-[#0D9926]">
+ 337:                           Discount: -{formatINR(bill.discountAmount)}
+ 338:                         </div>
+ 339:                       )}
+ 340:                     </td>
+ 341:                     <td className="p-4">
+ 342:                       <div className="flex items-center gap-1.5 capitalize text-[#15191E] text-[12px]">
+ 343:                         {getMethodIcon(bill.paymentMethod)}
+ 344:                         <span>{bill.paymentMethod}</span>
+ 345:                       </div>
+ 346:                     </td>
+ 347:                     <td className="p-4 text-right font-mono font-medium text-sm text-[#15191E]">
+ 348:                       <div>{formatINR(bill.finalTotal)}</div>
+ 349:                     </td>
+ 350:                     <td className="p-4 text-right">
+ 351:                       <div className="flex items-center justify-end gap-1.5">
+ 352:                         <button
+ 353:                           type="button"
+ 354:                           onClick={() => setEditingBill(bill)}
+ 355:                           className="min-h-[44px] px-3 rounded-[6px] bg-[#FFF4ED] border border-[#FF5900]/30 hover:bg-[#FF5900] hover:text-white inline-flex items-center gap-1.5 text-[12px] font-medium text-[#FF5900] transition-colors"
+ 356:                           title="Edit all invoice fields"
+ 357:                         >
+ 358:                           <Pencil className="w-3.5 h-3.5" />
+ 359:                           <span>Edit</span>
+ 360:                         </button>
+ 361:                         <button
+ 362:                           type="button"
+ 363:                           onClick={() => setPreviewBill(bill)}
+ 364:                           className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#F3F3F7] border border-[#B9BBC6] hover:bg-[#FFFFFF] inline-flex items-center justify-center text-[#60646C] hover:text-[#15191E] transition-colors"
+ 365:                           title="View & Re-print Receipt"
+ 366:                         >
+ 367:                           <Eye className="w-4 h-4" />
+ 368:                         </button>
+ 369:                         <button
+ 370:                           type="button"
+ 371:                           onClick={() => setDeletingBill(bill)}
+ 372:                           className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#FFF1F0] border border-[#FFCCC7] hover:bg-[#FF4D4F] hover:text-[#FFFFFF] inline-flex items-center justify-center text-[#CF1322] transition-colors"
+ 373:                           title="Delete invoice"
+ 374:                         >
+ 375:                           <Trash2 className="w-4 h-4" />
+ 376:                         </button>
+ 377:                       </div>
+ 378:                     </td>
+ 379:                   </tr>
+ 380:                 ))
+ 381:               )}
+ 382:             </tbody>
+ 383:           </table>
+ 384:         </div>
+ 385:       </div>
+ 386: 
+ 387:       {/* Invoice Modal Preview */}
+ 388:       <InvoiceReceipt
+ 389:         bill={previewBill}
+ 390:         isOpen={!!previewBill}
+ 391:         onClose={() => setPreviewBill(null)}
+ 392:       />
+ 393: 
+ 394:       {/* Full Invoice Editor Modal */}
+ 395:       {editingBill && (
+ 396:         <EditBillModal
+ 397:           bill={editingBill}
+ 398:           isOpen={!!editingBill}
+ 399:           onClose={() => setEditingBill(null)}
+ 400:           onSaved={(updated) => setEditingBill(updated)}
+ 401:         />
+ 402:       )}
+ 403: 
+ 404:       {/* Soft Delete Bill Modal (Admin) */}
+ 405:       {deletingBill && (
+ 406:         <AdminDeleteConfirmModal
+ 407:           isOpen={!!deletingBill}
+ 408:           onClose={() => setDeletingBill(null)}
+ 409:           title={`Delete Invoice #${deletingBill.invoiceNumber}`}
+ 410:           entityType="bill"
+ 411:           itemDetails={`Invoice #${deletingBill.invoiceNumber} Â· ${deletingBill.customerName} Â· ${formatINR(deletingBill.finalTotal)}`}
+ 412:           onConfirm={async (reason, pin) => {
+ 413:             return await softDeleteBill(
+ 414:               deletingBill.id,
+ 415:               reason,
+ 416:               pin,
+ 417:               currentUser?.name || 'Administrator'
+ 418:             );
+ 419:           }}
+ 420:         />
+ 421:       )}
+ 422: 
+ 423:       {/* Manual / Notebook Entry Modal */}
+ 424:       <ManualNotebookEntryModal
+ 425:         isOpen={isManualModalOpen}
+ 426:         onClose={() => setIsManualModalOpen(false)}
+ 427:         onSuccess={(billId) => {
+ 428:           const created = bills.find((b) => b.id === billId);
+ 429:           if (created) {
+ 430:             setPreviewBill(created);
+ 431:           }
+ 432:         }}
+ 433:       />
+ 434:     </div>
+ 435:   );
+ 436: };
+ 437: 
+ 438: 
+ 439: 

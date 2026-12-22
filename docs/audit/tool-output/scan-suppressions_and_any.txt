@@ -1,0 +1,25 @@
+﻿E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:76: } catch (err: any) {
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:24: (window.navigator as any).standalone === true ||
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:44: // eslint-disable-next-line react-hooks/exhaustive-deps
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:85: } catch (err: any) {
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:173: <Badge variant={statusBadgeVariant as any} size="sm">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:357: formatter={(val: any) => [formatINR(Number(val) || 0), 'Settled Revenue']}
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:410: formatter={(val: any) => [`${val} Hours`, 'Game Playtime']}
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:447: formatter={(val: any) => [formatINR(Number(val) || 0), 'Total Share']}
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:477: formatter={(val: any, name: any) => [val, name === 'sessions' ? 'Game / Ticket Count' : 'Total Revenue']}
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:88: // eslint-disable-next-line react-hooks/exhaustive-deps
+E:\The-Q-Nation\src\services\db.ts:119: payload: any;
+E:\The-Q-Nation\src\services\db.ts:169: status: (row.status as any) || 'available',
+E:\The-Q-Nation\src\services\db.ts:250: status: (row.status as any) || 'confirmed',
+E:\The-Q-Nation\src\services\db.ts:262: tier: (row.tier as any) || 'standard',
+E:\The-Q-Nation\src\services\db.ts:266: preferredGame: (row.preferred_game as any) || 'both',
+E:\The-Q-Nation\src\services\db.ts:274: let items: any[] = [];
+E:\The-Q-Nation\src\services\db.ts:276: let splitDetails: any = undefined;
+E:\The-Q-Nation\src\services\db.ts:281: let auditLog: any[] = [];
+E:\The-Q-Nation\src\services\db.ts:363: status: (row.status as any) || 'settled',
+E:\The-Q-Nation\src\services\db.ts:364: paymentMethod: (row.payment_method as any) || 'cash',
+E:\The-Q-Nation\src\services\db.ts:381: let items: any[] = [];
+E:\The-Q-Nation\src\services\db.ts:412: destination: (row.destination as any) || 'table',
+E:\The-Q-Nation\src\services\db.ts:418: status: (row.status as any) || 'pending',
+E:\The-Q-Nation\src\services\db.ts:581: return data.map((r: any) => ({
+E:\The-Q-Nation\src\services\db.ts:1062: const raw: any = payload.new || payload.old;

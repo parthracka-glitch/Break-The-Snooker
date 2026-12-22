@@ -1,0 +1,1546 @@
+﻿E:\The-Q-Nation\src\App.tsx:184: <Suspense fallback={<TransactionHistorySkeleton />}>
+E:\The-Q-Nation\src\App.tsx:185: <TransactionHistory />
+E:\The-Q-Nation\src\App.tsx:227: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-12 text-center max-w-md mx-auto my-12 space-y-4 shadow-[0px_8px_24px_rgba(0,0,0,0.15)]">
+E:\The-Q-Nation\src\App.tsx:228: <div className="w-12 h-12 rounded-[6px] bg-[#FF3D00]/10 text-[#FF3D00] flex items-center justify-center mx-auto border border-[#FF3D00]/20">
+E:\The-Q-Nation\src\components\layout\MainLayout.tsx:28: <div className="flex flex-col h-screen h-[100dvh] w-full max-w-full overflow-hidden bg-[#F3F3F7] text-[#15191E]">
+E:\The-Q-Nation\src\components\layout\MainLayout.tsx:39: <div className="flex flex-1 min-w-0 overflow-hidden relative">
+E:\The-Q-Nation\src\components\layout\MainLayout.tsx:47: <div className="max-w-[1440px] mx-auto w-full">
+E:\The-Q-Nation\src\components\layout\MainLayout.tsx:89: <div className="w-6 h-6 rounded-full bg-[#FF5900] text-white flex items-center justify-center">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:165: <div className="flex items-center gap-2.5 truncate">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:187: <div className="p-3 sm:p-4 flex-1 space-y-5 overflow-y-auto">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:189: <div className="space-y-0.5">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:190: <div className="text-[11px] font-medium text-[#8B8D98] px-3 mb-1.5">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:198: <div className="space-y-0.5 pt-3 border-t border-[#B9BBC6]/50">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:199: <div className="text-[11px] font-medium text-[#8B8D98] px-3 mb-1.5">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:208: <div className="space-y-0.5 pt-3 border-t border-[#B9BBC6]/50">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:209: <div className="text-[11px] font-medium text-[#8B8D98] px-3 mb-1.5">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:218: <div className="p-3 border-t border-[#B9BBC6] bg-[#FCFCFD] space-y-2.5 shrink-0">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:233: <div className="flex items-center justify-between pt-0.5">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:234: <div className="flex items-center gap-2.5 min-w-0">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:235: <div
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:244: <div className="truncate">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:245: <div className="text-[13px] font-medium text-[#15191E] truncate">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:248: <div className="text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:276: <div className="md:hidden fixed inset-0 z-[1200] flex">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:277: <div
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:284: <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[#B9BBC6] bg-[#FFFFFF] shrink-0">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:285: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\components\layout\SidebarNav.tsx:286: <div className="w-7 h-7 rounded-[6px] bg-[#FF5900] text-white font-medium text-xs flex items-center justify-center">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:82: <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:93: <div className="flex items-center gap-2 min-w-0">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:94: <div className="w-8 h-8 rounded-[8px] bg-[#FF5900] text-white font-medium text-xs flex items-center justify-center shrink-0">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:102: <div className="hidden md:flex items-center gap-2 pl-4 border-l border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:115: <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:117: <div
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:133: <div
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:180: <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-[#15191E] bg-[#F3F3F7] border border-[#B9BBC6] px-3 min-h-[40px] rounded-[6px]">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:186: <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:187: <div
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:196: <div className="hidden lg:block text-left">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:197: <div className="text-[13px] font-medium text-[#15191E] leading-tight">
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:200: <div className="text-[11px] text-[#60646C] flex items-center gap-1">
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:100: <div className="bg-[#FFF1F0] border border-[#FFCCC7] rounded-[8px] p-3.5 flex items-start gap-3 text-left">
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:102: <div className="text-xs text-[#820014] space-y-1">
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:103: <div className="font-bold">Permanent Soft-Delete & Audit Archive</div>
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:111: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] p-3 text-xs space-y-1">
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:115: <div className="font-semibold text-[#15191E]">{itemDetails}</div>
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:119: <div>
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:134: <div>
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:154: <div className="text-xs text-[#CF1322] font-semibold bg-[#FFF1F0] p-2 rounded border border-[#FFCCC7]">
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:160: <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:152: <div ref={containerRef} className="space-y-2">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:153: <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:155: <div className="relative">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:171: <div className="relative">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:208: <div className="absolute top-[66px] left-0 right-0 z-[2500] bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] shadow-[0px_10px_28px_rgba(0,0,0,0.18)] overflow-hidden divide-y divide-[#F3F3F7] animate-in fade-in slide-in-from-top-1 duration-150">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:209: <div className="px-3 py-1.5 bg-[#F8F9FA] text-[10px] font-semibold uppercase tracking-wider text-[#60646C] flex items-center justify-between">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:214: <div className="max-h-[220px] overflow-y-auto">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:231: <div className="flex items-center gap-2.5 min-w-0">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:233: <div className="w-7 h-7 rounded-full bg-[#FF5900]/10 border border-[#FF5900]/20 text-[#FF5900] text-[11px] font-bold flex items-center justify-center shrink-0">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:236: <div className="min-w-0">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:237: <div className="font-semibold text-xs text-[#15191E] truncate flex items-center gap-1.5">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:245: <div className="text-[11px] text-[#60646C] font-mono flex items-center gap-1">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:251: <div className="text-right shrink-0">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:259: <div className="text-[10px] text-[#8B8D98] mt-0.5">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:272: <div>
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:296: <div className="bg-[#D1F4D2]/40 border border-[#0D9926]/30 rounded-[6px] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:297: <div className="flex flex-wrap items-center gap-1.5">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:323: <div className="bg-[#FFF8E6] border border-[#B25E00]/30 rounded-[6px] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+E:\The-Q-Nation\src\components\ui\CustomerAutoSuggestInput.tsx:324: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\components\ui\ErrorBoundary.tsx:81: <div className="min-h-screen bg-[#F3F3F7] flex items-center justify-center p-4">
+E:\The-Q-Nation\src\components\ui\ErrorBoundary.tsx:82: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-6 sm:p-8 max-w-lg w-full shadow-[0px_12px_32px_rgba(0,0,0,0.15)] text-center space-y-5">
+E:\The-Q-Nation\src\components\ui\ErrorBoundary.tsx:83: <div className="w-14 h-14 rounded-full bg-[#FF5900]/10 border border-[#FF5900]/20 text-[#FF5900] flex items-center justify-center mx-auto">
+E:\The-Q-Nation\src\components\ui\ErrorBoundary.tsx:87: <div>
+E:\The-Q-Nation\src\components\ui\ErrorBoundary.tsx:97: <div className="bg-[#F3F3F7] p-3 rounded-[6px] text-left border border-[#B9BBC6]/40 max-h-48 overflow-y-auto space-y-1">
+E:\The-Q-Nation\src\components\ui\ErrorBoundary.tsx:114: <div className="flex flex-col sm:flex-row gap-2.5 justify-center pt-2">
+E:\The-Q-Nation\src\components\ui\Modal.tsx:57: <div className="fixed inset-0 z-[1300] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+E:\The-Q-Nation\src\components\ui\Modal.tsx:59: <div
+E:\The-Q-Nation\src\components\ui\Modal.tsx:66: <div
+E:\The-Q-Nation\src\components\ui\Modal.tsx:70: <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#B9BBC6] bg-[#FFFFFF] shrink-0">
+E:\The-Q-Nation\src\components\ui\Modal.tsx:71: <div className="pr-2 min-w-0">
+E:\The-Q-Nation\src\components\ui\Modal.tsx:86: <div className="p-4 sm:p-6 overflow-y-auto overflow-x-hidden flex-1 bg-[#FFFFFF]">
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:73: <div
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:78: <div className="flex items-center gap-3 max-w-[85%]">
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:79: <div className="w-8 h-8 rounded-[8px] bg-[#0D0F14] border border-[#FF5900]/40 flex items-center justify-center shrink-0">
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:82: <div>
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:83: <div className="font-medium text-[#000000] flex items-center gap-1.5">
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:87: <div className="text-[11px] text-[#60646C] mt-0.5 leading-snug">
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:107: <div
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:112: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:113: <div className="w-8 h-8 rounded-[8px] bg-[#FF5900] text-white flex items-center justify-center shrink-0 font-bold text-[10px]">
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:116: <div>
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:117: <div className="font-medium text-[#000000]">Install TCN Operations Suite</div>
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:118: <div className="text-[11px] text-[#60646C]">Run as a fast desktop or mobile standalone application.</div>
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:121: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\components\ui\SearchInput.tsx:20: <div className={`relative flex items-center h-[36px] ${className}`}>
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:28: <div
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:43: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-4 flex flex-col justify-between shadow-[0px_2px_8px_rgba(0,0,0,0.06)] h-[290px]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:44: <div>
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:46: <div className="h-14 w-full bg-[#E4E6EE]/60 rounded-[8px] p-2 flex items-center justify-between mb-3 border border-[#B9BBC6]/40 skeleton-shimmer">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:47: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:49: <div>
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:58: <div className="space-y-2 mt-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:59: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:63: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:67: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:75: <div className="pt-3 border-t border-[#B9BBC6]/40 flex gap-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:86: <div className="space-y-6">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:88: <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#FFFFFF] p-4 rounded-[10px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:89: <div className="flex items-center gap-2 flex-wrap">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:95: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:102: <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:114: <div className="space-y-6">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:116: <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:118: <div key={i} className="bg-[#FFFFFF] p-5 rounded-[10px] border border-[#B9BBC6] space-y-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:119: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:130: <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:131: <div className="lg:col-span-2 bg-[#FFFFFF] p-5 rounded-[10px] border border-[#B9BBC6] space-y-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:132: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:136: <div className="space-y-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:138: <div key={i} className="p-3 bg-[#F3F3F7] rounded-[8px] flex items-center justify-between">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:139: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:141: <div>
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:153: <div className="bg-[#FFFFFF] p-5 rounded-[10px] border border-[#B9BBC6] space-y-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:155: <div className="space-y-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:157: <div key={i} className="p-3 border border-[#B9BBC6]/40 rounded-[8px] space-y-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:158: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:176: <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-140px)]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:178: <div className="lg:col-span-8 flex flex-col space-y-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:180: <div className="flex gap-2 overflow-hidden py-1">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:190: <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 overflow-y-auto pr-1">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:192: <div key={i} className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-3 space-y-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:195: <div className="flex justify-between items-center pt-1">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:205: <div className="lg:col-span-4 bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-4 flex flex-col justify-between">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:206: <div className="space-y-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:207: <div className="flex justify-between items-center pb-3 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:212: <div className="space-y-2 pt-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:214: <div key={i} className="flex justify-between items-center p-2 bg-[#F3F3F7] rounded-[6px]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:215: <div>
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:225: <div className="space-y-3 pt-4 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:226: <div className="flex justify-between">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:240: <div className="space-y-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:241: <div className="flex justify-between items-center bg-[#FFFFFF] p-4 rounded-[10px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:243: <div className="flex gap-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:249: <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:251: <div key={colIdx} className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-4 space-y-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:252: <div className="flex justify-between items-center pb-2 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:257: <div key={i} className="p-3 bg-[#F3F3F7] rounded-[8px] border border-[#B9BBC6]/40 space-y-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:258: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:264: <div className="pt-2 border-t border-[#B9BBC6]/40 flex justify-end">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:279: <div className="space-y-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:281: <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#FFFFFF] p-4 rounded-[10px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:283: <div className="flex gap-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:290: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] overflow-hidden">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:291: <div className="p-4 bg-[#F3F3F7] border-b border-[#B9BBC6] flex justify-between">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:295: <div className="divide-y divide-[#B9BBC6]/40">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:297: <div key={i} className="p-4 flex items-center justify-between">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:298: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:300: <div>
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:305: <div className="flex items-center gap-6">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:321: <div className="space-y-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:323: <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-[#FFFFFF] p-4 rounded-[10px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:324: <div className="flex gap-2 flex-wrap">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:333: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] overflow-hidden">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:334: <div className="px-6 py-3.5 bg-[#F3F3F7] border-b border-[#B9BBC6] flex justify-between">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:338: <div className="divide-y divide-[#B9BBC6]/40">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:340: <div key={i} className="px-6 py-4 flex items-center justify-between">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:341: <div className="space-y-1">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:345: <div className="flex items-center gap-6">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:361: <div className="space-y-6">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:362: <div className="flex justify-between items-center bg-[#FFFFFF] p-4 rounded-[10px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:367: <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:369: <div key={i} className="bg-[#FFFFFF] p-5 rounded-[10px] border border-[#B9BBC6] space-y-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:377: <div className="bg-[#FFFFFF] p-6 rounded-[10px] border border-[#B9BBC6] space-y-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:388: <div className="space-y-6">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:389: <div className="flex justify-between items-center bg-[#FFFFFF] p-4 rounded-[10px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:390: <div>
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:397: <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:399: <div key={i} className="bg-[#FFFFFF] p-5 rounded-[10px] border border-[#B9BBC6] space-y-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:400: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:406: <div className="pt-3 border-t border-[#B9BBC6]/40 flex justify-end gap-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:420: <div className="space-y-6">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:421: <div className="flex justify-between items-center bg-[#FFFFFF] p-4 rounded-[10px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:422: <div>
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:429: <div className="flex gap-2 overflow-x-auto pb-2">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:435: <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:437: <div key={i} className="bg-[#FFFFFF] p-4 rounded-[10px] border border-[#B9BBC6] space-y-3">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:438: <div className="flex justify-between items-center">
+E:\The-Q-Nation\src\components\ui\Skeleton.tsx:444: <div className="pt-2 border-t border-[#B9BBC6]/40 flex justify-end">
+E:\The-Q-Nation\src\context\ToastContext.tsx:96: <div
+E:\The-Q-Nation\src\context\ToastContext.tsx:131: <div
+E:\The-Q-Nation\src\context\ToastContext.tsx:136: <div className={`w-8 h-8 rounded-[6px] flex items-center justify-center shrink-0 border ${config.badgeBg}`}>
+E:\The-Q-Nation\src\context\ToastContext.tsx:140: <div className="flex-1 min-w-0 pr-1">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:85: <div className="space-y-6">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:87: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:88: <div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:89: <div className="text-xs uppercase font-semibold text-[#FF5900] tracking-wider flex items-center gap-1.5 mb-1">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:100: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:114: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:115: <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#B9BBC6] gap-3">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:116: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:117: <div className={`w-10 h-10 rounded-[6px] shrink-0 flex items-center justify-center ${
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:122: <div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:123: <div className="text-sm font-medium text-[#000000]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:126: <div className="text-xs text-[#60646C]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:147: <div
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:159: <div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:160: <div className="font-semibold">{testResult.message}</div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:162: <div className="text-[11px] text-[#0D9926] font-mono mt-0.5 flex items-center gap-1">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:172: <div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:189: <div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:206: <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:228: <div className="bg-[#D5E8FB] border border-[#006EF5]/30 p-3 rounded-[6px] text-xs font-semibold text-[#006EF5]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:236: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:237: <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#B9BBC6] gap-3">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:238: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:239: <div className="w-10 h-10 rounded-[6px] shrink-0 bg-[#006EF5]/10 text-[#006EF5] flex items-center justify-center">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:242: <div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:243: <div className="text-sm font-medium text-[#000000]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:246: <div className="text-xs text-[#60646C]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:263: <div className="text-xs text-[#60646C] space-y-1.5 bg-[#F3F3F7] p-3 rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:264: <div className="font-semibold text-[#15191E]">Quick 1-Click Sync Instructions:</div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:274: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:275: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:276: <div>
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:290: <Trash2 className="w-3.5 h-3.5" /> Purge Cache & Reset
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:88: <div className="space-y-6">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:90: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:91: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:100: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:126: <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:130: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:131: <div className="flex items-center gap-2 text-sm font-semibold text-[#15191E] pb-2 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:136: <div className="space-y-3">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:137: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:151: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:152: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:165: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:179: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:193: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:210: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:211: <div className="flex items-center gap-2 text-sm font-semibold text-[#15191E] pb-2 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:216: <div className="space-y-4">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:217: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:221: <div className="grid grid-cols-2 gap-2 bg-[#F3F3F7] p-1 rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:248: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:256: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:257: <div className="text-xs font-semibold text-[#15191E]">Start & End Timings</div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:258: <div className="text-[10px] text-[#60646C]">Print table duration proof times</div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:269: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:270: <div className="text-xs font-medium text-[#15191E]">Cashier Name</div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:271: <div className="text-[11px] text-[#60646C]">Display cashier on duty</div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:282: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:283: <div className="text-xs font-medium text-[#15191E]">Payment Mode</div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:284: <div className="text-[11px] text-[#60646C]">Print UPI, Cash, Card method</div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:295: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:296: <div className="text-xs font-medium text-[#15191E]">Customer Name</div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:297: <div className="text-[11px] text-[#60646C]">Show member/guest name</div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:305: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:306: <div className="flex items-center gap-2 text-sm font-medium text-[#15191E] pb-2 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:311: <div className="space-y-3">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:312: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:325: <div>
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:341: <div className="flex items-center gap-3 pt-1">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:362: <div className="lg:col-span-5 space-y-3 sticky top-4">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:363: <div className="flex items-center justify-between text-xs font-semibold text-[#60646C]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:372: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 font-mono text-xs shadow-[0px_4px_16px_rgba(0,0,0,0.08)] space-y-3.5 max-w-[340px] mx-auto select-none">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:374: <div className="text-center space-y-1">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:379: <div className="text-[10px] text-[#555555]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:384: <div className="text-[9.5px] text-[#666666]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:391: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:394: <div className="space-y-1 text-[10.5px] text-[#222222]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:395: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:399: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:404: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:409: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:415: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:419: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:426: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:434: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:437: <div className="space-y-1.5">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:438: <div className="flex justify-between font-bold text-[10.5px] text-[#000000] pb-0.5">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:442: <div className="text-[10.5px] text-[#15191E] space-y-0.5">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:443: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:447: <div className="text-[9.5px] text-[#666666] pl-2 font-mono">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:454: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:457: <div className="space-y-1 text-[10.5px] text-[#222222]">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:458: <div className="flex justify-between">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:463: <div className="flex justify-between text-xs font-medium text-[#000000] pt-1 font-sans items-baseline">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:469: <div className="flex justify-between text-[9.5px] text-[#555555] pt-0.5">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:477: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:480: <div className="text-center text-[9.5px] text-[#555555] space-y-0.5 pt-0.5">
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:481: {config.footerMessage1 && <div>{config.footerMessage1}</div>}
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:483: <div className="text-[9px] text-[#777777]">{config.footerMessage2}</div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:43: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-12 text-center max-w-md mx-auto my-12 space-y-4 shadow-[0px_8px_24px_rgba(0,0,0,0.15)]">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:44: <div className="w-12 h-12 rounded-[6px] bg-[#FF3D00]/10 text-[#FF3D00] flex items-center justify-center mx-auto border border-[#FF3D00]/20">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:189: <div className="max-w-5xl mx-auto space-y-6 pb-12">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:191: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#B9BBC6] pb-4">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:192: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:193: <div className="w-10 h-10 rounded-[8px] bg-[#FF5900]/10 flex items-center justify-center text-[#FF5900] border border-[#FF5900]/20 shrink-0">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:196: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:208: <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:210: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] relative overflow-hidden">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:211: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:212: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:213: <div className="w-10 h-10 rounded-full bg-[#000000] text-[#FFFFFF] font-medium text-[14px] flex items-center justify-center shrink-0">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:216: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:226: <div className="mt-5 pt-4 border-t border-[#EAEAEA] flex items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:227: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:247: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] relative overflow-hidden">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:248: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:249: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:250: <div className="w-10 h-10 rounded-full bg-[#FF5900] text-[#FFFFFF] font-medium text-[14px] flex items-center justify-center shrink-0">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:253: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:263: <div className="mt-5 pt-4 border-t border-[#EAEAEA] flex items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:264: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:286: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:294: <div className="bg-[#F8F9FA] border border-[#B9BBC6] rounded-[8px] p-4">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:314: <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:316: <div className="space-y-4 border border-[#EAEAEA] rounded-[8px] p-4 bg-[#FFFFFF]">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:317: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:325: <div className="space-y-3">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:326: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:330: <div className="relative">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:351: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:370: <div className="space-y-4 border border-[#EAEAEA] rounded-[8px] p-4 bg-[#FFFFFF]">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:371: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:379: <div className="space-y-3">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:380: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:384: <div className="relative">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:405: <div>
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:425: <div className="pt-4 border-t border-[#EAEAEA] flex flex-col sm:flex-row items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:442: <div className="bg-[#FFFFFF] border border-[#FF3D00]/30 rounded-[10px] p-6 shadow-sm space-y-4">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:443: <div className="flex items-start gap-3">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:444: <div className="w-9 h-9 rounded-[6px] bg-[#FF3D00]/10 text-[#FF3D00] flex items-center justify-center shrink-0 border border-[#FF3D00]/20">
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:447: <div className="flex-1">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:110: <div className="min-h-screen min-h-[100dvh] bg-[#F3F3F7] flex flex-col items-center justify-center p-3 sm:p-6 select-none font-sans relative overflow-y-auto">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:112: <div className="relative z-10 w-full max-w-sm bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] p-5 sm:p-7 shadow-[0px_8px_24px_rgba(0,0,0,0.12)] flex flex-col items-center space-y-5 my-auto">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:114: <div className="flex flex-col items-center space-y-1.5 text-center">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:115: <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[8px] bg-[#FF5900] text-white font-medium text-lg sm:text-xl flex items-center justify-center shrink-0 shadow-[0px_2px_8px_rgba(255,89,0,0.3)]">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:118: <div>
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:129: <div className="flex items-center justify-center gap-3.5 py-1">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:133: <div
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:147: <div className="w-full bg-[#FF3D00]/[0.12] border border-[#FF3D00]/30 rounded-[8px] p-3 text-center space-y-1">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:148: <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#FF3D00]">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:159: <div className="w-full bg-[#FF3D00]/[0.10] border border-[#FF3D00]/25 rounded-[6px] p-2.5 text-center space-y-0.5">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:160: <div className="text-xs font-medium text-[#FF3D00]">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:164: <div className="text-[11px] font-semibold text-[#FF3D00]/80">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:173: <div className="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:212: <div className="w-full pt-3 border-t border-[#B9BBC6]/60 text-center">
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:213: <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#8B8D98] font-medium">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:101: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[8px] p-3 text-xs space-y-1">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:102: <div className="flex justify-between items-center text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:106: <div className="text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:112: <div className="grid grid-cols-2 gap-3 p-3 bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px]">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:113: <div>
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:117: <div className="text-lg font-mono font-bold text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:122: <div>
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:126: <div className="relative">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:144: <div
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:159: <div>
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:174: <div>
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:194: <div className="text-xs text-[#CF1322] font-semibold bg-[#FFF1F0] p-2 rounded border border-[#FFCCC7]">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:201: <div className="pt-2 border-t border-[#B9BBC6] space-y-1.5">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:205: <div className="max-h-28 overflow-y-auto space-y-1 text-[11px] bg-[#F8F9FA] p-2 rounded border border-[#B9BBC6]/60">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:207: <div key={log.id} className="text-[#60646C] font-mono flex flex-col gap-0.5">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:208: <div className="flex items-center justify-between text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:214: <div className="text-[10px]">{log.reason} · {formatDateTime(log.timestamp)}</div>
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:222: <div className="pt-3 border-t border-[#B9BBC6] flex items-center justify-end gap-2">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:440: <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[8px] px-3.5 py-2.5 text-[12px] text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:441: <div className="flex items-center gap-1.5">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:446: <div className="flex items-center gap-1.5 text-[#0D9926] font-medium">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:455: <div
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:465: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-3">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:468: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:469: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:486: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:499: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:515: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:531: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:544: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:560: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-3">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:561: <div className="flex items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:575: <div className="space-y-3">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:582: <div
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:586: <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-start">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:587: <div className="sm:col-span-5">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:601: <div className="sm:col-span-3">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:620: <div className="grid grid-cols-2 sm:col-span-4 gap-2">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:621: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:636: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:653: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:662: <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:674: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:685: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-3">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:690: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:691: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:709: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:722: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:723: <div className="flex items-center justify-between gap-2 mb-1">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:727: <div className="flex items-center gap-1">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:754: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:755: <div className="flex items-center justify-between gap-2 mb-1">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:789: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] p-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-[12px]">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:790: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:794: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:798: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:802: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:810: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-4">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:811: <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:812: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:816: <div className="flex flex-wrap gap-1.5">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:842: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:846: <div className="flex flex-wrap gap-1.5">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:867: <div className="bg-[#F8F9FA] border border-[#B9BBC6] rounded-[8px] p-3 space-y-2.5">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:868: <div className="flex flex-wrap items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:873: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:902: <div className="space-y-2">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:904: <div key={idx} className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:943: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:951: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:952: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:965: <div>
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:982: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[8px] p-3 space-y-1.5 text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:983: <div className="font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:987: <div key={entry.id} className="flex flex-wrap justify-between gap-2 border-t border-[#B9BBC6]/50 pt-1">
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:1000: <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-3 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:81: <div className="space-y-4">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:83: <div
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:92: <div className="flex items-center gap-2 font-medium">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:110: <div
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:115: <div className="text-center space-y-1">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:120: <div className="text-[11px] text-[#555555]">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:125: <div className="text-[10px] text-[#666666]">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:132: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:135: <div className="space-y-1 text-[11px] text-[#222222]">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:136: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:140: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:145: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:151: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:157: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:163: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:169: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:175: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:185: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:188: <div className="space-y-2">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:189: <div className="flex justify-between font-bold text-[11px] text-[#000000] pb-1">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:195: <div key={idx} className="text-[11px] text-[#15191E] space-y-0.5">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:196: <div className="flex justify-between items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:204: <div className="text-[10px] text-[#666666] pl-2 font-mono">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:213: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:216: <div className="space-y-1.5 text-[11px] text-[#222222]">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:217: <div className="flex justify-between">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:223: <div className="flex justify-between text-[#0D9926] font-medium">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:230: <div className="flex justify-between text-[#444444]">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:236: <div className="flex justify-between text-sm font-medium text-[#000000] pt-1.5 font-sans items-baseline">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:242: <div className="flex justify-between text-[10px] text-[#555555] pt-0.5">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:250: <div className="text-[10px] text-[#555555] pt-1 border-t border-dashed border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:255: <div className="flex justify-between text-[10px] text-[#666666] pt-0.5">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:263: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:266: <div className="text-center text-[10px] text-[#555555] space-y-0.5 pt-0.5">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:267: {config.footerMessage1 && <div>{config.footerMessage1}</div>}
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:269: <div className="text-[9.5px] text-[#777777]">{config.footerMessage2}</div>
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:275: <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-3 border-t border-[#B9BBC6] print:hidden">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:276: <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:297: <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:245: <div className="bg-[#FFF8F0] border border-[#FF5900]/30 rounded-[8px] p-3 flex items-start gap-2.5">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:247: <div className="text-[11px] text-[#30333B] leading-relaxed">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:254: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:258: <div className="grid grid-cols-3 gap-2">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:296: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-3.5 space-y-3 shadow-[0px_1px_3px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:297: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:312: <div className="relative">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:326: <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#B9BBC6] rounded-[6px] shadow-lg max-h-40 overflow-y-auto z-50 divide-y divide-[#F3F3F7]">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:334: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:347: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:348: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:359: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:371: <div className="flex items-center gap-2 pt-1">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:386: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-3.5 space-y-3 shadow-[0px_1px_3px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:391: <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:392: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:404: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:414: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:426: <div className="flex items-center gap-1.5 flex-wrap pt-1">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:450: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-3.5 space-y-3 shadow-[0px_1px_3px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:451: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:455: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:469: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:470: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:485: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:499: <div className="w-full bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] px-3 py-2 text-xs font-mono font-bold text-[#15191E] flex items-center justify-between">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:513: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-3.5 space-y-3 shadow-[0px_1px_3px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:518: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:519: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:531: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:546: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-3.5 space-y-3 shadow-[0px_1px_3px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:551: <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:572: <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:573: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:575: <div className="flex gap-1.5">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:594: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:605: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:619: <div className="bg-[#15191E] text-white rounded-[8px] p-4 flex items-center justify-between">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:620: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:621: <div className="text-[11px] text-[#8B8D98]">Net Settlement Total:</div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:622: <div className="text-2xl font-bold font-mono text-[#FF5900] tracking-tight">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:626: <div className="text-right text-[11px] text-[#B9BBC6] space-y-0.5">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:627: <div>
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:631: <div className="text-[#0D9926]">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:635: <div className="capitalize text-white font-medium">
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:642: <div className="flex items-center justify-end gap-3 pt-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:306: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[6px] p-3 space-y-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:307: <div className="text-xs font-semibold text-[#15191E] flex items-center justify-between">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:316: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:317: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:321: <div className="relative">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:334: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:338: <div className="relative">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:353: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] p-4 space-y-3">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:354: <div className="flex items-center justify-between text-xs pb-2 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:364: <div className="flex justify-between items-center text-xs">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:365: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:366: <div className="font-medium text-[#000000]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:369: <div className="text-[11px] text-[#60646C] font-mono">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:379: <div className="pt-2 border-t border-[#B9BBC6] space-y-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:380: <div className="flex items-center justify-between text-xs">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:384: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:401: <div className="text-xs text-[#8B8D98] py-2 bg-[#FFFFFF] rounded p-2.5 text-center border border-dashed border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:405: <div className="space-y-1.5 bg-[#FFFFFF] rounded-[6px] p-2.5 border border-[#B9BBC6] max-h-48 overflow-y-auto">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:407: <div
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:411: <div className="flex items-center gap-2 flex-1 min-w-0">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:418: <div className="flex items-center gap-2 shrink-0">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:420: <div className="flex items-center gap-1 bg-[#F3F3F7] border border-[#B9BBC6] rounded p-0.5">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:454: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:464: <div className="pt-2 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:466: <div className="space-y-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:467: <div className="text-[11px] font-semibold text-[#15191E] flex items-center justify-between">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:477: <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:493: <div className="flex items-center gap-1 shrink-0">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:516: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[6px] p-2.5 space-y-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:517: <div className="flex items-center justify-between text-[11px] font-semibold text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:527: <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:556: <div className="pt-2 border-t border-[#B9BBC6] flex justify-between text-xs font-semibold text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:565: <div className="flex justify-between text-xs text-[#0D9926] font-semibold">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:574: <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:594: <div className="pt-2 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:595: <div className="flex justify-between items-center text-sm font-semibold">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:596: <div className="flex items-center gap-2 flex-wrap">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:632: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:636: <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:657: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] p-3 space-y-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:658: <div className="text-xs font-semibold text-[#15191E]">Enter Split Breakdown</div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:659: <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:660: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:670: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:681: <div className="text-[11px] text-[#60646C] flex justify-between pt-1 font-medium">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:692: <div className="p-3 bg-[#D5E8FB] border border-[#006EF5]/30 rounded-[6px] flex items-center justify-between text-xs">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:693: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:694: <div className="text-[#60646C] font-medium">Available Member Credit</div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:695: <div className="text-[#006EF5] font-mono font-bold text-sm">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:710: <div className="flex flex-col-reverse sm:flex-row justify-between items-center gap-2 pt-3 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:718: <Trash2 className="w-3.5 h-3.5" />
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:721: ) : <div />}
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:723: <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:799: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] p-3 text-xs space-y-1">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:800: <div className="flex justify-between items-center text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:809: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:813: <div className="relative">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:828: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:842: <div>
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:861: <div className="text-xs text-[#CF1322] font-semibold bg-[#FFF1F0] p-2 rounded border border-[#FFCCC7]">
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:866: <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:31: return <TransactionHistorySkeleton />;
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:77: <div className="space-y-6">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:79: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:80: <div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:89: <div className="flex flex-wrap items-stretch sm:items-center gap-2.5">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:92: <div className="w-full sm:w-auto bg-[#FFFFFF] border border-[#B9BBC6] px-3.5 py-2.5 rounded-[8px] flex flex-wrap items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:93: <div className="flex flex-col">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:97: <div className="flex items-baseline gap-1.5">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:107: <div className="inline-flex p-0.5 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] text-[12px]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:134: <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:167: <Trash2 className="w-3.5 h-3.5" />
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:176: <div className="flex items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:186: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] overflow-hidden shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:188: <div className="md:hidden divide-y divide-[#B9BBC6]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:190: <div className="p-8 text-center text-[13px] text-[#8B8D98]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:195: <div key={bill.id} className="p-4 space-y-3 text-[13px] text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:196: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:197: <div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:198: <div className="font-mono text-[13px] font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:201: <div className="text-[12px] text-[#60646C] font-mono">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:205: <div className="text-[11px] text-[#0D9926] font-mono">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:210: <div className="text-right">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:211: <div className="font-mono text-[15px] font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:214: <div className="text-[11px] uppercase text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:220: <div className="space-y-1">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:221: <div className="font-medium text-[#15191E]">{bill.customerName}</div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:223: <div className="text-[12px] text-[#006EF5] font-mono flex items-center gap-1">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:227: <div className="text-[12px] text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:234: <div className="text-[12px] text-[#60646C]">{bill.notes}</div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:238: <div className="flex items-center gap-2 pt-1">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:261: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:270: <div className="hidden md:block overflow-x-auto">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:273: <tr>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:285: <tr>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:286: <td colSpan={7} className="p-8 text-center text-[#8B8D98]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:292: <tr key={bill.id} className="hover:bg-[#15191E]/[0.02] transition-colors">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:293: <td className="p-4 font-mono font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:294: <div>{bill.invoiceNumber}</div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:301: <td className="p-4 text-[#60646C] font-mono text-[12px]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:302: <div>{formatDateTime(bill.settledAt || bill.createdAt)}</div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:304: <div className="text-[11px] text-[#0D9926] mt-0.5">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:309: <td className="p-4">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:310: <div className="font-medium text-[#15191E]">{bill.customerName}</div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:312: <div className="mt-0.5 inline-flex items-center gap-1 font-mono text-[12px] text-[#006EF5]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:318: <div className="text-[12px] text-[#60646C] mt-0.5">{bill.tableName}</div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:321: <div className="text-[11px] text-[#8B8D98] truncate max-w-[200px]" title={bill.notes}>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:326: <td className="p-4 text-[12px]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:327: <div className="text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:331: <div className="text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:336: <div className="text-[11px] text-[#0D9926]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:341: <td className="p-4">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:342: <div className="flex items-center gap-1.5 capitalize text-[#15191E] text-[12px]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:347: <td className="p-4 text-right font-mono font-medium text-sm text-[#15191E]">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:348: <div>{formatINR(bill.finalTotal)}</div>
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:350: <td className="p-4 text-right">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:351: <div className="flex items-center justify-end gap-1.5">
+E:\The-Q-Nation\src\features\billing\TransactionHistory.tsx:375: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:183: <div className="space-y-6">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:186: <div className="fixed top-4 right-4 z-50 bg-[#15191E] text-white px-4 py-2.5 rounded-[8px] shadow-lg flex items-center gap-2 text-xs font-medium border border-[#3C4049]">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:193: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:194: <div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:203: <div className="flex items-center gap-2.5 flex-wrap">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:226: <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:227: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 shadow-sm">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:228: <div className="text-[11px] font-semibold text-[#60646C] uppercase tracking-wider">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:231: <div className="text-2xl font-mono font-bold text-[#15191E] mt-1">{totalItems}</div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:234: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 shadow-sm">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:235: <div className="text-[11px] font-semibold text-[#60646C] uppercase tracking-wider">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:238: <div className="text-2xl font-mono font-bold text-[#006EF5] mt-1">{beveragesCount}</div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:241: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 shadow-sm">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:242: <div className="text-[11px] font-semibold text-[#60646C] uppercase tracking-wider">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:245: <div className="text-2xl font-mono font-bold text-[#0D9926] mt-1">{inStockCount}</div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:248: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 shadow-sm">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:249: <div className="text-[11px] font-semibold text-[#60646C] uppercase tracking-wider">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:252: <div className="text-2xl font-mono font-bold text-[#FF5900] mt-1">{formatINR(avgPrice)}</div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:261: <div className="flex items-center gap-1.5 text-xs font-medium text-[#FF5900] whitespace-nowrap shrink-0">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:274: <div className="relative w-full sm:w-28 shrink-0">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:307: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:308: <div className="flex flex-wrap items-center gap-1.5 max-w-full">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:342: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] overflow-hidden shadow-sm">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:344: <div className="md:hidden divide-y divide-[#B9BBC6]">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:346: <div className="p-8 text-center text-[13px] text-[#8B8D98]">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:351: <div key={item.id} className="p-4 space-y-3 text-[13px]">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:352: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:353: <div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:354: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:363: <div className="text-[12px] text-[#60646C] mt-0.5">{item.description}</div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:365: <div className="text-[11px] text-[#60646C] capitalize mt-1">{item.category}</div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:367: <div className="font-mono text-[15px] font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:372: <div className="flex items-center gap-2 pt-1">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:396: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:405: <div className="hidden md:block overflow-x-auto">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:408: <tr>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:418: <tr>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:419: <td colSpan={5} className="p-8 text-center text-[#8B8D98]">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:425: <tr key={item.id} className="hover:bg-[#15191E]/[0.02] transition-colors">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:426: <td className="p-4">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:427: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:428: <div className="font-medium text-[#15191E]">{item.name}</div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:436: <div className="text-[12px] text-[#60646C] mt-0.5">{item.description}</div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:439: <td className="p-4">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:444: <td className="p-4 font-mono font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:447: <td className="p-4 text-center">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:463: <td className="p-4 text-right">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:464: <div className="flex items-center justify-end gap-1.5">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:479: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:493: <div className="fixed inset-0 z-[1300] bg-black/60 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:494: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh]">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:496: <div className="px-4 sm:px-6 py-3.5 border-b border-[#B9BBC6] flex items-center justify-between bg-[#F3F3F7] shrink-0">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:497: <div className="flex items-center gap-2 min-w-0">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:515: <div className="p-3 rounded-[6px] bg-[#FFF1F0] border border-[#FFCCC7] text-[#CF1322] text-xs flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:521: <div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:535: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:536: <div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:553: <div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:570: <div>
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:583: <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+E:\The-Q-Nation\src\features\cafe\CafeMenuStudio.tsx:605: <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-4 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:37: <div className="space-y-4 sm:space-y-6 pb-12 lg:pb-0">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:39: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:40: <div>
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:50: <div className="flex items-center gap-2 flex-wrap">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:51: <div className="bg-[#FFFFFF] border border-[#B9BBC6] p-1 rounded-[8px] flex flex-wrap items-center gap-1">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:94: <div className="lg:hidden flex bg-[#FFFFFF] border border-[#B9BBC6] p-1 rounded-[6px]">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:112: <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-start">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:114: <div className={`lg:col-span-2 xl:col-span-3 ${mobileTab === 'cart' ? 'hidden lg:block' : 'block'}`}>
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:119: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-5 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] space-y-4">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:120: <div className="flex items-center justify-between pb-3 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:121: <div>
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:135: <div className="py-12 flex flex-col items-center justify-center text-center space-y-2 text-[#8B8D98]">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:150: <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:162: <div
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:166: <div className="space-y-2">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:167: <div className="flex items-start justify-between">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:168: <div>
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:169: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:177: <div className="flex items-center gap-1.5 text-xs text-[#15191E] font-medium mt-1">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:182: <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#60646C]">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:195: <div className="bg-[#F3F3F7] rounded-[6px] p-2.5 space-y-1 text-xs">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:197: <div key={idx} className="flex justify-between items-center text-[#15191E]">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:210: <div className="pt-2 border-t border-[#B9BBC6] flex items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:211: <div>
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:213: <div className="text-base font-mono font-bold text-[#FF5900]">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:237: <div className={`lg:col-span-1 sticky top-6 ${mobileTab === 'catalog' ? 'hidden lg:block' : 'block'}`}>
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:244: <div className="lg:hidden fixed bottom-[72px] left-3 right-3 z-30">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:250: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\CafePOS.tsx:254: <div className="flex items-center gap-2 font-mono">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:57: <div className="space-y-4 sm:space-y-6">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:59: <div>
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:69: <div className="md:hidden flex flex-wrap items-center gap-1.5 max-w-full">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:101: <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 items-start">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:107: <div
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:114: <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#B9BBC6] px-1">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:115: <div className="flex items-center gap-2 font-semibold text-xs text-[#15191E] uppercase tracking-wider">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:125: <div className="space-y-3 flex-1 overflow-y-auto max-h-[650px] pr-1">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:127: <div className="h-32 flex items-center justify-center text-center text-xs text-[#8B8D98]">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:132: <div
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:137: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:138: <div>
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:139: <div className="text-xs font-bold text-[#000000] font-mono flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:151: <div className="text-[11px] text-[#60646C] font-medium mt-0.5">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:156: <div className="flex items-center gap-1.5 shrink-0">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:166: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:172: <div className="space-y-1.5 py-2 border-y border-[#B9BBC6] text-xs">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:174: <div key={idx} className="flex justify-between items-start gap-2">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:189: <div className="space-y-2 pt-1">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:190: <div className="flex gap-2">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:225: <div className="text-[11px] text-[#0D9926] font-semibold flex items-center justify-center w-full py-1">
+E:\The-Q-Nation\src\features\cafe\KitchenOrdersView.tsx:234: <div className="text-[10px] font-mono text-[#0D9926] font-semibold text-center bg-[#D1F4D2]/40 border border-[#0D9926]/20 py-0.5 rounded">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:124: <div className="space-y-4">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:126: <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:127: <div className="flex flex-wrap items-center gap-1.5 max-w-full">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:144: <div className="flex items-center gap-2 w-full md:w-auto">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:168: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-8 text-center text-[#8B8D98]">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:181: <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:183: <div
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:191: <div>
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:192: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:195: <div className="flex items-center gap-1 shrink-0">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:215: <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:220: <div className="flex items-center gap-1">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:237: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:262: <div className="fixed inset-0 z-[1300] bg-black/60 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:263: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh]">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:264: <div className="px-4 sm:px-6 py-3.5 border-b border-[#B9BBC6] flex items-center justify-between bg-[#F3F3F7] shrink-0">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:279: <div className="p-3 rounded-[6px] bg-[#FFF1F0] border border-[#FFCCC7] text-[#CF1322] text-xs flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:285: <div>
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:299: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:300: <div>
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:319: <div>
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:336: <div>
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:349: <div className="flex items-center justify-between pt-2">
+E:\The-Q-Nation\src\features\cafe\MenuCatalog.tsx:371: <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-4 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:81: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-5 sm:p-6 flex flex-col h-full shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:83: <div className="flex items-center justify-between pb-3 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:84: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:100: <div className="mt-3 p-3 bg-[#D1F4D2] border border-[#0D9926]/30 rounded-[6px] text-xs text-[#0D9926] font-semibold">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:106: <div className="flex-1 overflow-y-auto py-3 space-y-2 max-h-[300px]">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:108: <div className="h-36 flex flex-col items-center justify-center text-center text-[#8B8D98] space-y-1">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:115: <div
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:119: <div className="flex-1 min-w-0 pr-2">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:120: <div className="font-medium text-xs text-[#000000] truncate">{item.name}</div>
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:121: <div className="text-[11px] text-[#60646C] font-mono mt-0.5">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:127: <div className="flex items-center gap-2 shrink-0">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:128: <div className="flex items-center bg-[#FFFFFF] border border-[#B9BBC6] rounded-[6px] overflow-hidden">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:154: <Trash2 className="w-3.5 h-3.5" />
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:163: <div className="pt-3 border-t border-[#B9BBC6] space-y-3">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:165: <div>
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:169: <div className="grid grid-cols-2 gap-1 bg-[#F3F3F7] border border-[#B9BBC6] p-1 rounded-[6px]">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:199: <div className="space-y-2.5 bg-[#FFF4ED]/60 border border-[#FF5900]/25 rounded-[6px] p-2.5">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:200: <div className="flex flex-wrap items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:205: <div className="flex bg-[#FFFFFF] border border-[#B9BBC6] rounded-[4px] p-0.5 text-[11px]">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:231: <div className="space-y-1.5">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:232: <div className="relative">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:244: <div className="relative">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:261: <div>
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:266: <div className="p-3 bg-[#FFA500]/15 border border-[#FFA500]/30 rounded-[6px] text-xs text-[#15191E] flex flex-col gap-1.5 font-medium">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:267: <div className="flex items-center gap-1.5">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:301: <div className="flex items-center justify-between text-xs pt-1">
+E:\The-Q-Nation\src\features\cafe\OrderCart.tsx:308: <div className="space-y-2">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:224: <div className="bg-[#FFF4ED] border border-[#FF5900]/30 rounded-[6px] p-2.5 flex items-center justify-between text-xs">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:225: <div className="flex items-center gap-2 text-[#FF5900] font-semibold">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:235: <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:236: <div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:240: <div className="relative">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:253: <div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:257: <div className="relative">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:270: <div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:274: <div className="grid grid-cols-2 gap-1 bg-[#F3F3F7] border border-[#B9BBC6] p-1 rounded-[6px] h-[38px]">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:302: <div className="border border-[#B9BBC6] rounded-[6px] p-3 bg-[#FFFFFF] space-y-2">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:303: <div className="flex items-center justify-between text-xs font-semibold text-[#15191E] border-b border-[#B9BBC6] pb-2">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:311: <div className="max-h-48 overflow-y-auto space-y-2 py-1 pr-1">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:313: <div className="text-center py-6 text-xs text-[#8B8D98]">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:318: <div
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:322: <div className="flex-1 min-w-0 pr-2">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:323: <div className="font-medium text-[#15191E] truncate">{item.name}</div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:324: <div className="text-[11px] text-[#60646C] font-mono">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:329: <div className="flex items-center gap-3 shrink-0">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:330: <div className="flex items-center bg-[#FFFFFF] border border-[#B9BBC6] rounded-[4px] overflow-hidden">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:358: <Trash2 className="w-3.5 h-3.5" />
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:368: <div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:372: <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:403: <div className="p-3 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:404: <div className="flex-1">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:408: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:429: <div className="text-right sm:border-l sm:border-[#B9BBC6] sm:pl-4">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:431: <div className="text-base font-mono font-bold text-[#0D9926]">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:441: <div className="p-3 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] space-y-2 text-xs">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:442: <div className="text-xs font-semibold text-[#15191E] uppercase">Split Shares Breakdown</div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:443: <div className="grid grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:444: <div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:457: <div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:475: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:476: <div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:480: <div className="flex items-center gap-1">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:494: <div>
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:510: <div className="border-t border-[#B9BBC6] pt-3 space-y-3">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:511: <div className="flex items-baseline justify-between">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:517: <div className="flex items-baseline justify-between text-xs text-[#0D9926] font-semibold">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:523: <div className="flex items-baseline justify-between border-t border-[#B9BBC6] pt-2">
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:530: <div className="flex gap-2 pt-1">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:39: <div className="space-y-6">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:41: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:42: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:43: <div className="w-12 h-12 rounded-[6px] bg-[#15191E] text-white flex items-center justify-center font-bold text-base">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:46: <div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:47: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:53: <div className="flex items-center gap-3 text-[12px] text-[#60646C] mt-1">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:66: <div className="bg-[#F3F3F7] px-4 py-2 rounded-[6px] text-right border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:67: <div className="text-[10px] text-[#60646C] uppercase font-semibold">Prepaid Balance</div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:68: <div className="text-lg font-mono font-bold text-[#0D9926]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:75: <div className="p-4 bg-[#D5E8FB] border border-[#006EF5]/20 rounded-[8px] flex items-center justify-between text-[12px]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:76: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:78: <div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:89: <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:90: <div className="bg-[#FFFFFF] border border-[#B9BBC6] p-3.5 rounded-[8px] shadow-[0px_2px_8px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:91: <div className="text-[10px] text-[#60646C] uppercase font-semibold">Total Visits</div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:92: <div className="text-base font-mono font-bold text-[#15191E] mt-0.5">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:96: <div className="bg-[#FFFFFF] border border-[#B9BBC6] p-3.5 rounded-[8px] shadow-[0px_2px_8px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:97: <div className="text-[10px] text-[#60646C] uppercase font-semibold">Lifetime Spend</div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:98: <div className="text-base font-mono font-bold text-[#15191E] mt-0.5">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:102: <div className="bg-[#FFFFFF] border border-[#B9BBC6] p-3.5 rounded-[8px] shadow-[0px_2px_8px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:103: <div className="text-[10px] text-[#60646C] uppercase font-semibold">Preferred Game</div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:104: <div className="text-base font-medium capitalize text-[#15191E] mt-0.5">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:108: <div className="bg-[#FFFFFF] border border-[#B9BBC6] p-3.5 rounded-[8px] shadow-[0px_2px_8px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:109: <div className="text-[10px] text-[#60646C] uppercase font-semibold">Last Visited</div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:110: <div className="text-base font-mono text-[#15191E] mt-0.5 font-bold">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:118: <div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:119: <div className="text-[12px] font-semibold text-[#15191E] mb-1">Equipment & Player Notes</div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:120: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] p-3 text-[12px] text-[#15191E] leading-relaxed">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:127: <div>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:128: <div className="text-[12px] font-semibold text-[#15191E] mb-2 flex items-center gap-1.5">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:131: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] overflow-hidden max-h-40 overflow-y-auto shadow-[0px_2px_8px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:133: <div className="p-4 text-center text-[12px] text-[#8B8D98]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:140: <tr key={txn.id} className="hover:bg-[#F3F3F7] transition-colors">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:141: <td className="p-3 text-[#60646C] font-mono text-[11px]">
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:144: <td className="p-3 font-medium text-[#15191E]">{txn.description}</td>
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:145: <td className={`p-3 text-right font-mono font-bold ${
+E:\The-Q-Nation\src\features\crm\CustomerDetailModal.tsx:160: <div className="flex justify-end pt-4 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:97: <div className="space-y-6">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:99: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:100: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:109: <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:119: icon={<Trash2 className="w-4 h-4 text-[#FF3D00]" />}
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:147: <div className="flex items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:158: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-12 text-center shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:174: <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:176: <div
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:181: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:182: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:183: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:185: <div className="flex items-center gap-1.5 text-[12px] text-[#60646C] font-mono mt-0.5">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:201: <div className="bg-[#F3F3F7] rounded-[6px] p-3 border border-[#B9BBC6] grid grid-cols-3 gap-2 text-center">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:202: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:203: <div className="text-[11px] text-[#60646C] font-medium">Wallet</div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:204: <div className="text-[14px] font-mono font-medium text-[#0D9926] mt-0.5">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:208: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:209: <div className="text-[11px] text-[#60646C] font-medium">Visits</div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:210: <div className="text-[14px] font-mono font-medium text-[#15191E] mt-0.5">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:214: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:215: <div className="text-[11px] text-[#60646C] font-medium">Spent</div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:216: <div className="text-[14px] font-mono font-medium text-[#15191E] mt-0.5">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:223: <div className="flex gap-2 pt-2 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:256: <div className="space-y-3">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:257: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:270: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:271: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:284: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:297: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:298: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:313: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:328: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:340: <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:360: <div>
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:364: <div className="grid grid-cols-3 gap-2 mb-2">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:392: <div className="p-3 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] text-[12px] flex justify-between">
+E:\The-Q-Nation\src\features\crm\CustomerList.tsx:399: <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:294: <div
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:299: <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:300: <div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:310: <div className="flex flex-wrap items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:312: <div className="inline-flex p-1 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[8px] text-[12px]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:344: <div className="flex items-center gap-1.5 bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] px-3 min-h-[44px] text-[12px]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:370: <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:372: <div className="bg-[#F8F9FA] border border-[#B9BBC6]/70 rounded-[8px] p-3.5 sm:p-4 shadow-sm">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:373: <div className="text-[11px] font-semibold text-[#60646C] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:376: <div className="text-xl sm:text-2xl font-mono font-bold text-[#15191E]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:379: <div className="text-[11px] text-[#60646C] mt-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:385: <div className="bg-[#F8F9FA] border border-[#B9BBC6]/70 rounded-[8px] p-3.5 sm:p-4 shadow-sm">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:386: <div className="text-[11px] font-semibold text-[#60646C] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:389: <div className="text-xl sm:text-2xl font-mono font-bold text-[#006EF5]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:392: <div className="text-[11px] text-[#60646C] mt-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:398: <div className="bg-[#F8F9FA] border border-[#B9BBC6]/70 rounded-[8px] p-3.5 sm:p-4 shadow-sm">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:399: <div className="text-[11px] font-semibold text-[#60646C] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:402: <div className="text-xl sm:text-2xl font-mono font-bold text-[#FF3D00]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:405: <div className="text-[11px] text-[#FF5900] font-medium mt-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:413: <div className="bg-[#F8F9FA] border border-[#B9BBC6]/70 rounded-[8px] p-3.5 sm:p-4 shadow-sm">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:414: <div className="text-[11px] font-semibold text-[#60646C] uppercase tracking-wider flex items-center gap-1.5 mb-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:417: <div className="text-xl sm:text-2xl font-mono font-bold text-[#0D9926]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:420: <div className="text-[11px] text-[#0D9926] font-medium mt-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:427: <div className="flex flex-wrap items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:428: <div className="flex flex-wrap gap-1.5 text-[12px]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:464: <div className="text-xs text-[#60646C] hidden sm:flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:478: <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:504: <div
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:514: <div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:516: <div className="flex items-start justify-between gap-2 mb-3">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:517: <div className="flex items-center gap-2.5">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:518: <div
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:527: <div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:544: <div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:569: <div className="bg-[#F8F9FA] border border-[#B9BBC6]/50 rounded-[6px] p-3 mb-3">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:570: <div className="flex items-center justify-between text-[11px] text-[#60646C] mb-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:578: <div className="flex items-baseline gap-2">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:579: <div className="text-2xl font-mono font-bold text-[#15191E]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:582: <div className="text-xs font-mono text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:593: <div className="w-full bg-[#E5E6EB] h-1.5 rounded-full overflow-hidden mt-2">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:594: <div
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:608: <div className="grid grid-cols-2 gap-2 text-xs mb-3">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:609: <div className="p-2 rounded-[6px] bg-[#FFFFFF] border border-[#B9BBC6]/60">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:610: <div className="text-[10px] text-[#60646C] font-semibold uppercase">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:613: <div className="font-mono font-bold text-[#006EF5] mt-0.5">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:616: <div className="text-[10px] text-[#8B8D98]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:621: <div className="p-2 rounded-[6px] bg-[#FFFFFF] border border-[#B9BBC6]/60">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:622: <div className="text-[10px] text-[#60646C] font-semibold uppercase">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:625: <div
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:640: <div className="text-[10px] text-[#8B8D98]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:651: <div className="text-[11px] leading-relaxed text-[#60646C] mb-4 bg-[#F8F9FA] p-2 rounded-[6px] border border-[#B9BBC6]/40 flex items-start gap-1.5">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:653: <div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:682: <div className="space-y-2 pt-3 border-t border-[#B9BBC6]/50">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:684: <div className="flex items-center justify-between p-2.5 rounded-[6px] bg-[#D1F4D2]/40 border border-[#0D9926]/30">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:685: <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0D9926]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:687: <div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:688: <div>Table Ironed Today</div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:689: <div className="text-[10px] font-normal text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:716: <div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:737: <div className="mt-2 p-2 bg-[#F8F9FA] rounded-[6px] border border-[#B9BBC6]/50 max-h-48 overflow-y-auto space-y-1.5 text-xs">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:738: <div className="text-[10px] font-semibold uppercase text-[#60646C] tracking-wider mb-1">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:742: <div
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:746: <div>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:747: <div className="font-semibold text-[#15191E]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:750: <div className="text-[10px] text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:755: <div className="font-mono font-bold text-[#FF5900]">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:771: <div className="hidden print:block text-black p-4 space-y-4">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:772: <div className="text-center pb-2 border-b">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:778: <tr className="border-b bg-gray-100">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:791: <tr key={d.table.id} className="border-b">
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:792: <td className="p-2 border font-bold">{d.table.shortCode}</td>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:793: <td className="p-2 border">{d.table.name}</td>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:794: <td className="p-2 border">{d.table.clothColor}</td>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:795: <td className="p-2 border font-bold">{d.usedHoursFormatted} ({d.usedHoursDecimal} hrs)</td>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:796: <td className="p-2 border">{d.bookedHoursFormatted}</td>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:797: <td className="p-2 border font-bold uppercase">{d.wearLevel}</td>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:798: <td className="p-2 border">{d.ironingRecord ? `YES (${formatTimeOnly(d.ironingRecord.ironedAt)})` : 'PENDING'}</td>
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:799: <td className="p-2 border">____________________</td>
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:254: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] space-y-4">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:255: <div className="flex items-center justify-between pb-4 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:256: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:257: <TrendingUp className="w-5 h-5 text-[#FF5900]" />
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:261: <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:263: <div key={i} className="h-[280px] bg-[#F8F9FA] rounded-[8px] border border-[#B9BBC6]/40 animate-pulse flex items-center justify-center text-[#60646C] text-xs font-mono">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:273: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] space-y-6">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:275: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:276: <div>
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:286: <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[8px] text-[12px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:305: <div className="flex flex-wrap items-center gap-3 p-3 bg-[#F8F9FA] border border-[#B9BBC6] rounded-[8px] text-xs">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:306: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:315: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:324: <div className="text-[11px] text-[#006EF5] font-semibold font-mono ml-auto">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:331: <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:333: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-5 space-y-3 shadow-[0px_1px_4px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:334: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:335: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:344: <div className="w-full h-[240px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:368: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-5 space-y-3 shadow-[0px_1px_4px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:369: <div className="flex items-center justify-between flex-wrap gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:370: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:376: <div className="inline-flex p-0.5 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] text-[10px] font-semibold">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:400: <div className="w-full h-[240px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:424: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-5 space-y-3 shadow-[0px_1px_4px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:425: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:426: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:430: <div className="flex flex-wrap items-center gap-3 text-[12px] font-mono">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:440: <div className="w-full h-[240px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:461: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-5 space-y-3 shadow-[0px_1px_4px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:462: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:463: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:470: <div className="w-full h-[240px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:75: <div className="space-y-6 sm:space-y-8">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:77: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:78: <div className="min-w-0">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:88: <div className="flex flex-wrap items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:134: <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:136: <div className="flex flex-wrap items-center justify-between gap-2 p-4 bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:137: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:138: <div className="w-9 h-9 rounded-[8px] bg-[#FFF4ED] text-[#FF5900] flex items-center justify-center font-medium text-sm border border-[#FF5900]/30 shrink-0">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:141: <div>
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:143: <div className="text-[12px] text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:155: <div className="flex flex-wrap items-center justify-between gap-2 p-4 bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:156: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:157: <div className="w-9 h-9 rounded-[8px] bg-[#D5E8FB] text-[#006EF5] flex items-center justify-center font-medium text-sm border border-[#006EF5]/30 shrink-0">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:160: <div>
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:162: <div className="text-[12px] text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:175: <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:178: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] flex flex-col justify-between text-[13px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:179: <div>
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:180: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:184: <div className="w-7 h-7 rounded-[6px] bg-[#D1F4D2] text-[#0D9926] flex items-center justify-center border border-[#0D9926]/20">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:190: <div className="mt-2 inline-flex p-0.5 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] text-[11px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:215: <div className="text-2xl font-mono font-medium text-[#000000] mt-2 tracking-[-0.02em]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:220: <div className="pt-2 border-t border-[#F3F3F7] flex items-center justify-between text-[12px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:221: <div className="text-[#0D9926] flex items-center gap-1">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:222: <TrendingUp className="w-3 h-3" />
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:237: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] text-[13px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:238: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:240: <div className="w-8 h-8 rounded-[6px] bg-[#D1F4D2] text-[#0D9926] flex items-center justify-center border border-[#0D9926]/20">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:244: <div className="text-2xl font-mono font-medium text-[#000000] tracking-[-0.02em]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:247: <div className="text-[12px] text-[#0D9926]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:254: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] text-[13px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:255: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:257: <div className="w-8 h-8 rounded-[6px] bg-[#FFA500]/15 text-[#FFA500] flex items-center justify-center border border-[#FFA500]/30">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:261: <div className="text-2xl font-mono font-medium text-[#FF5900] tracking-[-0.02em]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:264: <div className="text-[12px] text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:270: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] text-[13px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:271: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:273: <div className="w-8 h-8 rounded-[6px] bg-[#D5E8FB] text-[#006EF5] flex items-center justify-center border border-[#006EF5]/20">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:277: <div className="text-2xl font-mono font-medium text-[#000000] tracking-[-0.02em]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:280: <div className="text-[12px] text-[#006EF5] flex items-center justify-between">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:295: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] text-[13px]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:296: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:298: <div className="w-8 h-8 rounded-[6px] bg-[#E6E2FF] text-[#3C16D5] flex items-center justify-center border border-[#3C16D5]/20">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:302: <div className="text-2xl font-mono font-medium text-[#000000] tracking-[-0.02em]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:305: <div className="text-[12px] text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:313: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-2 sm:p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2 shadow-[0px_2px_8px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:314: <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:350: <TrendingUp className="w-3.5 h-3.5" />
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:367: <div className="text-[12px] text-[#60646C] pr-2 hidden lg:flex items-center gap-1.5">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:394: <div className="space-y-4">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:395: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:396: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:414: <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:430: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-[0px_2px_8px_rgba(0,0,0,0.04)]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:431: <div className="flex items-center gap-2 text-[13px] text-[#60646C]">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:435: <div className="flex items-center gap-2 w-full sm:w-auto">
+E:\The-Q-Nation\src\features\dashboard\DashboardOverview.tsx:465: <TransferTableModal
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:197: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-8 text-center max-w-lg mx-auto my-12 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:198: <div className="w-12 h-12 rounded-full bg-[#FFF1F0] text-[#FF4D4F] flex items-center justify-center mx-auto mb-4 border border-[#FFCCC7]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:210: <div className="space-y-6 sm:space-y-8">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:212: <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:213: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:222: <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:224: <div className="inline-flex p-1 bg-[#F3F3F7] border border-[#B9BBC6] rounded-[8px] text-[12px]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:259: <div className="space-y-6">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:261: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:262: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:263: <div className="text-[14px] font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:285: <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:287: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-5 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:288: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:292: <div className="w-8 h-8 rounded-[6px] bg-[#D1F4D2] text-[#0D9926] flex items-center justify-center border border-[#0D9926]/20">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:296: <div className="text-2xl sm:text-3xl font-mono font-bold text-[#FF5900]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:299: <div className="text-[11px] text-[#0D9926] font-semibold flex items-center gap-1">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:305: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-5 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:306: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:310: <div className="w-8 h-8 rounded-[6px] bg-[#D1F4D2] text-[#0D9926] flex items-center justify-center border border-[#0D9926]/20">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:314: <div className="text-2xl sm:text-3xl font-mono font-bold text-[#0D9926]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:317: <div className="text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:323: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-5 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:324: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:328: <div className="w-8 h-8 rounded-[6px] bg-[#D5E8FB] text-[#006EF5] flex items-center justify-center border border-[#006EF5]/20">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:332: <div className="text-2xl sm:text-3xl font-mono font-bold text-[#006EF5]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:335: <div className="text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:341: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-5 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:342: <div className="flex items-center justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:346: <div className="w-8 h-8 rounded-[6px] bg-[#FFF3E0] text-[#FF5900] flex items-center justify-center border border-[#FF5900]/20">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:350: <div className="text-2xl sm:text-3xl font-mono font-bold text-[#15191E]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:353: <div className="text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:360: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:361: <div className="flex flex-wrap items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:370: <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:371: <div className="flex items-center justify-between p-3 bg-[#F3F3F7] rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:372: <div className="flex items-center gap-2.5">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:373: <div className="w-7 h-7 rounded-[4px] bg-[#D1F4D2] text-[#0D9926] flex items-center justify-center">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:376: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:377: <div className="text-[11px] font-semibold text-[#15191E]">UPI & QR</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:378: <div className="text-[10px] text-[#60646C]">Instant Bank</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:386: <div className="flex items-center justify-between p-3 bg-[#F3F3F7] rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:387: <div className="flex items-center gap-2.5">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:388: <div className="w-7 h-7 rounded-[4px] bg-[#FFF3E0] text-[#FF5900] flex items-center justify-center">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:391: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:392: <div className="text-[11px] font-semibold text-[#15191E]">Cash Drawer</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:393: <div className="text-[10px] text-[#60646C]">Physical Cash</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:401: <div className="flex items-center justify-between p-3 bg-[#F3F3F7] rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:402: <div className="flex items-center gap-2.5">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:403: <div className="w-7 h-7 rounded-[4px] bg-[#D5E8FB] text-[#006EF5] flex items-center justify-center">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:406: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:407: <div className="text-[11px] font-semibold text-[#15191E]">POS Card</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:408: <div className="text-[10px] text-[#60646C]">Credit/Debit</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:416: <div className="flex items-center justify-between p-3 bg-[#F3F3F7] rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:417: <div className="flex items-center gap-2.5">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:418: <div className="w-7 h-7 rounded-[4px] bg-[#E6E2FF] text-[#3C16D5] flex items-center justify-center">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:421: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:422: <div className="text-[11px] font-semibold text-[#15191E]">Member Credit</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:423: <div className="text-[10px] text-[#60646C]">Prepaid Debit</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:434: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] space-y-4">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:435: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:436: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:445: <div className="w-full sm:w-64">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:446: <div className="relative">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:460: <div className="md:hidden divide-y divide-[#B9BBC6] border border-[#B9BBC6] rounded-[6px]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:464: <div
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:468: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:469: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:470: <div className="font-medium text-[#15191E]">{formatFriendlyDate(record.dateStr)}</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:471: <div className="text-[11px] text-[#8B8D98] font-mono">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:475: <div className="text-right font-mono font-medium text-[#FF5900]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:479: <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:499: <div className="hidden md:block overflow-x-auto border border-[#B9BBC6] rounded-[6px]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:502: <tr>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:517: <tr
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:525: <td className="py-2.5 px-3 text-[#15191E]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:526: <div className="font-medium">{formatFriendlyDate(record.dateStr)}</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:527: <div className="text-[10px] text-[#8B8D98] font-mono">{record.dateStr}</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:529: <td className="py-2.5 px-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:540: <td className="py-2.5 px-3 text-center font-mono">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:543: <td className="py-2.5 px-3 text-right font-mono text-[#0D9926]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:546: <td className="py-2.5 px-3 text-right font-mono text-[#006EF5]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:549: <td className="py-2.5 px-3 text-right font-mono text-[#CF1322]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:552: <td className="py-2.5 px-3 text-right font-mono font-medium text-[#FF5900] text-sm">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:555: <td className="py-2.5 px-3 text-center">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:584: <div className="space-y-6">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:586: <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:587: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:588: <div className="text-[12px] font-semibold text-[#60646C] uppercase">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:591: <div className="text-[24px] sm:text-[28px] font-mono font-bold text-[#FF5900]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:594: <div className="text-[12px] text-[#8B8D98]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:599: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:600: <div className="text-[12px] font-semibold text-[#60646C] uppercase">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:603: <div className="text-[24px] sm:text-[28px] font-mono font-bold text-[#0D9926]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:606: <div className="text-[12px] text-[#8B8D98]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:611: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 space-y-2 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:612: <div className="text-[12px] font-semibold text-[#60646C] uppercase">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:615: <div className="text-[24px] sm:text-[28px] font-mono font-bold text-[#006EF5]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:618: <div className="text-[12px] text-[#8B8D98]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:625: <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:627: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:632: <div className="space-y-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:633: <div className="flex items-center justify-between p-3.5 bg-[#F3F3F7] rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:634: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:635: <div className="w-8 h-8 rounded-[6px] bg-[#D1F4D2] text-[#0D9926] flex items-center justify-center border border-[#0D9926]/20">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:638: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:639: <div className="text-[12px] font-semibold text-[#15191E]">UPI & QR Collections</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:640: <div className="text-[11px] text-[#60646C]">Instant digital bank settlements</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:648: <div className="flex items-center justify-between p-3.5 bg-[#F3F3F7] rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:649: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:650: <div className="w-8 h-8 rounded-[6px] bg-[#FFF3E0] text-[#FF5900] flex items-center justify-center border border-[#FF5900]/20">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:653: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:654: <div className="text-[12px] font-semibold text-[#15191E]">Cash in Register Drawers</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:655: <div className="text-[11px] text-[#60646C]">Physical cash collections</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:663: <div className="flex items-center justify-between p-3.5 bg-[#F3F3F7] rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:664: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:665: <div className="w-8 h-8 rounded-[6px] bg-[#D5E8FB] text-[#006EF5] flex items-center justify-center border border-[#006EF5]/20">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:668: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:669: <div className="text-[12px] font-semibold text-[#15191E]">Card Swipes (POS Terminal)</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:670: <div className="text-[11px] text-[#60646C]">Credit & Debit cards</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:678: <div className="flex items-center justify-between p-3.5 bg-[#F3F3F7] rounded-[6px] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:679: <div className="flex items-center gap-3">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:680: <div className="w-8 h-8 rounded-[6px] bg-[#E6E2FF] text-[#3C16D5] flex items-center justify-center border border-[#3C16D5]/20">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:683: <div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:684: <div className="text-[12px] font-semibold text-[#15191E]">Member Prepaid Credits</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:685: <div className="text-[11px] text-[#60646C]">Debited from member balances</div>
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:696: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:701: <div className="bg-[#F3F3F7] border border-[#B9BBC6] rounded-[6px] p-4 space-y-3 text-[12px]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:702: <div className="flex justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:706: <div className="flex justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:710: <div className="flex justify-between text-[#0D9926] font-semibold">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:716: <div className="pt-2 border-t border-[#B9BBC6] flex justify-between text-[#15191E] font-medium">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:722: <div className="flex justify-between text-[#60646C]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:730: <div className="pt-2 border-t border-[#B9BBC6] flex justify-between text-[14px] font-semibold text-[#15191E]">
+E:\The-Q-Nation\src\features\reports\RevenueReports.tsx:738: <div className="p-3.5 bg-[#FFFFFF] border border-[#B9BBC6] rounded-[6px] text-[12px] text-[#60646C] flex items-center justify-between">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:228: <div className="space-y-6">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:230: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:231: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:240: <div className="flex flex-wrap items-center gap-2">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:254: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:271: <div className="bg-[#D1F4D2] border border-[#0D9926]/30 rounded-[6px] p-3 text-xs font-semibold text-[#0D9926] flex items-center gap-2">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:276: <div className="bg-[rgba(255,61,0,0.10)] border border-[#FF3D00]/30 rounded-[6px] p-3 text-xs font-semibold text-[#FF3D00] flex items-center gap-2">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:282: <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:283: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 space-y-1 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:284: <div className="text-xs text-[#60646C] font-semibold uppercase tracking-wider">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:287: <div className="text-2xl font-mono font-bold text-[#FF5900]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:290: <div className="text-[11px] text-[#8B8D98]">Scheduled upcoming reservations</div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:293: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 space-y-1 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:294: <div className="text-xs text-[#60646C] font-semibold uppercase tracking-wider">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:297: <div className="text-2xl font-mono font-bold text-[#0D9926]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:300: <div className="text-[11px] text-[#8B8D98]">Collected for upcoming games</div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:303: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 space-y-1 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:304: <div className="text-xs text-[#60646C] font-semibold uppercase tracking-wider">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:307: <div className="text-2xl font-mono font-bold text-[#15191E]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:310: <div className="text-[11px] text-[#8B8D98]">Recorded booking records</div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:315: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] overflow-hidden shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:317: <div className="px-4 sm:px-6 py-4 border-b border-[#B9BBC6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:318: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:327: <div className="flex flex-wrap items-center gap-2">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:350: <div className="px-4 sm:px-6 py-3 bg-[#F8F9FA] border-b border-[#B9BBC6] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:352: <div className="relative flex-1 max-w-sm">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:373: <div className="flex flex-wrap gap-1.5 text-[12px]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:422: <div className="p-12 text-center text-[#8B8D98]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:427: <div className="p-12 text-center text-[#8B8D98] space-y-2">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:444: <div className="md:hidden divide-y divide-[#B9BBC6]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:446: <div key={booking.id} className="p-4 space-y-2.5 text-[13px]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:447: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:448: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:449: <div className="font-medium text-[#000000] flex items-center gap-1.5">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:453: <div className="text-[12px] text-[#60646C] font-mono flex items-center gap-1 mt-0.5">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:457: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:464: <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#60646C]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:469: <div className="flex items-center justify-between text-[12px]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:479: <div className="flex items-center gap-2 pt-1">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:503: <div className="hidden md:block overflow-x-auto">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:506: <tr className="bg-[#F3F3F7] border-b border-[#B9BBC6] text-[#60646C] font-medium text-[12px]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:518: <tr
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:522: <td className="px-6 py-4">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:523: <div className="font-medium text-[#000000] flex items-center gap-1.5">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:527: <div className="text-[12px] text-[#60646C] font-mono flex items-center gap-1 mt-0.5">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:531: <td className="px-6 py-4 font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:534: <td className="px-6 py-4">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:535: <div className="font-medium text-[#15191E]">{booking.bookingDate}</div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:536: <div className="text-[12px] text-[#60646C] font-mono flex items-center gap-1">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:540: <td className="px-6 py-4 text-[#60646C]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:543: <td className="px-6 py-4 font-mono font-medium text-[#0D9926]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:546: <td className="px-6 py-4">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:557: <td className="px-6 py-4 text-right">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:559: <div className="flex items-center justify-end gap-2">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:588: <div className="px-4 sm:px-6 py-3 border-t border-[#B9BBC6] bg-[#FCFCFD] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:589: <div className="text-[#60646C]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:595: <div className="flex flex-wrap items-center justify-center gap-2">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:596: <div className="flex items-center gap-1.5">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:639: <div className="fixed inset-0 z-[1300] bg-black/50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:640: <div className="w-full max-w-lg bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] shadow-[0px_12px_32px_rgba(0,0,0,0.20)] overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh]">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:641: <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#B9BBC6] flex items-center justify-between shrink-0">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:656: <div className="bg-[rgba(255,61,0,0.10)] border border-[#FF3D00]/30 text-[#FF3D00] p-3 rounded-[6px] font-semibold">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:679: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:697: <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:698: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:710: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:724: <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:725: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:742: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:758: <div>
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:771: <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\tables\StartSessionDialog.tsx:126: <div>
+E:\The-Q-Nation\src\features\tables\StartSessionDialog.tsx:130: <div className="grid grid-cols-4 gap-2">
+E:\The-Q-Nation\src\features\tables\StartSessionDialog.tsx:149: <div>
+E:\The-Q-Nation\src\features\tables\StartSessionDialog.tsx:163: <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-3 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:118: <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:120: <div className="fixed inset-0" onClick={onClose} />
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:123: <div
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:128: <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#B9BBC6] bg-[#FFFFFF] shrink-0">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:129: <div className="flex items-center gap-2.5">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:130: <div
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:139: <div>
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:140: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:170: <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:172: <div>
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:173: <div className="flex items-center justify-between mb-2">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:184: <div className="bg-[#F8F9FA] border border-dashed border-[#B9BBC6] rounded-[8px] p-6 text-center space-y-2">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:192: <div className="border border-[#B9BBC6] rounded-[8px] overflow-hidden divide-y divide-[#B9BBC6] bg-[#FFFFFF]">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:194: <div
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:199: <div className="min-w-0 flex-1">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:200: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:210: <div className="flex items-center gap-2 mt-0.5 text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:221: <div className="flex items-center gap-3 shrink-0">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:223: <div className="flex items-center border border-[#B9BBC6] rounded-[6px] overflow-hidden bg-[#FFFFFF]">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:257: <Trash2 className="w-3.5 h-3.5" />
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:267: <div className="bg-[#F8F9FA] border border-[#B9BBC6] rounded-[8px] p-3.5 sm:p-4 space-y-3">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:268: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:274: <div className="flex items-center gap-1.5 flex-wrap">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:275: <div className="flex bg-[#FFFFFF] border border-[#B9BBC6] p-0.5 rounded-[6px]">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:311: <div className="relative">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:325: <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[190px] overflow-y-auto pr-0.5">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:357: <div className="flex items-start justify-between gap-1">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:367: <div className="flex items-center justify-between mt-1 text-[11px]">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:381: <div className="pt-2 border-t border-[#B9BBC6]/50">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:382: <div className="flex items-center justify-between mb-1.5">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:394: <div className="relative w-24 shrink-0">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:417: <div className="px-4 sm:px-6 py-3 border-t border-[#B9BBC6] bg-[#FFFFFF] flex items-center justify-between shrink-0">
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:418: <div>
+E:\The-Q-Nation\src\features\tables\TableCafeItemsModal.tsx:420: <div className="text-base font-mono font-bold text-[#FF5900]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:106: <div
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:118: <div className="flex items-center justify-between px-4 py-3 border-b border-[#B9BBC6] bg-[#FFFFFF]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:119: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:120: <div
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:129: <div className="min-w-0">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:140: <div className="flex items-center gap-1.5 shrink-0">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:160: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:167: <div className="p-4 flex-1 flex flex-col justify-between space-y-4 text-[13px]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:168: <div className="space-y-4">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:170: <div className="relative w-full h-36 rounded-[6px] overflow-hidden bg-[#15191E] border border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:180: <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-3 py-2 flex items-center justify-between text-[11px] text-white">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:188: <div className="space-y-3">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:189: <div className="bg-[#F3F3F7] rounded-[6px] p-3 border border-[#B9BBC6] space-y-2.5">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:190: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:191: <div>
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:192: <div className="text-[10px] uppercase font-semibold text-[#60646C] tracking-wider">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:195: <div className="text-xl font-mono font-medium text-[#000000] mt-0.5">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:200: <div className="text-right">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:201: <div className="text-[10px] uppercase font-semibold text-[#60646C] tracking-wider">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:204: <div className="text-xl font-mono font-medium text-[#FF5900] mt-0.5">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:208: <div className="text-[10px] text-[#60646C] font-medium">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:216: <div className="pt-2 border-t border-[#B9BBC6] flex items-center justify-between text-xs font-mono">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:217: <div className="flex flex-col">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:226: <div className="h-6 w-px bg-[#B9BBC6]" />
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:228: <div className="flex flex-col text-right">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:249: <div className="space-y-1.5 text-xs">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:250: <div className="flex items-center justify-between gap-2 flex-wrap">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:251: <div className="flex items-center gap-1.5 text-[#15191E] font-medium truncate max-w-[65%]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:259: <div className="flex items-center gap-1 text-[11px] font-mono text-[#006EF5] bg-[#D5E8FB]/70 px-1.5 py-0.5 rounded shrink-0 border border-[#006EF5]/20">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:276: <div className="py-2 text-center space-y-1">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:278: <div className="bg-[#FFF4ED] border border-[#FF5900]/30 rounded-[6px] p-2 text-left space-y-1">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:279: <div className="flex items-center justify-between text-xs font-semibold text-[#FF5900]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:284: <div className="flex items-center gap-1 text-[11px] font-mono text-[#15191E]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:289: <div className="text-[11px] text-[#60646C]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:300: <div className="mt-1.5 pt-1.5 border-t border-[#B9BBC6]/60 text-[11px] font-mono text-[#60646C] bg-[#F3F3F7] rounded-[6px] p-2 text-left">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:301: <div className="text-[9px] uppercase font-semibold text-[#8B8D98] tracking-wider mb-0.5">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:305: <div className="flex justify-between items-center text-[11px]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:316: <div className="pt-3 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:318: <div className="space-y-2">
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:319: <div className="grid grid-cols-3 gap-2">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:53: <div className="space-y-6">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:55: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:56: <div>
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:64: <div className="flex flex-wrap items-center gap-2">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:65: <div className="flex items-center gap-1.5 bg-[#D1F4D2] border border-[#0D9926]/20 px-2.5 sm:px-3 py-1.5 rounded-[6px] text-xs font-semibold text-[#0D9926]">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:68: <div className="flex items-center gap-1.5 bg-[#FFA500]/15 border border-[#FFA500]/30 px-2.5 sm:px-3 py-1.5 rounded-[6px] text-xs font-semibold text-[#15191E]">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:72: <div className="flex items-center gap-1.5 bg-[#F3F3F7] border border-[#B9BBC6] px-2.5 sm:px-3 py-1.5 rounded-[6px] text-xs font-semibold text-[#60646C]">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:102: <div className="flex flex-wrap gap-1.5">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:124: <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+E:\The-Q-Nation\src\features\tables\TableFloorPlan.tsx:145: <TransferTableModal
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:188: <div className="space-y-6">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:190: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:191: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:211: <div className="bg-[#D1F4D2] border border-[#0D9926]/30 rounded-[6px] p-3 text-xs font-semibold text-[#0D9926] flex items-center gap-2">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:216: <div className="bg-[rgba(255,61,0,0.10)] border border-[#FF3D00]/30 rounded-[6px] p-3 text-xs font-semibold text-[#FF3D00] flex items-center gap-2">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:222: <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:223: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 space-y-1 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:224: <div className="text-xs text-[#60646C] font-semibold uppercase tracking-wider">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:227: <div className="text-2xl font-mono font-bold text-[#15191E]">{tables.length}</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:228: <div className="text-[11px] text-[#8B8D98]">Pool & Snooker boards active</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:231: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 space-y-1 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:232: <div className="text-xs text-[#60646C] font-semibold uppercase tracking-wider">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:235: <div className="text-2xl font-mono font-bold text-[#FF5900]">{poolCount}</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:236: <div className="text-[11px] text-[#8B8D98]">Standard 7ft & 8ft Pro Series</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:239: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 space-y-1 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:240: <div className="text-xs text-[#60646C] font-semibold uppercase tracking-wider">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:243: <div className="text-2xl font-mono font-bold text-[#006EF5]">{snookerCount}</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:244: <div className="text-[11px] text-[#8B8D98]">10ft & 12ft Championship Riley</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:247: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] p-6 space-y-1 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:248: <div className="text-xs text-[#60646C] font-semibold uppercase tracking-wider">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:251: <div className="text-2xl font-mono font-bold text-[#0D9926]">{formatINR(avgRate)}/hr</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:252: <div className="text-[11px] text-[#8B8D98]">Across all active inventory</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:257: <div className="bg-[#FFFFFF] border border-[#B9BBC6] rounded-[8px] overflow-hidden shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:258: <div className="px-4 sm:px-6 py-4 border-b border-[#B9BBC6] flex flex-wrap items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:266: <div className="md:hidden divide-y divide-[#B9BBC6]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:270: <div key={table.id} className="p-4 space-y-3 text-[13px]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:271: <div className="flex items-start justify-between gap-2">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:272: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:273: <div className="flex items-center gap-2">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:277: <div className="text-[12px] text-[#60646C] mt-0.5 capitalize">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:281: <div className="text-right">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:282: <div className="font-mono font-medium text-[#15191E]">{formatINR(table.ratePerHour)}/hr</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:283: <div className="text-[11px] font-mono text-[#FF5900]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:289: <div className="flex items-center justify-between gap-2">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:290: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:299: <div className="flex items-center gap-2 pt-1">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:324: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:333: <div className="hidden md:block overflow-x-auto">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:336: <tr className="bg-[#F3F3F7] border-b border-[#B9BBC6] text-[#60646C] font-medium text-[12px]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:351: <tr
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:355: <td className="px-6 py-4 font-mono font-medium text-[#FF5900]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:358: <td className="px-6 py-4">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:359: <div className="font-medium text-[#000000]">{table.name}</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:360: <div className="text-[12px] text-[#60646C]">{table.locationZone || 'Main Hall'}</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:362: <td className="px-6 py-4">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:366: <div className="text-[12px] text-[#60646C]">{table.size}</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:368: <td className="px-6 py-4 text-[#60646C]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:371: <td className="px-6 py-4 font-mono font-medium text-[#15191E]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:372: <div>{formatINR(table.ratePerHour)}/hr</div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:373: <div className="text-[11px] text-[#FF5900] font-normal">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:377: <td className="px-6 py-4 text-[#60646C]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:380: <td className="px-6 py-4">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:394: <td className="px-6 py-4 text-right">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:395: <div className="flex items-center justify-end gap-2">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:423: <Trash2 className="w-4 h-4" />
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:437: <div className="fixed inset-0 z-[1300] bg-black/50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:438: <div className="w-full max-w-lg bg-[#FFFFFF] border border-[#B9BBC6] rounded-[10px] shadow-[0px_12px_32px_rgba(0,0,0,0.20)] overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh]">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:439: <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#B9BBC6] flex items-center justify-between shrink-0">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:460: <div className="bg-[rgba(255,61,0,0.10)] border border-[#FF3D00]/30 text-[#FF3D00] p-3 rounded-[6px] font-medium">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:465: <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:466: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:479: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:495: <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:496: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:510: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:524: <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:525: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:546: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:566: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:582: <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:583: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:595: <div>
+E:\The-Q-Nation\src\features\tables\TableStudio.tsx:609: <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\features\tables\TransferTableModal.tsx:18: export const TransferTableModal: React.FC<TransferTableModalProps> = ({
+E:\The-Q-Nation\src\features\tables\TransferTableModal.tsx:61: <div className="p-4 bg-[rgba(255,61,0,0.08)] border border-[#FF3D00] rounded-[6px] text-center">
+E:\The-Q-Nation\src\features\tables\TransferTableModal.tsx:67: <div>
+E:\The-Q-Nation\src\features\tables\TransferTableModal.tsx:71: <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+E:\The-Q-Nation\src\features\tables\TransferTableModal.tsx:83: <div className="flex items-center justify-between">
+E:\The-Q-Nation\src\features\tables\TransferTableModal.tsx:87: <div className="text-[11px] text-[#60646C] mt-1 font-mono">
+E:\The-Q-Nation\src\features\tables\TransferTableModal.tsx:96: <div>
+E:\The-Q-Nation\src\features\tables\TransferTableModal.tsx:109: <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-3 border-t border-[#B9BBC6]">
+E:\The-Q-Nation\src\utils\exportBookings.ts:15: function escapeHtml(str: string | undefined | null): string {
+E:\The-Q-Nation\src\utils\exportBookings.ts:167: <tr>
+E:\The-Q-Nation\src\utils\exportBookings.ts:168: <td class="text-muted text-center">${idx + 1}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:169: <td class="font-bold text-mono">${escapeHtml(b.id.slice(-8))}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:170: <td class="font-bold">${escapeHtml(b.customerName || 'Walk-in Guest')}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:171: <td class="text-mono">${escapeHtml(b.customerPhone || '—')}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:172: <td><strong>${escapeHtml(b.tableName)}</strong></td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:173: <td>${escapeHtml(b.bookingDate)}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:174: <td class="text-mono">${escapeHtml(b.startTime)}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:175: <td class="text-center">${b.durationMinutes}m</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:176: <td class="text-center">${b.playersCount}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:177: <td class="text-right font-bold text-mono">${b.advanceDeposit > 0 ? formatINR(b.advanceDeposit) : '—'}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:178: <td class="text-center">${statusBadge}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:179: <td class="notes-cell">${escapeHtml(b.notes || '—')}</td>
+E:\The-Q-Nation\src\utils\exportBookings.ts:190: <style>
+E:\The-Q-Nation\src\utils\exportBookings.ts:369: <div class="no-print" style="margin-bottom: 12px; background: #FFF4E5; border: 1px solid #FF5900; padding: 8px 12px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center;">
+E:\The-Q-Nation\src\utils\exportBookings.ts:370: <div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:376: <div class="header">
+E:\The-Q-Nation\src\utils\exportBookings.ts:377: <div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:378: <div class="brand-title">THE CUE NATION</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:379: <div class="brand-sub">Floor Operations Suite · Advance Reservations & Master Booking Audit Ledger</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:381: <div class="doc-meta">
+E:\The-Q-Nation\src\utils\exportBookings.ts:382: <div class="badge">Official Audit Report</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:383: <div class="text-muted">Generated: ${escapeHtml(exportTimestamp)}</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:384: <div class="text-muted">Security PIN Verified Administrative Ledger</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:388: <div class="summary-cards">
+E:\The-Q-Nation\src\utils\exportBookings.ts:389: <div class="card">
+E:\The-Q-Nation\src\utils\exportBookings.ts:390: <div class="card-label">Total Bookings</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:391: <div class="card-value">${sorted.length}</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:393: <div class="card">
+E:\The-Q-Nation\src\utils\exportBookings.ts:394: <div class="card-label">Confirmed</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:395: <div class="card-value" style="color: #006EF5;">${confirmedCount}</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:397: <div class="card">
+E:\The-Q-Nation\src\utils\exportBookings.ts:398: <div class="card-label">Checked-In</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:399: <div class="card-value" style="color: #0D9926;">${checkedInCount}</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:401: <div class="card">
+E:\The-Q-Nation\src\utils\exportBookings.ts:402: <div class="card-label">Cancelled</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:403: <div class="card-value" style="color: #DE350B;">${cancelledCount}</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:405: <div class="card card-highlight">
+E:\The-Q-Nation\src\utils\exportBookings.ts:406: <div class="card-label">Total Advance Deposit</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:407: <div class="card-value">${formatINR(totalAdvance)}</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:413: <tr>
+E:\The-Q-Nation\src\utils\exportBookings.ts:433: <div class="footer">
+E:\The-Q-Nation\src\utils\exportBookings.ts:434: <div>The Cue Nation · Executive POS & Operations Suite</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:435: <div>Confidential Audit Ledger · All records verified against local synchronized datastore</div>
+E:\The-Q-Nation\src\utils\exportBookings.ts:436: <div>Total Bookings: ${sorted.length}</div>
+E:\The-Q-Nation\src\utils\printReceipt.ts:20: <div class="receipt-container" style="width: ${paperWidth};">
+E:\The-Q-Nation\src\utils\printReceipt.ts:22: <div class="receipt-header">
+E:\The-Q-Nation\src\utils\printReceipt.ts:23: <h1 class="brand-title">${escapeHtml(config.venueName)}</h1>
+E:\The-Q-Nation\src\utils\printReceipt.ts:24: ${config.tagline ? `<div class="brand-sub">${escapeHtml(config.tagline)}</div>` : ''}
+E:\The-Q-Nation\src\utils\printReceipt.ts:25: ${config.addressLine ? `<div class="brand-sub">${escapeHtml(config.addressLine)}</div>` : ''}
+E:\The-Q-Nation\src\utils\printReceipt.ts:28: <div class="dashed-line"></div>
+E:\The-Q-Nation\src\utils\printReceipt.ts:31: <div class="meta-section">
+E:\The-Q-Nation\src\utils\printReceipt.ts:32: <div class="meta-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:34: <span class="meta-val bold">${escapeHtml(bill.invoiceNumber)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:36: <div class="meta-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:38: <span class="meta-val">${escapeHtml(dateStr)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:43: <div class="meta-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:45: <span class="meta-val bold">${escapeHtml(bill.customerName)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:52: <div class="meta-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:54: <span class="meta-val bold">${escapeHtml(bill.customerPhone)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:61: <div class="meta-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:63: <span class="meta-val">${escapeHtml(bill.tableName)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:70: <div class="meta-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:72: <span class="meta-val bold">${escapeHtml(startTimeStr)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:79: <div class="meta-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:81: <span class="meta-val bold">${escapeHtml(endTimeStr)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:88: <div class="meta-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:90: <span class="meta-val">${escapeHtml(bill.settledByStaff || config.defaultCashierName || 'Duty Cashier')}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:96: <div class="dashed-line"></div>
+E:\The-Q-Nation\src\utils\printReceipt.ts:99: <div class="items-section">
+E:\The-Q-Nation\src\utils\printReceipt.ts:100: <div class="items-header">
+E:\The-Q-Nation\src\utils\printReceipt.ts:108: <div class="item-block">
+E:\The-Q-Nation\src\utils\printReceipt.ts:109: <div class="item-main">
+E:\The-Q-Nation\src\utils\printReceipt.ts:110: <span class="item-title">${item.quantity > 1 ? `${item.quantity}x ` : ''}${escapeHtml(item.title)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:113: ${item.subtitle ? `<div class="item-sub">${escapeHtml(item.subtitle)}</div>` : ''}
+E:\The-Q-Nation\src\utils\printReceipt.ts:120: <div class="dashed-line"></div>
+E:\The-Q-Nation\src\utils\printReceipt.ts:123: <div class="totals-section">
+E:\The-Q-Nation\src\utils\printReceipt.ts:124: <div class="total-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:132: <div class="total-row discount">
+E:\The-Q-Nation\src\utils\printReceipt.ts:133: <span>Discount (${escapeHtml(bill.discountReason || 'Privilege')}):</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:142: <div class="total-row">
+E:\The-Q-Nation\src\utils\printReceipt.ts:149: <div class="total-row grand-total">
+E:\The-Q-Nation\src\utils\printReceipt.ts:157: <div class="total-row payment-mode">
+E:\The-Q-Nation\src\utils\printReceipt.ts:159: <span class="right uppercase">${escapeHtml(bill.paymentMethod)} (${escapeHtml(bill.status)})</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:166: <div class="total-row payment-mode">
+E:\The-Q-Nation\src\utils\printReceipt.ts:167: <span>Notes: ${escapeHtml(bill.notes)}</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:173: <div class="dashed-line"></div>
+E:\The-Q-Nation\src\utils\printReceipt.ts:176: <div class="footer-section">
+E:\The-Q-Nation\src\utils\printReceipt.ts:177: ${config.footerMessage1 ? `<div class="footer-line">${escapeHtml(config.footerMessage1)}</div>` : ''}
+E:\The-Q-Nation\src\utils\printReceipt.ts:178: ${config.footerMessage2 ? `<div class="footer-line secondary">${escapeHtml(config.footerMessage2)}</div>` : ''}
+E:\The-Q-Nation\src\utils\printReceipt.ts:206: <title>Receipt · ${escapeHtml(bill.invoiceNumber)}</title>
+E:\The-Q-Nation\src\utils\printReceipt.ts:207: <style>
+E:\The-Q-Nation\src\utils\printReceipt.ts:383: function escapeHtml(str: string): string {

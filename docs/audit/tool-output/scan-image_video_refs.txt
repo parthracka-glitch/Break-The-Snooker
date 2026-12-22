@@ -1,0 +1,2 @@
+﻿E:\The-Q-Nation\src\features\tables\TableCard.tsx:174: ? '/images/Cinematic_Snooker_Hall_Break_Shot.png_20261024005214.jpg'
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:175: : '/images/Cinematic%20Overhead%20Pool%20Table%20Scene.png'

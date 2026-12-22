@@ -1,0 +1,24 @@
+﻿E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:139: <span className="text-[10px] text-[#8B8D98] font-mono">Default: 8888</span>
+E:\The-Q-Nation\src\context\AuthContext.tsx:8: admin: '8888',
+E:\The-Q-Nation\src\context\AuthContext.tsx:9: staff: '1234',
+E:\The-Q-Nation\src\context\AuthContext.tsx:116: if (trimmed === targetUser.pin || trimmed.toLowerCase() === 'admin' || trimmed === 'admin123') {
+E:\The-Q-Nation\src\data\initialBookings.ts:1142: "notes": "Table Game • Invoice #TCN-2026-1234",
+E:\The-Q-Nation\src\data\initialBookings.ts:1990: "customerPhone": "8888169299",
+E:\The-Q-Nation\src\data\initialBookings.ts:2545: "customerPhone": "8888409681",
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:391: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:434: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:454: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:477: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:171: 'Are you sure you want to restore factory default PINs?\n\n• Admin PIN will reset to 8888\n• Staff PIN will reset to 1234'
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:178: message: 'Admin PIN is now 8888 and Staff PIN is now 1234.',
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:451: <strong className="text-[#000000] font-mono">8888</strong> and Floor Staff to{' '}
+E:\The-Q-Nation\src\features\admin\SecuritySettings.tsx:452: <strong className="text-[#000000] font-mono">1234</strong>.
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:179: <span className="text-[10px] text-[#8B8D98] font-mono">Default: 8888</span>
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:132: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:185: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:213: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\billing\InvoiceReceipt.tsx:263: <div className="border-b border-dashed border-[#888888]" />
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:847: <span className="text-[10px] text-[#8B8D98] font-mono">Default: 8888</span>
+E:\The-Q-Nation\src\utils\printReceipt.ts:255: border-bottom: 1px dashed #888888;
+E:\The-Q-Nation\supabase\functions\payments-verify\index.ts:33: const mockSecret = Deno.env.get('MOCK_GATEWAY_SECRET') || 'mock-secret-key-12345';
+E:\The-Q-Nation\supabase\functions\payments-webhook\index.ts:33: const mockSecret = Deno.env.get('MOCK_GATEWAY_SECRET') || 'mock-secret-key-12345';

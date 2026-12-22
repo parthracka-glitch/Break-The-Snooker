@@ -1,0 +1,71 @@
+﻿E:\The-Q-Nation\src\context\BillingContext.tsx:159: const syncBillsFromCloud = () => {
+E:\The-Q-Nation\src\context\BillingContext.tsx:190: syncBillsFromCloud();
+E:\The-Q-Nation\src\context\BillingContext.tsx:193: const pollTimer = setInterval(syncBillsFromCloud, 4000);
+E:\The-Q-Nation\src\context\BillingContext.tsx:441: dbService.syncBill(settledBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:467: await dbService.syncBill(updatedBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:589: const syncResult = await dbService.syncBillWithStatus(updatedBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:702: dbService.syncBill(settledBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:856: dbService.syncBill(manualBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:875: await dbService.deleteBillRemote(billId);
+E:\The-Q-Nation\src\context\BillingContext.tsx:922: await dbService.syncBill(updatedBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:962: await dbService.syncBill(updatedBill);
+E:\The-Q-Nation\src\context\CafeContext.tsx:247: dbService.syncOrder(newOrder);
+E:\The-Q-Nation\src\context\CafeContext.tsx:258: dbService.syncMenu(next);
+E:\The-Q-Nation\src\context\CafeContext.tsx:271: dbService.syncMenu(next);
+E:\The-Q-Nation\src\context\CafeContext.tsx:280: dbService.syncMenu(next);
+E:\The-Q-Nation\src\context\CafeContext.tsx:289: dbService.syncMenu(next);
+E:\The-Q-Nation\src\context\CafeContext.tsx:297: dbService.syncMenu(INITIAL_MENU_ITEMS);
+E:\The-Q-Nation\src\context\CafeContext.tsx:309: dbService.syncOrder(updated);
+E:\The-Q-Nation\src\context\CafeContext.tsx:330: dbService.syncOrder(updated);
+E:\The-Q-Nation\src\context\CafeContext.tsx:346: await dbService.deleteOrderRemote(orderId);
+E:\The-Q-Nation\src\context\CafeContext.tsx:372: await dbService.syncOrder(updated);
+E:\The-Q-Nation\src\context\CafeContext.tsx:457: dbService.syncOrder(updatedOrder);
+E:\The-Q-Nation\src\context\CafeContext.tsx:491: dbService.syncOrder(updatedOrder);
+E:\The-Q-Nation\src\context\CafeContext.tsx:514: dbService.syncOrder(updatedOrder);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:50: const syncCustomersFromCloud = () => {
+E:\The-Q-Nation\src\context\CustomerContext.tsx:67: syncCustomersFromCloud();
+E:\The-Q-Nation\src\context\CustomerContext.tsx:70: const pollTimer = setInterval(syncCustomersFromCloud, 4000);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:144: dbService.syncCustomer(newCustomer);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:153: dbService.syncCustomer(updated);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:179: dbService.syncCustomer(updated);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:209: dbService.syncCustomer(updated);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:225: await dbService.deleteCustomerRemote(id);
+E:\The-Q-Nation\src\context\TableContext.tsx:140: dbService.syncBooking(b);
+E:\The-Q-Nation\src\context\TableContext.tsx:308: dbService.syncSession(newSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:309: dbService.syncTable({ ...targetTable, status: 'occupied', currentSessionId: newSessionId });
+E:\The-Q-Nation\src\context\TableContext.tsx:324: dbService.syncSession(updatedSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:348: dbService.syncSession(updatedSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:391: dbService.syncSession(updatedSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:392: dbService.syncTable(updatedSource);
+E:\The-Q-Nation\src\context\TableContext.tsx:393: dbService.syncTable(updatedDest);
+E:\The-Q-Nation\src\context\TableContext.tsx:421: dbService.syncSession(finalSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:424: dbService.syncTable({ ...tbl, status: 'available', currentSessionId: undefined });
+E:\The-Q-Nation\src\context\TableContext.tsx:462: dbService.syncTable(updatedTable);
+E:\The-Q-Nation\src\context\TableContext.tsx:465: await dbService.syncSession(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:484: dbService.syncSession(updatedSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:492: dbService.syncTable(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:509: dbService.syncTable(newTable);
+E:\The-Q-Nation\src\context\TableContext.tsx:517: dbService.syncTable(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:537: dbService.deleteTableRemote(tableId);
+E:\The-Q-Nation\src\context\TableContext.tsx:550: dbService.syncBooking(newBooking);
+E:\The-Q-Nation\src\context\TableContext.tsx:558: dbService.syncBooking(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:591: dbService.syncBooking(updated);
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:61: const handleSyncTablesToLiveDb = async () => {
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:66: await dbService.syncTable(t);
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:218: onClick={handleSyncTablesToLiveDb}
+E:\The-Q-Nation\src\services\db.ts:461: await this.syncTable(tbl);
+E:\The-Q-Nation\src\services\db.ts:612: async syncMenu(items: MenuItem[]): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:652: async syncTable(table: Table): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:680: async deleteTableRemote(tableId: string): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:696: async syncSession(session: TableSession): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:743: async deleteSessionRemote(sessionId: string): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:759: async syncBooking(booking: TableBooking): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:792: async deleteBookingRemote(bookingId: string): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:818: async syncBillWithStatus(bill: Bill): Promise<{ success: boolean; queuedOffline?: boolean; error?: string }> {
+E:\The-Q-Nation\src\services\db.ts:861: async syncBill(bill: Bill): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:862: await this.syncBillWithStatus(bill);
+E:\The-Q-Nation\src\services\db.ts:865: async deleteBillRemote(billId: string): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:892: async syncCustomer(customer: Customer): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:918: async deleteCustomerRemote(customerId: string): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:944: async syncOrder(order: CafeOrder): Promise<void> {
+E:\The-Q-Nation\src\services\db.ts:981: async deleteOrderRemote(orderId: string): Promise<void> {

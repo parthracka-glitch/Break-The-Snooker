@@ -1,0 +1,547 @@
+/* Brex Design System – Verified: High-contrast Fintech, Inter typography, 0px letter spacing, Deep Green & Subtle Orange */
+
+import React, { useState } from 'react';
+import { useBilling } from '../../context/BillingContext';
+import { useAuth } from '../../context/AuthContext';
+import { SearchInput } from '../../components/ui/SearchInput';
+import { formatINR, formatDateTime, getBillDateString, getLocalDateString } from '../../utils/formatters';
+import { Bill } from '../../types/billing.types';
+import { InvoiceReceipt } from './InvoiceReceipt';
+import { ManualNotebookEntryModal } from './ManualNotebookEntryModal';
+import { EditBillModal } from './EditBillModal';
+import { CollectPaymentModal } from './CollectPaymentModal';
+import { AdminDeleteConfirmModal } from '../../components/ui/AdminDeleteConfirmModal';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+import { Receipt, Eye, CreditCard, Banknote, QrCode, Wallet, Split, Trash2, RefreshCw, BookOpen, Phone, Pencil } from 'lucide-react';
+import { TransactionHistorySkeleton } from '../../components/ui/Skeleton';
+import { Button } from '../../components/ui/Button';
+
+interface TransactionHistoryProps {
+  initialStatusFilter?: 'all' | 'pending' | 'partial' | 'settled';
+}
+
+export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
+  initialStatusFilter = 'all',
+}) => {
+  const { bills, softDeleteBill, clearAllBills, refreshBills, isLoading } = useBilling();
+  const { isAdmin, currentUser } = useAuth();
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'partial' | 'settled'>(initialStatusFilter);
+  const [previewBill, setPreviewBill] = useState<Bill | null>(null);
+  const [editingBill, setEditingBill] = useState<Bill | null>(null);
+  const [collectingBill, setCollectingBill] = useState<Bill | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isManualModalOpen, setIsManualModalOpen] = useState(false);
+  const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false);
+  const [adminRevenueFilter, setAdminRevenueFilter] = useState<'per_day' | 'overall'>('per_day');
+
+  // Soft delete bill state (Admin)
+  const [deletingBill, setDeletingBill] = useState<Bill | null>(null);
+
+  if (isLoading && bills.length === 0) {
+    return <TransactionHistorySkeleton />;
+  }
+
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    await refreshBills();
+    setTimeout(() => setIsRefreshing(false), 500);
+  };
+
+  const filteredBills = bills.filter((b) => {
+    if (b.isDeleted) return false;
+    if (statusFilter === 'pending') {
+      const paid = b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0);
+      const due = b.balanceDue ?? Math.max(0, b.finalTotal - paid);
+      if (!((b.status === 'pending' || b.status === 'partial') && due > 0)) return false;
+    } else if (statusFilter !== 'all' && b.status !== statusFilter) {
+      return false;
+    }
+    const q = search.toLowerCase().trim();
+    if (!q) return true;
+    return (
+      b.invoiceNumber.toLowerCase().includes(q) ||
+      b.customerName.toLowerCase().includes(q) ||
+      (b.customerPhone && b.customerPhone.includes(q)) ||
+      (b.tableName && b.tableName.toLowerCase().includes(q))
+    );
+  });
+
+  const getMethodIcon = (method: string) => {
+    switch (method) {
+      case 'upi':
+        return <QrCode className="w-3.5 h-3.5 text-[#4ADE80]" />;
+      case 'cash':
+        return <Banknote className="w-3.5 h-3.5 text-[#4ADE80]" />;
+      case 'card':
+        return <CreditCard className="w-3.5 h-3.5 text-[#60A5FA]" />;
+      case 'wallet':
+        return <Wallet className="w-3.5 h-3.5 text-[#A78BFA]" />;
+      case 'split':
+        return <Split className="w-3.5 h-3.5 text-[#F1F5F3]" />;
+      default:
+        return null;
+    }
+  };
+
+  const todayStr = getLocalDateString();
+  const todayBills = bills.filter((b) => !b.isDeleted && getBillDateString(b) === todayStr && b.status !== 'voided');
+  const todaySettledRevenue = todayBills.reduce((sum, b) => {
+    const collected = b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0);
+    return sum + Math.max(0, collected);
+  }, 0);
+
+  const overallBills = bills.filter((b) => !b.isDeleted && b.status !== 'voided');
+  const totalSettledRevenue = overallBills.reduce((sum, b) => {
+    const collected = b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0);
+    return sum + Math.max(0, collected);
+  }, 0);
+
+  return (
+    <div className="space-y-6">
+      {/* Header & Stats */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold text-[#F1F5F3] flex items-center gap-2">
+            <Receipt className="w-5 h-5 text-[#4ADE80]" aria-hidden="true" /> Billing &amp; Invoice Register
+          </h2>
+          <p className="text-[12px] sm:text-[13px] text-[#9AA8A1] mt-0.5">
+            Audit history of all settled table folios, counter sales, and tax receipts
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-stretch sm:items-center gap-2.5">
+          {/* Revenue Summary (Admin only) */}
+          {isAdmin && (
+            <div className="w-full sm:w-auto bg-[#161B19] border border-[#26302C] px-3.5 py-2.5 rounded-[8px] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col">
+                <span className="text-[12px] text-[#9AA8A1] font-medium">
+                  {adminRevenueFilter === 'per_day' ? "Today's Collected" : 'Overall Collected'}
+                </span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-base font-mono tabular-nums font-bold text-[#4ADE80]">
+                    {formatINR(adminRevenueFilter === 'per_day' ? todaySettledRevenue : totalSettledRevenue)}
+                  </span>
+                  <span className="text-[12px] text-[#9AA8A1] tabular-nums">
+                    ({adminRevenueFilter === 'per_day' ? `${todayBills.length} today` : `${overallBills.length} total`})
+                  </span>
+                </div>
+              </div>
+
+              <div className="inline-flex p-1 bg-[#1D2421] border border-[#26302C] rounded-[8px] gap-2 text-[12px]">
+                <button
+                  type="button"
+                  onClick={() => setAdminRevenueFilter('per_day')}
+                  aria-pressed={adminRevenueFilter === 'per_day'}
+                  className={`min-h-[44px] px-3.5 rounded-[6px] transition-colors ${
+                    adminRevenueFilter === 'per_day'
+                      ? 'bg-[#161B19] text-[#4ADE80] font-semibold shadow-tcn-sm'
+                      : 'text-[#9AA8A1] [@media(hover:hover)]:hover:text-[#F1F5F3]'
+                  }`}
+                >
+                  Today
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAdminRevenueFilter('overall')}
+                  aria-pressed={adminRevenueFilter === 'overall'}
+                  className={`min-h-[44px] px-3.5 rounded-[6px] transition-colors ${
+                    adminRevenueFilter === 'overall'
+                      ? 'bg-[#161B19] text-[#4ADE80] font-semibold shadow-tcn-sm'
+                      : 'text-[#9AA8A1] [@media(hover:hover)]:hover:text-[#F1F5F3]'
+                  }`}
+                >
+                  Overall
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <Button
+              variant="primary"
+              size="md"
+              onClick={() => setIsManualModalOpen(true)}
+              icon={<BookOpen className="w-4 h-4" aria-hidden="true" />}
+              className="min-h-[44px]"
+            >
+              Notebook Entry
+            </Button>
+
+            <button
+              type="button"
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              className="min-h-[44px] px-3.5 bg-[#161B19] border border-[#26302C] [@media(hover:hover)]:hover:bg-[#1D2421] rounded-[8px] text-[13px] font-medium text-[#F1F5F3] inline-flex items-center gap-1.5 transition-colors"
+              title="Sync latest register from cloud database"
+            >
+              <RefreshCw className={`w-4 h-4 text-[#4ADE80] ${isRefreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <span>Sync</span>
+            </button>
+
+            {isAdmin && bills.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setIsClearConfirmOpen(true)}
+                className="min-h-[44px] px-3.5 bg-[#EF4444]/12 border border-[#EF4444]/30 [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-[#FFFFFF] rounded-[8px] text-[13px] font-semibold text-[#FCA5A5] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                title="Clear all invoices from register"
+              >
+                <Trash2 className="w-4 h-4" aria-hidden="true" />
+                <span>Clear All</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Filter and Search Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          placeholder="Search invoice #, customer, phone, or table..."
+          className="w-full sm:w-96"
+        />
+        <div className="inline-flex flex-wrap bg-[#161B19] border border-[#26302C] p-1 rounded-[10px] gap-1 self-start">
+          {([
+            { id: 'all', label: 'All' },
+            { id: 'pending', label: 'Pending / Unpaid' },
+            { id: 'partial', label: 'Partial' },
+            { id: 'settled', label: 'Settled' },
+          ] as const).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStatusFilter(tab.id)}
+              className={`px-3 py-1.5 rounded-[7px] text-[12px] font-medium transition-colors ${
+                statusFilter === tab.id
+                  ? 'bg-[#155D43] text-[#F1F5F3] font-semibold'
+                  : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Bills Container (Mobile Cards + Desktop Table) */}
+      <div className="bg-[#161B19] border border-[#26302C] rounded-[8px] overflow-hidden shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+        {/* Mobile Card View (< md) */}
+        <div className="md:hidden divide-y divide-[#232B28]">
+          {filteredBills.length === 0 ? (
+            <div className="p-8 text-center text-[13px] text-[#9AA8A1]">
+              No matching invoices found in register.
+            </div>
+          ) : (
+            filteredBills.map((bill) => (
+              <div key={bill.id} className="p-4 space-y-3 text-[13px] text-[#F1F5F3]">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-mono tabular-nums text-[13px] font-semibold text-[#F1F5F3]">
+                      {bill.invoiceNumber}
+                    </div>
+                    <div className="text-[12px] text-[#9AA8A1] font-mono tabular-nums">
+                      {formatDateTime(bill.settledAt || bill.createdAt)}
+                    </div>
+                    {bill.updatedAt && (
+                      <div className="text-[12px] text-[#4ADE80] font-mono tabular-nums">
+                        Updated: {formatDateTime(bill.updatedAt)}
+                      </div>
+                    )}
+                  </div>
+                  <div className="text-right">
+                    <div className="font-mono tabular-nums text-[15px] font-semibold text-[#F1F5F3]">
+                      {formatINR(bill.finalTotal)}
+                    </div>
+                    <div className="text-[12px] uppercase text-[#9AA8A1]">
+                      {bill.paymentMethod} · {bill.status}
+                    </div>
+                    {(bill.status === 'pending' || bill.status === 'partial') && (() => {
+                      const paid = bill.paidAmount ?? 0;
+                      const due = bill.balanceDue ?? Math.max(0, bill.finalTotal - paid);
+                      return due > 0 ? (
+                        <div className="text-[11px] font-mono text-[#F29D5C] font-semibold">
+                          Due: {formatINR(due)}
+                        </div>
+                      ) : null;
+                    })()}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="font-medium text-[#F1F5F3]">{bill.customerName}</div>
+                  {bill.customerPhone && (
+                    <div className="text-[12px] text-[#4ADE80] font-mono tabular-nums flex items-center gap-1">
+                      <Phone className="w-3.5 h-3.5" aria-hidden="true" /> {bill.customerPhone}
+                    </div>
+                  )}
+                  <div className="text-[12px] text-[#9AA8A1] tabular-nums">
+                    {bill.tableName ? `${bill.tableName} · ` : ''}
+                    Table: {formatINR(bill.tableCharge)} · Café: {formatINR(bill.cafeCharge)}
+                    {bill.taxGstAmount > 0 ? ` · Tax: ${formatINR(bill.taxGstAmount)}` : ''}
+                    {bill.discountAmount > 0 ? ` · Disc: -${formatINR(bill.discountAmount)}` : ''}
+                  </div>
+                  {bill.notes && (
+                    <div className="text-[12px] text-[#9AA8A1]">{bill.notes}</div>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {(bill.status === 'pending' || bill.status === 'partial') &&
+                    (bill.balanceDue ?? Math.max(0, bill.finalTotal - (bill.paidAmount ?? 0))) > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setCollectingBill(bill)}
+                        className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#E07A2F] hover:bg-[#EB8B43] text-[#0E1110] text-[12px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <Banknote className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Collect</span>
+                      </button>
+                    )}
+                  <button
+                    type="button"
+                    onClick={() => setEditingBill(bill)}
+                    className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#1D2421] border border-[#22C55E]/35 text-[#4ADE80] [@media(hover:hover)]:hover:bg-[#155D43] [@media(hover:hover)]:hover:text-white text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Edit</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewBill(bill)}
+                    className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#1D2421] border border-[#26302C] text-[#F1F5F3] [@media(hover:hover)]:hover:bg-[#161B19] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Receipt</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDeletingBill(bill)}
+                    className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#EF4444]/12 border border-[#EF4444]/30 text-[#FCA5A5] [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-white inline-flex items-center justify-center transition-colors"
+                    title="Delete invoice"
+                    aria-label={`Delete invoice ${bill.invoiceNumber}`}
+                  >
+                    <Trash2 className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table View (>= md) */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full min-w-[740px] text-left text-[13px]">
+            <thead className="bg-[#1D2421] text-[#9AA8A1] font-semibold border-b border-[#26302C] text-[12px]">
+              <tr>
+                <th className="p-4">Invoice</th>
+                <th className="p-4">Date &amp; Time</th>
+                <th className="p-4">Customer / Table</th>
+                <th className="p-4">Breakdown</th>
+                <th className="p-4">Payment</th>
+                <th className="p-4 text-right">Total</th>
+                <th className="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#232B28] text-[#F1F5F3]">
+              {filteredBills.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="p-8 text-center text-[#9AA8A1]">
+                    No matching invoices found in register.
+                  </td>
+                </tr>
+              ) : (
+                filteredBills.map((bill) => (
+                  <tr key={bill.id} className="[@media(hover:hover)]:hover:bg-[#1B7354]/[0.02] transition-colors">
+                    <td className="p-4 font-mono tabular-nums font-medium text-[#F1F5F3]">
+                      <div>{bill.invoiceNumber}</div>
+                      {bill.status !== 'settled' && (
+                        <span className="text-[12px] uppercase text-[#FCA5A5] font-sans font-semibold">
+                          {bill.status}
+                        </span>
+                      )}
+                    </td>
+                    <td className="p-4 text-[#9AA8A1] font-mono tabular-nums text-[12px]">
+                      <div>{formatDateTime(bill.settledAt || bill.createdAt)}</div>
+                      {bill.updatedAt && (
+                        <div className="text-[12px] text-[#4ADE80] mt-0.5">
+                          Updated: {formatDateTime(bill.updatedAt)}
+                        </div>
+                      )}
+                    </td>
+                    <td className="p-4">
+                      <div className="font-medium text-[#F1F5F3]">{bill.customerName}</div>
+                      {bill.customerPhone && (
+                        <div className="mt-0.5 inline-flex items-center gap-1 font-mono tabular-nums text-[12px] text-[#4ADE80]">
+                          <Phone className="w-3 h-3 text-[#4ADE80]" aria-hidden="true" />
+                          {bill.customerPhone}
+                        </div>
+                      )}
+                      {bill.tableName && (
+                        <div className="text-[12px] text-[#9AA8A1] mt-0.5">{bill.tableName}</div>
+                      )}
+                      {bill.notes && (
+                        <div className="text-[12px] text-[#9AA8A1] truncate max-w-[200px]" title={bill.notes}>
+                          {bill.notes}
+                        </div>
+                      )}
+                    </td>
+                    <td className="p-4 text-[12px] tabular-nums">
+                      <div className="text-[#9AA8A1]">
+                        Table: {formatINR(bill.tableCharge)} | Café: {formatINR(bill.cafeCharge)}
+                      </div>
+                      {bill.taxGstAmount > 0 && (
+                        <div className="text-[12px] text-[#9AA8A1]">
+                          Tax / GST: +{formatINR(bill.taxGstAmount)}
+                        </div>
+                      )}
+                      {bill.discountAmount > 0 && (
+                        <div className="text-[12px] text-[#4ADE80]">
+                          Discount: -{formatINR(bill.discountAmount)}
+                        </div>
+                      )}
+                    </td>
+                    <td className="p-4">
+                      <div className="flex items-center gap-1.5 capitalize text-[#F1F5F3] text-[12px] whitespace-nowrap">
+                        {getMethodIcon(bill.paymentMethod)}
+                        <span>{bill.paymentMethod}</span>
+                      </div>
+                    </td>
+                    <td className="p-4 text-right font-mono tabular-nums font-semibold text-sm text-[#F1F5F3]">
+                      <div>{formatINR(bill.finalTotal)}</div>
+                      {(bill.status === 'pending' || bill.status === 'partial') && (() => {
+                        const paid = bill.paidAmount ?? 0;
+                        const due = bill.balanceDue ?? Math.max(0, bill.finalTotal - paid);
+                        return due > 0 ? (
+                          <div className="text-[11px] font-medium text-[#F29D5C] mt-0.5">
+                            Paid {formatINR(paid)} · Due {formatINR(due)}
+                          </div>
+                        ) : null;
+                      })()}
+                    </td>
+                    <td className="p-4 text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        {(bill.status === 'pending' || bill.status === 'partial') &&
+                          (bill.balanceDue ?? Math.max(0, bill.finalTotal - (bill.paidAmount ?? 0))) > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => setCollectingBill(bill)}
+                              className="min-h-[44px] px-3 rounded-[6px] bg-[#E07A2F] hover:bg-[#EB8B43] text-[#0E1110] inline-flex items-center gap-1.5 text-[12px] font-bold transition-colors whitespace-nowrap"
+                              title="Collect pending balance"
+                            >
+                              <Banknote className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Collect</span>
+                            </button>
+                          )}
+                        <button
+                          type="button"
+                          onClick={() => setEditingBill(bill)}
+                          className="min-h-[44px] px-3 rounded-[6px] bg-[#1D2421] border border-[#22C55E]/35 [@media(hover:hover)]:hover:bg-[#155D43] [@media(hover:hover)]:hover:text-white inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#4ADE80] transition-colors whitespace-nowrap"
+                          title="Edit all invoice fields"
+                        >
+                          <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewBill(bill)}
+                          className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#1D2421] border border-[#26302C] [@media(hover:hover)]:hover:bg-[#161B19] inline-flex items-center justify-center text-[#9AA8A1] hover:text-[#F1F5F3] transition-colors"
+                          title="View & Re-print Receipt"
+                          aria-label={`View receipt for ${bill.invoiceNumber}`}
+                        >
+                          <Eye className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeletingBill(bill)}
+                          className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#EF4444]/12 border border-[#EF4444]/30 [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-[#FFFFFF] inline-flex items-center justify-center text-[#FCA5A5] transition-colors"
+                          title="Delete invoice"
+                          aria-label={`Delete invoice ${bill.invoiceNumber}`}
+                        >
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Invoice Modal Preview */}
+      <InvoiceReceipt
+        bill={previewBill}
+        isOpen={!!previewBill}
+        onClose={() => setPreviewBill(null)}
+      />
+
+      {/* Full Invoice Editor Modal */}
+      {editingBill && (
+        <EditBillModal
+          bill={editingBill}
+          isOpen={!!editingBill}
+          onClose={() => setEditingBill(null)}
+          onSaved={(updated) => setEditingBill(updated)}
+        />
+      )}
+
+      {/* Collect Payment Modal for Pending / Partial Invoices */}
+      {collectingBill && (
+        <CollectPaymentModal
+          bill={collectingBill}
+          isOpen={!!collectingBill}
+          onClose={() => setCollectingBill(null)}
+        />
+      )}
+
+      {/* Soft Delete Bill Modal (Admin) */}
+      {deletingBill && (
+        <AdminDeleteConfirmModal
+          isOpen={!!deletingBill}
+          onClose={() => setDeletingBill(null)}
+          title={`Delete Invoice #${deletingBill.invoiceNumber}`}
+          entityType="bill"
+          itemDetails={`Invoice #${deletingBill.invoiceNumber} · ${deletingBill.customerName} · ${formatINR(deletingBill.finalTotal)}`}
+          onConfirm={async (reason, pin) => {
+            return await softDeleteBill(
+              deletingBill.id,
+              reason,
+              pin,
+              currentUser?.name || 'Administrator'
+            );
+          }}
+        />
+      )}
+
+      {/* Manual / Notebook Entry Modal */}
+      <ManualNotebookEntryModal
+        isOpen={isManualModalOpen}
+        onClose={() => setIsManualModalOpen(false)}
+        onSuccess={(billId) => {
+          const created = bills.find((b) => b.id === billId);
+          if (created) {
+            setPreviewBill(created);
+          }
+        }}
+      />
+
+      {/* Danger Typed Confirmation for Clearing All Invoices */}
+      <ConfirmDialog
+        isOpen={isClearConfirmOpen}
+        onClose={() => setIsClearConfirmOpen(false)}
+        onConfirm={() => clearAllBills()}
+        title="Clear All Invoices"
+        message="This will permanently clear all invoices from the local register and synced database across devices. Export CSV first if needed."
+        confirmLabel="Clear All Invoices"
+        variant="danger"
+        requireTypedText="CLEAR"
+      />
+    </div>
+  );
+};
+
+
+

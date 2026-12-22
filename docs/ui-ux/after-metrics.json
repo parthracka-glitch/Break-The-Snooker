@@ -1,0 +1,6938 @@
+{
+  "generatedAt": "2026-12-16T18:42:05.043Z",
+  "totalCaptures": 228,
+  "overflowCaptures": [],
+  "brokenImageCaptures": [],
+  "clippedModalCaptures": [],
+  "axeSummary": {},
+  "records": [
+    {
+      "key": "public__login__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login__667x375-landscape",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login__667x375-landscape.png",
+      "dom": {
+        "viewport": {
+          "vw": 667,
+          "vh": 375
+        },
+        "docOverflow": false,
+        "scrollWidth": 667,
+        "clientWidth": 667,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "public__login-error__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/public__login-error__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__dashboard__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__dashboard__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Void active session on Pool Table 1",
+            "b": "Kitchen3",
+            "gapPx": 1,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Floor",
+            "gapPx": 0,
+            "axis": "y"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Tables",
+            "gapPx": 0,
+            "axis": "y"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Café",
+            "gapPx": 0,
+            "axis": "y"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Kitchen3",
+            "gapPx": 0,
+            "axis": "y"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "More",
+            "gapPx": 0,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 4,
+        "crampedPairs": [
+          {
+            "a": "Export Excel",
+            "b": "Floor",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Export Excel",
+            "b": "Tables",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Export PDF",
+            "b": "Café",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Export PDF",
+            "b": "Kitchen3",
+            "gapPx": 4,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Checked In (1)",
+            "b": "More",
+            "gapPx": 6,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "All (4)",
+            "b": "Floor",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "Confirmed (2)",
+            "b": "Tables",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "Confirmed (2)",
+            "b": "Café",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "Checked In (1)",
+            "b": "Café",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "Checked In (1)",
+            "b": "Kitchen3",
+            "gapPx": 7,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__bookings__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__bookings__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Add",
+            "b": "Kitchen3",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Add",
+            "b": "More",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__cafe__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__cafe__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__kitchen__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__kitchen__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "Edit",
+            "b": "Floor",
+            "gapPx": 8,
+            "axis": "y"
+          },
+          {
+            "a": "Edit",
+            "b": "Tables",
+            "gapPx": 8,
+            "axis": "y"
+          },
+          {
+            "a": "Receipt",
+            "b": "Café",
+            "gapPx": 8,
+            "axis": "y"
+          },
+          {
+            "a": "Receipt",
+            "b": "Kitchen3",
+            "gapPx": 8,
+            "axis": "y"
+          },
+          {
+            "a": "Delete invoice TCN-2026-1091",
+            "b": "More",
+            "gapPx": 8,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt",
+            "b": "More",
+            "gapPx": 1,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__billing__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__billing__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "staff__tables__667x375-landscape",
+      "screenshot": "docs/ui-ux/screenshots/after/staff__tables__667x375-landscape.png",
+      "dom": {
+        "viewport": {
+          "vw": 667,
+          "vh": 375
+        },
+        "docOverflow": false,
+        "scrollWidth": 667,
+        "clientWidth": 667,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__dashboard__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__dashboard__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Void active session on Pool Table 1",
+            "b": "Kitchen3",
+            "gapPx": 1,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Floor",
+            "gapPx": 0,
+            "axis": "y"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Tables",
+            "gapPx": 0,
+            "axis": "y"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Café",
+            "gapPx": 0,
+            "axis": "y"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Kitchen3",
+            "gapPx": 0,
+            "axis": "y"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "More",
+            "gapPx": 0,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 4,
+        "crampedPairs": [
+          {
+            "a": "Export Excel",
+            "b": "Floor",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Export Excel",
+            "b": "Tables",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Export PDF",
+            "b": "Café",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Export PDF",
+            "b": "Kitchen3",
+            "gapPx": 4,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Checked In (1)",
+            "b": "More",
+            "gapPx": 6,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "All (4)",
+            "b": "Floor",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "Confirmed (2)",
+            "b": "Tables",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "Confirmed (2)",
+            "b": "Café",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "Checked In (1)",
+            "b": "Café",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "Checked In (1)",
+            "b": "Kitchen3",
+            "gapPx": 7,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__bookings__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__bookings__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "Edit Redbull",
+            "b": "Café",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Remove Redbull from menu",
+            "b": "Café",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Remove Redbull from menu",
+            "b": "Kitchen3",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Add",
+            "b": "Kitchen3",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Add",
+            "b": "More",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Add",
+            "b": "Edit Amul Cool",
+            "gapPx": 1,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__kitchen__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__kitchen__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Delete invoice TCN-2026-1090",
+            "b": "Kitchen3",
+            "gapPx": 7,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 6,
+        "crampedPairs": [
+          {
+            "a": "Edit",
+            "b": "Floor",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "Edit",
+            "b": "Tables",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "Edit",
+            "b": "Café",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "Receipt",
+            "b": "Café",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "Receipt",
+            "b": "Kitchen3",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "Delete invoice TCN-2026-1089",
+            "b": "More",
+            "gapPx": 5,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__reports__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__reports__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__crm__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__crm__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 7,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Edit Pool Table 1",
+            "b": "More",
+            "gapPx": 1,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__table-studio__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__table-studio__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "Search items by name...",
+            "b": "Floor",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "Search items by name...",
+            "b": "Tables",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "Search items by name...",
+            "b": "Café",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "Search items by name...",
+            "b": "Kitchen3",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "Search items by name...",
+            "b": "More",
+            "gapPx": 1,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Edit Fanta",
+            "b": "More",
+            "gapPx": 1,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 8,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe-studio__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe-studio__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__receipt-settings__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__receipt-settings__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__database__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__database__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__320x568",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__320x568.png",
+      "dom": {
+        "viewport": {
+          "vw": 320,
+          "vh": 568
+        },
+        "docOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__360x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__360x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 360,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "INPUT",
+            "b": "Floor",
+            "gapPx": 2,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Tables",
+            "gapPx": 2,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Café",
+            "gapPx": 2,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Kitchen3",
+            "gapPx": 2,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "More",
+            "gapPx": 2,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__430x932",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__430x932.png",
+      "dom": {
+        "viewport": {
+          "vw": 430,
+          "vh": 932
+        },
+        "docOverflow": false,
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__768x1024",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__768x1024.png",
+      "dom": {
+        "viewport": {
+          "vw": 768,
+          "vh": 1024
+        },
+        "docOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__1024x768",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__1024x768.png",
+      "dom": {
+        "viewport": {
+          "vw": 1024,
+          "vh": 768
+        },
+        "docOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Menu Studio",
+            "b": "New Booking",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__1280x800",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__1280x800.png",
+      "dom": {
+        "viewport": {
+          "vw": 1280,
+          "vh": 800
+        },
+        "docOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Receipt Template",
+            "b": "Lock terminal and sign out",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__security__1920x1080",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__security__1920x1080.png",
+      "dom": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflow": false,
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__tables__667x375-landscape",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__tables__667x375-landscape.png",
+      "dom": {
+        "viewport": {
+          "vw": 667,
+          "vh": 375
+        },
+        "docOverflow": false,
+        "scrollWidth": 667,
+        "clientWidth": 667,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__cafe__667x375-landscape",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__cafe__667x375-landscape.png",
+      "dom": {
+        "viewport": {
+          "vw": 667,
+          "vh": 375
+        },
+        "docOverflow": false,
+        "scrollWidth": 667,
+        "clientWidth": 667,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "admin__billing__667x375-landscape",
+      "screenshot": "docs/ui-ux/screenshots/after/admin__billing__667x375-landscape.png",
+      "dom": {
+        "viewport": {
+          "vw": 667,
+          "vh": 375
+        },
+        "docOverflow": false,
+        "scrollWidth": 667,
+        "clientWidth": 667,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 10,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__start-session__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__start-session__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__start-session__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__start-session__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Start Game Session",
+            "b": "Cancel",
+            "gapPx": 2,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__start-session__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__start-session__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Table Under Maintenance",
+            "b": "Close dialog",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Start Game Session",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__table-cafe-items__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__table-cafe-items__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 4,
+        "crampedPairs": [
+          {
+            "a": "Off-menu custom item name",
+            "b": "Start Game Session",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Off-menu custom item name",
+            "b": "Stop Timer & Preview Bill",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Off-menu custom item price",
+            "b": "Stop Timer & Preview Bill",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Add",
+            "b": "Start Game Session",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__table-cafe-items__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__table-cafe-items__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Shift",
+            "b": "Close dialog",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Fanta₹40 Tap to Add",
+            "b": "Stop Timer & Preview Bill",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__table-cafe-items__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__table-cafe-items__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 6,
+        "crampedPairs": [
+          {
+            "a": "Close dialog",
+            "b": "Remove Grilled Club Sandwich from t",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Search café menu items",
+            "b": "Void active session on Pool Table 2",
+            "gapPx": 2,
+            "axis": "y"
+          },
+          {
+            "a": "Fanta₹40 Tap to Add",
+            "b": "Done & Save",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Off-menu custom item price",
+            "b": "Resume",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Add",
+            "b": "Resume",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Add",
+            "b": "Shift",
+            "gapPx": 4,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__settle-bill__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__settle-bill__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 7,
+        "crampedPairs": [
+          {
+            "a": "Pause",
+            "b": "Decrease Grilled Club Sandwich quan",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Shift",
+            "b": "Decrease Grilled Club Sandwich quan",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Shift",
+            "b": "Increase Grilled Club Sandwich quan",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Café Items",
+            "b": "Delete / Void Session",
+            "gapPx": 3,
+            "axis": "x"
+          },
+          {
+            "a": "Stop Timer & Preview Bill",
+            "b": "Delete / Void Session",
+            "gapPx": 3,
+            "axis": "x"
+          },
+          {
+            "a": "Custom item not in menu?",
+            "b": "Final Done — Generate Bill (₹712)",
+            "gapPx": 2,
+            "axis": "y"
+          },
+          {
+            "a": "Edit Bill",
+            "b": "+91 98220 14820",
+            "gapPx": 3,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__settle-bill__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__settle-bill__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 3,
+        "crampedPairs": [
+          {
+            "a": "Shift",
+            "b": "Close dialog",
+            "gapPx": 3,
+            "axis": "y"
+          },
+          {
+            "a": "Increase Cold Coffee quantity",
+            "b": "Delete / Void Session",
+            "gapPx": 3,
+            "axis": "x"
+          },
+          {
+            "a": "Decrease Loaded Cheese Nachos quant",
+            "b": "Delete / Void Session",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__settle-bill__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__settle-bill__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__new-booking__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__new-booking__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__new-booking__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__new-booking__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Checked In (1)",
+            "b": "More",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "INPUT",
+            "b": "Confirm Reservation",
+            "gapPx": 0,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__new-booking__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__new-booking__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 3,
+        "crampedPairs": [
+          {
+            "a": "Export Excel",
+            "b": "INPUT",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "Export PDF",
+            "b": "INPUT",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Confirm Reservation",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__register-member__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__register-member__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 4,
+        "crampedPairs": [
+          {
+            "a": "Full Profile",
+            "b": "Select an optionStandard (0% discou",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Top-Up",
+            "b": "Select an optionStandard (0% discou",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Top-Up",
+            "b": "Select an optionBoth Pool & Snooker",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "Full Profile",
+            "b": "Select an optionBoth Pool & Snooker",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 4,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__register-member__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__register-member__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Top-Up",
+            "b": "INPUT",
+            "gapPx": 2,
+            "axis": "y"
+          },
+          {
+            "a": "Full Profile",
+            "b": "INPUT",
+            "gapPx": 2,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__register-member__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__register-member__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__customer-detail__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__customer-detail__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__customer-detail__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__customer-detail__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__customer-detail__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__customer-detail__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__manual-notebook-entry__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__manual-notebook-entry__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__manual-notebook-entry__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__manual-notebook-entry__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 13,
+        "crampedPairs": [
+          {
+            "a": "Delete invoice TCN-2026-1090",
+            "b": "Kitchen3",
+            "gapPx": 7,
+            "axis": "x"
+          },
+          {
+            "a": "Edit",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Receipt",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Delete invoice TCN-2026-1089",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Delete invoice TCN-2026-1089",
+            "b": "2h",
+            "gapPx": 5,
+            "axis": "x"
+          },
+          {
+            "a": "Edit",
+            "b": "Pool Table 1 (Pool @ ₹180/hr)Pool T",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "Receipt",
+            "b": "Pool Table 1 (Pool @ ₹180/hr)Pool T",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "Delete invoice TCN-2026-1088",
+            "b": "Pool Table 1 (Pool @ ₹180/hr)Pool T",
+            "gapPx": 1,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Floor",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Tables",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Café",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Kitchen3",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "More",
+            "gapPx": 4,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__manual-notebook-entry__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__manual-notebook-entry__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "INPUT",
+            "b": "Log Entry & Update Database",
+            "gapPx": 8,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__edit-bill__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__edit-bill__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 8,
+        "crampedPairs": [
+          {
+            "a": "Item 2 subtitle or rate details",
+            "b": "+91 98220 14820",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "0%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "5%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "18%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Cash",
+            "b": "UPI",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "UPI",
+            "b": "Card",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "Card",
+            "b": "Wallet",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "Wallet",
+            "b": "Split",
+            "gapPx": 6,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 5,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__edit-bill__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__edit-bill__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 8,
+        "crampedPairs": [
+          {
+            "a": "Delete invoice TCN-2026-1090",
+            "b": "Kitchen3",
+            "gapPx": 7,
+            "axis": "x"
+          },
+          {
+            "a": "0%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "5%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "18%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Cash",
+            "b": "UPI",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "UPI",
+            "b": "Card",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "Card",
+            "b": "Wallet",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "Wallet",
+            "b": "Split",
+            "gapPx": 6,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__edit-bill__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__edit-bill__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 8,
+        "crampedPairs": [
+          {
+            "a": "Search",
+            "b": "INPUT",
+            "gapPx": 7,
+            "axis": "y"
+          },
+          {
+            "a": "0%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "5%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "18%",
+            "b": "INPUT",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "Cash",
+            "b": "UPI",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "UPI",
+            "b": "Card",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "Card",
+            "b": "Wallet",
+            "gapPx": 6,
+            "axis": "x"
+          },
+          {
+            "a": "Wallet",
+            "b": "Split",
+            "gapPx": 6,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__add-table__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__add-table__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__add-table__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__add-table__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 7,
+        "crampedPairs": [
+          {
+            "a": "Add New Table",
+            "b": "INPUT",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Cancel",
+            "gapPx": 4,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Floor",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Tables",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Café",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Kitchen3",
+            "gapPx": 6,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "More",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__add-table__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__add-table__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 5,
+        "crampedPairs": [
+          {
+            "a": "INPUT",
+            "b": "Floor",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Tables",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Café",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "Kitchen3",
+            "gapPx": 5,
+            "axis": "y"
+          },
+          {
+            "a": "INPUT",
+            "b": "More",
+            "gapPx": 5,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__add-menu-item__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__add-menu-item__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Quick add item name",
+            "b": "INPUT",
+            "gapPx": 6,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__add-menu-item__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__add-menu-item__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 2,
+        "crampedPairs": [
+          {
+            "a": "Quick add item category",
+            "b": "INPUT",
+            "gapPx": 2,
+            "axis": "y"
+          },
+          {
+            "a": "Add Item",
+            "b": "INPUT",
+            "gapPx": 1,
+            "axis": "y"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": [],
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "modal__add-menu-item__390x480-keyboard",
+      "screenshot": "docs/ui-ux/screenshots/after/modal__add-menu-item__390x480-keyboard.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 480
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 6,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__bookings__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__bookings__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__bookings__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__bookings__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Checked In (0)",
+            "b": "More",
+            "gapPx": 6,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__kitchen__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__kitchen__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__kitchen__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__kitchen__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__billing__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__billing__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__billing__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__billing__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 2,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__crm__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__crm__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__crm__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__crm__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__reports__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__reports__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "empty__reports__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/empty__reports__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 0,
+        "crampedPairs": [],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 3,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "error500__dashboard__1440x900",
+      "screenshot": "docs/ui-ux/screenshots/after/error500__dashboard__1440x900.png",
+      "dom": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    },
+    {
+      "key": "error500__dashboard__390x844",
+      "screenshot": "docs/ui-ux/screenshots/after/error500__dashboard__390x844.png",
+      "dom": {
+        "viewport": {
+          "vw": 390,
+          "vh": 844
+        },
+        "docOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "mainOverflow": false,
+        "brokenImages": [],
+        "smallTargetCount": 0,
+        "smallTargets": [],
+        "crampedPairCount": 1,
+        "crampedPairs": [
+          {
+            "a": "Today",
+            "b": "Overall",
+            "gapPx": 0,
+            "axis": "x"
+          }
+        ],
+        "smallMobileInputs": [],
+        "missingIconNames": [],
+        "clippedFixedDialogs": []
+      },
+      "axeViolations": null,
+      "consoleErrorCount": 9,
+      "pageErrorCount": 0
+    }
+  ]
+}

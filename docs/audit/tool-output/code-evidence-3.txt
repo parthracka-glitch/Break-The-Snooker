@@ -1,0 +1,609 @@
+﻿=== src/services/db.ts (530-615) ===
+ 530:       if (error) return null;
+ 531:       return (data || []).map(mapRowToCustomer);
+ 532:     } catch {
+ 533:       return null;
+ 534:     }
+ 535:   },
+ 536: 
+ 537:   async fetchBills(): Promise<Bill[] | null> {
+ 538:     const supabase = getSupabaseClient();
+ 539:     if (!supabase) return null;
+ 540:     try {
+ 541:       const { data, error } = await supabase
+ 542:         .from('bills')
+ 543:         .select('*')
+ 544:         .order('created_at', { ascending: false });
+ 545: 
+ 546:       if (error) return null;
+ 547:       return (data || []).map(mapRowToBill);
+ 548:     } catch {
+ 549:       return null;
+ 550:     }
+ 551:   },
+ 552: 
+ 553:   async fetchOrders(): Promise<CafeOrder[] | null> {
+ 554:     const supabase = getSupabaseClient();
+ 555:     if (!supabase) return null;
+ 556:     try {
+ 557:       const { data, error } = await supabase
+ 558:         .from('orders')
+ 559:         .select('*')
+ 560:         .neq('id', '__TCN_MENU_CONFIG__')
+ 561:         .order('created_at', { ascending: false });
+ 562: 
+ 563:       if (error) return null;
+ 564:       return (data || []).map(mapRowToOrder);
+ 565:     } catch {
+ 566:       return null;
+ 567:     }
+ 568:   },
+ 569: 
+ 570:   async fetchMenu(): Promise<MenuItem[] | null> {
+ 571:     const supabase = getSupabaseClient();
+ 572:     if (!supabase) return null;
+ 573:     try {
+ 574:       // 1. Try public.menu_items if it exists
+ 575:       const { data, error } = await supabase
+ 576:         .from('menu_items')
+ 577:         .select('*')
+ 578:         .order('name', { ascending: true });
+ 579: 
+ 580:       if (!error && data && data.length > 0) {
+ 581:         return data.map((r: any) => ({
+ 582:           id: String(r.id),
+ 583:           name: String(r.name),
+ 584:           category: r.category || 'beverages',
+ 585:           price: Number(r.price) || 0,
+ 586:           description: r.description || undefined,
+ 587:           isVegetarian: r.is_vegetarian !== false,
+ 588:           isAvailable: r.is_available !== false,
+ 589:           prepTimeMinutes: Number(r.prep_time_minutes) || 1,
+ 590:         }));
+ 591:       }
+ 592: 
+ 593:       // 2. Seamless live fallback to synchronized __TCN_MENU_CONFIG__ record
+ 594:       const { data: cfgData, error: cfgError } = await supabase
+ 595:         .from('orders')
+ 596:         .select('*')
+ 597:         .eq('id', '__TCN_MENU_CONFIG__')
+ 598:         .maybeSingle();
+ 599: 
+ 600:       if (!cfgError && cfgData && cfgData.items) {
+ 601:         const parsed = typeof cfgData.items === 'string' ? JSON.parse(cfgData.items) : cfgData.items;
+ 602:         if (Array.isArray(parsed) && parsed.length > 0) {
+ 603:           return parsed;
+ 604:         }
+ 605:       }
+ 606:       return null;
+ 607:     } catch {
+ 608:       return null;
+ 609:     }
+ 610:   },
+ 611: 
+ 612:   async syncMenu(items: MenuItem[]): Promise<void> {
+ 613:     broadcastLocally('menu', items, 'UPDATE');
+ 614:     const supabase = getSupabaseClient();
+ 615:     if (!supabase) return;
+=== src/features/tables/TableCard.tsx (55-190) ===
+  55:         primaryCustomerName: 'Live Game (Staff In-Progress)',
+  56:         playersCount: 1,
+  57:         playerNames: ['Player 1'],
+  58:         status: table.status === 'paused' ? 'paused' : 'active',
+  59:         linkedCafeOrderIds: [],
+  60:       };
+  61:     }
+  62:   }
+  63: 
+  64:   // Active confirmed booking for today
+  65:   const todayStr = new Date().toISOString().split('T')[0];
+  66:   const activeBooking = bookings.find(
+  67:     (b) => b.tableId === table.id && b.status === 'confirmed' && b.bookingDate === todayStr
+  68:   );
+  69: 
+  70:   // Most recent completed session for this table (provides proof even after settlement)
+  71:   const lastCompletedSession = useMemo(() => {
+  72:     if (session) return null;
+  73:     return sessions.find((s) => s.tableId === table.id && s.status === 'completed') || null;
+  74:   }, [session, sessions, table.id]);
+  75: 
+  76:   // Dynamic recalculation triggered by tickCounter
+  77:   const { elapsedSeconds, liveCharge, billedMinutes, ratePerMinute } = useMemo(() => {
+  78:     const tableRatePerMinute = table.ratePerMinute ?? Number((table.ratePerHour / 60).toFixed(2));
+  79:     if (!session) return { elapsedSeconds: 0, liveCharge: 0, billedMinutes: 0, ratePerMinute: tableRatePerMinute };
+  80:     const secs = calculateElapsedSeconds(session);
+  81:     const { billedMinutes, amount, ratePerMinute } = calculateSessionCharge(
+  82:       secs,
+  83:       session.ratePerHour,
+  84:       table.minMinutes,
+  85:       session.ratePerMinute
+  86:     );
+  87:     return { elapsedSeconds: secs, liveCharge: amount, billedMinutes, ratePerMinute };
+  88:     // eslint-disable-next-line react-hooks/exhaustive-deps
+  89:   }, [session, tickCounter, table.minMinutes, table.ratePerHour, session?.ratePerMinute]);
+  90: 
+  91:   const [isCafeModalOpen, setIsCafeModalOpen] = useState(false);
+  92: 
+  93:   // Total linked cafe items for this table (only active, unbilled orders explicitly attached)
+  94:   const linkedCafeOrders = orders.filter(
+  95:     (o) => !o.isBilled && !o.isDeleted && o.status !== 'cancelled' && Boolean(session?.linkedCafeOrderIds?.includes(o.id))
+  96:   );
+  97:   const cafeTotal = linkedCafeOrders.reduce((sum, o) => sum + o.subtotal, 0);
+  98:   const totalCafeItemsCount = linkedCafeOrders.reduce(
+  99:     (sum, o) => sum + o.items.reduce((s, i) => s + i.quantity, 0),
+ 100:     0
+ 101:   );
+ 102: 
+ 103:   const isSnooker = table.type === 'snooker';
+ 104: 
+ 105:   return (
+ 106:     <div
+ 107:       className={`relative flex flex-col rounded-[8px] border transition-colors duration-150 overflow-hidden ${
+ 108:         table.status === 'occupied'
+ 109:           ? 'bg-[#FFFFFF] border-[#FF3D00] shadow-[0px_4px_16px_rgba(255,61,0,0.12)]'
+ 110:           : table.status === 'paused'
+ 111:           ? 'bg-[#FFFFFF] border-[#FFA500] shadow-[0px_2px_8px_rgba(0,0,0,0.08)]'
+ 112:           : table.status === 'maintenance'
+ 113:           ? 'bg-[#F3F3F7] border-[#B9BBC6] opacity-70'
+ 114:           : 'bg-[#FFFFFF] border-[#B9BBC6] shadow-[0px_2px_8px_rgba(0,0,0,0.08)] hover:border-[#15191E]'
+ 115:       }`}
+ 116:     >
+ 117:       {/* Table Header Bar (Brex padding: px-4 py-3 = 16px/12px) */}
+ 118:       <div className="flex items-center justify-between px-4 py-3 border-b border-[#B9BBC6] bg-[#FFFFFF]">
+ 119:         <div className="flex items-center gap-2">
+ 120:           <div
+ 121:             className={`w-8 h-8 rounded-[6px] flex items-center justify-center font-medium text-xs ${
+ 122:               isSnooker
+ 123:                 ? 'bg-[#D5E8FB] text-[#006EF5] border border-[#006EF5]/20'
+ 124:                 : 'bg-[#FF5900]/15 text-[#FF5900] border border-[#FF5900]/30'
+ 125:             }`}
+ 126:           >
+ 127:             {table.shortCode}
+ 128:           </div>
+ 129:           <div className="min-w-0">
+ 130:             <h4 className="text-[14px] font-medium text-[#000000] truncate">
+ 131:               {table.name}
+ 132:             </h4>
+ 133:             <span className="text-[11px] text-[#60646C] font-mono">
+ 134:               {table.size} Â· {formatINR(table.ratePerHour)}/hr
+ 135:             </span>
+ 136:           </div>
+ 137:         </div>
+ 138: 
+ 139:         {/* Status Chip & Admin Action */}
+ 140:         <div className="flex items-center gap-1.5 shrink-0">
+ 141:           {table.status === 'available' && (
+ 142:             <Badge variant="emerald" dot size="sm">Available</Badge>
+ 143:           )}
+ 144:           {table.status === 'occupied' && (
+ 145:             <Badge variant="rose" dot size="sm">In Play</Badge>
+ 146:           )}
+ 147:           {table.status === 'paused' && (
+ 148:             <Badge variant="amber" dot size="sm">Paused</Badge>
+ 149:           )}
+ 150:           {table.status === 'maintenance' && (
+ 151:             <Badge variant="slate" size="sm">Maintenance</Badge>
+ 152:           )}
+ 153:           {session && (
+ 154:             <button
+ 155:               type="button"
+ 156:               onClick={() => setIsDeletingSession(true)}
+ 157:               className="min-w-[44px] min-h-[44px] -mr-2 rounded hover:bg-[#FFF1F0] text-[#8B8D98] hover:text-[#CF1322] flex items-center justify-center transition-colors"
+ 158:               title="Delete / Void this session (Admin PIN required)"
+ 159:             >
+ 160:               <Trash2 className="w-4 h-4" />
+ 161:             </button>
+ 162:           )}
+ 163:         </div>
+ 164:       </div>
+ 165: 
+ 166:       {/* Main Card Body */}
+ 167:       <div className="p-4 flex-1 flex flex-col justify-between space-y-4 text-[13px]">
+ 168:         <div className="space-y-4">
+ 169:           {/* High-Resolution Real Table Photo (Rule 13) */}
+ 170:           <div className="relative w-full h-36 rounded-[6px] overflow-hidden bg-[#15191E] border border-[#B9BBC6]">
+ 171:             <img
+ 172:               src={
+ 173:                 isSnooker
+ 174:                   ? '/images/Cinematic_Snooker_Hall_Break_Shot.png_20261024005214.jpg'
+ 175:                   : '/images/Cinematic%20Overhead%20Pool%20Table%20Scene.png'
+ 176:               }
+ 177:               alt={`${table.name} ${table.type} table`}
+ 178:               className="w-full h-full object-cover select-none"
+ 179:             />
+ 180:             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-3 py-2 flex items-center justify-between text-[11px] text-white">
+ 181:               <span className="font-mono">{table.clothColor} Felt</span>
+ 182:               <span className="font-mono">â‚¹{ratePerMinute.toFixed(2)}/min</span>
+ 183:             </div>
+ 184:           </div>
+ 185: 
+ 186:           {session ? (
+ 187:             /* Live Session Info Box (Brex Container Light: 6px radius, border #B9BBC6) */
+ 188:             <div className="space-y-3">
+ 189:               <div className="bg-[#F3F3F7] rounded-[6px] p-3 border border-[#B9BBC6] space-y-2.5">
+ 190:                 <div className="flex items-center justify-between">
+=== src/features/billing/EditBillModal.tsx (1-85) ===
+   1: import React, { useState, useEffect, useMemo } from 'react';
+   2: import { Bill, BillLineItem, PaymentMethod, SplitPaymentShare } from '../../types/billing.types';
+   3: import { Modal } from '../../components/ui/Modal';
+   4: import { Button } from '../../components/ui/Button';
+   5: import { formatINR, formatDateTime, getLocalDateString } from '../../utils/formatters';
+   6: import { useBilling } from '../../context/BillingContext';
+   7: import { useAuth } from '../../context/AuthContext';
+   8: import { useToast } from '../../context/ToastContext';
+   9: import {
+  10:   Plus,
+  11:   Trash2,
+  12:   CheckCircle2,
+  13:   AlertCircle,
+  14:   Clock,
+  15:   Split,
+  16:   RotateCcw,
+  17: } from 'lucide-react';
+  18: 
+  19: interface EditBillModalProps {
+  20:   bill: Bill | null;
+  21:   isOpen: boolean;
+  22:   onClose: () => void;
+  23:   onSaved?: (updatedBill: Bill) => void;
+  24: }
+  25: 
+  26: interface DraftLineItem {
+  27:   id: string;
+  28:   type: BillLineItem['type'];
+  29:   title: string;
+  30:   subtitle: string;
+  31:   quantityStr: string;
+  32:   unitPriceStr: string;
+  33: }
+  34: 
+  35: interface DraftSplitShare {
+  36:   method: Exclude<PaymentMethod, 'split'>;
+  37:   amountStr: string;
+  38: }
+  39: 
+  40: function toLocalDateAndTime(isoString?: string): { dateStr: string; timeStr: string } {
+  41:   const d = isoString ? new Date(isoString) : new Date();
+  42:   if (Number.isNaN(d.getTime())) {
+  43:     const now = new Date();
+  44:     return {
+  45:       dateStr: getLocalDateString(now),
+  46:       timeStr: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+  47:     };
+  48:   }
+  49:   return {
+  50:     dateStr: getLocalDateString(d),
+  51:     timeStr: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`,
+  52:   };
+  53: }
+  54: 
+  55: function combineLocalDateAndTime(dateStr: string, timeStr: string): string | null {
+  56:   if (!dateStr) return null;
+  57:   const safeTime = timeStr && /^\d{2}:\d{2}/.test(timeStr) ? timeStr : '12:00';
+  58:   const parsed = new Date(`${dateStr}T${safeTime}:00`);
+  59:   if (Number.isNaN(parsed.getTime())) return null;
+  60:   return parsed.toISOString();
+  61: }
+  62: 
+  63: const PAYMENT_OPTIONS: { value: PaymentMethod; label: string }[] = [
+  64:   { value: 'cash', label: 'Cash' },
+  65:   { value: 'upi', label: 'UPI' },
+  66:   { value: 'card', label: 'Card' },
+  67:   { value: 'wallet', label: 'Wallet' },
+  68:   { value: 'split', label: 'Split' },
+  69: ];
+  70: 
+  71: const STATUS_OPTIONS: { value: Bill['status']; label: string }[] = [
+  72:   { value: 'settled', label: 'Settled' },
+  73:   { value: 'pending', label: 'Pending' },
+  74:   { value: 'voided', label: 'Voided' },
+  75: ];
+  76: 
+  77: export const EditBillModal: React.FC<EditBillModalProps> = ({
+  78:   bill,
+  79:   isOpen,
+  80:   onClose,
+  81:   onSaved,
+  82: }) => {
+  83:   const { updateBill } = useBilling();
+  84:   const { currentUser } = useAuth();
+  85:   const { addToast } = useToast();
+=== src/features/billing/SettleBillModal.tsx (200-285) ===
+ 200:     if (!customItemName.trim()) {
+ 201:       warning('Please enter an item name (e.g. Extra Bottle, Soda).', 'Missing Name');
+ 202:       return;
+ 203:     }
+ 204:     const priceNum = Number(customItemPrice);
+ 205:     if (isNaN(priceNum) || priceNum < 0) {
+ 206:       warning('Please enter a valid price.', 'Invalid Price');
+ 207:       return;
+ 208:     }
+ 209: 
+ 210:     setItemsList((prev) => [
+ 211:       ...prev,
+ 212:       {
+ 213:         id: `custom_${Date.now()}`,
+ 214:         name: customItemName.trim(),
+ 215:         price: priceNum,
+ 216:         quantity: addQuantity || 1,
+ 217:         isCustom: true,
+ 218:       },
+ 219:     ]);
+ 220: 
+ 221:     setCustomItemName('');
+ 222:     setCustomItemPrice('');
+ 223:     setAddQuantity(1);
+ 224:     setShowCustomItemRow(false);
+ 225:     success(`Added custom item "${customItemName.trim()}" to bill.`, 'Custom Item Added');
+ 226:   };
+ 227: 
+ 228:   // Final bill settlement submission
+ 229:   const handleFinalDone = (e: React.FormEvent) => {
+ 230:     e.preventDefault();
+ 231: 
+ 232:     let splitShares: SplitPaymentShare[] | undefined;
+ 233:     if (paymentMethod === 'split') {
+ 234:       if (cashShare + upiShare !== finalTotal) {
+ 235:         warning(
+ 236:           `Split amounts must equal the final total of ${formatINR(finalTotal)}. Currently: ${formatINR(cashShare + upiShare)}`,
+ 237:           'Split Total Mismatch'
+ 238:         );
+ 239:         return;
+ 240:       }
+ 241:       splitShares = [
+ 242:         { method: 'cash', amount: cashShare },
+ 243:         { method: 'upi', amount: upiShare },
+ 244:       ];
+ 245:     }
+ 246: 
+ 247:     const receiptConfig = getReceiptConfig();
+ 248:     const bill = settleTableBill({
+ 249:       tableId: table.id,
+ 250:       paymentMethod,
+ 251:       splitShares,
+ 252:       customDiscountAmount: customDiscount || undefined,
+ 253:       discountReason: discountReason || undefined,
+ 254:       cashierName: receiptConfig.defaultCashierName || 'Duty Cashier',
+ 255:       customerName: guestName.trim() || undefined,
+ 256:       customerPhone: guestPhone.trim() || undefined,
+ 257:       customItems: itemsList.map((item) => ({
+ 258:         name: item.name,
+ 259:         quantity: item.quantity,
+ 260:         price: item.price,
+ 261:       })),
+ 262:       tableChargeOverride: folio.tableCharge,
+ 263:       finalTotalOverride: amountOverride !== null ? amountOverride : undefined,
+ 264:       editAuditEntry:
+ 265:         amountOverride !== null
+ 266:           ? {
+ 267:               id: `audit_settle_${Date.now()}`,
+ 268:               action: 'edit_amount',
+ 269:               originalAmount: standardFinalTotal,
+ 270:               newAmount: amountOverride,
+ 271:               changedBy: currentUser?.name || 'Administrator',
+ 272:               timestamp: new Date().toISOString(),
+ 273:               reason: amountOverrideReason || 'Final amount adjusted at settlement',
+ 274:             }
+ 275:           : undefined,
+ 276:     });
+ 277: 
+ 278:     if (bill) {
+ 279:       success(
+ 280:         `Final bill generated for ${table.name}. Invoice #${bill.invoiceNumber}`,
+ 281:         'Bill Finalized'
+ 282:       );
+ 283:       onClose();
+ 284:     }
+ 285:   };
+=== src/utils/printReceipt.ts (1-115) ===
+   1: import { Bill } from '../types/billing.types';
+   2: import { ReceiptConfig } from '../types/receipt.types';
+   3: import { getReceiptConfig } from './receiptStorage';
+   4: import { formatDateTime, formatTimeOnly } from './formatters';
+   5: 
+   6: export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfig>): string {
+   7:   const config = { ...getReceiptConfig(), ...customConfig };
+   8:   const paperWidth = config.paperWidth || '80mm';
+   9: 
+  10:   const startTimeStr = bill.sessionStartTime ? formatTimeOnly(bill.sessionStartTime) : null;
+  11:   const endTimeStr = bill.sessionEndTime
+  12:     ? formatTimeOnly(bill.sessionEndTime)
+  13:     : bill.settledAt
+  14:     ? formatTimeOnly(bill.settledAt)
+  15:     : null;
+  16: 
+  17:   const dateStr = formatDateTime(bill.settledAt || bill.createdAt);
+  18: 
+  19:   return `
+  20:     <div class="receipt-container" style="width: ${paperWidth};">
+  21:       <!-- Brand Header -->
+  22:       <div class="receipt-header">
+  23:         <h1 class="brand-title">${escapeHtml(config.venueName)}</h1>
+  24:         ${config.tagline ? `<div class="brand-sub">${escapeHtml(config.tagline)}</div>` : ''}
+  25:         ${config.addressLine ? `<div class="brand-sub">${escapeHtml(config.addressLine)}</div>` : ''}
+  26:       </div>
+  27: 
+  28:       <div class="dashed-line"></div>
+  29: 
+  30:       <!-- Metadata Key-Value Grid -->
+  31:       <div class="meta-section">
+  32:         <div class="meta-row">
+  33:           <span class="meta-label">Invoice No:</span>
+  34:           <span class="meta-val bold">${escapeHtml(bill.invoiceNumber)}</span>
+  35:         </div>
+  36:         <div class="meta-row">
+  37:           <span class="meta-label">Date & Time:</span>
+  38:           <span class="meta-val">${escapeHtml(dateStr)}</span>
+  39:         </div>
+  40:         ${
+  41:           config.showCustomerName && bill.customerName
+  42:             ? `
+  43:         <div class="meta-row">
+  44:           <span class="meta-label">Customer:</span>
+  45:           <span class="meta-val bold">${escapeHtml(bill.customerName)}</span>
+  46:         </div>`
+  47:             : ''
+  48:         }
+  49:         ${
+  50:           bill.customerPhone
+  51:             ? `
+  52:         <div class="meta-row">
+  53:           <span class="meta-label">Phone:</span>
+  54:           <span class="meta-val bold">${escapeHtml(bill.customerPhone)}</span>
+  55:         </div>`
+  56:             : ''
+  57:         }
+  58:         ${
+  59:           bill.tableName
+  60:             ? `
+  61:         <div class="meta-row">
+  62:           <span class="meta-label">Table:</span>
+  63:           <span class="meta-val">${escapeHtml(bill.tableName)}</span>
+  64:         </div>`
+  65:             : ''
+  66:         }
+  67:         ${
+  68:           config.showStartEndTime && startTimeStr
+  69:             ? `
+  70:         <div class="meta-row">
+  71:           <span class="meta-label">Start Time:</span>
+  72:           <span class="meta-val bold">${escapeHtml(startTimeStr)}</span>
+  73:         </div>`
+  74:             : ''
+  75:         }
+  76:         ${
+  77:           config.showStartEndTime && endTimeStr
+  78:             ? `
+  79:         <div class="meta-row">
+  80:           <span class="meta-label">End Time:</span>
+  81:           <span class="meta-val bold">${escapeHtml(endTimeStr)}</span>
+  82:         </div>`
+  83:             : ''
+  84:         }
+  85:         ${
+  86:           config.showCashier
+  87:             ? `
+  88:         <div class="meta-row">
+  89:           <span class="meta-label">Cashier:</span>
+  90:           <span class="meta-val">${escapeHtml(bill.settledByStaff || config.defaultCashierName || 'Duty Cashier')}</span>
+  91:         </div>`
+  92:             : ''
+  93:         }
+  94:       </div>
+  95: 
+  96:       <div class="dashed-line"></div>
+  97: 
+  98:       <!-- Items Table -->
+  99:       <div class="items-section">
+ 100:         <div class="items-header">
+ 101:           <span>Description</span>
+ 102:           <span class="right">Amt (â‚¹)</span>
+ 103:         </div>
+ 104: 
+ 105:         ${bill.items
+ 106:           .map(
+ 107:             (item) => `
+ 108:           <div class="item-block">
+ 109:             <div class="item-main">
+ 110:               <span class="item-title">${item.quantity > 1 ? `${item.quantity}x ` : ''}${escapeHtml(item.title)}</span>
+ 111:               <span class="item-amt right">${item.totalPrice}</span>
+ 112:             </div>
+ 113:             ${item.subtitle ? `<div class="item-sub">${escapeHtml(item.subtitle)}</div>` : ''}
+ 114:           </div>
+ 115:         `
+=== src/utils/storage.ts (1-95) ===
+   1: /**
+   2:  * LocalStorage state persistence helper.
+   3:  * Keeps system operational even during internet hiccups or local kiosk reboots.
+   4:  */
+   5: 
+   6: const STORAGE_VERSION_KEY = 'tcn_schema_version';
+   7: const CURRENT_STORAGE_VERSION = 'v4.1.0-clean-cafe-orders';
+   8: 
+   9: // Legacy temporary cache keys to purge (never purge operational business data)
+  10: const KEYS_TO_PURGE = [
+  11:   'tcn_tcn_bookings',
+  12:   'tcn_current_user',
+  13: ];
+  14: 
+  15: // Automatically purge legacy temporary cache keys on version upgrade
+  16: if (typeof window !== 'undefined') {
+  17:   try {
+  18:     const currentVer = localStorage.getItem(STORAGE_VERSION_KEY);
+  19:     if (currentVer !== CURRENT_STORAGE_VERSION) {
+  20:       KEYS_TO_PURGE.forEach((key) => {
+  21:         localStorage.removeItem(key);
+  22:       });
+  23:       localStorage.setItem(STORAGE_VERSION_KEY, CURRENT_STORAGE_VERSION);
+  24:     }
+  25:   } catch (e) {
+  26:     console.warn('[TCN Storage] Storage version check skipped:', e);
+  27:   }
+  28: }
+  29: 
+  30: export function loadFromStorage<T>(key: string, defaultValue: T): T {
+  31:   try {
+  32:     const primaryKey = key.startsWith('tcn_') ? key : `tcn_${key}`;
+  33:     const raw = localStorage.getItem(primaryKey) || localStorage.getItem(key);
+  34:     if (!raw) return defaultValue;
+  35:     return JSON.parse(raw) as T;
+  36:   } catch (err) {
+  37:     console.warn(`[TCN Storage] Failed to load key "${key}", falling back to initial data.`, err);
+  38:     return defaultValue;
+  39:   }
+  40: }
+  41: 
+  42: export function saveToStorage<T>(key: string, value: T): void {
+  43:   try {
+  44:     const primaryKey = key.startsWith('tcn_') ? key : `tcn_${key}`;
+  45:     localStorage.setItem(primaryKey, JSON.stringify(value));
+  46:   } catch (err) {
+  47:     console.error(`[TCN Storage] Quota exceeded or error saving "${key}":`, err);
+  48:   }
+  49: }
+  50: 
+  51: export function clearBookingsStorage(): void {
+  52:   try {
+  53:     localStorage.removeItem('bookings');
+  54:     localStorage.removeItem('tcn_bookings');
+  55:     localStorage.removeItem('tcn_tcn_bookings');
+  56:   } catch (e) {
+  57:     console.warn('[TCN Storage] Error clearing bookings storage:', e);
+  58:   }
+  59: }
+  60: 
+  61: export function clearBillsStorage(): void {
+  62:   try {
+  63:     localStorage.removeItem('bills');
+  64:     localStorage.removeItem('tcn_bills');
+  65:   } catch (e) {
+  66:     console.warn('[TCN Storage] Error clearing bills storage:', e);
+  67:   }
+  68: }
+  69: 
+  70: export function clearCustomersStorage(): void {
+  71:   try {
+  72:     localStorage.removeItem('customers');
+  73:     localStorage.removeItem('tcn_customers');
+  74:     localStorage.removeItem('wallet_txns');
+  75:     localStorage.removeItem('tcn_wallet_txns');
+  76:   } catch (e) {
+  77:     console.warn('[TCN Storage] Error clearing customers storage:', e);
+  78:   }
+  79: }
+  80: 
+  81: export function clearAllCustomersAndBookings(): void {
+  82:   clearBookingsStorage();
+  83:   clearCustomersStorage();
+  84: }
+  85: 
+  86: export function clearAllStorageData(): void {
+  87:   try {
+  88:     KEYS_TO_PURGE.forEach((key) => {
+  89:       localStorage.removeItem(key);
+  90:       localStorage.removeItem(`tcn_${key}`);
+  91:     });
+  92:     localStorage.setItem(STORAGE_VERSION_KEY, CURRENT_STORAGE_VERSION);
+  93:   } catch (e) {
+  94:     console.error('[TCN Storage] Error clearing storage data:', e);
+  95:   }

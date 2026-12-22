@@ -1,0 +1,73 @@
+﻿E:\The-Q-Nation\scripts\mcp-21st.cjs:12: id: Date.now(),
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:73: const interval = setInterval(updateTime, 1000);
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:17: if (lastDismissed && Date.now() - parseInt(lastDismissed, 10) < 5 * 24 * 60 * 60 * 1000) {
+E:\The-Q-Nation\src\components\ui\PWAInstallPrompt.tsx:56: localStorage.setItem('tcn_pwa_dismissed', Date.now().toString());
+E:\The-Q-Nation\src\context\BillingContext.tsx:193: const pollTimer = setInterval(syncBillsFromCloud, 4000);
+E:\The-Q-Nation\src\context\BillingContext.tsx:332: const newBillId = `bill_${Date.now()}`;
+E:\The-Q-Nation\src\context\BillingContext.tsx:340: id: `li_${Date.now()}_table`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:349: id: `li_${Date.now()}_cafe_${idx}`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:537: id: item.id || `li_edit_${Date.now()}_${idx}`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:549: id: `audit_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:605: const newBillId = `bill_cafe_${Date.now()}`;
+E:\The-Q-Nation\src\context\BillingContext.tsx:614: id: `li_${Date.now()}_cafe_${idx}`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:749: const newBillId = `bill_man_${Date.now()}`;
+E:\The-Q-Nation\src\context\BillingContext.tsx:758: id: `li_${Date.now()}_table`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:770: id: `li_${Date.now()}_cafe`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:782: id: `li_${Date.now()}_gen`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:899: id: `audit_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+E:\The-Q-Nation\src\context\BillingContext.tsx:938: id: `audit_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+E:\The-Q-Nation\src\context\CafeContext.tsx:113: const pollTimer = setInterval(syncFromCloud, 4000);
+E:\The-Q-Nation\src\context\CafeContext.tsx:177: id: `ci_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+E:\The-Q-Nation\src\context\CafeContext.tsx:212: const orderNumber = `ORD-${Date.now().toString().slice(-4)}`;
+E:\The-Q-Nation\src\context\CafeContext.tsx:220: id: `ord_${Date.now()}`,
+E:\The-Q-Nation\src\context\CafeContext.tsx:266: id: `m_${Date.now()}`,
+E:\The-Q-Nation\src\context\CafeContext.tsx:403: menuItemId: item.menuItemId || `custom_${Date.now()}`,
+E:\The-Q-Nation\src\context\CafeContext.tsx:425: const orderNumber = `ORD-${Date.now().toString().slice(-4)}`;
+E:\The-Q-Nation\src\context\CafeContext.tsx:427: id: `ord_${Date.now()}`,
+E:\The-Q-Nation\src\context\CafeContext.tsx:435: menuItemId: item.menuItemId || `custom_${Date.now()}`,
+E:\The-Q-Nation\src\context\CustomerContext.tsx:70: const pollTimer = setInterval(syncCustomersFromCloud, 4000);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:129: id: `cust_${Date.now()}`,
+E:\The-Q-Nation\src\context\CustomerContext.tsx:169: id: `wtx_${Date.now()}`,
+E:\The-Q-Nation\src\context\CustomerContext.tsx:198: id: `wtx_${Date.now()}`,
+E:\The-Q-Nation\src\context\TableContext.tsx:96: const timer = setInterval(() => {
+E:\The-Q-Nation\src\context\TableContext.tsx:157: const pollTimer = setInterval(syncFromCloud, 4000);
+E:\The-Q-Nation\src\context\TableContext.tsx:278: const newSessionId = `sess_${Date.now()}`;
+E:\The-Q-Nation\src\context\TableContext.tsx:331: const pauseEnd = Date.now();
+E:\The-Q-Nation\src\context\TableContext.tsx:502: const newId = `tbl_${Date.now()}`;
+E:\The-Q-Nation\src\context\TableContext.tsx:545: id: `bkg_${Date.now()}`,
+E:\The-Q-Nation\src\context\ToastContext.tsx:37: const id = `toast_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:57: sessionStartTime: new Date(Date.now() - 3600000).toISOString(),
+E:\The-Q-Nation\src\features\admin\ReceiptSettings.tsx:67: createdAt: new Date(Date.now() - 3600000).toISOString(),
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:31: const now = Date.now();
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:48: const interval = setInterval(checkLockout, 1000);
+E:\The-Q-Nation\src\features\auth\LoginScreen.tsx:99: const lockTime = Date.now() + LOCKOUT_DURATION_MS;
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:123: id: it.id || `li_draft_${idx}_${Date.now()}`,
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:135: id: `li_draft_0_${Date.now()}`,
+E:\The-Q-Nation\src\features\billing\EditBillModal.tsx:252: id: `li_new_${Date.now()}_${Math.random().toString(36).substring(2, 5)}`,
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:122: id: `folio_${idx}_${Date.now()}`,
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:185: id: `menu_${menuItem.id}_${Date.now()}`,
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:213: id: `custom_${Date.now()}`,
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:267: id: `audit_settle_${Date.now()}`,
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:758: id: `folio_${idx}_${Date.now()}`,
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:82: id: `item_${idx}_${Date.now()}`,
+E:\The-Q-Nation\src\features\cafe\SettleCafeBillModal.tsx:95: id: `item_${idx}_${Date.now()}`,
+E:\The-Q-Nation\src\features\dashboard\AdminTableUsageTracker.tsx:334: getLocalDateString(new Date(Date.now() - 86400000))
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:134: const endMs = s.endTime ? new Date(s.endTime).getTime() : Date.now();
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:187: const endMs = s.endTime ? new Date(s.endTime).getTime() : Date.now();
+E:\The-Q-Nation\src\services\db.ts:28: let broadcastChannel: BroadcastChannel | null = null;
+E:\The-Q-Nation\src\services\db.ts:78: // Initialize local cross-tab BroadcastChannel
+E:\The-Q-Nation\src\services\db.ts:79: if (typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined') {
+E:\The-Q-Nation\src\services\db.ts:81: broadcastChannel = new BroadcastChannel('tcn_live_channel');
+E:\The-Q-Nation\src\services\db.ts:82: broadcastChannel.onmessage = (event) => {
+E:\The-Q-Nation\src\services\db.ts:101: if (broadcastChannel) {
+E:\The-Q-Nation\src\services\db.ts:102: broadcastChannel.postMessage({ type, data, action });
+E:\The-Q-Nation\src\services\db.ts:156: id: `mut_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+E:\The-Q-Nation\src\services\db.ts:157: timestamp: Date.now(),
+E:\The-Q-Nation\src\services\db.ts:433: * and instant cross-tab local BroadcastChannel messaging.
+E:\The-Q-Nation\src\services\supabaseClient.ts:95: const startTime = Date.now();
+E:\The-Q-Nation\src\services\supabaseClient.ts:100: const latencyMs = Date.now() - startTime;
+E:\The-Q-Nation\src\utils\receiptStorage.ts:7: let receiptChannel: BroadcastChannel | null = null;
+E:\The-Q-Nation\src\utils\receiptStorage.ts:9: if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+E:\The-Q-Nation\src\utils\receiptStorage.ts:10: receiptChannel = new BroadcastChannel(RECEIPT_CHANNEL_NAME);
+E:\The-Q-Nation\src\utils\timer.ts:11: const nowMs = session.endTime ? new Date(session.endTime).getTime() : Date.now();
+E:\The-Q-Nation\supabase\functions\public-booking-create\index.ts:13: const now = Date.now();

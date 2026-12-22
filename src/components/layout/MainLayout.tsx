@@ -1,0 +1,158 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { SystemHeader } from './SystemHeader';
+import { SidebarNav, ActiveNavTab } from './SidebarNav';
+import { PWAInstallPrompt } from '../ui/PWAInstallPrompt';
+import { WalkInBookingModal } from '../../features/tables/WalkInBookingModal';
+import { LayoutDashboard, Grid, Receipt, Package, Menu } from 'lucide-react';
+import { useCafe } from '../../context/CafeContext';
+import { useTables } from '../../context/TableContext';
+import { getReceiptConfig } from '../../utils/receiptStorage';
+
+interface MainLayoutProps {
+  currentTab: ActiveNavTab;
+  onSelectTab: (tab: ActiveNavTab) => void;
+  globalSearch?: string;
+  onGlobalSearchChange?: (q: string) => void;
+  children: React.ReactNode;
+}
+
+export const MainLayout: React.FC<MainLayoutProps> = ({
+  currentTab,
+  onSelectTab,
+  globalSearch,
+  onGlobalSearchChange,
+  children,
+}) => {
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const mainScrollRef = useRef<HTMLElement | null>(null);
+  const { lowStockItems } = useCafe();
+  const {
+    activeSessionsMap,
+    isWalkInModalOpen,
+    walkInPreselectTableId,
+    closeWalkInModal,
+  } = useTables();
+  const activeTablesCount = Object.keys(activeSessionsMap).length;
+  const venueConfig = getReceiptConfig();
+
+  useEffect(() => {
+    if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
+  }, [currentTab]);
+
+  return (
+    <div className="flex h-screen h-[100dvh] w-full max-w-full overflow-x-clip bg-[#0E1110] text-[#F1F5F3]">
+      <SidebarNav
+        currentTab={currentTab}
+        onSelectTab={onSelectTab}
+        isMobileOpen={isMobileNavOpen}
+        onCloseMobile={() => setIsMobileNavOpen(false)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+      />
+
+      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+        <SystemHeader
+          currentTab={currentTab}
+          onSelectTab={onSelectTab}
+          globalSearch={globalSearch}
+          onGlobalSearchChange={onGlobalSearchChange}
+          onToggleMobileMenu={() => setIsMobileNavOpen(!isMobileNavOpen)}
+          isMobileMenuOpen={isMobileNavOpen}
+        />
+
+        <PWAInstallPrompt />
+
+        <main
+          ref={mainScrollRef}
+          className="flex-1 min-w-0 overflow-y-auto overflow-x-clip bg-[#0E1110] p-4 sm:p-6 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-8 flex flex-col"
+        >
+          <div className="max-w-[1440px] mx-auto w-full flex-1 scroll-mt-20">
+            {children}
+          </div>
+
+          <footer className="max-w-[1440px] mx-auto w-full mt-10 pt-4 pb-2 border-t border-[#1F2724] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#819189]">
+            <span className="font-medium text-[#9AA8A1]">{venueConfig.venueName}</span>
+            <span>&copy; {new Date().getFullYear()} BREAK – The Snook Cafe</span>
+          </footer>
+        </main>
+      </div>
+
+      {/* Global Walk-in Session Modal (triggered from Sidebar CTA or any Table Card) */}
+      <WalkInBookingModal
+        isOpen={isWalkInModalOpen}
+        preselectTableId={walkInPreselectTableId}
+        onClose={closeWalkInModal}
+      />
+
+      {/* Mobile Bottom Navigation (<768px) */}
+      <nav
+        aria-label="Mobile Bottom Navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 min-h-[60px] px-2 pb-[max(env(safe-area-inset-bottom),6px)] pt-1 bg-[#121615]/95 backdrop-blur-md border-t border-[#232B28] grid grid-cols-5 gap-1 items-center z-[35] select-none tcn-landscape-compact-nav"
+      >
+        <button
+          type="button"
+          onClick={() => onSelectTab('dashboard')}
+          className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] transition-colors ${
+            currentTab === 'dashboard' ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+          }`}
+        >
+          <LayoutDashboard className="w-5 h-5" />
+          <span className="text-[10px] mt-0.5 font-medium leading-none">Overview</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onSelectTab('tables')}
+          className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] relative transition-colors ${
+            currentTab === 'tables' ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+          }`}
+        >
+          <Grid className="w-5 h-5" />
+          <span className="text-[10px] mt-0.5 font-medium leading-none">Tables</span>
+          {activeTablesCount > 0 && (
+            <span className="absolute top-1.5 right-3 w-2 h-2 rounded-full bg-[#E07A2F]" />
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onSelectTab('cafe')}
+          className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] transition-colors ${
+            currentTab === 'cafe' || currentTab === 'billing' ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+          }`}
+        >
+          <Receipt className="w-5 h-5" />
+          <span className="text-[10px] mt-0.5 font-medium leading-none">POS</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onSelectTab('inventory')}
+          className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] relative transition-colors ${
+            currentTab === 'inventory' ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+          }`}
+        >
+          <Package className="w-5 h-5" />
+          <span className="text-[10px] mt-0.5 font-medium leading-none">Stock</span>
+          {lowStockItems.length > 0 && (
+            <span className="absolute top-1 right-2 min-w-[16px] h-[16px] px-1 text-[10px] font-bold text-[#0E1110] bg-[#E07A2F] rounded-full flex items-center justify-center">
+              {lowStockItems.length}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsMobileNavOpen(true)}
+          className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] transition-colors ${
+            isMobileNavOpen ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+          }`}
+        >
+          <Menu className="w-5 h-5" />
+          <span className="text-[10px] mt-0.5 font-medium leading-none">More</span>
+        </button>
+      </nav>
+    </div>
+  );
+};

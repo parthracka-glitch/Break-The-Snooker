@@ -1,0 +1,96 @@
+[
+  {
+    "id": "E2E-01",
+    "status": "PASS",
+    "detail": {
+      "navBtns": [
+        "Dashboard",
+        "Floor & Tables",
+        "Bookings",
+        "Café POS",
+        "Kitchen KOT",
+        "Billing & History",
+        "New Booking",
+        "",
+        "Floor",
+        "Tables",
+        "Book",
+        "Café",
+        "Kitchen",
+        "More"
+      ],
+      "hasReportsNav": false,
+      "hasSecurityNav": false,
+      "hasDatabaseNav": false,
+      "hasTableStudioNav": false,
+      "hasPool1": true,
+      "hasStartBtn": true
+    }
+  },
+  {
+    "id": "E2E-02",
+    "status": "PASS",
+    "detail": "Session started, stopped, settled to mockDB"
+  },
+  {
+    "id": "E2E-03",
+    "status": "PASS",
+    "detail": {
+      "ran": false,
+      "renderedText": true,
+      "injectedTag": 0
+    }
+  },
+  {
+    "id": "E2E-04/05",
+    "status": "PASS",
+    "detail": {
+      "hasBoundaryError": false,
+      "hasContent": true,
+      "hScroll": false
+    }
+  },
+  {
+    "id": "BUG-F03/F09",
+    "status": "PASS",
+    "detail": {
+      "postedBookingsBeforeAuth": 0
+    }
+  },
+  {
+    "id": "BUG-F05",
+    "status": "PASS",
+    "detail": {
+      "staffSawClearAll": false,
+      "remainingBillsInDb": 1
+    }
+  },
+  {
+    "id": "BUG-F11",
+    "status": "PASS",
+    "detail": {
+      "mockTableStatusAfterPauseAndPoll": "paused"
+    }
+  },
+  {
+    "id": "BUG-F18",
+    "status": "PASS",
+    "detail": {
+      "sectionText": "All-Time Payment Channels Settlement | UPI & QR Collections | Instant digital bank settlements | ₹120 | Cash in Register Drawers | Physical cash collections | ₹180 | Card Swipes (POS Terminal) | Credit & Debit cards | ₹0 | Member Prepaid Credits | Debited from member balances | ₹0 | All-Time Tax & Audit Summary | Gross Table Billing: | ₹200 | Gross Café & F&B Billing: | ₹100 | Total Loyalty Discounts Applied: | - ₹0 | Audited Overall Net Deposit: | ₹300 | Executive Auditor: | Administrator ("
+    }
+  },
+  {
+    "id": "BUG-F15",
+    "status": "EXPECTED-FAIL",
+    "detail": {
+      "concurrentInvoices": [
+        "TCN-2026-1046",
+        "TCN-2026-1046"
+      ],
+      "ids": [
+        "bill_d099b4769c37",
+        "bill_45510672221d"
+      ]
+    }
+  }
+]

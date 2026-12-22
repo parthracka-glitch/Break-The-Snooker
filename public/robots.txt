@@ -1,0 +1,3 @@
+# Internal club operations portal - disallow indexing of live operational routes
+User-agent: *
+Disallow: /

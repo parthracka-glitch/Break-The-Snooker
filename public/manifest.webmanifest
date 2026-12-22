@@ -1,0 +1,59 @@
+{
+  "name": "BREAK – The Snook Cafe",
+  "short_name": "BREAK",
+  "description": "Snooker, Pool & Cafe Management Suite for BREAK – The Snook Cafe",
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F5F5F0",
+  "theme_color": "#183D32",
+  "categories": ["business", "productivity", "utilities"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Table Management",
+      "short_name": "Tables",
+      "description": "Live 6-table snooker and pool floor",
+      "url": "/?tab=tables",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Billing & POS",
+      "short_name": "POS",
+      "description": "Cafe & session billing terminal",
+      "url": "/?tab=cafe",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Bookings",
+      "short_name": "Bookings",
+      "description": "Reservations and PIN verification",
+      "url": "/?tab=bookings",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

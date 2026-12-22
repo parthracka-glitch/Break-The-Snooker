@@ -1,0 +1,16 @@
+﻿E:\The-Q-Nation\src\context\BillingContext.tsx:414: lastVisit: new Date().toISOString().split('T')[0],
+E:\The-Q-Nation\src\context\BillingContext.tsx:644: lastVisit: new Date().toISOString().split('T')[0],
+E:\The-Q-Nation\src\context\BillingContext.tsx:655: lastVisit: new Date().toISOString().split('T')[0],
+E:\The-Q-Nation\src\context\BillingContext.tsx:729: const rawDate = input.date || new Date().toISOString().split('T')[0];
+E:\The-Q-Nation\src\context\CustomerContext.tsx:138: memberSince: new Date().toISOString().split('T')[0],
+E:\The-Q-Nation\src\context\CustomerContext.tsx:139: lastVisit: new Date().toISOString().split('T')[0],
+E:\The-Q-Nation\src\features\billing\ManualNotebookEntryModal.tsx:47: const todayStr = new Date().toISOString().split('T')[0];
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:51: return d.toISOString().split('T')[0];
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:54: return new Date().toISOString().split('T')[0];
+E:\The-Q-Nation\src\features\dashboard\DashboardAnalyticsCharts.tsx:106: const dateKey = cur.toISOString().split('T')[0];
+E:\The-Q-Nation\src\features\tables\BookingManager.tsx:53: const [bookingDate, setBookingDate] = useState(new Date().toISOString().split('T')[0]);
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:65: const todayStr = new Date().toISOString().split('T')[0];
+E:\The-Q-Nation\src\services\db.ts:245: bookingDate: String(row.booking_date || new Date().toISOString().split('T')[0]),
+E:\The-Q-Nation\src\services\db.ts:267: memberSince: row.created_at ? String(row.created_at).split('T')[0] : new Date().toISOString().split('T')[0],
+E:\The-Q-Nation\src\services\db.ts:268: lastVisit: row.created_at ? String(row.created_at).split('T')[0] : new Date().toISOString().split('T')[0],
+E:\The-Q-Nation\src\utils\exportBookings.ts:125: const today = new Date().toISOString().split('T')[0];

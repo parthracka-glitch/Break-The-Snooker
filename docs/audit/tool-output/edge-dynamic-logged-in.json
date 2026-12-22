@@ -1,0 +1,285 @@
+{
+  "externalRequestsCount": 1,
+  "externalRequestsAttempted": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  ],
+  "totalRequests": 70,
+  "pollRequestsIn4_5sCount": 17,
+  "pollEndpointsIn4_5s": [
+    "/realtime/v1/websocket",
+    "/rest/v1/customers",
+    "/rest/v1/menu_items",
+    "/rest/v1/orders",
+    "/rest/v1/game_tables",
+    "/rest/v1/game_sessions",
+    "/rest/v1/bookings",
+    "/rest/v1/customers",
+    "/rest/v1/menu_items",
+    "/rest/v1/orders",
+    "/rest/v1/game_tables",
+    "/rest/v1/game_sessions",
+    "/rest/v1/bookings",
+    "/rest/v1/orders",
+    "/rest/v1/orders",
+    "/rest/v1/bills",
+    "/rest/v1/bills"
+  ],
+  "consoleErrorsCount": 0,
+  "consoleErrors": [],
+  "pageErrorsCount": 0,
+  "pageErrors": [],
+  "http4xx5xxCount": 4,
+  "http4xx5xx": [
+    {
+      "url": "http://127.0.0.1:50302/rest/v1/menu_items?select=*&order=name.asc",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:50302/rest/v1/menu_items?select=*&order=name.asc",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:50302/rest/v1/menu_items?select=*&order=name.asc",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:50302/rest/v1/menu_items?select=*&order=name.asc",
+      "status": 404
+    }
+  ],
+  "screensDesktop": [
+    {
+      "screen": "desktop-home",
+      "width": 1280,
+      "scrollW": 1280,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 0,
+      "preview": "TCN | The Cue Nation | 1 / 3 Active | Synced | 04:51:54 pm | AD | Administrator | General Manager (Admin) | Lock | TCN | Install TCN Operations Suite | Run as a f"
+    },
+    {
+      "screen": "desktop-Tables",
+      "width": 1280,
+      "scrollW": 1280,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 0,
+      "preview": "TCN | The Cue Nation | 1 / 3 Active | Synced | 04:51:55 pm | AD | Administrator | General Manager (Admin) | Lock | TCN | Install TCN Operations Suite | Run as a f"
+    },
+    {
+      "screen": "desktop-Café POS",
+      "width": 1280,
+      "scrollW": 1280,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 3,
+      "preview": "TCN | The Cue Nation | 1 / 3 Active | Synced | 04:51:55 pm | AD | Administrator | General Manager (Admin) | Lock | TCN | Install TCN Operations Suite | Run as a f"
+    },
+    {
+      "screen": "desktop-Bookings",
+      "width": 1280,
+      "scrollW": 1280,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 2,
+      "preview": "TCN | The Cue Nation | 1 / 3 Active | Synced | 04:51:56 pm | AD | Administrator | General Manager (Admin) | Lock | TCN | Install TCN Operations Suite | Run as a f"
+    },
+    {
+      "screen": "desktop-Bills",
+      "width": 1280,
+      "scrollW": 1280,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 2,
+      "preview": "TCN | The Cue Nation | 1 / 3 Active | Synced | 04:51:57 pm | AD | Administrator | General Manager (Admin) | Lock | TCN | Install TCN Operations Suite | Run as a f"
+    },
+    {
+      "screen": "desktop-Customers",
+      "width": 1280,
+      "scrollW": 1280,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 1,
+      "preview": "TCN | The Cue Nation | 1 / 3 Active | Synced | 04:51:57 pm | AD | Administrator | General Manager (Admin) | Lock | TCN | Install TCN Operations Suite | Run as a f"
+    },
+    {
+      "screen": "desktop-Reports",
+      "width": 1280,
+      "scrollW": 1280,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 1,
+      "preview": "TCN | The Cue Nation | 1 / 3 Active | Synced | 04:51:58 pm | AD | Administrator | General Manager (Admin) | Lock | TCN | Install TCN Operations Suite | Run as a f"
+    }
+  ],
+  "screensMobile": [
+    {
+      "screen": "mobile-Reports",
+      "width": 390,
+      "scrollW": 390,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 1,
+      "preview": "TCN | The Cue Nation | TCN | Install TCN Operations Suite | Run as a fast desktop or mobile standalone application. | Install | Revenue & Shift Reconcil"
+    },
+    {
+      "screen": "mobile-Tables",
+      "width": 390,
+      "scrollW": 390,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 0,
+      "preview": "TCN | The Cue Nation | TCN | Install TCN Operations Suite | Run as a fast desktop or mobile standalone application. | Install | Floor Management | Real-t"
+    },
+    {
+      "screen": "mobile-Bills",
+      "width": 390,
+      "scrollW": 390,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 0,
+      "preview": "TCN | The Cue Nation | TCN | Install TCN Operations Suite | Run as a fast desktop or mobile standalone application. | Install | Floor Management | Real-t"
+    },
+    {
+      "screen": "mobile-Bookings",
+      "width": 390,
+      "scrollW": 390,
+      "hScroll": false,
+      "smallBtnCount": 2,
+      "smallSample": [
+        {
+          "text": "Install",
+          "w": 77,
+          "h": 28
+        },
+        {
+          "text": "btn",
+          "w": 28,
+          "h": 28
+        }
+      ],
+      "inputsNoLabel": 2,
+      "preview": "TCN | The Cue Nation | TCN | Install TCN Operations Suite | Run as a fast desktop or mobile standalone application. | Install | Table Reservations & Boo"
+    }
+  ]
+}

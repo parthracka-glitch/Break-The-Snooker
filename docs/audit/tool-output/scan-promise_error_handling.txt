@@ -1,0 +1,154 @@
+﻿E:\The-Q-Nation\src\App.tsx:225: const AccessDeniedNotice: React.FC<{ onGoBack: () => void }> = ({ onGoBack }) => {
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:24: const [syncStatus, setSyncStatus] = useState<SyncStatus>(() => dbService.getSyncStatus());
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:26: const [pendingQueueCount, setPendingQueueCount] = useState<number>(() => dbService.getPendingQueueCount());
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:29: const unsub = dbService.onStatusChange((status) => {
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:32: const unsubQueue = dbService.onQueueCountChange((count) => {
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:45: dbService.fetchTables(),
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:46: dbService.fetchSessions(),
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:47: dbService.fetchBookings(),
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:48: dbService.fetchCustomers(),
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:49: dbService.fetchOrders(),
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:50: dbService.fetchBills(),
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:52: } catch (e) {
+E:\The-Q-Nation\src\components\layout\SystemHeader.tsx:157: await dbService.flushOfflineQueue();
+E:\The-Q-Nation\src\components\ui\AdminDeleteConfirmModal.tsx:76: } catch (err: any) {
+E:\The-Q-Nation\src\components\ui\ErrorBoundary.tsx:28: public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+E:\The-Q-Nation\src\components\ui\ErrorBoundary.tsx:73: } catch (e) {
+E:\The-Q-Nation\src\context\BillingContext.tsx:196: const unsubBill = dbService.onBillChange((bill, action) => {
+E:\The-Q-Nation\src\context\BillingContext.tsx:441: dbService.syncBill(settledBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:467: await dbService.syncBill(updatedBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:589: const syncResult = await dbService.syncBillWithStatus(updatedBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:702: dbService.syncBill(settledBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:856: dbService.syncBill(manualBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:862: const remote = await dbService.fetchBills();
+E:\The-Q-Nation\src\context\BillingContext.tsx:875: await dbService.deleteBillRemote(billId);
+E:\The-Q-Nation\src\context\BillingContext.tsx:922: await dbService.syncBill(updatedBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:962: await dbService.syncBill(updatedBill);
+E:\The-Q-Nation\src\context\BillingContext.tsx:970: await dbService.clearAllBillsRemote();
+E:\The-Q-Nation\src\context\CafeContext.tsx:91: dbService.fetchMenu().then((remoteMenu) => {
+E:\The-Q-Nation\src\context\CafeContext.tsx:97: dbService.fetchOrders().then((remoteOrders) => {
+E:\The-Q-Nation\src\context\CafeContext.tsx:116: const unsubOrder = dbService.onOrderChange((order, action) => {
+E:\The-Q-Nation\src\context\CafeContext.tsx:140: const unsubMenu = dbService.onMenuChange((newMenu) => {
+E:\The-Q-Nation\src\context\CafeContext.tsx:247: dbService.syncOrder(newOrder);
+E:\The-Q-Nation\src\context\CafeContext.tsx:258: dbService.syncMenu(next);
+E:\The-Q-Nation\src\context\CafeContext.tsx:271: dbService.syncMenu(next);
+E:\The-Q-Nation\src\context\CafeContext.tsx:280: dbService.syncMenu(next);
+E:\The-Q-Nation\src\context\CafeContext.tsx:289: dbService.syncMenu(next);
+E:\The-Q-Nation\src\context\CafeContext.tsx:297: dbService.syncMenu(INITIAL_MENU_ITEMS);
+E:\The-Q-Nation\src\context\CafeContext.tsx:309: dbService.syncOrder(updated);
+E:\The-Q-Nation\src\context\CafeContext.tsx:330: dbService.syncOrder(updated);
+E:\The-Q-Nation\src\context\CafeContext.tsx:346: await dbService.deleteOrderRemote(orderId);
+E:\The-Q-Nation\src\context\CafeContext.tsx:372: await dbService.syncOrder(updated);
+E:\The-Q-Nation\src\context\CafeContext.tsx:457: dbService.syncOrder(updatedOrder);
+E:\The-Q-Nation\src\context\CafeContext.tsx:491: dbService.syncOrder(updatedOrder);
+E:\The-Q-Nation\src\context\CafeContext.tsx:514: dbService.syncOrder(updatedOrder);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:73: const unsubCustomer = dbService.onCustomerChange((cust, action) => {
+E:\The-Q-Nation\src\context\CustomerContext.tsx:144: dbService.syncCustomer(newCustomer);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:153: dbService.syncCustomer(updated);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:179: dbService.syncCustomer(updated);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:209: dbService.syncCustomer(updated);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:225: await dbService.deleteCustomerRemote(id);
+E:\The-Q-Nation\src\context\CustomerContext.tsx:232: dbService.clearAllCustomersRemote();
+E:\The-Q-Nation\src\context\TableContext.tsx:77: } catch (e) {
+E:\The-Q-Nation\src\context\TableContext.tsx:105: const unsubRealtime = dbService.initRealtimeSubscription();
+E:\The-Q-Nation\src\context\TableContext.tsx:110: dbService.fetchTables().then((remoteTables) => {
+E:\The-Q-Nation\src\context\TableContext.tsx:115: dbService.fetchSessions().then((remoteSessions) => {
+E:\The-Q-Nation\src\context\TableContext.tsx:120: dbService.fetchBookings().then((remoteBookings) => {
+E:\The-Q-Nation\src\context\TableContext.tsx:131: } catch (_) {}
+E:\The-Q-Nation\src\context\TableContext.tsx:140: dbService.syncBooking(b);
+E:\The-Q-Nation\src\context\TableContext.tsx:160: const unsubTable = dbService.onTableChange((tbl, action) => {
+E:\The-Q-Nation\src\context\TableContext.tsx:177: const unsubSession = dbService.onSessionChange((sess, action) => {
+E:\The-Q-Nation\src\context\TableContext.tsx:194: const unsubBooking = dbService.onBookingChange((bkg, action) => {
+E:\The-Q-Nation\src\context\TableContext.tsx:233: } catch (_) {}
+E:\The-Q-Nation\src\context\TableContext.tsx:308: dbService.syncSession(newSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:309: dbService.syncTable({ ...targetTable, status: 'occupied', currentSessionId: newSessionId });
+E:\The-Q-Nation\src\context\TableContext.tsx:324: dbService.syncSession(updatedSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:348: dbService.syncSession(updatedSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:391: dbService.syncSession(updatedSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:392: dbService.syncTable(updatedSource);
+E:\The-Q-Nation\src\context\TableContext.tsx:393: dbService.syncTable(updatedDest);
+E:\The-Q-Nation\src\context\TableContext.tsx:421: dbService.syncSession(finalSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:424: dbService.syncTable({ ...tbl, status: 'available', currentSessionId: undefined });
+E:\The-Q-Nation\src\context\TableContext.tsx:462: dbService.syncTable(updatedTable);
+E:\The-Q-Nation\src\context\TableContext.tsx:465: await dbService.syncSession(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:484: dbService.syncSession(updatedSession);
+E:\The-Q-Nation\src\context\TableContext.tsx:492: dbService.syncTable(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:509: dbService.syncTable(newTable);
+E:\The-Q-Nation\src\context\TableContext.tsx:517: dbService.syncTable(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:537: dbService.deleteTableRemote(tableId);
+E:\The-Q-Nation\src\context\TableContext.tsx:550: dbService.syncBooking(newBooking);
+E:\The-Q-Nation\src\context\TableContext.tsx:558: dbService.syncBooking(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:591: dbService.syncBooking(updated);
+E:\The-Q-Nation\src\context\TableContext.tsx:604: dbService.clearAllBookingsRemote();
+E:\The-Q-Nation\src\features\admin\DatabaseSettings.tsx:66: await dbService.syncTable(t);
+E:\The-Q-Nation\src\features\billing\EditBillAmountModal.tsx:85: } catch (err: any) {
+E:\The-Q-Nation\src\features\billing\SettleBillModal.tsx:719: <span>Delete / Void Session</span>
+E:\The-Q-Nation\src\features\tables\TableCard.tsx:158: title="Delete / Void this session (Admin PIN required)"
+E:\The-Q-Nation\src\main.tsx:44: .catch((error) => {
+E:\The-Q-Nation\src\services\db.ts:94: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:104: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:142: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:482: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:646: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:674: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:689: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:737: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:752: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:786: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:801: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:812: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:853: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:874: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:886: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:912: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:927: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:938: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:975: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:990: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:997: initRealtimeSubscription(): () => void {
+E:\The-Q-Nation\src\services\db.ts:1067: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:1084: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:1098: onTableChange(cb: Listener<Table>): () => void {
+E:\The-Q-Nation\src\services\db.ts:1103: onSessionChange(cb: Listener<TableSession>): () => void {
+E:\The-Q-Nation\src\services\db.ts:1108: onBookingChange(cb: Listener<TableBooking>): () => void {
+E:\The-Q-Nation\src\services\db.ts:1113: onCustomerChange(cb: Listener<Customer>): () => void {
+E:\The-Q-Nation\src\services\db.ts:1118: onBillChange(cb: Listener<Bill>): () => void {
+E:\The-Q-Nation\src\services\db.ts:1123: onOrderChange(cb: Listener<CafeOrder>): () => void {
+E:\The-Q-Nation\src\services\db.ts:1128: onMenuChange(cb: (menu: MenuItem[]) => void): () => void {
+E:\The-Q-Nation\src\services\db.ts:1133: onStatusChange(cb: StatusListener): () => void {
+E:\The-Q-Nation\src\services\db.ts:1144: onQueueCountChange(cb: (count: number) => void): () => void {
+E:\The-Q-Nation\src\services\db.ts:1288: } catch (e) {
+E:\The-Q-Nation\src\services\db.ts:1309: dbService.flushOfflineQueue();
+E:\The-Q-Nation\src\services\supabaseClient.ts:61: } catch (e) {
+E:\The-Q-Nation\src\services\supabaseClient.ts:75: } catch (e) {
+E:\The-Q-Nation\src\services\supabaseClient.ts:127: } catch (err: unknown) {
+E:\The-Q-Nation\src\utils\exportBookings.ts:28: export function exportBookingsToCSV(bookings: TableBooking[]): void {
+E:\The-Q-Nation\src\utils\exportBookings.ts:136: export function exportBookingsToPDF(bookings: TableBooking[]): void {
+E:\The-Q-Nation\src\utils\exportBookings.ts:464: } catch (e) {
+E:\The-Q-Nation\src\utils\exportBookings.ts:470: } catch (err) {
+E:\The-Q-Nation\src\utils\printReceipt.ts:184: export function printThermalReceipt(bill: Bill, customConfig?: Partial<ReceiptConfig>): void {
+E:\The-Q-Nation\src\utils\receiptStorage.ts:24: export function saveReceiptConfig(config: ReceiptConfig): void {
+E:\The-Q-Nation\src\utils\receiptStorage.ts:33: export function onReceiptConfigChange(callback: (config: ReceiptConfig) => void): () => void {
+E:\The-Q-Nation\src\utils\storage.ts:25: } catch (e) {
+E:\The-Q-Nation\src\utils\storage.ts:36: } catch (err) {
+E:\The-Q-Nation\src\utils\storage.ts:42: export function saveToStorage<T>(key: string, value: T): void {
+E:\The-Q-Nation\src\utils\storage.ts:46: } catch (err) {
+E:\The-Q-Nation\src\utils\storage.ts:51: export function clearBookingsStorage(): void {
+E:\The-Q-Nation\src\utils\storage.ts:56: } catch (e) {
+E:\The-Q-Nation\src\utils\storage.ts:61: export function clearBillsStorage(): void {
+E:\The-Q-Nation\src\utils\storage.ts:65: } catch (e) {
+E:\The-Q-Nation\src\utils\storage.ts:70: export function clearCustomersStorage(): void {
+E:\The-Q-Nation\src\utils\storage.ts:76: } catch (e) {
+E:\The-Q-Nation\src\utils\storage.ts:81: export function clearAllCustomersAndBookings(): void {
+E:\The-Q-Nation\src\utils\storage.ts:86: export function clearAllStorageData(): void {
+E:\The-Q-Nation\src\utils\storage.ts:93: } catch (e) {
+E:\The-Q-Nation\src\utils\storage.ts:112: export function saveIroningLog(record: StoredIroningRecord): void {
+E:\The-Q-Nation\src\utils\storage.ts:119: export function deleteIroningLog(date: string, tableId: string): void {
+E:\The-Q-Nation\supabase\functions\admin-create-staff\index.ts:143: } catch (error: unknown) {
+E:\The-Q-Nation\supabase\functions\payments-create-order\index.ts:126: } catch (error: unknown) {
+E:\The-Q-Nation\supabase\functions\payments-refund\index.ts:96: } catch (error: unknown) {
+E:\The-Q-Nation\supabase\functions\payments-verify\index.ts:100: } catch (error: unknown) {
+E:\The-Q-Nation\supabase\functions\payments-webhook\index.ts:144: } catch (error: unknown) {
+E:\The-Q-Nation\supabase\functions\public-booking-create\index.ts:100: } catch (error: unknown) {
+E:\The-Q-Nation\supabase\functions\public-booking-status\index.ts:43: } catch (error: unknown) {
+E:\The-Q-Nation\supabase\functions\public-booking-submit-utr\index.ts:43: } catch (error: unknown) {
