@@ -506,7 +506,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return { success: false, error: err };
     }
 
-    // Production path: when Supabase is configured, verify via backend Edge Function
+    // Cloud/production path: when Supabase is configured, fail closed if branch-auth is unreachable.
+    // Never silently fall back to local bootstrap hashes during cloud deployments.
     const supabase = getSupabaseClient();
     if (supabase) {
       try {
@@ -528,8 +529,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           registerFailure(data.error, expectedRole, targetBranchId);
           return { success: false, error: data.error };
         }
-      } catch {
-        // Fall through to local hashed verification if Edge Function is not yet deployed
+        const msg =
+          error?.message && !error.message.includes('Edge Function returned a non-2xx')
+            ? `Cloud authentication unavailable (${error.message}). Please try again.`
+            : 'Cloud authentication service (branch-auth) rejected the request or is unavailable. Please try again.';
+        setAuthError(msg);
+        return { success: false, error: msg };
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : 'network error';
+        const msg = `Cloud authentication service unreachable (${detail}). Please check your connection and try again.`;
+        setAuthError(msg);
+        return { success: false, error: msg };
       }
     }
 

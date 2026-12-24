@@ -296,6 +296,19 @@ function notifyStatus(status: SyncStatus, message?: string) {
   statusListeners.forEach((l) => l(status, message));
 }
 
+function reportCloudWriteError(entityLabel: string, err: unknown) {
+  const msg =
+    err instanceof Error
+      ? err.message
+      : typeof err === 'object' && err !== null && 'message' in err
+      ? String((err as { message?: unknown }).message)
+      : String(err || 'Unknown database error');
+  notifyStatus(
+    'error',
+    `Cloud save failed for ${entityLabel}: ${msg}. Retry when Supabase is reachable.`
+  );
+}
+
 // --- ENTERPRISE OFFLINE MUTATIONS QUEUE ---
 export type QueuedMutationPayload =
   | Table
@@ -1225,10 +1238,12 @@ export const dbService = {
 
       if (error) {
         console.warn('[DB Sync] Menu sync error, queued offline:', error.message);
+        reportCloudWriteError('menu', error);
         enqueueOfflineMutation({ type: 'menu', action: 'UPSERT', payload: { id: menuId, items } });
       }
     } catch (e) {
       console.warn('[DB Sync] Menu sync deferred, queued offline:', e);
+      reportCloudWriteError('menu', e);
       enqueueOfflineMutation({ type: 'menu', action: 'UPSERT', payload: { id: menuId, items } });
     }
   },
@@ -1357,10 +1372,12 @@ export const dbService = {
 
       if (error) {
         console.warn('[DB Sync] Table upsert error, queued offline:', error.message);
+        reportCloudWriteError('table', error);
         enqueueOfflineMutation({ type: 'table', action: 'UPSERT', payload: table });
       }
     } catch (e) {
       console.warn('[DB Sync] Table upsert deferred, queued offline:', e);
+      reportCloudWriteError('table', e);
       enqueueOfflineMutation({ type: 'table', action: 'UPSERT', payload: table });
     }
   },
@@ -1380,10 +1397,12 @@ export const dbService = {
         .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Table delete error, queued offline', error.message);
+        reportCloudWriteError('table delete', error);
         enqueueOfflineMutation({ type: 'table', action: 'DELETE', payload: { id: tableId } });
       }
     } catch (e) {
       logger.warn('DB Sync', 'Table delete deferred, queued offline', e);
+      reportCloudWriteError('table delete', e);
       enqueueOfflineMutation({ type: 'table', action: 'DELETE', payload: { id: tableId } });
     }
   },
@@ -1403,10 +1422,12 @@ export const dbService = {
 
       if (error) {
         console.warn('[DB Sync] Session upsert error, queued offline:', error.message);
+        reportCloudWriteError('session', error);
         enqueueOfflineMutation({ type: 'session', action: 'UPSERT', payload: session });
       }
     } catch (e) {
       console.warn('[DB Sync] Session sync deferred, queued offline:', e);
+      reportCloudWriteError('session', e);
       enqueueOfflineMutation({ type: 'session', action: 'UPSERT', payload: session });
     }
   },
@@ -1426,10 +1447,12 @@ export const dbService = {
         .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Session delete error, queued offline', error.message);
+        reportCloudWriteError('session delete', error);
         enqueueOfflineMutation({ type: 'session', action: 'DELETE', payload: { id: sessionId } });
       }
     } catch (e) {
       logger.warn('DB Sync', 'Session delete deferred, queued offline', e);
+      reportCloudWriteError('session delete', e);
       enqueueOfflineMutation({ type: 'session', action: 'DELETE', payload: { id: sessionId } });
     }
   },
@@ -1448,10 +1471,12 @@ export const dbService = {
         .upsert(buildBookingUpsertPayload(booking));
       if (error) {
         console.warn('[DB Sync] Booking sync error, queued offline:', error);
+        reportCloudWriteError('booking', error);
         enqueueOfflineMutation({ type: 'booking', action: 'UPSERT', payload: booking });
       }
     } catch (e) {
       console.warn('[DB Sync] Booking sync deferred, queued offline:', e);
+      reportCloudWriteError('booking', e);
       enqueueOfflineMutation({ type: 'booking', action: 'UPSERT', payload: booking });
     }
   },
@@ -1471,10 +1496,12 @@ export const dbService = {
         .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Booking delete error, queued offline', error.message);
+        reportCloudWriteError('booking delete', error);
         enqueueOfflineMutation({ type: 'booking', action: 'DELETE', payload: { id: bookingId } });
       }
     } catch (e) {
       logger.warn('DB Sync', 'Booking delete deferred, queued offline', e);
+      reportCloudWriteError('booking delete', e);
       enqueueOfflineMutation({ type: 'booking', action: 'DELETE', payload: { id: bookingId } });
     }
   },
@@ -1532,10 +1559,12 @@ export const dbService = {
       if (error) {
         if (!options?.skipOfflineQueue) {
           console.warn('[DB Sync] Bill upsert error, queued offline:', error.message);
+          reportCloudWriteError('bill', error);
           enqueueOfflineMutation({ type: 'bill', action: 'UPSERT', payload: bill });
           return { success: false, queuedOffline: true, error: error.message };
         }
         logger.warn('DB Sync', 'Bill upsert rejected (not queued for safe settlement)', error.message);
+        reportCloudWriteError('bill', error);
         return { success: false, queuedOffline: false, error: error.message };
       }
 
@@ -1549,6 +1578,7 @@ export const dbService = {
         return { success: false, queuedOffline: true, error: message };
       }
       logger.warn('DB Sync', 'Bill sync failed (not queued for safe settlement)', message);
+      reportCloudWriteError('bill', message);
       return { success: false, queuedOffline: false, error: message };
     }
   },
@@ -1572,10 +1602,12 @@ export const dbService = {
         .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Bill delete error, queued offline', error.message);
+        reportCloudWriteError('bill delete', error);
         enqueueOfflineMutation({ type: 'bill', action: 'DELETE', payload: { id: billId } });
       }
     } catch (e) {
       logger.warn('DB Sync', 'Bill delete deferred, queued offline', e);
+      reportCloudWriteError('bill delete', e);
       enqueueOfflineMutation({ type: 'bill', action: 'DELETE', payload: { id: billId } });
     }
   },
@@ -1608,10 +1640,12 @@ export const dbService = {
         .upsert(buildCustomerUpsertPayload(customer));
       if (error) {
         logger.warn('DB Sync', 'Customer sync error, queued offline', error.message);
+        reportCloudWriteError('customer', error);
         enqueueOfflineMutation({ type: 'customer', action: 'UPSERT', payload: customer });
       }
     } catch (e) {
       logger.warn('DB Sync', 'Customer sync deferred, queued offline', e);
+      reportCloudWriteError('customer', e);
       enqueueOfflineMutation({ type: 'customer', action: 'UPSERT', payload: customer });
     }
   },
@@ -1631,10 +1665,12 @@ export const dbService = {
         .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Customer delete error, queued offline', error.message);
+        reportCloudWriteError('customer delete', error);
         enqueueOfflineMutation({ type: 'customer', action: 'DELETE', payload: { id: customerId } });
       }
     } catch (e) {
       logger.warn('DB Sync', 'Customer delete deferred, queued offline', e);
+      reportCloudWriteError('customer delete', e);
       enqueueOfflineMutation({ type: 'customer', action: 'DELETE', payload: { id: customerId } });
     }
   },
@@ -1666,10 +1702,12 @@ export const dbService = {
         .upsert(buildOrderUpsertPayload(order));
       if (error) {
         logger.warn('DB Sync', 'Order sync error, queued offline', error.message);
+        reportCloudWriteError('order', error);
         enqueueOfflineMutation({ type: 'order', action: 'UPSERT', payload: order });
       }
     } catch (e) {
       logger.warn('DB Sync', 'Order sync deferred, queued offline', e);
+      reportCloudWriteError('order', e);
       enqueueOfflineMutation({ type: 'order', action: 'UPSERT', payload: order });
     }
   },
@@ -1689,10 +1727,12 @@ export const dbService = {
         .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Order delete error, queued offline', error.message);
+        reportCloudWriteError('order delete', error);
         enqueueOfflineMutation({ type: 'order', action: 'DELETE', payload: { id: orderId } });
       }
     } catch (e) {
       logger.warn('DB Sync', 'Order delete deferred, queued offline', e);
+      reportCloudWriteError('order delete', e);
       enqueueOfflineMutation({ type: 'order', action: 'DELETE', payload: { id: orderId } });
     }
   },
@@ -2067,10 +2107,10 @@ export const dbService = {
 
     saveOfflineQueue(remaining);
     notifyStatus(
-      'connected',
+      remaining.length === 0 ? 'connected' : 'error',
       remaining.length === 0
-        ? 'All offline mutations synced'
-        : `${remaining.length} offline operations remaining`
+        ? 'All pending cloud changes synced'
+        : `${remaining.length} cloud save(s) still pending — retry when Supabase is reachable.`
     );
     return { success: remaining.length === 0, syncedCount };
   },

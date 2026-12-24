@@ -3,10 +3,11 @@ import { SystemHeader } from './SystemHeader';
 import { SidebarNav, ActiveNavTab } from './SidebarNav';
 import { PWAInstallPrompt } from '../ui/PWAInstallPrompt';
 import { WalkInBookingModal } from '../../features/tables/WalkInBookingModal';
-import { LayoutDashboard, Grid, Receipt, Package, Menu } from 'lucide-react';
+import { LayoutDashboard, Grid, Receipt, Package, Menu, AlertTriangle, RefreshCw } from 'lucide-react';
 import { useCafe } from '../../context/CafeContext';
 import { useTables } from '../../context/TableContext';
 import { getReceiptConfig } from '../../utils/receiptStorage';
+import { dbService, SyncStatus } from '../../services/db';
 
 interface MainLayoutProps {
   currentTab: ActiveNavTab;
@@ -25,6 +26,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
 }) => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [syncErrorMsg, setSyncErrorMsg] = useState<string | null>(null);
+  const [isRetryingSync, setIsRetryingSync] = useState(false);
   const mainScrollRef = useRef<HTMLElement | null>(null);
   const { lowStockItems } = useCafe();
   const {
@@ -39,6 +42,25 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   useEffect(() => {
     if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [currentTab]);
+
+  useEffect(() => {
+    return dbService.onStatusChange((status: SyncStatus, message?: string) => {
+      if (status === 'error') {
+        setSyncErrorMsg(message || 'Cloud database sync failed. Check your connection.');
+      } else if (status === 'connected' || status === 'offline') {
+        setSyncErrorMsg(null);
+      }
+    });
+  }, []);
+
+  const handleRetryCloudSync = async () => {
+    setIsRetryingSync(true);
+    try {
+      await dbService.flushOfflineQueue();
+    } finally {
+      setIsRetryingSync(false);
+    }
+  };
 
   return (
     <div className="flex h-screen h-[100dvh] w-full max-w-full overflow-x-clip bg-[#0E1110] text-[#F1F5F3]">
@@ -62,6 +84,27 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         />
 
         <PWAInstallPrompt />
+
+        {syncErrorMsg && (
+          <div
+            role="alert"
+            className="mx-4 mt-3 sm:mx-6 px-3.5 py-2.5 rounded-[10px] bg-[#EF4444]/15 border border-[#EF4444]/40 text-[#FCA5A5] text-[12px] flex flex-wrap items-center justify-between gap-2"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="font-medium">{syncErrorMsg}</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleRetryCloudSync}
+              disabled={isRetryingSync}
+              className="px-2.5 py-1 rounded-[7px] bg-[#EF4444]/25 hover:bg-[#EF4444]/35 text-[#FEE2E2] text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0 disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3 h-3 ${isRetryingSync ? 'animate-spin' : ''}`} aria-hidden="true" />
+              {isRetryingSync ? 'Retrying...' : 'Retry Sync'}
+            </button>
+          </div>
+        )}
 
         <main
           ref={mainScrollRef}
