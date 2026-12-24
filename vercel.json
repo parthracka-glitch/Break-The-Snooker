@@ -1,8 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|icons/|manifest\\.webmanifest|favicon\\.svg|sw\\.js|robots\\.txt).*)",
+      "source": "/((?!assets/|icons/|images/|manifest\\.webmanifest|favicon\\.svg|apple-touch-icon\\.png|pool-table\\.png|sw\\.js|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ],
