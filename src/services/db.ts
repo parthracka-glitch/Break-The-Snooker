@@ -707,27 +707,27 @@ function mapRowToOrder(row: Record<string, unknown>): CafeOrder {
   let billId: string | undefined = row.bill_id ? String(row.bill_id) : undefined;
   let servedAt: string | undefined = row.served_at ? String(row.served_at) : undefined;
 
-  if (typeof row.items === 'string') {
+  // Supabase jsonb columns return already-parsed objects (or arrays), while older text/string mocks return JSON strings
+  let rawParsed: unknown = row.items;
+  if (typeof rawParsed === 'string') {
     try {
-      const parsed = JSON.parse(row.items) as Record<string, unknown> | OrderItem[];
-      if (parsed && typeof parsed === 'object') {
-        if (!Array.isArray(parsed) && Array.isArray(parsed.items)) items = parsed.items as OrderItem[];
-        else if (Array.isArray(parsed)) items = parsed;
-        if (!Array.isArray(parsed)) {
-          if (parsed.stockDeducted) stockDeducted = true;
-          if (parsed.isDeleted) isDeleted = true;
-          if (parsed.deletedAt) deletedAt = String(parsed.deletedAt);
-          if (parsed.deletedBy) deletedBy = String(parsed.deletedBy);
-          if (parsed.deleteReason) deleteReason = String(parsed.deleteReason);
-          if (parsed.billId) billId = String(parsed.billId);
-          if (parsed.servedAt) servedAt = String(parsed.servedAt);
-        }
-      }
+      rawParsed = JSON.parse(rawParsed);
     } catch {
-      items = [];
+      rawParsed = [];
     }
-  } else if (Array.isArray(row.items)) {
-    items = row.items as OrderItem[];
+  }
+  if (Array.isArray(rawParsed)) {
+    items = rawParsed as OrderItem[];
+  } else if (rawParsed && typeof rawParsed === 'object') {
+    const parsed = rawParsed as Record<string, unknown>;
+    if (Array.isArray(parsed.items)) items = parsed.items as OrderItem[];
+    if (parsed.stockDeducted) stockDeducted = true;
+    if (parsed.isDeleted) isDeleted = true;
+    if (parsed.deletedAt) deletedAt = String(parsed.deletedAt);
+    if (parsed.deletedBy) deletedBy = String(parsed.deletedBy);
+    if (parsed.deleteReason) deleteReason = String(parsed.deleteReason);
+    if (parsed.billId) billId = String(parsed.billId);
+    if (parsed.servedAt) servedAt = String(parsed.servedAt);
   }
 
   return {
