@@ -2,14 +2,25 @@
  * Utility functions for currency, time display, and formatting.
  */
 
-// Formats number into Indian Rupee format (e.g. ₹ 1,450)
-export function formatINR(amount: number): string {
-  if (isNaN(amount)) return '₹ 0';
+// Formats number into Indian Rupee format.
+// Automatically displays 2 decimal places when fractional paise exist (e.g. ₹103.89)
+// or when `forceDecimals` is true (e.g. Katraj exact-seconds bills: ₹50.00).
+// Whole-rupee amounts without `forceDecimals` keep compact `₹1,450` formatting.
+export function formatINR(amount: number, forceDecimals = false): string {
+  const safe = Number(amount);
+  if (!Number.isFinite(safe)) return forceDecimals ? '₹0.00' : '₹ 0';
+  const hasPaise = Math.abs(Math.round(safe * 100) % 100) !== 0;
+  const decimals = forceDecimals || hasPaise ? 2 : 0;
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(amount);
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(safe);
+}
+
+export function formatINRExact(amount: number): string {
+  return formatINR(amount, true);
 }
 
 // Converts elapsed milliseconds into human-readable HH:MM:SS
@@ -87,10 +98,72 @@ export function getLocalDateString(dateInput: Date | string | number = new Date(
   }
 }
 
-// Extracts the local YYYY-MM-DD date string from a bill
-export function getBillDateString(bill: { settledAt?: string; createdAt?: string }): string {
+/**
+ * Returns the branch operating-day YYYY-MM-DD string.
+ * For Katraj (`Asia/Kolkata`, operating window 12:00 PM – 04:00 AM next calendar day):
+ *   - Midnight (00:00:00) through 04:00:00 AM IST belong to the PREVIOUS calendar date.
+ *   - 04:00:01 AM onward (normal opening 12:00 PM) belong to the current calendar date.
+ * For Gangadham & Camp (or unspecified branch): returns standard local calendar YYYY-MM-DD.
+ */
+export function getOperatingDateString(
+  dateInput: Date | string | number = new Date(),
+  branchId?: string | null
+): string {
+  if (branchId !== 'katraj') {
+    return getLocalDateString(dateInput);
+  }
+  try {
+    if (typeof dateInput === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
+      return dateInput.trim();
+    }
+    const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+    if (isNaN(d.getTime())) return '';
+
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(d);
+    const get = (t: string) => Number(parts.find((p) => p.type === t)?.value || '0');
+    const year = get('year');
+    const month = get('month');
+    const day = get('day');
+    const hour = get('hour');
+    const minute = get('minute');
+    const second = get('second');
+
+    const dateObj = new Date(Date.UTC(year, month - 1, day));
+    if (hour < 4 || (hour === 4 && minute === 0 && second === 0)) {
+      dateObj.setUTCDate(dateObj.getUTCDate() - 1);
+    }
+    const y = dateObj.getUTCFullYear();
+    const m = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
+    const dy = String(dateObj.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${dy}`;
+  } catch {
+    return getLocalDateString(dateInput);
+  }
+}
+
+// Extracts the local or branch operating-day YYYY-MM-DD date string from a bill
+export function getBillDateString(
+  bill: { settledAt?: string; createdAt?: string; operatingDate?: string; branchId?: string },
+  branchId?: string | null
+): string {
+  const effectiveBranch = branchId ?? bill.branchId;
+  if (bill.operatingDate && /^\d{4}-\d{2}-\d{2}$/.test(bill.operatingDate)) {
+    return bill.operatingDate;
+  }
   const raw = bill.settledAt || bill.createdAt;
   if (!raw) return '';
+  if (effectiveBranch === 'katraj') {
+    return getOperatingDateString(raw, 'katraj');
+  }
   return getLocalDateString(raw);
 }
 

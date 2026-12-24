@@ -144,6 +144,7 @@ export interface AuthoritativeBillInput {
   discountAmount?: number;
   taxPercent?: number;
   paidAmount?: number;
+  preservePaise?: boolean;
 }
 
 export interface AuthoritativeBillTotals {
@@ -163,8 +164,52 @@ export interface AuthoritativeBillTotals {
  * Authoritative billing calculation helper.
  * Derives subtotal, clamped discount, configurable GST/tax, and partial payment balance
  * deterministically from line-item quantities and unit prices.
+ * When `preservePaise` is true (Katraj exact-seconds billing), all arithmetic executes in
+ * integer paise (₹0.01) to eliminate floating-point rounding drift.
  */
 export function computeAuthoritativeBillTotals(input: AuthoritativeBillInput): AuthoritativeBillTotals {
+  if (input.preservePaise) {
+    const tablePaise = Math.max(0, Math.round((Number(input.tableCharge) || 0) * 100));
+    const cafePaise = Math.max(
+      0,
+      (input.cafeItems || []).reduce((sum, item) => {
+        const qty = Math.max(0, Number(item.quantity) || 0);
+        const unitPaise = Math.round(Math.max(0, Number(item.price) || 0) * 100);
+        return sum + Math.round(unitPaise * qty);
+      }, 0)
+    );
+    const subtotalPaise = tablePaise + cafePaise;
+    const rawDiscountPaise = Math.max(0, Math.round((Number(input.discountAmount) || 0) * 100));
+    const discountPaise = Math.min(subtotalPaise, rawDiscountPaise);
+    const taxablePaise = Math.max(0, subtotalPaise - discountPaise);
+
+    const safeTaxPercent = Math.max(0, Math.min(50, Number(input.taxPercent) || 0));
+    const taxPaise = Math.round((taxablePaise * safeTaxPercent) / 100);
+    const finalPaise = Math.max(0, taxablePaise + taxPaise);
+
+    const paidPaise =
+      input.paidAmount !== undefined
+        ? Math.max(0, Math.min(finalPaise, Math.round((Number(input.paidAmount) || 0) * 100)))
+        : finalPaise;
+    const balancePaise = Math.max(0, finalPaise - paidPaise);
+
+    const status: 'settled' | 'partial' | 'pending' =
+      balancePaise === 0 ? 'settled' : paidPaise > 0 ? 'partial' : 'pending';
+
+    return {
+      tableCharge: tablePaise / 100,
+      cafeCharge: cafePaise / 100,
+      subtotal: subtotalPaise / 100,
+      discountAmount: discountPaise / 100,
+      taxableAmount: taxablePaise / 100,
+      taxGstAmount: taxPaise / 100,
+      finalTotal: finalPaise / 100,
+      paidAmount: paidPaise / 100,
+      balanceDue: balancePaise / 100,
+      status,
+    };
+  }
+
   const safeTableCharge = Math.max(0, Math.round(Number(input.tableCharge) || 0));
   const safeCafeCharge = Math.max(
     0,

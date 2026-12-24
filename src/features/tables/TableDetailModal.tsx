@@ -16,6 +16,7 @@ import {
 } from '../../utils/timer';
 import { formatDurationHMS, formatINR, formatTimeOnly, getLocalDateString } from '../../utils/formatters';
 import { getTableArea, getTableAreaLabel } from '../../utils/tableArea';
+import { isExactSecondsBranch } from '../../config/branches';
 import {
   Play,
   Pause,
@@ -61,7 +62,7 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
     tickCounter,
   } = useTables();
   const { orders } = useCafe();
-  const { isAdmin } = useAuth();
+  const { isAdmin, activeBranchId } = useAuth();
   const { success, warning } = useToast();
   const [isCafeOpen, setIsCafeOpen] = useState(false);
 
@@ -87,18 +88,21 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
       return { elapsed: 0, tableCharge: 0, extraPlayers: 0, extraFee: 0, otMinutes: 0 };
     }
     const elapsed = calculateElapsedSeconds(liveSession);
+    const billingMode = liveSession.billingMode ?? (isExactSecondsBranch(activeBranchId) ? 'exact_seconds' : 'per_minute');
     const { billedMinutes, amount } = calculateSessionCharge(
       elapsed,
       liveSession.ratePerHour ?? table.ratePerHour,
-      table.minMinutes,
-      liveSession.ratePerMinute
+      billingMode === 'exact_seconds' ? 0 : table.minMinutes,
+      liveSession.ratePerMinute,
+      billingMode
     );
     const { extraPlayers, extraPlayerFee } = calculateExtraPlayerCharge(liveSession.playersCount);
     const { overtimeMinutes } = calculateOvertimeBreakdown(
       billedMinutes,
       liveSession.plannedDurationMinutes,
       liveSession.ratePerHour ?? table.ratePerHour,
-      liveSession.ratePerMinute
+      liveSession.ratePerMinute,
+      billingMode
     );
     return {
       elapsed,
@@ -107,7 +111,7 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
       extraFee: extraPlayerFee,
       otMinutes: overtimeMinutes,
     };
-  }, [table, liveSession, tickCounter]);
+  }, [table, liveSession, tickCounter, activeBranchId]);
 
   if (!table) return null;
 
@@ -313,7 +317,10 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
                   <div className="text-right">
                     <div className="text-[10px] uppercase tracking-wider text-[#819189] font-semibold">Current Bill</div>
                     <div className="text-[20px] font-bold text-[#4ADE80] tabular-nums">
-                      {formatINR(metrics.tableCharge + metrics.extraFee + cafeTotal)}
+                      {formatINR(
+                        metrics.tableCharge + metrics.extraFee + cafeTotal,
+                        (liveSession.billingMode ?? (isExactSecondsBranch(activeBranchId) ? 'exact_seconds' : 'per_minute')) === 'exact_seconds'
+                      )}
                     </div>
                   </div>
                 </div>

@@ -15,6 +15,7 @@ import {
 } from '../../utils/timer';
 import { formatDurationHMS, formatINR, formatTimeOnly, getLocalDateString } from '../../utils/formatters';
 import { getTableArea, getTableAreaLabel } from '../../utils/tableArea';
+import { isExactSecondsBranch } from '../../config/branches';
 import {
   Play,
   Pause,
@@ -65,7 +66,7 @@ export const TableCard: React.FC<TableCardProps> = ({
     softDeleteSession,
   } = useTables();
   const { orders } = useCafe();
-  const { currentUser, isAdmin } = useAuth();
+  const { currentUser, isAdmin, activeBranchId } = useAuth();
   const { success } = useToast();
 
   const [isDeletingSession, setIsDeletingSession] = useState(false);
@@ -104,18 +105,21 @@ export const TableCard: React.FC<TableCardProps> = ({
       };
     }
     const secs = calculateElapsedSeconds(session);
+    const billingMode = session.billingMode ?? (isExactSecondsBranch(activeBranchId) ? 'exact_seconds' : 'per_minute');
     const { billedMinutes, amount } = calculateSessionCharge(
       secs,
       session.ratePerHour ?? table.ratePerHour,
-      table.minMinutes,
-      session.ratePerMinute
+      billingMode === 'exact_seconds' ? 0 : table.minMinutes,
+      session.ratePerMinute,
+      billingMode
     );
     const { extraPlayers: ep, extraPlayerFee: epFee } = calculateExtraPlayerCharge(session.playersCount);
     const { overtimeMinutes: otMins } = calculateOvertimeBreakdown(
       billedMinutes,
       session.plannedDurationMinutes,
       session.ratePerHour ?? table.ratePerHour,
-      session.ratePerMinute
+      session.ratePerMinute,
+      billingMode
     );
 
     let rem: string | null = null;
@@ -133,7 +137,7 @@ export const TableCard: React.FC<TableCardProps> = ({
       overtimeMinutes: otMins,
       remainingLabel: rem,
     };
-  }, [session, tickCounter, table.minMinutes, table.ratePerHour]);
+  }, [session, tickCounter, table.minMinutes, table.ratePerHour, activeBranchId]);
 
   const linkedCafeOrders = orders.filter(
     (o) =>
@@ -265,7 +269,10 @@ export const TableCard: React.FC<TableCardProps> = ({
                     )}
                   </span>
                   <span className="font-bold text-[13px] text-[#4ADE80] tabular-nums shrink-0">
-                    {formatINR(totalRunning)}
+                    {formatINR(
+                      totalRunning,
+                      (session.billingMode ?? (isExactSecondsBranch(activeBranchId) ? 'exact_seconds' : 'per_minute')) === 'exact_seconds'
+                    )}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2 text-[#9AA8A1]">

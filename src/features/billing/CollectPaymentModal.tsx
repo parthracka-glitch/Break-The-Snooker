@@ -38,14 +38,20 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
   const prevPaid = bill ? (bill.paidAmount ?? (bill.status === 'settled' ? bill.finalTotal : 0)) : 0;
   const remainingDue = bill ? (bill.balanceDue ?? Math.max(0, bill.finalTotal - prevPaid)) : 0;
 
+  const isExact = bill ? bill.billingMode === 'exact_seconds' : false;
+  const roundAmt = (v: number) => (isExact ? Math.round(v * 100) / 100 : Math.round(v));
+
   useEffect(() => {
     if (!isOpen || !bill) return;
     const paid = bill.paidAmount ?? (bill.status === 'settled' ? bill.finalTotal : 0);
     const due = bill.balanceDue ?? Math.max(0, bill.finalTotal - paid);
+    const duePaise = Math.round(due * 100);
+    const halfCash = bill.billingMode === 'exact_seconds' ? Math.floor(duePaise / 2) / 100 : Math.floor(due / 2);
+    const halfUpi = bill.billingMode === 'exact_seconds' ? (duePaise - Math.floor(duePaise / 2)) / 100 : due - Math.floor(due / 2);
     setPaymentMethod('cash');
     setAmountInput(String(due));
-    setCashShare(String(Math.floor(due / 2)));
-    setUpiShare(String(due - Math.floor(due / 2)));
+    setCashShare(String(halfCash));
+    setUpiShare(String(halfUpi));
     setUpiRef('');
     setUpiConfirmed(false);
     setFormError(null);
@@ -55,21 +61,24 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
 
   if (!bill) return null;
 
-  const amountNum = Math.round(Number(amountInput) || 0);
-  const cashNum = Math.round(Number(cashShare) || 0);
-  const upiNum = Math.round(Number(upiShare) || 0);
-  const splitSum = cashNum + upiNum;
+  const amountNum = roundAmt(Number(amountInput) || 0);
+  const cashNum = roundAmt(Number(cashShare) || 0);
+  const upiNum = roundAmt(Number(upiShare) || 0);
+  const splitSumPaise = Math.round(cashNum * 100) + Math.round(upiNum * 100);
+  const splitSum = splitSumPaise / 100;
   const needsUpiConfirm =
     (paymentMethod === 'upi' && amountNum > 0) || (paymentMethod === 'split' && upiNum > 0);
-  const splitValid = paymentMethod !== 'split' || (cashNum >= 0 && upiNum >= 0 && splitSum === amountNum);
+  const splitValid =
+    paymentMethod !== 'split' ||
+    (cashNum >= 0 && upiNum >= 0 && splitSumPaise === Math.round(amountNum * 100));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitLockRef.current || isSubmitting) return;
     setFormError(null);
 
-    if (amountNum <= 0 || amountNum > remainingDue) {
-      setFormError(`Enter an amount between ₹1 and ${formatINR(remainingDue)}.`);
+    if (amountNum <= 0 || Math.round(amountNum * 100) > Math.round(remainingDue * 100)) {
+      setFormError(`Enter an amount between ${isExact ? '₹0.01' : '₹1'} and ${formatINR(remainingDue, isExact)}.`);
       return;
     }
 
@@ -152,7 +161,7 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
             icon={<Check className="w-4 h-4" />}
             className="font-bold"
           >
-            {isSubmitting ? 'Recording...' : `Record ${formatINR(Math.max(0, amountNum))}`}
+            {isSubmitting ? 'Recording...' : `Record ${formatINR(Math.max(0, amountNum), isExact)}`}
           </Button>
         </div>
       }
@@ -171,15 +180,15 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
         <div className="bg-[#121615] border border-[#2C3732] rounded-[10px] p-3.5 space-y-1.5 text-[12px]">
           <div className="flex justify-between text-[#9AA8A1]">
             <span>Invoice Total</span>
-            <span className="font-mono text-[#F1F5F3] font-semibold">{formatINR(bill.finalTotal)}</span>
+            <span className="font-mono text-[#F1F5F3] font-semibold">{formatINR(bill.finalTotal, isExact)}</span>
           </div>
           <div className="flex justify-between text-[#9AA8A1]">
             <span>Already Paid</span>
-            <span className="font-mono text-[#4ADE80] font-semibold">{formatINR(prevPaid)}</span>
+            <span className="font-mono text-[#4ADE80] font-semibold">{formatINR(prevPaid, isExact)}</span>
           </div>
           <div className="flex justify-between pt-1.5 border-t border-[#26302C] text-[14px] font-bold">
             <span className="text-[#F1F5F3]">Remaining Balance</span>
-            <span className="font-mono text-[#F29D5C]">{formatINR(remainingDue)}</span>
+            <span className="font-mono text-[#F29D5C]">{formatINR(remainingDue, isExact)}</span>
           </div>
         </div>
 
@@ -190,16 +199,17 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
           <input
             id="collect-amount-input"
             type="number"
-            inputMode="numeric"
-            min={1}
+            inputMode={isExact ? 'decimal' : 'numeric'}
+            step={isExact ? '0.01' : '1'}
+            min={isExact ? 0.01 : 1}
             max={remainingDue}
             value={amountInput}
             onChange={(e) => setAmountInput(e.target.value)}
             className="tcn-input font-mono text-[15px] font-bold"
           />
-          {amountNum > 0 && amountNum < remainingDue && (
+          {amountNum > 0 && Math.round(amountNum * 100) < Math.round(remainingDue * 100) && (
             <p className="text-[11px] text-[#F29D5C] mt-1">
-              Balance after this payment: {formatINR(remainingDue - amountNum)} (remains Partial)
+              Balance after this payment: {formatINR((Math.round(remainingDue * 100) - Math.round(amountNum * 100)) / 100, isExact)} (remains Partial)
             </p>
           )}
         </div>
@@ -251,6 +261,7 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
                 <input
                   id="collect-cash-share"
                   type="number"
+                  step={isExact ? '0.01' : '1'}
                   min={0}
                   value={cashShare}
                   onChange={(e) => setCashShare(e.target.value)}
@@ -264,6 +275,7 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
                 <input
                   id="collect-upi-share"
                   type="number"
+                  step={isExact ? '0.01' : '1'}
                   min={0}
                   value={upiShare}
                   onChange={(e) => setUpiShare(e.target.value)}
@@ -274,7 +286,7 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
             <div className="flex justify-between text-[11px] font-medium">
               <span className="text-[#9AA8A1]">Combined:</span>
               <span className={`font-mono font-bold ${splitValid ? 'text-[#4ADE80]' : 'text-[#FCA5A5]'}`}>
-                {formatINR(splitSum)} / {formatINR(Math.max(0, amountNum))}
+                {formatINR(splitSum, isExact)} / {formatINR(Math.max(0, amountNum), isExact)}
               </span>
             </div>
           </div>

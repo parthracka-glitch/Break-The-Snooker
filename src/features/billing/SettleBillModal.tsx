@@ -159,20 +159,34 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
 
   const sessionEndTime = session.endTime || session.pausedAt || new Date().toISOString();
 
-  // Dynamic calculations based on modified items list
-  const currentCafeTotal = itemsList.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const calculatedSubtotal = folio.tableCharge + currentCafeTotal;
-  const totalDiscount = folio.tierDiscountAmount + (customDiscount || 0);
-  const standardFinalTotal = Math.max(0, calculatedSubtotal - totalDiscount);
+  const isExact = folio.billingMode === 'exact_seconds';
+  const toPaise = (v: number) => Math.round((Number(v) || 0) * 100);
+  const roundAmt = (v: number) => (isExact ? Math.round((Number(v) || 0) * 100) / 100 : Math.round(Number(v) || 0));
+
+  // Dynamic calculations based on modified items list (integer-paise safe on exact_seconds)
+  const currentCafeTotalPaise = itemsList.reduce((sum, item) => sum + toPaise(item.price) * item.quantity, 0);
+  const currentCafeTotal = currentCafeTotalPaise / 100;
+  const calculatedSubtotal = isExact
+    ? (toPaise(folio.tableCharge) + currentCafeTotalPaise) / 100
+    : folio.tableCharge + currentCafeTotal;
+  const totalDiscount = isExact
+    ? (toPaise(folio.tierDiscountAmount) + toPaise(customDiscount || 0)) / 100
+    : folio.tierDiscountAmount + (customDiscount || 0);
+  const standardFinalTotal = isExact
+    ? Math.max(0, toPaise(calculatedSubtotal) - toPaise(totalDiscount)) / 100
+    : Math.max(0, calculatedSubtotal - totalDiscount);
   const finalTotal = amountOverride !== null ? amountOverride : standardFinalTotal;
   const amountPaidNow =
     paymentTiming === 'unpaid'
       ? 0
       : paymentTiming === 'partial'
-      ? Math.max(0, Math.min(finalTotal, Math.round(Number(partialPaidInput) || 0)))
+      ? Math.max(0, Math.min(finalTotal, roundAmt(Number(partialPaidInput) || 0)))
       : finalTotal;
-  const remainingBalance = Math.max(0, finalTotal - amountPaidNow);
-  const splitSum = (Number(cashShare) || 0) + (Number(upiShare) || 0);
+  const remainingBalance = isExact
+    ? Math.max(0, toPaise(finalTotal) - toPaise(amountPaidNow)) / 100
+    : Math.max(0, finalTotal - amountPaidNow);
+  const splitSumPaise = toPaise(cashShare) + toPaise(upiShare);
+  const splitSum = splitSumPaise / 100;
   const needsUpiConfirm =
     amountPaidNow > 0 &&
     (paymentMethod === 'upi' || (paymentMethod === 'split' && (Number(upiShare) || 0) > 0));
@@ -265,8 +279,10 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
     if (isSettlingRef.current) return;
     setSettleError(null);
 
-    if (paymentTiming === 'partial' && (amountPaidNow <= 0 || amountPaidNow >= finalTotal)) {
-      const msg = `Enter a partial payment between ₹1 and ${formatINR(Math.max(0, finalTotal - 1))}.`;
+    if (paymentTiming === 'partial' && (amountPaidNow <= 0 || toPaise(amountPaidNow) >= toPaise(finalTotal))) {
+      const msg = isExact
+        ? `Enter a partial payment between ₹0.01 and ${formatINR(Math.max(0, (toPaise(finalTotal) - 1) / 100), true)}.`
+        : `Enter a partial payment between ₹1 and ${formatINR(Math.max(0, finalTotal - 1))}.`;
       setSettleError(msg);
       warning(msg, 'Invalid Partial Amount');
       return;
@@ -274,17 +290,17 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
 
     let splitShares: SplitPaymentShare[] | undefined;
     if (paymentMethod === 'split' && amountPaidNow > 0) {
-      if (cashShare < 0 || upiShare < 0 || Math.round(splitSum) !== amountPaidNow) {
-        const msg = `Split amounts (${formatINR(splitSum)}) must equal amount paid now (${formatINR(amountPaidNow)}).`;
+      if (cashShare < 0 || upiShare < 0 || splitSumPaise !== toPaise(amountPaidNow)) {
+        const msg = `Split amounts (${formatINR(splitSum, isExact)}) must equal amount paid now (${formatINR(amountPaidNow, isExact)}).`;
         setSettleError(msg);
         warning(msg, 'Split Total Mismatch');
         return;
       }
       splitShares = [
-        { method: 'cash', amount: Math.round(cashShare) },
+        { method: 'cash', amount: roundAmt(cashShare) },
         {
           method: 'upi',
-          amount: Math.round(upiShare),
+          amount: roundAmt(upiShare),
           referenceNotes: upiRef.trim() ? `UPI Ref: ${upiRef.trim()}` : undefined,
         },
       ];
@@ -413,10 +429,10 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
               {isSettling
                 ? 'Confirming...'
                 : paymentTiming === 'unpaid'
-                ? `Final Done — Unpaid (${formatINR(finalTotal)})`
+                ? `Final Done — Unpaid (${formatINR(finalTotal, isExact)})`
                 : paymentTiming === 'partial'
-                ? `Final Done — Paid ${formatINR(amountPaidNow)}`
-                : `Final Done — Bill (${formatINR(finalTotal)})`}
+                ? `Final Done — Paid ${formatINR(amountPaidNow, isExact)}`
+                : `Final Done — Bill (${formatINR(finalTotal, isExact)})`}
             </Button>
           </div>
         </div>
@@ -521,19 +537,23 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
             <div className="flex justify-between items-center gap-2">
               <div className="min-w-0">
                 <div className="font-semibold text-[13px] text-[#F1F5F3]">
-                  {table.name} ({folio.billedMinutes} mins @ ₹{(session.ratePerMinute ?? folio.ratePerMinute ?? (session.ratePerHour / 60)).toFixed(2)}/min)
+                  {isExact
+                    ? `${table.name} (${formatDurationHMS(folio.elapsedSeconds)} exact)`
+                    : `${table.name} (${folio.billedMinutes} mins @ ₹${(session.ratePerMinute ?? folio.ratePerMinute ?? (session.ratePerHour / 60)).toFixed(2)}/min)`}
                 </div>
                 <div className="text-[12px] text-[#9AA8A1] font-mono tabular-nums">
-                  {formatINR(session.ratePerHour)}/hr · Total: {folio.billedMinutes} mins
+                  {isExact
+                    ? `${formatINR(session.ratePerHour)}/hr · ${folio.elapsedSeconds}s exact · 0s grace`
+                    : `${formatINR(session.ratePerHour)}/hr · Total: ${folio.billedMinutes} mins`}
                   {folio.overtimeMinutes > 0 && (
                     <span className="ml-1.5 text-[#F29D5C] font-semibold">
-                      (+{folio.overtimeMinutes}m overtime · +{formatINR(folio.overtimeCharge)})
+                      (+{folio.overtimeMinutes}m overtime · +{formatINR(folio.overtimeCharge, isExact)})
                     </span>
                   )}
                 </div>
               </div>
               <span className="font-mono tabular-nums font-bold text-[#4ADE80] text-sm shrink-0">
-                {formatINR(folio.baseTableCharge)}
+                {formatINR(folio.baseTableCharge, isExact)}
               </span>
             </div>
 
@@ -741,7 +761,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           <div className="pt-2 border-t border-[#26302C] flex justify-between text-[13px] font-semibold text-[#F1F5F3]">
             <span>{itemsList.length > 0 ? 'Subtotal (Table + Beverages)' : 'Subtotal (Table Time)'}</span>
             <span className="font-mono tabular-nums font-bold text-sm text-[#F1F5F3]">
-              {formatINR(calculatedSubtotal)}
+              {formatINR(calculatedSubtotal, isExact)}
             </span>
           </div>
 
@@ -815,7 +835,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                 )}
               </div>
               <span className="text-xl font-mono tabular-nums text-[#4ADE80] font-bold shrink-0">
-                {formatINR(finalTotal)}
+                {formatINR(finalTotal, isExact)}
               </span>
             </div>
           </div>
@@ -866,8 +886,9 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                 <input
                   id="settle-bill-partial-paid"
                   type="number"
-                  min={1}
-                  max={Math.max(0, finalTotal - 1)}
+                  step={isExact ? '0.01' : '1'}
+                  min={isExact ? 0.01 : 1}
+                  max={isExact ? Math.max(0, (toPaise(finalTotal) - 1) / 100) : Math.max(0, finalTotal - 1)}
                   value={partialPaidInput}
                   onChange={(e) => setPartialPaidInput(e.target.value)}
                   className="tcn-input font-mono font-bold"
@@ -876,7 +897,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
               <div className="flex flex-col justify-center sm:items-end">
                 <span className="text-[11px] text-[#9AA8A1]">Remaining Balance</span>
                 <span className="font-mono font-bold text-[#F29D5C] text-[16px]">
-                  {formatINR(remainingBalance)}
+                  {formatINR(remainingBalance, isExact)}
                 </span>
               </div>
             </div>
@@ -885,7 +906,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           {paymentTiming === 'unpaid' && (
             <div className="bg-[#E07A2F]/10 border border-[#E07A2F]/35 rounded-[8px] px-3 py-2 text-[12px] text-[#F29D5C] flex items-center justify-between gap-2">
               <span>Invoice will be saved as <strong>PENDING / UNPAID</strong>.</span>
-              <span className="font-mono font-bold shrink-0">Due: {formatINR(finalTotal)}</span>
+              <span className="font-mono font-bold shrink-0">Due: {formatINR(finalTotal, isExact)}</span>
             </div>
           )}
 
@@ -926,6 +947,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                   id="settle-bill-cash-share"
                   type="number"
                   inputMode="decimal"
+                  step={isExact ? '0.01' : '1'}
                   min={0}
                   value={cashShare || ''}
                   onChange={(e) => setCashShare(Number(e.target.value))}
@@ -939,6 +961,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                   id="settle-bill-upi-share"
                   type="number"
                   inputMode="decimal"
+                  step={isExact ? '0.01' : '1'}
                   min={0}
                   value={upiShare || ''}
                   onChange={(e) => setUpiShare(Number(e.target.value))}
@@ -949,8 +972,8 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
             </div>
             <div className="text-[12px] text-[#9AA8A1] flex justify-between pt-1 font-medium">
               <span>Remaining to allocate:</span>
-              <span className={`font-mono tabular-nums font-bold ${amountPaidNow - splitSum === 0 ? 'text-[#4ADE80]' : 'text-[#FCA5A5]'}`}>
-                {formatINR(amountPaidNow - splitSum)}
+              <span className={`font-mono tabular-nums font-bold ${toPaise(amountPaidNow) - splitSumPaise === 0 ? 'text-[#4ADE80]' : 'text-[#FCA5A5]'}`}>
+                {formatINR((toPaise(amountPaidNow) - splitSumPaise) / 100, isExact)}
               </span>
             </div>
           </div>

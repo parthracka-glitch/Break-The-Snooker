@@ -56,12 +56,17 @@ export interface UpdateBillInput {
 
 export interface Bill {
   id: string;
-  invoiceNumber: string;    // e.g., 'TCN-2026-0842'
+  invoiceNumber: string;    // e.g., 'BRK-2026-1045'
+  branchId?: 'katraj' | 'gangadham' | 'camp';
   sessionId?: string;
   tableId?: string;
   tableName?: string;
   sessionStartTime?: string;
   sessionEndTime?: string;
+  billingMode?: 'exact_seconds' | 'per_minute';
+  elapsedSecondsBilled?: number;
+  tableRatePerHour?: number;
+  operatingDate?: string;   // YYYY-MM-DD in branch operating-day timezone (e.g. Asia/Kolkata 12PM-4AM for Katraj)
   
   // Customer details
   customerId?: string;

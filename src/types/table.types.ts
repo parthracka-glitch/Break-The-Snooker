@@ -54,6 +54,12 @@ export interface TableSession {
   playersCount: number;
   playerNames: string[];
   
+  // Billing snapshot fields (preserve historical rate/mode across future config changes)
+  billingMode?: 'exact_seconds' | 'per_minute';
+  gracePeriodSeconds?: number;
+  elapsedSecondsBilled?: number;
+  tableChargePaise?: number;
+
   // Operational details
   status: 'active' | 'paused' | 'completed';
   notes?: string;

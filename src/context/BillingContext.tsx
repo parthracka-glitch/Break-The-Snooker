@@ -12,11 +12,13 @@ import {
   calculateExtraPlayerCharge,
   calculateOvertimeBreakdown,
 } from '../utils/timer';
-import { formatTimeOnly, getLocalDateString, generateEntityId, computeNextInvoiceNumber } from '../utils/formatters';
+import { formatTimeOnly, formatDurationHMS, getLocalDateString, getOperatingDateString, generateEntityId, computeNextInvoiceNumber } from '../utils/formatters';
+import { isExactSecondsBranch } from '../config/branches';
 import { computeAuthoritativeBillTotals } from '../utils/domainEngine';
 import { getReceiptConfig } from '../utils/receiptStorage';
 import { MEMBERSHIP_BENEFITS } from '../data/initialCustomers';
 import { dbService, mergeRemoteWithPending, getAdaptivePollMs } from '../services/db';
+import { getSupabaseClient } from '../services/supabaseClient';
 
 export interface SettleSessionOptions {
   tableId: string;
@@ -134,6 +136,7 @@ interface BillingContextType {
     billedHours: number;
     ratePerMinute: number;
     elapsedSeconds: number;
+    billingMode: 'exact_seconds' | 'per_minute';
     cafeCharge: number;
     cafeItems: { name: string; quantity: number; price: number }[];
     subtotal: number;
@@ -153,7 +156,7 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const { tables, activeSessionsMap, endSession, bookings } = useTables();
   const { orders, markOrdersBilled, deductStockForItems } = useCafe();
   const { customers, deductWallet, updateCustomer, addCustomer } = useCustomers();
-  const { isAdmin, verifyAdminPin, currentUser } = useAuth();
+  const { isAdmin, verifyAdminPin, currentUser, activeBranchId } = useAuth();
   const inFlightSettlementsRef = useRef<Set<string>>(new Set());
   const inFlightOrderIdsRef = useRef<Set<string>>(new Set());
   const inFlightPaymentsRef = useRef<Set<string>>(new Set());
@@ -240,7 +243,9 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     syncBillsFromCloud();
 
     let pollTimer: ReturnType<typeof setTimeout> | null = null;
+    const hasCloud = Boolean(getSupabaseClient());
     const scheduleNext = () => {
+      if (!hasCloud) return;
       pollTimer = setTimeout(() => {
         if (typeof document === 'undefined' || document.visibilityState === 'visible') {
           syncBillsFromCloud();
@@ -251,7 +256,7 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     scheduleNext();
 
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible') syncBillsFromCloud();
+      if (hasCloud && document.visibilityState === 'visible') syncBillsFromCloud();
     };
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', handleVisibility);
@@ -308,20 +313,27 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     if (!table || !session) return null;
 
     const elapsedSeconds = calculateElapsedSeconds(session);
+    const billingMode: 'exact_seconds' | 'per_minute' =
+      session.billingMode ?? (isExactSecondsBranch(activeBranchId) ? 'exact_seconds' : 'per_minute');
+    const preservePaise = billingMode === 'exact_seconds';
     const { billedMinutes, billedHours, ratePerMinute, amount: baseTableCharge } = calculateSessionCharge(
       elapsedSeconds,
       session.ratePerHour,
-      table.minMinutes,
-      session.ratePerMinute
+      preservePaise ? 0 : table.minMinutes,
+      session.ratePerMinute,
+      billingMode
     );
     const { extraPlayers, extraPlayerFee } = calculateExtraPlayerCharge(session.playersCount);
     const { overtimeMinutes, overtimeCharge } = calculateOvertimeBreakdown(
       billedMinutes,
       session.plannedDurationMinutes,
       session.ratePerHour,
-      session.ratePerMinute
+      session.ratePerMinute,
+      billingMode
     );
-    const tableCharge = baseTableCharge + extraPlayerFee;
+    const tableCharge = preservePaise
+      ? (Math.round(baseTableCharge * 100) + Math.round(extraPlayerFee * 100)) / 100
+      : baseTableCharge + extraPlayerFee;
 
     // Collect only active, unbilled cafe orders explicitly linked to this live session
     const linkedOrders = orders.filter(
@@ -350,7 +362,9 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         if (benefit) {
           const tableDisc = (tableCharge * benefit.tableDiscountPercent) / 100;
           const cafeDisc = (cafeCharge * benefit.cafeDiscountPercent) / 100;
-          tierDiscountAmount = Math.round(tableDisc + cafeDisc);
+          tierDiscountAmount = preservePaise
+            ? Math.round((tableDisc + cafeDisc) * 100) / 100
+            : Math.round(tableDisc + cafeDisc);
         }
       }
     }
@@ -361,6 +375,7 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       cafeItems: cafeItems.map((i) => ({ price: i.price, quantity: i.quantity })),
       discountAmount: tierDiscountAmount,
       taxPercent,
+      preservePaise,
     });
 
     return {
@@ -374,6 +389,7 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       billedHours,
       ratePerMinute,
       elapsedSeconds,
+      billingMode,
       cafeCharge: totals.cafeCharge,
       cafeItems,
       subtotal: totals.subtotal,
@@ -409,21 +425,29 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
     const totalDiscount = (options.customDiscountAmount || 0) + folio.tierDiscountAmount;
     const effectiveTaxPercent = options.taxPercent ?? (getReceiptConfig().taxPercent || 0);
+    const preservePaise = folio.billingMode === 'exact_seconds';
+    const roundMoney = (v: number) =>
+      preservePaise ? Math.round(v * 100) / 100 : Math.round(v);
     const authTotals = computeAuthoritativeBillTotals({
       tableCharge: effectiveTableCharge,
       cafeItems: cafeItemsToBill,
       discountAmount: totalDiscount,
       taxPercent: effectiveTaxPercent,
       paidAmount: options.paidAmount,
+      preservePaise,
     });
 
     const effectiveFinalTotal =
-      options.finalTotalOverride !== undefined ? Math.max(0, Math.round(options.finalTotalOverride)) : authTotals.finalTotal;
+      options.finalTotalOverride !== undefined
+        ? Math.max(0, roundMoney(options.finalTotalOverride))
+        : authTotals.finalTotal;
     const effectivePaidAmount =
       options.paidAmount !== undefined
-        ? Math.max(0, Math.min(effectiveFinalTotal, Math.round(options.paidAmount)))
+        ? Math.max(0, Math.min(effectiveFinalTotal, roundMoney(options.paidAmount)))
         : effectiveFinalTotal;
-    const effectiveBalanceDue = Math.max(0, effectiveFinalTotal - effectivePaidAmount);
+    const effectiveBalanceDue = preservePaise
+      ? Math.max(0, Math.round(effectiveFinalTotal * 100) - Math.round(effectivePaidAmount * 100)) / 100
+      : Math.max(0, effectiveFinalTotal - effectivePaidAmount);
     const effectiveStatus: Bill['status'] =
       effectiveBalanceDue === 0 ? 'settled' : effectivePaidAmount > 0 ? 'partial' : 'pending';
 
@@ -432,14 +456,18 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const shares = options.splitShares || [];
       const hasNegative = shares.some((s) => !Number.isFinite(s.amount) || s.amount < 0);
       const splitSum = shares.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
-      if (hasNegative || Math.round(splitSum) !== effectivePaidAmount) {
+      const splitMatches = preservePaise
+        ? Math.round(splitSum * 100) === Math.round(effectivePaidAmount * 100)
+        : Math.round(splitSum) === effectivePaidAmount;
+      if (hasNegative || !splitMatches) {
         return {
-          error: `Split amounts (₹${Math.round(splitSum)}) must equal amount paid now (₹${effectivePaidAmount}).`,
+          error: `Split amounts (₹${preservePaise ? splitSum.toFixed(2) : Math.round(splitSum)}) must equal amount paid now (₹${preservePaise ? effectivePaidAmount.toFixed(2) : effectivePaidAmount}).`,
         };
       }
     }
 
     const sessionEndTime = session.endTime || session.pausedAt || new Date().toISOString();
+    const operatingDate = getOperatingDateString(sessionEndTime, activeBranchId);
     const invoiceNumber = computeNextInvoiceNumber(billsRef.current, new Date().getFullYear());
     const newBillId = generateEntityId('bill');
 
@@ -449,12 +477,18 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     // Line items
     const baseLineCharge =
       options.tableChargeOverride !== undefined ? effectiveTableCharge : folio.baseTableCharge;
+    const durationLabel = preservePaise
+      ? formatDurationHMS(folio.elapsedSeconds)
+      : `${folio.billedMinutes} mins`;
+    const rateSubtitle = preservePaise
+      ? `Time: ${formatTimeOnly(session.startTime)} – ${formatTimeOnly(sessionEndTime)} (${durationLabel} exact @ ₹${session.ratePerHour}/hr · 0s grace)`
+      : `Time: ${formatTimeOnly(session.startTime)} – ${formatTimeOnly(sessionEndTime)} (${folio.billedMinutes}m @ ₹${effectiveRatePerMinute.toFixed(2)}/min · ₹${session.ratePerHour}/hr${folio.overtimeMinutes > 0 ? ` · +${folio.overtimeMinutes}m OT` : ''})`;
     const lineItems: BillLineItem[] = [
       {
         id: generateEntityId('li_tbl'),
         type: 'table_time',
-        title: `${table.name} (${folio.billedMinutes} mins)`,
-        subtitle: `Time: ${formatTimeOnly(session.startTime)} – ${formatTimeOnly(sessionEndTime)} (${folio.billedMinutes}m @ ₹${effectiveRatePerMinute.toFixed(2)}/min · ₹${session.ratePerHour}/hr${folio.overtimeMinutes > 0 ? ` · +${folio.overtimeMinutes}m OT` : ''})`,
+        title: `${table.name} (${durationLabel})`,
+        subtitle: rateSubtitle,
         quantity: 1,
         unitPrice: baseLineCharge,
         totalPrice: baseLineCharge,
@@ -510,11 +544,16 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const settledBill: Bill = {
       id: newBillId,
       invoiceNumber,
+      branchId: activeBranchId,
       sessionId: session.id,
       tableId: table.id,
       tableName: table.name,
       sessionStartTime: session.startTime,
       sessionEndTime: sessionEndTime,
+      billingMode: folio.billingMode,
+      elapsedSecondsBilled: folio.elapsedSeconds,
+      tableRatePerHour: session.ratePerHour,
+      operatingDate,
       customerId: session.customerId,
       customerName: finalCustomerName,
       customerPhone: finalCustomerPhone,
@@ -677,8 +716,8 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         }
       }
 
-      // Persist invoice to backend FIRST — do NOT release the table if backend rejects the save
-      const syncRes = await dbService.syncBillWithStatus(built.bill);
+      // Persist invoice to backend FIRST — do NOT release the table or enqueue a ghost invoice if backend rejects
+      const syncRes = await dbService.syncBillWithStatus(built.bill, { skipOfflineQueue: true });
       if (!syncRes.success) {
         return {
           bill: null,
@@ -1041,11 +1080,15 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       return { success: false, error: 'This invoice is already fully paid.' };
     }
 
-    const collectedAmount = Math.round(Number(input.amount) || 0);
-    if (collectedAmount <= 0 || collectedAmount > currentDue) {
+    const preservePaise =
+      target.billingMode === 'exact_seconds' || isExactSecondsBranch(target.branchId ?? activeBranchId);
+    const collectedAmount = preservePaise
+      ? Math.round((Number(input.amount) || 0) * 100) / 100
+      : Math.round(Number(input.amount) || 0);
+    if (collectedAmount <= 0 || Math.round(collectedAmount * 100) > Math.round(currentDue * 100)) {
       return {
         success: false,
-        error: `Payment amount must be between ₹1 and ₹${currentDue}.`,
+        error: `Payment amount must be between ₹${preservePaise ? '0.01' : '1'} and ₹${preservePaise ? currentDue.toFixed(2) : currentDue}.`,
       };
     }
 
@@ -1053,18 +1096,25 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const shares = input.splitShares || [];
       const hasNegative = shares.some((s) => !Number.isFinite(s.amount) || s.amount < 0);
       const splitSum = shares.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
-      if (hasNegative || Math.round(splitSum) !== collectedAmount) {
+      const okSum = preservePaise
+        ? Math.round(splitSum * 100) === Math.round(collectedAmount * 100)
+        : Math.round(splitSum) === collectedAmount;
+      if (hasNegative || !okSum) {
         return {
           success: false,
-          error: `Split amounts (₹${Math.round(splitSum)}) must equal ₹${collectedAmount}.`,
+          error: `Split amounts (₹${preservePaise ? splitSum.toFixed(2) : Math.round(splitSum)}) must equal ₹${preservePaise ? collectedAmount.toFixed(2) : collectedAmount}.`,
         };
       }
     }
 
     inFlightPaymentsRef.current.add(billId);
     try {
-      const nextPaid = Math.min(target.finalTotal, prevPaid + collectedAmount);
-      const nextBalance = Math.max(0, target.finalTotal - nextPaid);
+      const nextPaid = preservePaise
+        ? Math.min(Math.round(target.finalTotal * 100), Math.round(prevPaid * 100) + Math.round(collectedAmount * 100)) / 100
+        : Math.min(target.finalTotal, prevPaid + collectedAmount);
+      const nextBalance = preservePaise
+        ? Math.max(0, Math.round(target.finalTotal * 100) - Math.round(nextPaid * 100)) / 100
+        : Math.max(0, target.finalTotal - nextPaid);
       const nextStatus: Bill['status'] = nextBalance === 0 ? 'settled' : 'partial';
       const nowIso = new Date().toISOString();
       const cleanedUpiRef = input.upiReference?.trim();

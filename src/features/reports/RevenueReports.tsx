@@ -2,11 +2,18 @@
 
 import React, { useState, useMemo } from 'react';
 import { useBilling } from '../../context/BillingContext';
+import { useTables } from '../../context/TableContext';
+import { useCustomers } from '../../context/CustomerContext';
 import { useAuth } from '../../context/AuthContext';
+import { BRANCHES } from '../../config/branches';
+import { loadFromBranchStorage } from '../../utils/storage';
+import { TableSession } from '../../types/table.types';
+import { Customer } from '../../types/customer.types';
+import { calculateElapsedSeconds } from '../../utils/timer';
 import {
   formatINR,
   getBillDateString,
-  getLocalDateString,
+  getOperatingDateString,
   formatFriendlyDate,
 } from '../../utils/formatters';
 import { CountUpNumber } from '../../components/ui/CountUpNumber';
@@ -25,6 +32,10 @@ import {
   Search,
   Eye,
   EyeOff,
+  Building2,
+  AlertCircle,
+  Users,
+  Activity,
 } from 'lucide-react';
 import { useRevenueVisibility } from '../../hooks/useRevenueVisibility';
 import { Button } from '../../components/ui/Button';
@@ -34,6 +45,9 @@ interface DailyRevenueRecord {
   dateStr: string; // YYYY-MM-DD
   isToday: boolean;
   totalGross: number;
+  totalCollected: number;
+  outstandingTotal: number;
+  outstandingCount: number;
   tableRevenue: number;
   cafeRevenue: number;
   discounts: number;
@@ -46,49 +60,215 @@ interface DailyRevenueRecord {
   bills: Bill[];
 }
 
+function getBillCollectedAndDue(b: Bill): { paid: number; due: number } {
+  const paid =
+    typeof b.paidAmount === 'number'
+      ? Math.max(0, Math.min(b.finalTotal, b.paidAmount))
+      : b.status === 'settled'
+      ? Math.max(0, b.finalTotal)
+      : 0;
+  const due =
+    typeof b.balanceDue === 'number'
+      ? Math.max(0, b.balanceDue)
+      : Math.max(0, b.finalTotal - paid);
+  return { paid, due };
+}
+
 function accumulatePaymentChannels(billList: Bill[]): {
   cashTotal: number;
   upiTotal: number;
   cardTotal: number;
   walletTotal: number;
+  collectedTotal: number;
+  outstandingTotal: number;
+  outstandingCount: number;
 } {
   let cashTotal = 0;
   let upiTotal = 0;
   let cardTotal = 0;
   let walletTotal = 0;
+  let collectedTotal = 0;
+  let outstandingTotal = 0;
+  let outstandingCount = 0;
 
   for (const b of billList) {
-    if (b.paymentMethod === 'cash') cashTotal += b.finalTotal;
-    else if (b.paymentMethod === 'upi') upiTotal += b.finalTotal;
-    else if (b.paymentMethod === 'card') cardTotal += b.finalTotal;
-    else if (b.paymentMethod === 'wallet') walletTotal += b.finalTotal;
-    else if (b.paymentMethod === 'split' && b.splitDetails) {
+    const { paid, due } = getBillCollectedAndDue(b);
+    collectedTotal += paid;
+    if (due > 0) {
+      outstandingTotal += due;
+      outstandingCount += 1;
+    }
+    if (paid <= 0) continue;
+
+    if (b.paymentMethod === 'cash') cashTotal += paid;
+    else if (b.paymentMethod === 'upi') upiTotal += paid;
+    else if (b.paymentMethod === 'card') cardTotal += paid;
+    else if (b.paymentMethod === 'wallet') walletTotal += paid;
+    else if (b.paymentMethod === 'split' && b.splitDetails && b.splitDetails.length > 0) {
+      const shareSum = b.splitDetails.reduce((s, x) => s + Math.max(0, Number(x.amount) || 0), 0);
+      const scale = shareSum > paid && shareSum > 0 ? paid / shareSum : 1;
       for (const s of b.splitDetails) {
-        if (s.method === 'cash') cashTotal += s.amount;
-        else if (s.method === 'upi') upiTotal += s.amount;
-        else if (s.method === 'card') cardTotal += s.amount;
-        else if (s.method === 'wallet') walletTotal += s.amount;
+        const amt = Math.round(Math.max(0, Number(s.amount) || 0) * scale * 100) / 100;
+        if (s.method === 'cash') cashTotal += amt;
+        else if (s.method === 'upi') upiTotal += amt;
+        else if (s.method === 'card') cardTotal += amt;
+        else if (s.method === 'wallet') walletTotal += amt;
       }
     }
   }
-  return { cashTotal, upiTotal, cardTotal, walletTotal };
+  const r2 = (v: number) => Math.round(v * 100) / 100;
+  return {
+    cashTotal: r2(cashTotal),
+    upiTotal: r2(upiTotal),
+    cardTotal: r2(cardTotal),
+    walletTotal: r2(walletTotal),
+    collectedTotal: r2(collectedTotal),
+    outstandingTotal: r2(outstandingTotal),
+    outstandingCount,
+  };
+}
+
+function computeSessionUsage(
+  sessionList: TableSession[],
+  tableCount: number,
+  dateFilter?: string,
+  branchId?: string
+) {
+  const valid = sessionList.filter((s) => {
+    if (!s || s.isDeleted) return false;
+    if (!dateFilter) return true;
+    return getOperatingDateString(s.startTime, branchId) === dateFilter;
+  });
+  let poolSessions = 0;
+  let snookerSessions = 0;
+  let poolMinutes = 0;
+  let snookerMinutes = 0;
+  for (const s of valid) {
+    const secs =
+      typeof s.elapsedSecondsBilled === 'number' && s.elapsedSecondsBilled >= 0
+        ? s.elapsedSecondsBilled
+        : calculateElapsedSeconds(s);
+    const mins = Math.max(0, Math.round(secs / 60));
+    if (s.tableType === 'snooker') {
+      snookerSessions += 1;
+      snookerMinutes += mins;
+    } else {
+      poolSessions += 1;
+      poolMinutes += mins;
+    }
+  }
+  const shiftHours = branchId === 'katraj' ? 16 : 12; // Katraj operates 12 PM – 4 AM (16h); Gangadham/Camp 12h
+  const distinctDays = dateFilter
+    ? 1
+    : Math.max(1, new Set(valid.map((s) => getOperatingDateString(s.startTime, branchId))).size);
+  const capacityMins = Math.max(1, tableCount) * shiftHours * 60 * distinctDays;
+  const utilizationPct = Math.min(100, Math.round(((poolMinutes + snookerMinutes) / capacityMins) * 100));
+  return {
+    totalSessions: valid.length,
+    poolSessions,
+    snookerSessions,
+    poolMinutes,
+    snookerMinutes,
+    utilizationPct,
+    shiftHours,
+  };
 }
 
 export const RevenueReports: React.FC = () => {
   const { bills } = useBilling();
-  const { currentUser, isAdmin } = useAuth();
+  const { sessions, tables } = useTables();
+  const { customers } = useCustomers();
+  const { currentUser, isAdmin, isSuperAdmin, activeBranchId, activeBranch } = useAuth();
   const { isRevenueHidden, toggleRevenueVisibility } = useRevenueVisibility();
 
   // Top-level View Option: 'per_day' | 'overall'
   const [reportView, setReportView] = useState<'per_day' | 'overall'>('per_day');
+  // Super Admin only: separate active branch report vs consolidated 3-branch report
+  const [branchScope, setBranchScope] = useState<'active' | 'consolidated'>('active');
+  const isConsolidated = isSuperAdmin && branchScope === 'consolidated';
 
-  // Selected date in Daily Breakdown (defaults to today's date)
-  const todayStr = getLocalDateString();
+  // Selected date in Daily Breakdown (uses branch operating day: 12 PM – 4 AM IST for Katraj)
+  const todayStr = getOperatingDateString(new Date(), activeBranchId);
   const [selectedLedgerDate, setSelectedLedgerDate] = useState<string>(todayStr);
   const [ledgerSearch, setLedgerSearch] = useState<string>('');
 
+  const scopedData = useMemo(() => {
+    if (!isConsolidated) {
+      return {
+        bills,
+        sessions,
+        customers,
+        tableCount: Math.max(6, tables.length),
+      };
+    }
+    const allBills: Bill[] = [];
+    const allSessions: TableSession[] = [];
+    const allCustomers: Customer[] = [];
+    let totalTables = 0;
+    for (const br of BRANCHES) {
+      if (br.id === activeBranchId) {
+        allBills.push(...bills);
+        allSessions.push(...sessions);
+        allCustomers.push(...customers);
+        totalTables += Math.max(6, tables.length);
+      } else {
+        const bBills = loadFromBranchStorage<Bill[]>(br.id, 'bills', []);
+        const bSessions = loadFromBranchStorage<TableSession[]>(br.id, 'sessions', []);
+        const bCusts = loadFromBranchStorage<Customer[]>(br.id, 'customers', []);
+        const bTables = loadFromBranchStorage<unknown[]>(br.id, 'tables', []);
+        if (Array.isArray(bBills)) allBills.push(...bBills);
+        if (Array.isArray(bSessions)) allSessions.push(...bSessions);
+        if (Array.isArray(bCusts)) allCustomers.push(...bCusts);
+        totalTables += Array.isArray(bTables) && bTables.length > 0 ? bTables.length : 6;
+      }
+    }
+    return {
+      bills: allBills,
+      sessions: allSessions,
+      customers: allCustomers,
+      tableCount: Math.max(6, totalTables),
+    };
+  }, [isConsolidated, bills, sessions, customers, tables.length, activeBranchId]);
+
+  const branchBreakdown = useMemo(() => {
+    if (!isConsolidated) return [];
+    const dateFilter = reportView === 'per_day' ? selectedLedgerDate : undefined;
+    return BRANCHES.map((br) => {
+      const bBills = (
+        br.id === activeBranchId
+          ? bills
+          : loadFromBranchStorage<Bill[]>(br.id, 'bills', [])
+      ).filter(
+        (b) =>
+          !b.isDeleted &&
+          b.status !== 'voided' &&
+          (!dateFilter || getBillDateString(b, br.id) === dateFilter)
+      );
+      const bSessions =
+        br.id === activeBranchId
+          ? sessions
+          : loadFromBranchStorage<TableSession[]>(br.id, 'sessions', []);
+      const ch = accumulatePaymentChannels(bBills);
+      const usage = computeSessionUsage(Array.isArray(bSessions) ? bSessions : [], 6, dateFilter, br.id);
+      const cafeSales = bBills.reduce((s, b) => s + b.cafeCharge, 0);
+      return {
+        branch: br,
+        billCount: bBills.length,
+        sessions: usage.totalSessions,
+        cashTotal: ch.cashTotal,
+        upiTotal: ch.upiTotal,
+        cafeSales,
+        outstandingTotal: ch.outstandingTotal,
+        collectedTotal: ch.collectedTotal,
+      };
+    });
+  }, [isConsolidated, reportView, selectedLedgerDate, activeBranchId, bills, sessions]);
+
   // --- Aggregate Statistics (All-Time / Overall) ---
-  const validBills = useMemo(() => bills.filter((b) => !b.isDeleted && b.status !== 'voided'), [bills]);
+  const validBills = useMemo(
+    () => scopedData.bills.filter((b) => !b.isDeleted && b.status !== 'voided'),
+    [scopedData.bills]
+  );
 
   const totalGrossRevenue = useMemo(
     () => validBills.reduce((sum, b) => sum + b.finalTotal, 0),
@@ -111,13 +291,39 @@ export const RevenueReports: React.FC = () => {
     [validBills]
   );
 
-  // All-time payment method totals (including split shares)
+  // All-time payment method totals (ACTUAL collected amounts, never unpaid totals!)
   const {
     cashTotal: overallCashTotal,
     upiTotal: overallUpiTotal,
     cardTotal: overallCardTotal,
     walletTotal: overallWalletTotal,
+    collectedTotal: overallCollectedTotal,
+    outstandingTotal: overallOutstandingTotal,
+    outstandingCount: overallOutstandingCount,
   } = useMemo(() => accumulatePaymentChannels(validBills), [validBills]);
+
+  const activeUsageMetrics = useMemo(
+    () =>
+      computeSessionUsage(
+        scopedData.sessions,
+        scopedData.tableCount,
+        reportView === 'per_day' ? selectedLedgerDate : undefined,
+        isConsolidated ? undefined : activeBranchId
+      ),
+    [scopedData.sessions, scopedData.tableCount, reportView, selectedLedgerDate, isConsolidated, activeBranchId]
+  );
+
+  const activeCustomerCount = useMemo(() => {
+    if (reportView === 'overall') return scopedData.customers.length;
+    const phones = new Set<string>();
+    const names = new Set<string>();
+    for (const b of validBills) {
+      if (getBillDateString(b, b.branchId ?? activeBranchId) !== selectedLedgerDate) continue;
+      if (b.customerPhone) phones.add(b.customerPhone.replace(/\D/g, ''));
+      else if (b.customerName) names.add(b.customerName.toLowerCase().trim());
+    }
+    return phones.size + names.size;
+  }, [reportView, scopedData.customers.length, validBills, selectedLedgerDate]);
 
   // --- Reactive Per-Day Grouping (Live Dynamic Updates) ---
   const dailyRecords: DailyRevenueRecord[] = useMemo(() => {
@@ -128,6 +334,9 @@ export const RevenueReports: React.FC = () => {
       dateStr: todayStr,
       isToday: true,
       totalGross: 0,
+      totalCollected: 0,
+      outstandingTotal: 0,
+      outstandingCount: 0,
       tableRevenue: 0,
       cafeRevenue: 0,
       discounts: 0,
@@ -141,13 +350,16 @@ export const RevenueReports: React.FC = () => {
     });
 
     validBills.forEach((b) => {
-      const d = getBillDateString(b) || todayStr;
+      const d = getBillDateString(b, isConsolidated ? b.branchId : activeBranchId) || todayStr;
       let rec = map.get(d);
       if (!rec) {
         rec = {
           dateStr: d,
           isToday: d === todayStr,
           totalGross: 0,
+          totalCollected: 0,
+          outstandingTotal: 0,
+          outstandingCount: 0,
           tableRevenue: 0,
           cafeRevenue: 0,
           discounts: 0,
@@ -170,6 +382,9 @@ export const RevenueReports: React.FC = () => {
       rec.bills.push(b);
 
       const ch = accumulatePaymentChannels([b]);
+      rec.totalCollected += ch.collectedTotal;
+      rec.outstandingTotal += ch.outstandingTotal;
+      rec.outstandingCount += ch.outstandingCount;
       rec.cashTotal += ch.cashTotal;
       rec.upiTotal += ch.upiTotal;
       rec.cardTotal += ch.cardTotal;
@@ -228,14 +443,44 @@ export const RevenueReports: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-[20px] sm:text-[22px] font-semibold text-[#F1F5F3]">
-            Revenue &amp; Shift Reconciliation
+            {isConsolidated
+              ? 'Consolidated Revenue & Reconciliation (All 3 Branches)'
+              : `${activeBranch.shortName} · Revenue & Shift Reconciliation`}
           </h2>
           <p className="text-[13px] text-[#9AA8A1] mt-0.5">
-            Daily ledger reconciliation and all-time business audits
+            Actual cash/UPI collections, outstanding dues, Pool &amp; Snooker utilization, and shift audits
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          {isSuperAdmin && (
+            <div className="inline-flex gap-1 p-1 bg-[#161B19] border border-[#26302C] rounded-[10px] text-[12px]">
+              <button
+                type="button"
+                onClick={() => setBranchScope('active')}
+                className={`min-h-[40px] px-3 py-1.5 rounded-[8px] transition-colors ${
+                  branchScope === 'active'
+                    ? 'bg-[#1D2421] text-[#F1F5F3] font-semibold border border-[#E07A2F]/45'
+                    : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                }`}
+              >
+                {activeBranch.shortName}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBranchScope('consolidated')}
+                className={`min-h-[40px] px-3 py-1.5 rounded-[8px] flex items-center gap-1.5 transition-colors ${
+                  branchScope === 'consolidated'
+                    ? 'bg-[#E07A2F] text-[#0E1110] font-semibold'
+                    : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                }`}
+              >
+                <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                All 3 Branches
+              </button>
+            </div>
+          )}
+
           {/* Revenue View Switcher */}
           <div className="inline-flex gap-1 p-1 bg-[#161B19] border border-[#26302C] rounded-[10px] text-[12px]">
             <button
@@ -321,10 +566,12 @@ export const RevenueReports: React.FC = () => {
                 </div>
               </div>
               <div className="text-2xl sm:text-3xl font-mono tabular-nums slashed-zero font-bold text-[#F1F5F3]">
-                {isRevenueHidden ? '₹ ••••••' : <CountUpNumber value={activeInspectRecord.totalGross} formatter={formatINR} />}
+                {isRevenueHidden ? '₹ ••••••' : <CountUpNumber value={activeInspectRecord.totalCollected} formatter={formatINR} />}
               </div>
               <div className="text-[12px] text-[#4ADE80] font-semibold flex items-center gap-1 tabular-nums">
-                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" /> Across {activeInspectRecord.billCount} settled tickets
+                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                Collected across {activeInspectRecord.billCount} bills
+                {activeInspectRecord.outstandingTotal > 0 ? ` · Gross ${formatINR(activeInspectRecord.totalGross)}` : ''}
               </div>
             </div>
 
@@ -390,7 +637,12 @@ export const RevenueReports: React.FC = () => {
                 <CreditCard className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" /> Payment Channels ({formatFriendlyDate(activeInspectRecord.dateStr)})
               </h3>
               <span className="text-[12px] font-mono tabular-nums font-semibold text-[#4ADE80]">
-                Net: {formatINR(activeInspectRecord.totalGross)}
+                Collected: {formatINR(activeInspectRecord.totalCollected)}
+                {activeInspectRecord.outstandingTotal > 0 && (
+                  <span className="text-[#F29D5C] ml-2">
+                    · Due: {formatINR(activeInspectRecord.outstandingTotal)}
+                  </span>
+                )}
               </span>
             </div>
 
@@ -456,6 +708,102 @@ export const RevenueReports: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Operational Pilot Metrics: Sessions, Customers, Pool vs Snooker, Utilization & Outstanding */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="bg-[#161B19] border border-[#26302C] rounded-[12px] p-4 space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#9AA8A1] flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-[#4ADE80]" /> Sessions &amp; Usage
+              </div>
+              <div className="text-[20px] font-mono font-bold text-[#F1F5F3] tabular-nums">
+                {activeUsageMetrics.totalSessions}
+              </div>
+              <div className="text-[11px] text-[#819189] tabular-nums">
+                Pool: {activeUsageMetrics.poolSessions} ({activeUsageMetrics.poolMinutes}m) · Snooker: {activeUsageMetrics.snookerSessions} ({activeUsageMetrics.snookerMinutes}m)
+              </div>
+            </div>
+
+            <div className="bg-[#161B19] border border-[#26302C] rounded-[12px] p-4 space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#9AA8A1] flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-[#60A5FA]" /> Customers
+              </div>
+              <div className="text-[20px] font-mono font-bold text-[#F1F5F3] tabular-nums">
+                {activeCustomerCount}
+              </div>
+              <div className="text-[11px] text-[#819189]">
+                Unique billed guests ({formatFriendlyDate(activeInspectRecord.dateStr)})
+              </div>
+            </div>
+
+            <div className="bg-[#161B19] border border-[#26302C] rounded-[12px] p-4 space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#9AA8A1] flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#E07A2F]" /> Table Utilization
+              </div>
+              <div className="text-[20px] font-mono font-bold text-[#F1F5F3] tabular-nums">
+                {activeUsageMetrics.utilizationPct}%
+              </div>
+              <div className="text-[11px] text-[#819189]">
+                Across {scopedData.tableCount} tables ({activeUsageMetrics.shiftHours}h shift basis)
+              </div>
+            </div>
+
+            <div className="bg-[#161B19] border border-[#26302C] rounded-[12px] p-4 space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#9AA8A1] flex items-center gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5 text-[#F29D5C]" /> Outstanding Dues
+              </div>
+              <div className={`text-[20px] font-mono font-bold tabular-nums ${activeInspectRecord.outstandingTotal > 0 ? 'text-[#F29D5C]' : 'text-[#4ADE80]'}`}>
+                {formatINR(activeInspectRecord.outstandingTotal)}
+              </div>
+              <div className="text-[11px] text-[#819189]">
+                {activeInspectRecord.outstandingCount} pending / partial bill(s)
+              </div>
+            </div>
+          </div>
+
+          {isConsolidated && (
+            <div className="bg-[#161B19] border border-[#26302C] rounded-[12px] overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#26302C] flex items-center justify-between gap-2">
+                <h3 className="text-[13px] font-semibold text-[#F1F5F3] flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-[#E07A2F]" /> 3-Branch Reconciliation Breakdown
+                </h3>
+                <span className="text-[11px] text-[#819189]">{formatFriendlyDate(activeInspectRecord.dateStr)}</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-[12px] min-w-[640px]">
+                  <thead className="bg-[#1D2421] text-[#9AA8A1] border-b border-[#26302C]">
+                    <tr>
+                      <th className="py-2.5 px-4">Branch</th>
+                      <th className="py-2.5 px-3 text-right">Sessions</th>
+                      <th className="py-2.5 px-3 text-right">Bills</th>
+                      <th className="py-2.5 px-3 text-right">Cash</th>
+                      <th className="py-2.5 px-3 text-right">UPI</th>
+                      <th className="py-2.5 px-3 text-right">F&amp;B Sales</th>
+                      <th className="py-2.5 px-3 text-right">Outstanding</th>
+                      <th className="py-2.5 px-4 text-right">Collected</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#232B28]">
+                    {branchBreakdown.map((row) => (
+                      <tr key={row.branch.id} className="hover:bg-[#1D2421]/60">
+                        <td className="py-2.5 px-4 font-semibold text-[#F1F5F3]">{row.branch.name}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums">{row.sessions}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums">{row.billCount}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums">{formatINR(row.cashTotal)}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums">{formatINR(row.upiTotal)}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums">{formatINR(row.cafeSales)}</td>
+                        <td className={`py-2.5 px-3 text-right font-mono tabular-nums ${row.outstandingTotal > 0 ? 'text-[#F29D5C]' : 'text-[#819189]'}`}>
+                          {formatINR(row.outstandingTotal)}
+                        </td>
+                        <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold text-[#4ADE80]">
+                          {formatINR(row.collectedTotal)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {/* Historical Daily Ledger Table */}
           <div className="bg-[#161B19] border border-[#26302C] rounded-[8px] p-4 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] space-y-4">
@@ -629,10 +977,11 @@ export const RevenueReports: React.FC = () => {
                 </button>
               </div>
               <div className="text-[24px] sm:text-[28px] font-mono tabular-nums slashed-zero font-bold text-[#4ADE80]">
-                {isRevenueHidden ? '₹ ••••••' : <CountUpNumber value={totalGrossRevenue} formatter={formatINR} />}
+                {isRevenueHidden ? '₹ ••••••' : <CountUpNumber value={overallCollectedTotal} formatter={formatINR} />}
               </div>
               <div className="text-[12px] text-[#9AA8A1] tabular-nums">
-                Across all {validBills.length} settled invoices
+                Across {validBills.length} bills
+                {overallOutstandingTotal > 0 ? ` · ${overallOutstandingCount} unpaid (${formatINR(overallOutstandingTotal)} due)` : ''}
               </div>
             </div>
 

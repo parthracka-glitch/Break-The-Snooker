@@ -21,6 +21,7 @@ import {
 import { BRANCHES } from '../config/branches';
 import { useTables } from './TableContext';
 import { dbService, mergeRemoteWithPending, getAdaptivePollMs } from '../services/db';
+import { getSupabaseClient } from '../services/supabaseClient';
 import { useAuth } from './AuthContext';
 import { generateEntityId } from '../utils/formatters';
 import { appendAuditLog } from '../utils/auditLog';
@@ -292,7 +293,9 @@ export const CafeProvider: React.FC<{ children: React.ReactNode }> = ({ children
     syncFromCloud();
 
     let pollTimer: ReturnType<typeof setTimeout> | null = null;
+    const hasCloud = Boolean(getSupabaseClient());
     const scheduleNext = () => {
+      if (!hasCloud) return;
       pollTimer = setTimeout(() => {
         if (typeof document === 'undefined' || document.visibilityState === 'visible') {
           syncFromCloud();
@@ -303,7 +306,7 @@ export const CafeProvider: React.FC<{ children: React.ReactNode }> = ({ children
     scheduleNext();
 
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible') syncFromCloud();
+      if (hasCloud && document.visibilityState === 'visible') syncFromCloud();
     };
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', handleVisibility);

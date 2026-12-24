@@ -51,7 +51,7 @@ export function saveReceiptConfig(config: ReceiptConfig): void {
   const ch = acquireChannel();
   if (!ch) return;
   try {
-    ch.postMessage({ type: 'RECEIPT_CONFIG_UPDATED', config });
+    ch.postMessage({ type: 'RECEIPT_CONFIG_UPDATED', config, branchId: getActiveBranchId() });
   } catch {
     // Ignore error
   } finally {
@@ -65,7 +65,11 @@ export function onReceiptConfigChange(callback: (config: ReceiptConfig) => void)
   subscriberCount += 1;
 
   const handler = (event: MessageEvent) => {
-    if (event.data?.type === 'RECEIPT_CONFIG_UPDATED' && event.data.config) {
+    if (
+      event.data?.type === 'RECEIPT_CONFIG_UPDATED' &&
+      event.data.config &&
+      (!event.data.branchId || event.data.branchId === getActiveBranchId())
+    ) {
       callback(event.data.config);
     }
   };

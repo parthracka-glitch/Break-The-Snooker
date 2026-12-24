@@ -54,7 +54,7 @@ export const LoginScreen: React.FC = () => {
     setIsSubmitting(true);
     try {
       const expectedRole: UserRole = roleTab;
-      const targetBranch = roleTab === 'admin' ? branchId : undefined;
+      const targetBranch = roleTab === 'super_admin' ? undefined : branchId;
       const res = await loginWithPin(enteredPin, expectedRole, targetBranch);
       if (!res.success) {
         setPin('');
@@ -124,8 +124,8 @@ export const LoginScreen: React.FC = () => {
           })}
         </div>
 
-        {/* Branch selector only when signing in as Branch Admin */}
-        {roleTab === 'admin' && (
+        {/* Branch selector when signing in as Branch Admin or Floor Staff */}
+        {(roleTab === 'admin' || roleTab === 'staff') && (
           <div className="space-y-1.5">
             <label htmlFor="login-branch-select" className="block text-[11px] font-medium text-[#9AA8A1] text-center">
               Select Assigned Branch
@@ -167,7 +167,7 @@ export const LoginScreen: React.FC = () => {
               ? 'Enter Super Admin Master PIN'
               : roleTab === 'admin'
               ? `Enter ${BRANCHES.find((b) => b.id === branchId)?.shortName || ''} Branch Admin PIN`
-              : 'Enter Floor Staff PIN'}
+              : `Enter ${BRANCHES.find((b) => b.id === branchId)?.shortName || ''} Floor Staff PIN`}
           </div>
           <div className="flex justify-center gap-3.5 py-1.5" aria-label="PIN entry">
             {[0, 1, 2, 3].map((idx) => (

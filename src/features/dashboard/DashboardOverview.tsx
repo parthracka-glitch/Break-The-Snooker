@@ -7,7 +7,7 @@ import { BRANCHES } from '../../config/branches';
 import { loadFromBranchStorage } from '../../utils/storage';
 import { Bill } from '../../types/billing.types';
 import { Table, TableSession } from '../../types/table.types';
-import { formatINR, formatDateTime, getBillDateString, getLocalDateString } from '../../utils/formatters';
+import { formatINR, formatDateTime, getBillDateString, getOperatingDateString } from '../../utils/formatters';
 import { getTableArea } from '../../utils/tableArea';
 import { ActiveNavTab } from '../../components/layout/SidebarNav';
 import { TableCard } from '../tables/TableCard';
@@ -51,7 +51,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
   const [confirmEndTable, setConfirmEndTable] = useState<Table | null>(null);
   const [settleModalState, setSettleModalState] = useState<{ table: Table; autoPaused: boolean } | null>(null);
 
-  const todayStr = getLocalDateString();
+  const todayStr = getOperatingDateString(new Date(), activeBranchId);
   const currentMonthPrefix = todayStr.slice(0, 7);
 
   const validBills = useMemo(
@@ -62,17 +62,17 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
   const todayRevenue = useMemo(
     () =>
       validBills
-        .filter((b) => getBillDateString(b) === todayStr)
+        .filter((b) => getBillDateString(b, activeBranchId) === todayStr)
         .reduce((sum, b) => sum + (b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0)), 0),
-    [validBills, todayStr]
+    [validBills, todayStr, activeBranchId]
   );
 
   const monthlyRevenue = useMemo(
     () =>
       validBills
-        .filter((b) => getBillDateString(b).startsWith(currentMonthPrefix))
+        .filter((b) => getBillDateString(b, activeBranchId).startsWith(currentMonthPrefix))
         .reduce((sum, b) => sum + (b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0)), 0),
-    [validBills, currentMonthPrefix]
+    [validBills, currentMonthPrefix, activeBranchId]
   );
 
   const todaysBookings = useMemo(
@@ -128,9 +128,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
       const bActiveCount = sessionArr.filter(
         (s) => s && s.status !== 'completed' && !(s as TableSession & { isDeleted?: boolean }).isDeleted
       ).length;
+      const bTodayStr = getOperatingDateString(new Date(), branch.id);
       const bBills = loadFromBranchStorage<Bill[]>(branch.id, 'brk_bills', []);
       const bTodayRev = bBills
-        .filter((b) => !b.isDeleted && b.status !== 'voided' && getBillDateString(b) === todayStr)
+        .filter((b) => !b.isDeleted && b.status !== 'voided' && getBillDateString(b, branch.id) === bTodayStr)
         .reduce((sum, b) => sum + (b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0)), 0);
       return {
         branch,

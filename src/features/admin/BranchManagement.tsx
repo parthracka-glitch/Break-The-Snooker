@@ -7,7 +7,7 @@ import { Bill } from '../../types/billing.types';
 import { MenuItem } from '../../types/cafe.types';
 import { loadFromBranchStorage } from '../../utils/storage';
 import { loadAuditLogs } from '../../utils/auditLog';
-import { formatDateTime, formatINR, getBillDateString, getLocalDateString } from '../../utils/formatters';
+import { formatDateTime, formatINR, getBillDateString, getOperatingDateString } from '../../utils/formatters';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Modal } from '../../components/ui/Modal';
@@ -54,10 +54,9 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
   const [auditBranchFilter, setAuditBranchFilter] = useState<'all' | BranchId>('all');
   const [auditTick, setAuditTick] = useState(0);
 
-  const todayStr = getLocalDateString();
-
   const branchCards = useMemo(() => {
     return BRANCHES.map((branch) => {
+      const branchTodayStr = getOperatingDateString(new Date(), branch.id);
       const admin = staffList.find((u) => u.role === 'admin' && u.branchId === branch.id) || null;
       const bTables = loadFromBranchStorage<Table[]>(branch.id, 'tables', []);
       const bSessions = loadFromBranchStorage<Array<{ status?: string; isDeleted?: boolean }>>(branch.id, 'sessions', []);
@@ -69,8 +68,8 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
         : 0;
       const todayRev = Array.isArray(bBills)
         ? bBills
-            .filter((b) => !b.isDeleted && b.status !== 'voided' && getBillDateString(b) === todayStr)
-            .reduce((sum, b) => sum + (b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0)), 0)
+            .filter((b) => !b.isDeleted && b.status !== 'voided' && getBillDateString(b, branch.id) === branchTodayStr)
+            .reduce((sum, b) => sum + Math.round((b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0)) * 100), 0) / 100
         : 0;
       const lowStock = Array.isArray(bMenu)
         ? bMenu.filter(
@@ -87,7 +86,7 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
         lowStock,
       };
     });
-  }, [staffList, todayStr, auditTick]);
+  }, [staffList, auditTick]);
 
   const auditLogs = useMemo(() => {
     const all = loadAuditLogs();

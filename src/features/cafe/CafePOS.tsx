@@ -3,13 +3,14 @@ import { useCafe } from '../../context/CafeContext';
 import { useTables } from '../../context/TableContext';
 import { useBilling } from '../../context/BillingContext';
 import { useAuth } from '../../context/AuthContext';
+import { isExactSecondsBranch } from '../../config/branches';
 import { useToast } from '../../context/ToastContext';
 import {
   formatINR,
   formatDurationHMS,
   formatTimeOnly,
   getBillDateString,
-  getLocalDateString,
+  getOperatingDateString,
 } from '../../utils/formatters';
 import { computeAuthoritativeBillTotals } from '../../utils/domainEngine';
 import { getReceiptConfig } from '../../utils/receiptStorage';
@@ -93,7 +94,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
     activeBillModal,
     setActiveBillModal,
   } = useBilling();
-  const { isAdmin, currentUser } = useAuth();
+  const { isAdmin, currentUser, activeBranchId } = useAuth();
   const { success, warning, error: toastError } = useToast();
 
   const [subTab, setSubTab] = useState<'pos' | 'kitchen' | 'history' | 'menu'>(initialSubTab);
@@ -123,7 +124,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
 
   // Real-data Billing Dashboard KPIs
   const billingStats = useMemo(() => {
-    const todayStr = getLocalDateString();
+    const todayStr = getOperatingDateString(new Date(), activeBranchId);
     const liveBills = bills.filter((b) => !b.isDeleted && b.status !== 'voided');
 
     const pendingOrPartialBills = liveBills.filter((b) => {
@@ -134,21 +135,21 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
 
     const unpaidAmountTotal = pendingOrPartialBills.reduce((sum, b) => {
       const paid = b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0);
-      return sum + (b.balanceDue ?? Math.max(0, b.finalTotal - paid));
-    }, 0);
+      return sum + Math.round((b.balanceDue ?? Math.max(0, b.finalTotal - paid)) * 100);
+    }, 0) / 100;
 
     const todayCollectedRevenue = liveBills
-      .filter((b) => getBillDateString(b) === todayStr)
+      .filter((b) => getBillDateString(b, b.branchId ?? activeBranchId) === todayStr)
       .reduce((sum, b) => {
         const paid = b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0);
-        return sum + Math.max(0, paid);
-      }, 0);
+        return sum + Math.round(Math.max(0, paid) * 100);
+      }, 0) / 100;
 
     const activeTablesList = tables.filter((t) => Boolean(activeSessionsMap[t.id]));
     const activeRunningTotal = activeTablesList.reduce((sum, t) => {
       const f = getPendingFolioForTable(t.id);
-      return sum + (f ? f.estimatedTotal : 0);
-    }, 0);
+      return sum + Math.round((f ? f.estimatedTotal : 0) * 100);
+    }, 0) / 100;
 
     return {
       activeCount: activeTablesList.length,
@@ -158,7 +159,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
       unpaidAmountTotal,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bills, tables, activeSessionsMap, tickCounter]);
+  }, [bills, tables, activeSessionsMap, tickCounter, activeBranchId]);
 
   const activeTables = tables.filter((t) => Boolean(activeSessionsMap[t.id]));
   const selectedTable =
@@ -207,18 +208,23 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
   const tierDiscount = selectedTableFolio?.tierDiscountAmount || 0;
   const parsedDiscount = manualDiscount + tierDiscount;
 
+  const preservePaise =
+    selectedTableFolio?.billingMode === 'exact_seconds' || isExactSecondsBranch(activeBranchId);
+  const roundAmt = (v: number) => (preservePaise ? Math.round(v * 100) / 100 : Math.round(v));
+
   const baseTotals = computeAuthoritativeBillTotals({
     tableCharge: sessionCharge,
     cafeItems: combinedItems,
     discountAmount: parsedDiscount,
     taxPercent,
+    preservePaise,
   });
 
   const amountPaidNow =
     paymentTiming === 'unpaid'
       ? 0
       : paymentTiming === 'partial'
-      ? Math.max(0, Math.min(baseTotals.finalTotal, Math.round(Number(partialPaidInput) || 0)))
+      ? Math.max(0, Math.min(baseTotals.finalTotal, roundAmt(Number(partialPaidInput) || 0)))
       : baseTotals.finalTotal;
 
   const totals = computeAuthoritativeBillTotals({
@@ -227,13 +233,18 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
     discountAmount: parsedDiscount,
     taxPercent,
     paidAmount: amountPaidNow,
+    preservePaise,
   });
 
-  const cashShareNum = Math.round(Number(cashShare) || 0);
-  const upiShareNum = Math.round(Number(upiShare) || 0);
-  const splitSum = cashShareNum + upiShareNum;
-  const needsSplitValidation = paymentMethod === 'split' && totals.paidAmount > 0;
-  const splitIsValid = !needsSplitValidation || (cashShareNum >= 0 && upiShareNum >= 0 && splitSum === totals.paidAmount);
+  const cashShareNum = roundAmt(Number(cashShare) || 0);
+  const upiShareNum = roundAmt(Number(upiShare) || 0);
+  const splitSumPaise = Math.round(cashShareNum * 100) + Math.round(upiShareNum * 100);
+  const splitSum = splitSumPaise / 100;
+  const needsSplitValidation =
+    paymentMethod === 'split' && (totals.paidAmount > 0 || cashShareNum !== 0 || upiShareNum !== 0);
+  const splitIsValid =
+    !needsSplitValidation ||
+    (cashShareNum >= 0 && upiShareNum >= 0 && splitSumPaise === Math.round(totals.paidAmount * 100));
   const needsUpiConfirm =
     totals.paidAmount > 0 &&
     ((paymentMethod === 'upi') || (paymentMethod === 'split' && upiShareNum > 0));
@@ -331,7 +342,11 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
     }
 
     if (paymentTiming === 'partial' && (totals.paidAmount <= 0 || totals.paidAmount >= totals.finalTotal)) {
-      const msg = `For partial payment, enter an amount between ₹1 and ${formatINR(Math.max(0, totals.finalTotal - 1))}.`;
+      const minVal = preservePaise ? '₹0.01' : '₹1';
+      const maxVal = preservePaise
+        ? formatINR(Math.max(0, (Math.round(totals.finalTotal * 100) - 1) / 100), true)
+        : formatINR(Math.max(0, totals.finalTotal - 1));
+      const msg = `For partial payment, enter an amount between ${minVal} and ${maxVal}.`;
       setCheckoutError(msg);
       warning(msg, 'Invalid Partial Amount');
       return;
@@ -396,7 +411,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
         setSelectedTableId('');
         resetPaymentInputs();
         success(
-          `Invoice #${res.bill.invoiceNumber} created (${res.bill.status.toUpperCase()} · ${formatINR(res.bill.finalTotal)}).`,
+          `Invoice #${res.bill.invoiceNumber} created (${res.bill.status.toUpperCase()} · ${formatINR(res.bill.finalTotal, res.bill.billingMode === 'exact_seconds')}).`,
           res.bill.status === 'settled' ? 'Bill Settled' : 'Bill Generated'
         );
         return;
@@ -636,7 +651,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                             {t.shortCode} · {t.type === 'snooker' ? 'Snooker' : 'Pool'}
                           </span>
                           <span className="font-mono text-[13px] font-bold text-[#4ADE80]">
-                            {folio ? formatINR(folio.estimatedTotal) : '₹0'}
+                            {folio ? formatINR(folio.estimatedTotal, folio.billingMode === 'exact_seconds') : '₹0'}
                           </span>
                         </div>
                         <div className="text-[13px] font-semibold text-[#F1F5F3] truncate mt-1.5">
@@ -1045,44 +1060,44 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                 <>
                   <div className="flex justify-between text-[#9AA8A1]">
                     <span>Session Charges</span>
-                    <span className="font-mono text-[#F1F5F3]">{formatINR(sessionBaseCharge)}</span>
+                    <span className="font-mono text-[#F1F5F3]">{formatINR(sessionBaseCharge, preservePaise)}</span>
                   </div>
                   {extraPlayerCharge > 0 && (
                     <div className="flex justify-between text-[#F29D5C]">
                       <span>Extra-Player Charges ({extraPlayersCount})</span>
-                      <span className="font-mono">+{formatINR(extraPlayerCharge)}</span>
+                      <span className="font-mono">+{formatINR(extraPlayerCharge, preservePaise)}</span>
                     </div>
                   )}
                 </>
               )}
               <div className="flex justify-between text-[#9AA8A1]">
                 <span>Additional Items</span>
-                <span className="font-mono text-[#F1F5F3]">{formatINR(additionalItemsCharge)}</span>
+                <span className="font-mono text-[#F1F5F3]">{formatINR(additionalItemsCharge, preservePaise)}</span>
               </div>
               {totals.discountAmount > 0 && (
                 <div className="flex justify-between text-[#4ADE80]">
                   <span>Discount{tierDiscount > 0 ? ' (incl. Member)' : ''}</span>
-                  <span className="font-mono">-{formatINR(totals.discountAmount)}</span>
+                  <span className="font-mono">-{formatINR(totals.discountAmount, preservePaise)}</span>
                 </div>
               )}
               {taxPercent > 0 && (
                 <div className="flex justify-between text-[#9AA8A1]">
                   <span>Tax / GST ({taxPercent}%)</span>
-                  <span className="font-mono">+{formatINR(totals.taxGstAmount)}</span>
+                  <span className="font-mono">+{formatINR(totals.taxGstAmount, preservePaise)}</span>
                 </div>
               )}
               <div className="flex justify-between pt-1.5 border-t border-[#26302C] text-[15px] font-bold text-[#F1F5F3]">
                 <span>Final Payable</span>
-                <span className="font-mono text-[#4ADE80]">{formatINR(totals.finalTotal)}</span>
+                <span className="font-mono text-[#4ADE80]">{formatINR(totals.finalTotal, preservePaise)}</span>
               </div>
               <div className="flex justify-between text-[12px] text-[#9AA8A1]">
                 <span>Amount Paid</span>
-                <span className="font-mono font-semibold text-[#F1F5F3]">{formatINR(totals.paidAmount)}</span>
+                <span className="font-mono font-semibold text-[#F1F5F3]">{formatINR(totals.paidAmount, preservePaise)}</span>
               </div>
               <div className="flex justify-between text-[12px]">
                 <span className="text-[#9AA8A1]">Remaining Balance</span>
                 <span className={`font-mono font-bold ${totals.balanceDue > 0 ? 'text-[#F29D5C]' : 'text-[#4ADE80]'}`}>
-                  {formatINR(totals.balanceDue)}
+                  {formatINR(totals.balanceDue, preservePaise)}
                 </span>
               </div>
             </div>
@@ -1127,8 +1142,9 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                   <input
                     id="pos-partial-paid"
                     type="number"
-                    min={1}
-                    max={Math.max(0, totals.finalTotal - 1)}
+                    step={preservePaise ? '0.01' : '1'}
+                    min={preservePaise ? 0.01 : 1}
+                    max={preservePaise ? Math.max(0, (Math.round(totals.finalTotal * 100) - 1) / 100) : Math.max(0, totals.finalTotal - 1)}
                     value={partialPaidInput}
                     onChange={(e) => setPartialPaidInput(e.target.value)}
                     placeholder="Enter amount received"
@@ -1203,6 +1219,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                       <input
                         id="pos-split-cash"
                         type="number"
+                        step={preservePaise ? '0.01' : '1'}
                         min={0}
                         value={cashShare}
                         onChange={(e) => setCashShare(e.target.value)}
@@ -1216,6 +1233,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                       <input
                         id="pos-split-upi"
                         type="number"
+                        step={preservePaise ? '0.01' : '1'}
                         min={0}
                         value={upiShare}
                         onChange={(e) => setUpiShare(e.target.value)}

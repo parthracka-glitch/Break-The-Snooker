@@ -21,10 +21,10 @@ function getSuppliersConfigId(branchId = getActiveBranchId()): string {
 }
 const STOCK_TRANSFERS_CONFIG_ID = '__BRK_STOCK_TRANSFERS__';
 
-function isRowForActiveBranch(rawRow: Record<string, unknown> | undefined): boolean {
+function isRowForActiveBranch(rawRow: Record<string, unknown> | undefined, allowMissingOnDelete = false): boolean {
   if (!rawRow) return false;
   const rowBranch = rawRow['branch_id'];
-  if (!rowBranch || typeof rowBranch !== 'string') return true;
+  if (!rowBranch || typeof rowBranch !== 'string') return allowMissingOnDelete;
   return rowBranch === getActiveBranchId();
 }
 import { Table, TableSession, TableBooking, TableStatus } from '../types/table.types';
@@ -33,7 +33,7 @@ import { Bill, BillLineItem, BillAuditEntry, SplitPaymentShare, PaymentMethod } 
 import { CafeOrder, MenuItem, OrderItem, OrderDestination, KitchenStatus, InventoryTransaction, Supplier, BranchStockTransfer } from '../types/cafe.types';
 import { BranchId } from '../types/branch.types';
 import { StaffUser } from '../types/auth.types';
-import { INITIAL_TABLES } from '../data/initialTables';
+import { getInitialTablesForBranch } from '../data/initialTables';
 import { logger } from '../utils/logger';
 import { getLocalDateString } from '../utils/formatters';
 
@@ -99,6 +99,10 @@ function buildSessionUpsertPayload(session: TableSession): Record<string, unknow
     linkedCafeOrderIds: session.linkedCafeOrderIds || [],
     plannedDurationMinutes: session.plannedDurationMinutes ?? null,
     expectedEndTime: session.expectedEndTime || null,
+    billingMode: session.billingMode || null,
+    gracePeriodSeconds: session.gracePeriodSeconds ?? null,
+    elapsedSecondsBilled: session.elapsedSecondsBilled ?? null,
+    tableChargePaise: session.tableChargePaise ?? null,
     isDeleted: session.isDeleted || false,
     deletedAt: session.deletedAt || null,
     deletedBy: session.deletedBy || null,
@@ -206,6 +210,11 @@ function buildBillUpsertPayload(bill: Bill, includeUpdatedAt: boolean): Record<s
     auditLog: bill.auditLog || [],
     paidAmount: bill.paidAmount ?? null,
     balanceDue: bill.balanceDue ?? null,
+    billingMode: bill.billingMode || null,
+    elapsedSecondsBilled: bill.elapsedSecondsBilled ?? null,
+    tableRatePerHour: bill.tableRatePerHour ?? null,
+    operatingDate: bill.operatingDate || null,
+    branchId: bill.branchId || getActiveBranchId(),
     updatedAt: bill.updatedAt || null,
     isDeleted: bill.isDeleted || false,
     deletedAt: bill.deletedAt || null,
@@ -405,6 +414,10 @@ function mapRowToSession(row: Record<string, unknown>): TableSession {
   let userNotes: string | undefined = row.notes ? String(row.notes) : undefined;
   let plannedDurationMinutes: number | undefined = undefined;
   let expectedEndTime: string | undefined = undefined;
+  let billingMode: TableSession['billingMode'] = undefined;
+  let gracePeriodSeconds: number | undefined = undefined;
+  let elapsedSecondsBilled: number | undefined = undefined;
+  let tableChargePaise: number | undefined = undefined;
   let isDeleted = false;
   let deletedAt: string | undefined = undefined;
   let deletedBy: string | undefined = undefined;
@@ -424,6 +437,18 @@ function mapRowToSession(row: Record<string, unknown>): TableSession {
           plannedDurationMinutes = parsed.plannedDurationMinutes;
         }
         if (parsed.expectedEndTime) expectedEndTime = String(parsed.expectedEndTime);
+        if (parsed.billingMode === 'exact_seconds' || parsed.billingMode === 'per_minute') {
+          billingMode = parsed.billingMode;
+        }
+        if (typeof parsed.gracePeriodSeconds === 'number') {
+          gracePeriodSeconds = parsed.gracePeriodSeconds;
+        }
+        if (typeof parsed.elapsedSecondsBilled === 'number') {
+          elapsedSecondsBilled = parsed.elapsedSecondsBilled;
+        }
+        if (typeof parsed.tableChargePaise === 'number') {
+          tableChargePaise = parsed.tableChargePaise;
+        }
         if (parsed.isDeleted) isDeleted = true;
         if (parsed.deletedAt) deletedAt = String(parsed.deletedAt);
         if (parsed.deletedBy) deletedBy = String(parsed.deletedBy);
@@ -450,6 +475,10 @@ function mapRowToSession(row: Record<string, unknown>): TableSession {
     totalPausedDurationMs: Number(row.total_paused_duration_ms) || 0,
     plannedDurationMinutes,
     expectedEndTime,
+    billingMode,
+    gracePeriodSeconds,
+    elapsedSecondsBilled,
+    tableChargePaise,
     primaryCustomerName: String(row.customer_name || 'Walk-in Guest'),
     primaryCustomerPhone: row.customer_phone ? String(row.customer_phone) : undefined,
     customerId: row.customer_id ? String(row.customer_id) : undefined,
@@ -536,6 +565,11 @@ function mapRowToBill(row: Record<string, unknown>): Bill {
   let auditLog: BillAuditEntry[] = [];
   let paidAmount: number | undefined = undefined;
   let balanceDue: number | undefined = undefined;
+  let billingMode: Bill['billingMode'] = undefined;
+  let elapsedSecondsBilled: number | undefined = undefined;
+  let tableRatePerHour: number | undefined = undefined;
+  let operatingDate: string | undefined = undefined;
+  let branchId: Bill['branchId'] = row.branch_id ? (String(row.branch_id) as Bill['branchId']) : undefined;
   let updatedAt: string | undefined = row.updated_at ? String(row.updated_at) : undefined;
   let isDeleted = false;
   let deletedAt: string | undefined = undefined;
@@ -555,6 +589,13 @@ function mapRowToBill(row: Record<string, unknown>): Bill {
         if (Array.isArray(parsed.auditLog)) auditLog = parsed.auditLog as BillAuditEntry[];
         if (typeof parsed.paidAmount === 'number') paidAmount = parsed.paidAmount;
         if (typeof parsed.balanceDue === 'number') balanceDue = parsed.balanceDue;
+        if (parsed.billingMode === 'exact_seconds' || parsed.billingMode === 'per_minute') {
+          billingMode = parsed.billingMode;
+        }
+        if (typeof parsed.elapsedSecondsBilled === 'number') elapsedSecondsBilled = parsed.elapsedSecondsBilled;
+        if (typeof parsed.tableRatePerHour === 'number') tableRatePerHour = parsed.tableRatePerHour;
+        if (typeof parsed.operatingDate === 'string') operatingDate = parsed.operatingDate;
+        if (typeof parsed.branchId === 'string') branchId = parsed.branchId as Bill['branchId'];
         if (parsed.updatedAt && !updatedAt) updatedAt = String(parsed.updatedAt);
         if (parsed.isDeleted) isDeleted = true;
         if (parsed.deletedAt) deletedAt = String(parsed.deletedAt);
@@ -604,11 +645,16 @@ function mapRowToBill(row: Record<string, unknown>): Bill {
   return {
     id: String(row.id),
     invoiceNumber: String(row.invoice_number || ''),
+    branchId,
     sessionId: row.session_id ? String(row.session_id) : undefined,
     tableId: row.table_id ? String(row.table_id) : undefined,
     tableName: row.table_name ? String(row.table_name) : undefined,
     sessionStartTime,
     sessionEndTime,
+    billingMode,
+    elapsedSecondsBilled,
+    tableRatePerHour,
+    operatingDate,
     customerName: String(row.customer_name || 'Walk-in Guest'),
     customerPhone: row.customer_phone ? String(row.customer_phone) : undefined,
     items,
@@ -725,7 +771,7 @@ export const dbService = {
       if (!data || data.length === 0) {
         // Auto-seed cloud database with branch's default 6 cue tables
         console.log(`[DB Sync] Empty cloud tables detected for ${branchId}, seeding default 6 tables...`);
-        const seededTables = INITIAL_TABLES.map((tbl) => ({
+        const seededTables = getInitialTablesForBranch(branchId).map((tbl) => ({
           ...tbl,
           id: branchId === DEFAULT_BRANCH_ID ? tbl.id : `${branchId}_${tbl.id}`,
         }));
@@ -1327,7 +1373,11 @@ export const dbService = {
       return;
     }
     try {
-      const { error } = await supabase.from('game_tables').delete().eq('id', tableId);
+      const { error } = await supabase
+        .from('game_tables')
+        .delete()
+        .eq('id', tableId)
+        .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Table delete error, queued offline', error.message);
         enqueueOfflineMutation({ type: 'table', action: 'DELETE', payload: { id: tableId } });
@@ -1369,7 +1419,11 @@ export const dbService = {
       return;
     }
     try {
-      const { error } = await supabase.from('game_sessions').delete().eq('id', sessionId);
+      const { error } = await supabase
+        .from('game_sessions')
+        .delete()
+        .eq('id', sessionId)
+        .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Session delete error, queued offline', error.message);
         enqueueOfflineMutation({ type: 'session', action: 'DELETE', payload: { id: sessionId } });
@@ -1410,7 +1464,11 @@ export const dbService = {
       return;
     }
     try {
-      const { error } = await supabase.from('bookings').delete().eq('id', bookingId);
+      const { error } = await supabase
+        .from('bookings')
+        .delete()
+        .eq('id', bookingId)
+        .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Booking delete error, queued offline', error.message);
         enqueueOfflineMutation({ type: 'booking', action: 'DELETE', payload: { id: bookingId } });
@@ -1435,11 +1493,16 @@ export const dbService = {
   },
 
   // --- BILLS WRITE & SYNC ---
-  async syncBillWithStatus(bill: Bill): Promise<{ success: boolean; queuedOffline?: boolean; error?: string }> {
-    broadcastLocally('bill', bill, 'INSERT');
+  async syncBillWithStatus(
+    bill: Bill,
+    options?: { skipOfflineQueue?: boolean }
+  ): Promise<{ success: boolean; queuedOffline?: boolean; error?: string }> {
     const supabase = getBranchSupabaseClient();
     if (!supabase) {
-      enqueueOfflineMutation({ type: 'bill', action: 'UPSERT', payload: bill });
+      if (!options?.skipOfflineQueue) {
+        broadcastLocally('bill', bill, 'INSERT');
+        enqueueOfflineMutation({ type: 'bill', action: 'UPSERT', payload: bill });
+      }
       return { success: true, queuedOffline: true };
     }
     try {
@@ -1467,17 +1530,26 @@ export const dbService = {
       }
 
       if (error) {
-        console.warn('[DB Sync] Bill upsert error, queued offline:', error.message);
-        enqueueOfflineMutation({ type: 'bill', action: 'UPSERT', payload: bill });
-        return { success: false, queuedOffline: true, error: error.message };
+        if (!options?.skipOfflineQueue) {
+          console.warn('[DB Sync] Bill upsert error, queued offline:', error.message);
+          enqueueOfflineMutation({ type: 'bill', action: 'UPSERT', payload: bill });
+          return { success: false, queuedOffline: true, error: error.message };
+        }
+        logger.warn('DB Sync', 'Bill upsert rejected (not queued for safe settlement)', error.message);
+        return { success: false, queuedOffline: false, error: error.message };
       }
 
+      broadcastLocally('bill', bill, 'INSERT');
       return { success: true };
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Network error syncing bill';
-      console.warn('[DB Sync] Bill sync deferred, queued offline:', e);
-      enqueueOfflineMutation({ type: 'bill', action: 'UPSERT', payload: bill });
-      return { success: false, queuedOffline: true, error: message };
+      if (!options?.skipOfflineQueue) {
+        console.warn('[DB Sync] Bill sync deferred, queued offline:', e);
+        enqueueOfflineMutation({ type: 'bill', action: 'UPSERT', payload: bill });
+        return { success: false, queuedOffline: true, error: message };
+      }
+      logger.warn('DB Sync', 'Bill sync failed (not queued for safe settlement)', message);
+      return { success: false, queuedOffline: false, error: message };
     }
   },
 
@@ -1493,7 +1565,11 @@ export const dbService = {
       return;
     }
     try {
-      const { error } = await supabase.from('bills').delete().eq('id', billId);
+      const { error } = await supabase
+        .from('bills')
+        .delete()
+        .eq('id', billId)
+        .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Bill delete error, queued offline', error.message);
         enqueueOfflineMutation({ type: 'bill', action: 'DELETE', payload: { id: billId } });
@@ -1527,18 +1603,9 @@ export const dbService = {
       return;
     }
     try {
-      const { error } = await supabase.from('customers').upsert({
-        id: customer.id,
-        name: customer.name,
-        phone: customer.phone,
-        email: customer.email || null,
-        tier: customer.tier,
-        wallet_balance: customer.walletBalance,
-        total_visits: customer.totalVisits,
-        total_spent: customer.totalSpent,
-        preferred_game: customer.preferredGame,
-        notes: customer.notes || null,
-      });
+      const { error } = await supabase
+        .from('customers')
+        .upsert(buildCustomerUpsertPayload(customer));
       if (error) {
         logger.warn('DB Sync', 'Customer sync error, queued offline', error.message);
         enqueueOfflineMutation({ type: 'customer', action: 'UPSERT', payload: customer });
@@ -1557,7 +1624,11 @@ export const dbService = {
       return;
     }
     try {
-      const { error } = await supabase.from('customers').delete().eq('id', customerId);
+      const { error } = await supabase
+        .from('customers')
+        .delete()
+        .eq('id', customerId)
+        .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Customer delete error, queued offline', error.message);
         enqueueOfflineMutation({ type: 'customer', action: 'DELETE', payload: { id: customerId } });
@@ -1611,7 +1682,11 @@ export const dbService = {
       return;
     }
     try {
-      const { error } = await supabase.from('orders').delete().eq('id', orderId);
+      const { error } = await supabase
+        .from('orders')
+        .delete()
+        .eq('id', orderId)
+        .eq('branch_id', getActiveBranchId());
       if (error) {
         logger.warn('DB Sync', 'Order delete error, queued offline', error.message);
         enqueueOfflineMutation({ type: 'order', action: 'DELETE', payload: { id: orderId } });
@@ -1645,7 +1720,7 @@ export const dbService = {
           (payload) => {
             const action = payload.eventType as SyncAction;
             const rawRow = (action === 'DELETE' ? payload.old : payload.new) as Record<string, unknown> | undefined;
-            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow)) return;
+            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow, action === 'DELETE')) return;
             const table = mapRowToTable(rawRow);
             tableListeners.forEach((l) => l(table, action));
           }
@@ -1656,7 +1731,7 @@ export const dbService = {
           (payload) => {
             const action = payload.eventType as SyncAction;
             const rawRow = (action === 'DELETE' ? payload.old : payload.new) as Record<string, unknown> | undefined;
-            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow)) return;
+            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow, action === 'DELETE')) return;
             const session = mapRowToSession(rawRow);
             sessionListeners.forEach((l) => l(session, action));
           }
@@ -1667,7 +1742,7 @@ export const dbService = {
           (payload) => {
             const action = payload.eventType as SyncAction;
             const rawRow = (action === 'DELETE' ? payload.old : payload.new) as Record<string, unknown> | undefined;
-            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow)) return;
+            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow, action === 'DELETE')) return;
             const booking = mapRowToBooking(rawRow);
             bookingListeners.forEach((l) => l(booking, action));
           }
@@ -1678,7 +1753,7 @@ export const dbService = {
           (payload) => {
             const action = payload.eventType as SyncAction;
             const rawRow = (action === 'DELETE' ? payload.old : payload.new) as Record<string, unknown> | undefined;
-            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow)) return;
+            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow, action === 'DELETE')) return;
             const customer = mapRowToCustomer(rawRow);
             customerListeners.forEach((l) => l(customer, action));
           }
@@ -1689,7 +1764,7 @@ export const dbService = {
           (payload) => {
             const action = payload.eventType as SyncAction;
             const rawRow = (action === 'DELETE' ? payload.old : payload.new) as Record<string, unknown> | undefined;
-            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow)) return;
+            if (!rawRow || !rawRow['id'] || !isRowForActiveBranch(rawRow, action === 'DELETE')) return;
             const bill = mapRowToBill(rawRow);
             billListeners.forEach((l) => l(bill, action));
           }
@@ -1731,7 +1806,10 @@ export const dbService = {
               }
               return;
             }
-            if (!isRowForActiveBranch(raw)) return;
+            if (String(raw['id']).startsWith('__') || raw['destination'] === 'system_config') {
+              return;
+            }
+            if (!isRowForActiveBranch(raw, action === 'DELETE')) return;
             const order = mapRowToOrder(raw);
             orderListeners.forEach((l) => l(order, action));
           }
@@ -1841,11 +1919,16 @@ export const dbService = {
     const remaining: QueuedMutation[] = [];
     let syncedCount = 0;
 
+    const activeBranch = getActiveBranchId();
     for (const item of queue) {
       try {
         if (item.type === 'session') {
           if (item.action === 'DELETE') {
-            const { error } = await supabase.from('game_sessions').delete().eq('id', item.payload.id);
+            const { error } = await supabase
+              .from('game_sessions')
+              .delete()
+              .eq('id', item.payload.id)
+              .eq('branch_id', activeBranch);
             if (error) throw error;
           } else {
             const { error } = await supabase
@@ -1855,7 +1938,11 @@ export const dbService = {
           }
         } else if (item.type === 'bill') {
           if (item.action === 'DELETE') {
-            const { error } = await supabase.from('bills').delete().eq('id', item.payload.id);
+            const { error } = await supabase
+              .from('bills')
+              .delete()
+              .eq('id', item.payload.id)
+              .eq('branch_id', activeBranch);
             if (error) throw error;
           } else {
             const b = item.payload as Bill;
@@ -1883,7 +1970,11 @@ export const dbService = {
           }
         } else if (item.type === 'order') {
           if (item.action === 'DELETE') {
-            const { error } = await supabase.from('orders').delete().eq('id', item.payload.id);
+            const { error } = await supabase
+              .from('orders')
+              .delete()
+              .eq('id', item.payload.id)
+              .eq('branch_id', activeBranch);
             if (error) throw error;
           } else {
             const { error } = await supabase
@@ -1894,8 +1985,12 @@ export const dbService = {
         } else if (item.type === 'menu') {
           const payloadObj = item.payload as { id: string; items?: MenuItem[] };
           const menuItems = Array.isArray(payloadObj?.items) ? payloadObj.items : [];
+          const cfgId = payloadObj?.id || getMenuConfigId(activeBranch);
+          const match = cfgId.match(/^__BRK_MENU_CONFIG__(katraj|gangadham|camp)__$/);
+          const menuBranch = (match ? match[1] : activeBranch) as BranchId;
           const { error } = await supabase.from('orders').upsert({
-            id: '__TCN_MENU_CONFIG__',
+            id: getMenuConfigId(menuBranch),
+            branch_id: menuBranch,
             order_number: 'CONFIG-MENU',
             destination: 'system_config',
             customer_name: 'System Menu Configuration',
@@ -1907,7 +2002,11 @@ export const dbService = {
           if (error) throw error;
         } else if (item.type === 'table') {
           if (item.action === 'DELETE') {
-            const { error } = await supabase.from('game_tables').delete().eq('id', item.payload.id);
+            const { error } = await supabase
+              .from('game_tables')
+              .delete()
+              .eq('id', item.payload.id)
+              .eq('branch_id', activeBranch);
             if (error) throw error;
           } else {
             const t = item.payload as Table;
@@ -1932,7 +2031,11 @@ export const dbService = {
           }
         } else if (item.type === 'booking') {
           if (item.action === 'DELETE') {
-            const { error } = await supabase.from('bookings').delete().eq('id', item.payload.id);
+            const { error } = await supabase
+              .from('bookings')
+              .delete()
+              .eq('id', item.payload.id)
+              .eq('branch_id', activeBranch);
             if (error) throw error;
           } else {
             const { error } = await supabase
@@ -1942,7 +2045,11 @@ export const dbService = {
           }
         } else if (item.type === 'customer') {
           if (item.action === 'DELETE') {
-            const { error } = await supabase.from('customers').delete().eq('id', item.payload.id);
+            const { error } = await supabase
+              .from('customers')
+              .delete()
+              .eq('id', item.payload.id)
+              .eq('branch_id', activeBranch);
             if (error) throw error;
           } else {
             const { error } = await supabase

@@ -32,7 +32,8 @@ import { useBilling } from '../../context/BillingContext';
 import { useTables } from '../../context/TableContext';
 import { useCafe } from '../../context/CafeContext';
 import { useCustomers } from '../../context/CustomerContext';
-import { formatINR, getLocalDateString, getBillDateString } from '../../utils/formatters';
+import { useAuth } from '../../context/AuthContext';
+import { formatINR, getLocalDateString, getBillDateString, getOperatingDateString } from '../../utils/formatters';
 import { calculateElapsedSeconds } from '../../utils/timer';
 import { AdminTableUsageTracker } from '../dashboard/AdminTableUsageTracker';
 
@@ -106,13 +107,14 @@ export const AnalyticsView: React.FC = () => {
   const { tables, sessions, bookings, tickCounter } = useTables();
   const { menu, inventoryTransactions, lowStockItems } = useCafe();
   const { customers } = useCustomers();
+  const { activeBranchId } = useAuth();
   const { isRevenueHidden, toggleRevenueVisibility } = useRevenueVisibility();
 
   const [period, setPeriod] = useState<AnalyticsPeriod>('30days');
   const [tableMetric, setTableMetric] = useState<TableMetric>('revenue');
   const [analyticsSubView, setAnalyticsSubView] = useState<'overview' | 'table-usage'>('overview');
 
-  const todayStr = getLocalDateString();
+  const todayStr = getOperatingDateString(new Date(), activeBranchId);
   const { startStr, prevStartStr, prevEndStr } = useMemo(
     () => getPeriodBounds(period, todayStr),
     [period, todayStr]
@@ -126,29 +128,29 @@ export const AnalyticsView: React.FC = () => {
 
   const periodBills = useMemo(() => {
     return validBills.filter((b) => {
-      const ds = getBillDateString(b);
+      const ds = getBillDateString(b, b.branchId ?? activeBranchId);
       if (!ds) return false;
       return ds >= startStr && ds <= todayStr;
     });
-  }, [validBills, startStr, todayStr]);
+  }, [validBills, startStr, todayStr, activeBranchId]);
 
   const previousPeriodBills = useMemo(() => {
     if (period === 'all') return [];
     return validBills.filter((b) => {
-      const ds = getBillDateString(b);
+      const ds = getBillDateString(b, b.branchId ?? activeBranchId);
       if (!ds) return false;
       return ds >= prevStartStr && ds <= prevEndStr;
     });
-  }, [validBills, period, prevStartStr, prevEndStr]);
+  }, [validBills, period, prevStartStr, prevEndStr, activeBranchId]);
 
   // Period sessions (active/completed, not deleted)
   const periodSessions = useMemo(() => {
     return sessions.filter((s) => {
       if (s.isDeleted) return false;
-      const ds = getLocalDateString(s.startTime);
+      const ds = getOperatingDateString(s.startTime, activeBranchId);
       return ds >= startStr && ds <= todayStr;
     });
-  }, [sessions, startStr, todayStr]);
+  }, [sessions, startStr, todayStr, activeBranchId]);
 
   // KPI Metrics (all live computed)
   const periodRevenue = useMemo(
@@ -252,7 +254,7 @@ export const AnalyticsView: React.FC = () => {
         });
       }
       periodBills.forEach((b) => {
-        const ds = getBillDateString(b);
+        const ds = getBillDateString(b, b.branchId ?? activeBranchId);
         const entry = dayMap.get(ds);
         if (!entry) return;
         const net = b.status === 'partial' ? b.paidAmount || 0 : b.finalTotal || 0;
@@ -269,7 +271,7 @@ export const AnalyticsView: React.FC = () => {
       { date: string; label: string; revenue: number; tableRev: number; cafeRev: number; discount: number }
     >();
     periodBills.forEach((b) => {
-      const ds = getBillDateString(b);
+      const ds = getBillDateString(b, b.branchId ?? activeBranchId);
       if (!ds) return;
       const monthKey = ds.slice(0, 7);
       const d = new Date(`${monthKey}-01T00:00:00`);

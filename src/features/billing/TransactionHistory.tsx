@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useBilling } from '../../context/BillingContext';
 import { useAuth } from '../../context/AuthContext';
 import { SearchInput } from '../../components/ui/SearchInput';
-import { formatINR, formatDateTime, getBillDateString, getLocalDateString } from '../../utils/formatters';
+import { formatINR, formatDateTime, getBillDateString, getOperatingDateString } from '../../utils/formatters';
 import { Bill } from '../../types/billing.types';
 import { InvoiceReceipt } from './InvoiceReceipt';
 import { ManualNotebookEntryModal } from './ManualNotebookEntryModal';
@@ -24,7 +24,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
   initialStatusFilter = 'all',
 }) => {
   const { bills, softDeleteBill, clearAllBills, refreshBills, isLoading } = useBilling();
-  const { isAdmin, currentUser } = useAuth();
+  const { isAdmin, currentUser, activeBranchId } = useAuth();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'partial' | 'settled'>(initialStatusFilter);
   const [previewBill, setPreviewBill] = useState<Bill | null>(null);
@@ -84,18 +84,20 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
     }
   };
 
-  const todayStr = getLocalDateString();
-  const todayBills = bills.filter((b) => !b.isDeleted && getBillDateString(b) === todayStr && b.status !== 'voided');
+  const todayStr = getOperatingDateString(new Date(), activeBranchId);
+  const todayBills = bills.filter(
+    (b) => !b.isDeleted && getBillDateString(b, b.branchId ?? activeBranchId) === todayStr && b.status !== 'voided'
+  );
   const todaySettledRevenue = todayBills.reduce((sum, b) => {
     const collected = b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0);
-    return sum + Math.max(0, collected);
-  }, 0);
+    return sum + Math.round(Math.max(0, collected) * 100);
+  }, 0) / 100;
 
   const overallBills = bills.filter((b) => !b.isDeleted && b.status !== 'voided');
   const totalSettledRevenue = overallBills.reduce((sum, b) => {
     const collected = b.paidAmount ?? (b.status === 'settled' ? b.finalTotal : 0);
-    return sum + Math.max(0, collected);
-  }, 0);
+    return sum + Math.round(Math.max(0, collected) * 100);
+  }, 0) / 100;
 
   return (
     <div className="space-y-6">

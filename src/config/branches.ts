@@ -1,4 +1,4 @@
-import { BranchId, BranchInfo } from '../types/branch.types';
+import { BranchBillingConfig, BranchId, BranchInfo } from '../types/branch.types';
 
 export const DEFAULT_BRANCH_ID: BranchId = 'katraj';
 
@@ -11,6 +11,18 @@ export const BRANCHES: BranchInfo[] = [
     address: 'Near ISKCON Temple, Katraj, Pune',
     code: 'KTJ',
     phone: '+91 98230 11001',
+    billingConfig: {
+      poolRatePerHour: 200,
+      snookerRatePerHour: 300,
+      billingMode: 'exact_seconds',
+      gracePeriodSeconds: 0,
+      operatingStartHour: 12,
+      operatingEndHour: 4,
+      timezone: 'Asia/Kolkata',
+      currency: 'INR',
+      precisionDecimals: 2,
+      counterStaffCount: 2,
+    },
   },
   {
     id: 'gangadham',
@@ -47,4 +59,13 @@ export function getBranchById(branchId?: string | null): BranchInfo {
     return BRANCH_MAP[branchId];
   }
   return BRANCH_MAP[DEFAULT_BRANCH_ID];
+}
+
+export function getBranchBillingConfig(branchId?: string | null): BranchBillingConfig | undefined {
+  if (!isValidBranchId(branchId)) return undefined;
+  return BRANCH_MAP[branchId].billingConfig;
+}
+
+export function isExactSecondsBranch(branchId?: string | null): boolean {
+  return getBranchBillingConfig(branchId)?.billingMode === 'exact_seconds';
 }

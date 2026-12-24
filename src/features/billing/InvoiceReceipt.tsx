@@ -232,7 +232,11 @@ ${config.footerMessage1}`;
                     {item.quantity > 1 ? `${item.quantity}x ` : ''}
                     {item.title}
                   </span>
-                  <span className="font-semibold text-[#18202C]">{item.totalPrice}</span>
+                  <span className="font-semibold text-[#18202C]">
+                    {currentBill.billingMode === 'exact_seconds'
+                      ? item.totalPrice.toFixed(2)
+                      : item.totalPrice}
+                  </span>
                 </div>
                 {item.subtitle && (
                   <div className="text-[10px] text-[#666666] pl-2 font-mono">
@@ -250,20 +254,26 @@ ${config.footerMessage1}`;
           <div className="space-y-1.5 text-[11px] text-[#222222]">
             <div className="flex justify-between">
               <span className="text-[#444444]">Subtotal:</span>
-              <span className="font-medium">₹ {currentBill.subtotal}</span>
+              <span className="font-medium">
+                {formatINR(currentBill.subtotal, currentBill.billingMode === 'exact_seconds')}
+              </span>
             </div>
 
             {currentBill.discountAmount > 0 && (
               <div className="flex justify-between text-[#1B2436] font-medium">
                 <span>Discount ({currentBill.discountReason || 'Promo'}):</span>
-                <span className="tabular-nums">- ₹ {currentBill.discountAmount}</span>
+                <span className="tabular-nums">
+                  - {formatINR(currentBill.discountAmount, currentBill.billingMode === 'exact_seconds')}
+                </span>
               </div>
             )}
 
             {currentBill.taxGstAmount > 0 && (
               <div className="flex justify-between text-[#444444]">
                 <span>Tax / GST:</span>
-                <span className="font-medium tabular-nums">+ ₹ {currentBill.taxGstAmount}</span>
+                <span className="font-medium tabular-nums">
+                  + {formatINR(currentBill.taxGstAmount, currentBill.billingMode === 'exact_seconds')}
+                </span>
               </div>
             )}
 
@@ -277,18 +287,24 @@ ${config.footerMessage1}`;
                   ? 'VOIDED:'
                   : 'TOTAL PAID:'}
               </span>
-              <span className="font-mono tabular-nums font-bold text-[#1B2436] text-base">₹{currentBill.finalTotal}</span>
+              <span className="font-mono tabular-nums font-bold text-[#1B2436] text-base">
+                {formatINR(currentBill.finalTotal, currentBill.billingMode === 'exact_seconds')}
+              </span>
             </div>
 
             {(currentBill.status === 'partial' || currentBill.status === 'pending') && (
               <div className="space-y-0.5 text-[10px] text-[#222222] pt-0.5">
                 <div className="flex justify-between">
                   <span className="text-[#444444]">Amount Paid:</span>
-                  <span className="font-semibold tabular-nums">₹ {paidAmountVal}</span>
+                  <span className="font-semibold tabular-nums">
+                    {formatINR(paidAmountVal, currentBill.billingMode === 'exact_seconds')}
+                  </span>
                 </div>
                 <div className="flex justify-between font-bold text-[#B45309]">
                   <span>Remaining Balance:</span>
-                  <span className="tabular-nums">₹ {balanceDueVal}</span>
+                  <span className="tabular-nums">
+                    {formatINR(balanceDueVal, currentBill.billingMode === 'exact_seconds')}
+                  </span>
                 </div>
               </div>
             )}
@@ -306,7 +322,9 @@ ${config.footerMessage1}`;
                 {currentBill.splitDetails.map((s, idx) => (
                   <div key={idx} className="flex justify-between">
                     <span className="uppercase">{s.method}{s.referenceNotes ? ` (${s.referenceNotes})` : ''}</span>
-                    <span className="tabular-nums font-medium">₹ {s.amount}</span>
+                    <span className="tabular-nums font-medium">
+                      {formatINR(s.amount, currentBill.billingMode === 'exact_seconds')}
+                    </span>
                   </div>
                 ))}
               </div>

@@ -289,6 +289,7 @@ BEGIN
   FROM public.menu_items
   WHERE branch_id = p_to_branch
     AND (id = v_src.id OR lower(name) = lower(v_src.name))
+  LIMIT 1
   FOR UPDATE;
 
   IF FOUND THEN

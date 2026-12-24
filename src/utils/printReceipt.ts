@@ -1,7 +1,7 @@
 import { Bill } from '../types/billing.types';
 import { ReceiptConfig } from '../types/receipt.types';
 import { getReceiptConfig } from './receiptStorage';
-import { formatDateTime, formatTimeOnly } from './formatters';
+import { formatDateTime, formatINR, formatTimeOnly } from './formatters';
 
 export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfig>): string {
   const config = { ...getReceiptConfig(), ...customConfig };
@@ -15,6 +15,8 @@ export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfi
     : null;
 
   const dateStr = formatDateTime(bill.settledAt || bill.createdAt);
+  const isExact = bill.billingMode === 'exact_seconds';
+  const fmtAmt = (val: number) => (isExact ? val.toFixed(2) : String(val));
 
   return `
     <div class="receipt-container" style="width: ${paperWidth};">
@@ -109,7 +111,7 @@ export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfi
           <div class="item-block">
             <div class="item-main">
               <span class="item-title">${item.quantity > 1 ? `${item.quantity}x ` : ''}${escapeHtml(item.title)}</span>
-              <span class="item-amt right">${item.totalPrice}</span>
+              <span class="item-amt right">${fmtAmt(item.totalPrice)}</span>
             </div>
             ${item.subtitle ? `<div class="item-sub">${escapeHtml(item.subtitle)}</div>` : ''}
           </div>
@@ -124,7 +126,7 @@ export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfi
       <div class="totals-section">
         <div class="total-row">
           <span>Subtotal:</span>
-          <span class="right">₹ ${bill.subtotal}</span>
+          <span class="right">${formatINR(bill.subtotal, isExact)}</span>
         </div>
 
         ${
@@ -132,7 +134,7 @@ export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfi
             ? `
         <div class="total-row discount">
           <span>Discount (${escapeHtml(bill.discountReason || 'Privilege')}):</span>
-          <span class="right">- ₹ ${bill.discountAmount}</span>
+          <span class="right">- ${formatINR(bill.discountAmount, isExact)}</span>
         </div>`
             : ''
         }
@@ -142,7 +144,7 @@ export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfi
             ? `
         <div class="total-row">
           <span>Tax / GST:</span>
-          <span class="right">+ ₹ ${bill.taxGstAmount}</span>
+          <span class="right">+ ${formatINR(bill.taxGstAmount, isExact)}</span>
         </div>`
             : ''
         }
@@ -157,7 +159,7 @@ export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfi
               ? 'VOIDED TOTAL:'
               : 'TOTAL PAID:'
           }</span>
-          <span class="grand-amt right">₹${bill.finalTotal}</span>
+          <span class="grand-amt right">${formatINR(bill.finalTotal, isExact)}</span>
         </div>
 
         ${
@@ -165,11 +167,11 @@ export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfi
             ? `
         <div class="total-row">
           <span>Amount Paid:</span>
-          <span class="right">₹ ${bill.paidAmount ?? 0}</span>
+          <span class="right">${formatINR(bill.paidAmount ?? 0, isExact)}</span>
         </div>
         <div class="total-row bold">
           <span>Remaining Balance:</span>
-          <span class="right">₹ ${bill.balanceDue ?? Math.max(0, bill.finalTotal - (bill.paidAmount ?? 0))}</span>
+          <span class="right">${formatINR(bill.balanceDue ?? Math.max(0, bill.finalTotal - (bill.paidAmount ?? 0)), isExact)}</span>
         </div>`
             : ''
         }
@@ -189,7 +191,7 @@ export function buildReceiptHtml(bill: Bill, customConfig?: Partial<ReceiptConfi
         <div class="total-row payment-mode">
           <span>Split:</span>
           <span class="right">${bill.splitDetails
-            .map((s) => `${escapeHtml(s.method.toUpperCase())}: ₹${s.amount}${s.referenceNotes ? ` (${escapeHtml(s.referenceNotes)})` : ''}`)
+            .map((s) => `${escapeHtml(s.method.toUpperCase())}: ${formatINR(s.amount, isExact)}${s.referenceNotes ? ` (${escapeHtml(s.referenceNotes)})` : ''}`)
             .join(' · ')}</span>
         </div>`
             : ''

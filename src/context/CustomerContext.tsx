@@ -3,6 +3,7 @@ import { Customer, WalletTransaction, MembershipTier } from '../types/customer.t
 import { INITIAL_CUSTOMERS } from '../data/initialCustomers';
 import { loadFromStorage, saveToStorage, clearCustomersStorage } from '../utils/storage';
 import { dbService, mergeRemoteWithPending, getAdaptivePollMs } from '../services/db';
+import { getSupabaseClient } from '../services/supabaseClient';
 import { useAuth } from './AuthContext';
 import { getLocalDateString, generateEntityId } from '../utils/formatters';
 
@@ -81,7 +82,9 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     syncCustomersFromCloud();
 
     let pollTimer: ReturnType<typeof setTimeout> | null = null;
+    const hasCloud = Boolean(getSupabaseClient());
     const scheduleNext = () => {
+      if (!hasCloud) return;
       pollTimer = setTimeout(() => {
         if (typeof document === 'undefined' || document.visibilityState === 'visible') {
           syncCustomersFromCloud();
@@ -92,7 +95,7 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     scheduleNext();
 
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible') syncCustomersFromCloud();
+      if (hasCloud && document.visibilityState === 'visible') syncCustomersFromCloud();
     };
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', handleVisibility);

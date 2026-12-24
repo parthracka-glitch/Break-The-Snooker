@@ -147,7 +147,7 @@ serve(async (req) => {
 
       let query = db.from('admin_accounts').select('*').eq('active', true);
       if (expectedRole === 'super_admin') query = query.eq('role', 'super_admin');
-      if (expectedRole === 'branch_admin') {
+      if (expectedRole === 'branch_admin' || expectedRole === 'admin') {
         query = query.eq('role', 'branch_admin');
         if (branchId && VALID_BRANCHES.has(branchId)) query = query.eq('branch_id', branchId);
       }
@@ -180,8 +180,10 @@ serve(async (req) => {
       }
 
       if (!matched) {
-        // Increment failure counters & lock after MAX_ATTEMPTS
-        for (const acc of candidates) {
+        // Only increment account lockout when targeting a single unambiguous candidate
+        // (avoids DoS-locking every staff account in a branch from one mistyped PIN)
+        if (candidates.length === 1) {
+          const acc = candidates[0];
           const nextAttempts = (acc.failed_attempts || 0) + 1;
           const lockedUntil =
             nextAttempts >= MAX_ATTEMPTS ? new Date(nowMs + LOCKOUT_MS).toISOString() : null;
@@ -227,7 +229,7 @@ serve(async (req) => {
           id: matched.id,
           username: matched.username,
           name: matched.display_name,
-          role: matched.role,
+          role: matched.role === 'branch_admin' ? 'admin' : matched.role,
           branchId: matched.role === 'super_admin' ? 'all' : matched.branch_id,
           designation: matched.designation,
           phone: matched.phone,
@@ -245,18 +247,36 @@ serve(async (req) => {
       return json({ success: true });
     }
 
-    // 3. SUPER ADMIN: CREATE / REPLACE BRANCH ADMIN
+    // 3. SUPER ADMIN: CREATE / UPDATE BRANCH ADMIN
     if (action === 'upsert_branch_admin') {
       const auth = await requireSession('super_admin');
       if ('error' in auth) return json({ error: auth.error }, auth.status);
       const { branchId, name, username, pin, phone } = body;
       if (!VALID_BRANCHES.has(branchId)) return json({ error: 'Invalid branch ID' }, 400);
-      if (!name || !username || !/^\d{4,6}$/.test(String(pin || ''))) {
-        return json({ error: 'Name, username, and 4–6 digit PIN are required' }, 400);
+      if (!name || !username) {
+        return json({ error: 'Name and username are required' }, 400);
       }
-      const { hash, salt } = await hashPin(String(pin));
       const id = `usr-${branchId}-admin`;
-      await db.from('admin_accounts').upsert({
+      const { data: existing } = await db
+        .from('admin_accounts')
+        .select('id, pin_hash, pin_salt')
+        .eq('id', id)
+        .maybeSingle();
+
+      let pinHash = existing?.pin_hash;
+      let pinSalt = existing?.pin_salt;
+      if (pin !== undefined && String(pin).trim() !== '') {
+        if (!/^\d{4,6}$/.test(String(pin).trim())) {
+          return json({ error: 'PIN must be 4–6 numeric digits' }, 400);
+        }
+        const hashed = await hashPin(String(pin).trim());
+        pinHash = hashed.hash;
+        pinSalt = hashed.salt;
+      } else if (!existing) {
+        return json({ error: 'A 4–6 digit PIN is required when creating a new Branch Admin' }, 400);
+      }
+
+      const { error: upsertErr } = await db.from('admin_accounts').upsert({
         id,
         username: String(username).toLowerCase().trim(),
         display_name: String(name).trim(),
@@ -264,11 +284,12 @@ serve(async (req) => {
         branch_id: branchId,
         designation: 'Branch Admin',
         phone: phone || null,
-        pin_hash: hash,
-        pin_salt: salt,
+        pin_hash: pinHash,
+        pin_salt: pinSalt,
         active: true,
         updated_at: new Date().toISOString(),
       });
+      if (upsertErr) return json({ error: upsertErr.message }, 400);
       await logAudit('admin_account_changed', auth.account, branchId, 'admin_account', id, `Updated Branch Admin for ${branchId}`);
       return json({ success: true, id });
     }
@@ -282,11 +303,15 @@ serve(async (req) => {
         return json({ error: 'Account ID and 4–6 digit PIN required' }, 400);
       }
       const { hash, salt } = await hashPin(String(newPin));
-      const { error } = await db
+      const { data: updatedRows, error } = await db
         .from('admin_accounts')
         .update({ pin_hash: hash, pin_salt: salt, failed_attempts: 0, locked_until: null, updated_at: new Date().toISOString() })
-        .eq('id', accountId);
+        .eq('id', accountId)
+        .select('id');
       if (error) return json({ error: error.message }, 400);
+      if (!updatedRows || updatedRows.length === 0) {
+        return json({ error: 'Account not found' }, 404);
+      }
       // Revoke existing sessions for rotated PIN
       await db.from('auth_sessions').update({ revoked_at: new Date().toISOString() }).eq('account_id', accountId);
       await logAudit('pin_reset', auth.account, 'all', 'admin_account', accountId, `Reset PIN for ${accountId}`);

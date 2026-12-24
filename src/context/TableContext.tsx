@@ -2,9 +2,11 @@
 
 import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from 'react';
 import { Table, TableSession, TableStatus, TableBooking, TableType } from '../types/table.types';
-import { INITIAL_TABLES, INITIAL_SESSIONS, INITIAL_BOOKINGS } from '../data/initialTables';
+import { INITIAL_SESSIONS, INITIAL_BOOKINGS, getInitialTablesForBranch } from '../data/initialTables';
+import { isExactSecondsBranch } from '../config/branches';
 import { loadFromStorage, saveToStorage, clearBookingsStorage } from '../utils/storage';
 import { dbService, mergeRemoteWithPending, getAdaptivePollMs } from '../services/db';
+import { getSupabaseClient } from '../services/supabaseClient';
 import { useAuth } from './AuthContext';
 import { generateEntityId } from '../utils/formatters';
 import { normalizeTableArea, sortTablesSerially } from '../utils/tableArea';
@@ -100,10 +102,26 @@ interface TableContextType {
 const TableContext = createContext<TableContextType | undefined>(undefined);
 
 export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { currentUser } = useAuth();
-  const [tables, setTables] = useState<Table[]>(() =>
-    sortTablesSerially(loadFromStorage('tables', INITIAL_TABLES).map(normalizeTableArea))
-  );
+  const { currentUser, isAdmin, verifyAdminPin, activeBranchId } = useAuth();
+  const [tables, setTables] = useState<Table[]>(() => {
+    const defaults = getInitialTablesForBranch(activeBranchId);
+    const loaded = loadFromStorage<Table[]>('tables', defaults).map(normalizeTableArea);
+    // Safe Katraj-only rate upgrade from legacy seed (150/180/250 -> 200/300, minMinutes 0).
+    // Never modifies existing sessions or historical bills; Gangadham & Camp untouched.
+    if (activeBranchId === 'katraj') {
+      const upgraded = loaded.map((tbl) => {
+        if (tbl.type === 'pool' && (tbl.ratePerHour === 150 || tbl.ratePerHour === 180)) {
+          return { ...tbl, ratePerHour: 200, ratePerMinute: Number((200 / 60).toFixed(2)), minMinutes: 0 };
+        }
+        if (tbl.type === 'snooker' && tbl.ratePerHour === 250) {
+          return { ...tbl, ratePerHour: 300, ratePerMinute: 5.0, minMinutes: 0 };
+        }
+        return tbl;
+      });
+      return sortTablesSerially(upgraded);
+    }
+    return sortTablesSerially(loaded);
+  });
 
   const [sessions, setSessions] = useState<TableSession[]>(() =>
     loadFromStorage('sessions', INITIAL_SESSIONS)
@@ -199,9 +217,12 @@ export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     // Initial fetch on mount
     syncFromCloud();
 
-    // Adaptive cloud sync: 20s pulse while Realtime WebSocket is live, 4s fallback otherwise
+    // Adaptive cloud sync: only poll when a live Supabase backend is configured
+    // (local browser mode still receives instant updates via BroadcastChannel & local state).
     let pollTimer: ReturnType<typeof setTimeout> | null = null;
+    const hasCloud = Boolean(getSupabaseClient());
     const scheduleNext = () => {
+      if (!hasCloud) return;
       pollTimer = setTimeout(() => {
         if (typeof document === 'undefined' || document.visibilityState === 'visible') {
           syncFromCloud();
@@ -212,7 +233,7 @@ export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     scheduleNext();
 
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible') syncFromCloud();
+      if (hasCloud && document.visibilityState === 'visible') syncFromCloud();
     };
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', handleVisibility);
@@ -423,6 +444,7 @@ export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       : undefined;
 
     const newSessionId = generateEntityId('sess');
+    const exactSecondsMode = isExactSecondsBranch(activeBranchId);
     const newSession: TableSession = {
       id: newSessionId,
       tableId: targetTable.id,
@@ -430,6 +452,8 @@ export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       tableType: targetTable.type,
       ratePerHour: targetTable.ratePerHour,
       ratePerMinute: targetTable.ratePerMinute ?? Number((targetTable.ratePerHour / 60).toFixed(2)),
+      billingMode: exactSecondsMode ? 'exact_seconds' : 'per_minute',
+      gracePeriodSeconds: 0,
       startTime: startTimeIso,
       totalPausedDurationMs: 0,
       plannedDurationMinutes,
@@ -600,10 +624,21 @@ export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const active = activeSessionsMap[tableId];
     if (!active) return null;
 
-    const endTime = new Date().toISOString();
+    const endMs = Date.now();
+    const endTime = new Date(endMs).toISOString();
+    // Fold any active pause duration (e.g. checkout preview pause) so completed usage never overcounts paused time
+    let totalPausedDurationMs = active.totalPausedDurationMs || 0;
+    if (active.status === 'paused' && active.pausedAt) {
+      const pauseGapMs = endMs - new Date(active.pausedAt).getTime();
+      if (pauseGapMs > 0) {
+        totalPausedDurationMs += pauseGapMs;
+      }
+    }
     const finalSession: TableSession = {
       ...active,
       endTime,
+      pausedAt: undefined,
+      totalPausedDurationMs,
       status: 'completed',
     };
 
@@ -631,10 +666,13 @@ export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const softDeleteSession = async (
     sessionId: string,
     reason: string,
-    _adminPin: string,
+    adminPin: string,
     staffName: string
   ): Promise<{ success: boolean; error?: string }> => {
-    const target = sessions.find((s) => s.id === sessionId);
+    if (!isAdmin && !(await verifyAdminPin(adminPin))) {
+      return { success: false, error: 'Valid Admin PIN is required to cancel a session.' };
+    }
+    const target = sessionsRef.current.find((s) => s.id === sessionId);
     if (!target) return { success: false, error: 'Session not found' };
 
     const updated: TableSession = {
@@ -651,9 +689,13 @@ export const TableProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return next;
     });
 
-    // If this session was active on a table, free the table!
-    const table = tables.find((t) => t.id === target.tableId);
-    if (table && (table.currentSessionId === sessionId || table.status === 'occupied' || table.status === 'paused')) {
+    // Free table ONLY if this cancelled session is the table's current active session
+    const table = tablesRef.current.find((t) => t.id === target.tableId);
+    if (
+      table &&
+      target.status !== 'completed' &&
+      (table.currentSessionId === sessionId || (!table.currentSessionId && (table.status === 'occupied' || table.status === 'paused')))
+    ) {
       const updatedTable: Table = {
         ...table,
         status: 'available',
