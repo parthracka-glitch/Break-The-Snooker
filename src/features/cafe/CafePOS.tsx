@@ -903,7 +903,10 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                   </div>
                   <div className="text-right shrink-0">
                     <div className="font-mono font-bold text-[#4ADE80] text-[15px] tabular-nums">
-                      {formatINR(selectedTableFolio.tableCharge)}
+                      {formatINR(
+                        selectedTableFolio.tableCharge,
+                        selectedTableFolio.billingMode === 'exact_seconds'
+                      )}
                     </div>
                     <div className="font-mono text-[11px] text-[#F29D5C] font-semibold tabular-nums">
                       {formatDurationHMS(selectedTableFolio.elapsedSeconds)}
@@ -929,7 +932,11 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                     Start: <span className="text-[#F1F5F3] font-mono">{formatTimeOnly(selectedSession.startTime)}</span>
                   </div>
                   <div className="text-right text-[#9AA8A1] font-mono">
-                    {formatINR(selectedTable.ratePerHour)}/hr ({selectedTableFolio.billedMinutes}m)
+                    {formatINR(selectedTable.ratePerHour)}/hr (
+                    {selectedTableFolio.billingMode === 'exact_seconds'
+                      ? `${selectedTableFolio.elapsedSeconds}s exact`
+                      : `${selectedTableFolio.billedMinutes}m`}
+                    )
                   </div>
                 </div>
 
