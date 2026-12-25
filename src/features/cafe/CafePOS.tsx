@@ -14,7 +14,8 @@ import {
 } from '../../utils/formatters';
 import { computeAuthoritativeBillTotals } from '../../utils/domainEngine';
 import { getReceiptConfig } from '../../utils/receiptStorage';
-import { getTableArea, getTableAreaLabel } from '../../utils/tableArea';
+import { getTableArea, getTableAreaLabel, groupTablesByArea } from '../../utils/tableArea';
+import { TableAreaHeader } from '../../components/tables/TableAreaHeader';
 import { PaymentMethod } from '../../types/billing.types';
 import { CafeCategory } from '../../types/cafe.types';
 import { SearchInput } from '../../components/ui/SearchInput';
@@ -625,57 +626,70 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
               </div>
 
               {activeTables.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-                  {activeTables.map((t) => {
-                    const sess = activeSessionsMap[t.id];
-                    const folio = getPendingFolioForTable(t.id);
-                    const area = getTableArea(t);
-                    const isSelected = cartDestination === 'table' && selectedTableId === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => {
-                          setCartDestination('table');
-                          setSelectedTableId(t.id);
-                          setCheckoutError(null);
-                        }}
-                        className={`text-left p-3 rounded-[10px] border transition-all ${
-                          isSelected
-                            ? 'bg-[#155D43]/25 border-[#E07A2F] ring-1 ring-[#E07A2F]/40'
-                            : 'bg-[#1D2421] border-[#26302C] hover:border-[#33413B]'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#0E1110] border border-[#2C3732] text-[#F1F5F3]">
-                            {t.shortCode} · {t.type === 'snooker' ? 'Snooker' : 'Pool'}
-                          </span>
-                          <span className="font-mono text-[13px] font-bold text-[#4ADE80]">
-                            {folio ? formatINR(folio.estimatedTotal, folio.billingMode === 'exact_seconds') : '₹0'}
-                          </span>
-                        </div>
-                        <div className="text-[13px] font-semibold text-[#F1F5F3] truncate mt-1.5">
-                          {sess?.primaryCustomerName || 'Walk-in Guest'}
-                        </div>
-                        <div className="flex items-center justify-between text-[11px] text-[#9AA8A1] mt-1 gap-2">
-                          <span className="font-mono tabular-nums text-[#F29D5C] font-semibold">
-                            {folio ? formatDurationHMS(folio.elapsedSeconds) : '00:00'}
-                          </span>
-                          <span className="font-mono tabular-nums text-[#9AA8A1]">
-                            {formatINR(t.ratePerHour)}/hr
-                          </span>
-                          <span className="inline-flex items-center gap-1 shrink-0">
-                            {area === 'ac' ? (
-                              <Snowflake className="w-3 h-3 text-[#60A5FA]" />
-                            ) : (
-                              <Wind className="w-3 h-3 text-[#9AA8A1]" />
-                            )}
-                            {area === 'ac' ? 'AC' : 'Non-AC'}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
+                <div className="space-y-3">
+                  {groupTablesByArea(activeTables).map((section) => (
+                    <div key={section.area} className="space-y-2">
+                      <TableAreaHeader
+                        area={section.area}
+                        title={section.title}
+                        count={section.items.length}
+                        showAvailabilityBadge={false}
+                        compact
+                      />
+                      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+                        {section.items.map((t) => {
+                          const sess = activeSessionsMap[t.id];
+                          const folio = getPendingFolioForTable(t.id);
+                          const area = getTableArea(t);
+                          const isSelected = cartDestination === 'table' && selectedTableId === t.id;
+                          return (
+                            <button
+                              key={t.id}
+                              type="button"
+                              onClick={() => {
+                                setCartDestination('table');
+                                setSelectedTableId(t.id);
+                                setCheckoutError(null);
+                              }}
+                              className={`text-left p-3 rounded-[10px] border transition-all ${
+                                isSelected
+                                  ? 'bg-[#155D43]/25 border-[#E07A2F] ring-1 ring-[#E07A2F]/40'
+                                  : 'bg-[#1D2421] border-[#26302C] hover:border-[#33413B]'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#0E1110] border border-[#2C3732] text-[#F1F5F3]">
+                                  {t.shortCode} · {t.type === 'snooker' ? 'Snooker' : 'Pool'}
+                                </span>
+                                <span className="font-mono text-[13px] font-bold text-[#4ADE80]">
+                                  {folio ? formatINR(folio.estimatedTotal, folio.billingMode === 'exact_seconds') : '₹0'}
+                                </span>
+                              </div>
+                              <div className="text-[13px] font-semibold text-[#F1F5F3] truncate mt-1.5">
+                                {sess?.primaryCustomerName || 'Walk-in Guest'}
+                              </div>
+                              <div className="flex items-center justify-between text-[11px] text-[#9AA8A1] mt-1 gap-2">
+                                <span className="font-mono tabular-nums text-[#F29D5C] font-semibold">
+                                  {folio ? formatDurationHMS(folio.elapsedSeconds) : '00:00'}
+                                </span>
+                                <span className="font-mono tabular-nums text-[#9AA8A1]">
+                                  {formatINR(t.ratePerHour)}/hr
+                                </span>
+                                <span className="inline-flex items-center gap-1 shrink-0">
+                                  {area === 'ac' ? (
+                                    <Snowflake className="w-3 h-3 text-[#60A5FA]" />
+                                  ) : (
+                                    <Wind className="w-3 h-3 text-[#9AA8A1]" />
+                                  )}
+                                  {area === 'ac' ? 'AC' : 'Non-AC'}
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
@@ -845,10 +859,14 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                   className="tcn-input"
                 >
                   <option value="">Select active table...</option>
-                  {activeTables.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.shortCode} · {t.name} ({activeSessionsMap[t.id]?.primaryCustomerName})
-                    </option>
+                  {groupTablesByArea(activeTables).map((section) => (
+                    <optgroup key={section.area} label={section.title}>
+                      {section.items.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.shortCode} · {t.name} ({activeSessionsMap[t.id]?.primaryCustomerName})
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
               </div>

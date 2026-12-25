@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useTables } from '../../context/TableContext';
 import { Table, TableArea, TableType } from '../../types/table.types';
 import { formatINR } from '../../utils/formatters';
-import { getDefaultRateForTable, getTableArea, getTableAreaLabel } from '../../utils/tableArea';
+import { formatAreaRateSummary, getDefaultRateForTable, getTableArea, getTableAreaLabel } from '../../utils/tableArea';
 import {
   Plus,
   Edit2,
@@ -198,18 +198,28 @@ export const TableStudio: React.FC = () => {
     updateTable(table.id, { status: newStatus });
   };
 
+  const acItems = tables.filter((t) => getTableArea(t) === 'ac');
+  const nonAcItems = tables.filter((t) => getTableArea(t) === 'non_ac');
+  const formatGameAreaRates = (gameType: TableType) => {
+    const parts: string[] = [];
+    const acRates = Array.from(new Set(acItems.filter((t) => t.type === gameType).map((t) => t.ratePerHour))).sort((a, b) => a - b);
+    const nonAcRates = Array.from(new Set(nonAcItems.filter((t) => t.type === gameType).map((t) => t.ratePerHour))).sort((a, b) => a - b);
+    if (acRates.length > 0) parts.push(`AC ${acRates.map((r) => formatINR(r)).join('/')}/hr`);
+    if (nonAcRates.length > 0) parts.push(`Non-AC ${nonAcRates.map((r) => formatINR(r)).join('/')}/hr`);
+    return parts.join(' · ') || 'No tables configured';
+  };
   const visibleAreaSections: { area: TableArea; title: string; subtitle: string; items: Table[] }[] = [
     {
       area: 'ac' as TableArea,
       title: 'AC Area',
-      subtitle: 'Pool ₹180/hr · Snooker ₹250/hr',
-      items: tables.filter((t) => getTableArea(t) === 'ac'),
+      subtitle: formatAreaRateSummary(acItems) || 'No AC tables',
+      items: acItems,
     },
     {
       area: 'non_ac' as TableArea,
       title: 'Non-AC Area',
-      subtitle: 'Pool ₹150/hr',
-      items: tables.filter((t) => getTableArea(t) === 'non_ac'),
+      subtitle: formatAreaRateSummary(nonAcItems) || 'No Non-AC tables',
+      items: nonAcItems,
     },
   ].filter((sec) => (areaFilter === 'all' || areaFilter === sec.area) && sec.items.length > 0);
 
@@ -262,7 +272,7 @@ export const TableStudio: React.FC = () => {
             Pool Tables
           </div>
           <div className="text-2xl font-mono tabular-nums font-bold text-[#4ADE80]">{poolCount}</div>
-          <div className="text-[12px] text-[#9AA8A1]">AC ₹180/hr · Non-AC ₹150/hr</div>
+          <div className="text-[12px] text-[#9AA8A1]">{formatGameAreaRates('pool')}</div>
         </div>
 
         <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-5 space-y-1">
@@ -270,7 +280,7 @@ export const TableStudio: React.FC = () => {
             Snooker Tables
           </div>
           <div className="text-2xl font-mono tabular-nums font-bold text-[#F29D5C]">{snookerCount}</div>
-          <div className="text-[12px] text-[#9AA8A1]">AC Area ₹250/hr</div>
+          <div className="text-[12px] text-[#9AA8A1]">{formatGameAreaRates('snooker')}</div>
         </div>
 
         <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-5 space-y-1">
@@ -719,8 +729,12 @@ export const TableStudio: React.FC = () => {
                 }}
                 className="tcn-input"
               >
-                <option value="ac">AC Area (Pool ₹180/hr · Snooker ₹250/hr)</option>
-                <option value="non_ac">Non-AC Area (Pool ₹150/hr)</option>
+                <option value="ac">
+                  AC Area{formatAreaRateSummary(acItems) ? ` (${formatAreaRateSummary(acItems)})` : ''}
+                </option>
+                <option value="non_ac">
+                  Non-AC Area{formatAreaRateSummary(nonAcItems) ? ` (${formatAreaRateSummary(nonAcItems)})` : ''}
+                </option>
               </select>
             </div>
           </div>

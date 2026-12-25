@@ -1,4 +1,5 @@
 import { Table, TableArea, TableType } from '../types/table.types';
+import { formatINR } from './formatters';
 
 /**
  * Resolves a table's venue area ('ac' or 'non_ac'), safely migrating legacy locationZone strings.
@@ -61,4 +62,48 @@ export function sortTablesSerially(tables: Table[]): Table[] {
     }
     return (a.shortCode || a.name).localeCompare(b.shortCode || b.name, undefined, { numeric: true });
   });
+}
+
+export interface TableAreaSection {
+  area: TableArea;
+  title: string;
+  subtitle: string;
+  availableCount: number;
+  items: Table[];
+}
+
+/**
+ * Formats actual live rates for an area section (e.g. "Pool ₹200/hr · Snooker ₹300/hr").
+ */
+export function formatAreaRateSummary(items: Table[]): string {
+  const poolRates = Array.from(new Set(items.filter((t) => t.type === 'pool').map((t) => t.ratePerHour))).sort((a, b) => a - b);
+  const snookerRates = Array.from(new Set(items.filter((t) => t.type === 'snooker').map((t) => t.ratePerHour))).sort((a, b) => a - b);
+  const parts: string[] = [];
+  if (poolRates.length > 0) {
+    parts.push(`Pool ${poolRates.map((r) => formatINR(r)).join('/')}/hr`);
+  }
+  if (snookerRates.length > 0) {
+    parts.push(`Snooker ${snookerRates.map((r) => formatINR(r)).join('/')}/hr`);
+  }
+  return parts.join(' · ');
+}
+
+/**
+ * Groups tables into two distinct sections: AC Area first, then Non-AC Area.
+ * Only returns sections that contain at least one table.
+ */
+export function groupTablesByArea(tables: Table[]): TableAreaSection[] {
+  const areas: TableArea[] = ['ac', 'non_ac'];
+  return areas
+    .map((area) => {
+      const items = sortTablesSerially(tables.filter((t) => getTableArea(t) === area));
+      return {
+        area,
+        title: getTableAreaLabel(area),
+        subtitle: formatAreaRateSummary(items),
+        availableCount: items.filter((t) => t.status === 'available').length,
+        items,
+      };
+    })
+    .filter((sec) => sec.items.length > 0);
 }

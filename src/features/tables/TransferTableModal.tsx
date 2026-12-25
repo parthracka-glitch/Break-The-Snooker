@@ -4,6 +4,8 @@ import { Modal } from '../../components/ui/Modal';
 import { Button } from '../../components/ui/Button';
 import { useTables } from '../../context/TableContext';
 import { formatINR } from '../../utils/formatters';
+import { groupTablesByArea } from '../../utils/tableArea';
+import { TableAreaHeader } from '../../components/tables/TableAreaHeader';
 import { ArrowRightLeft } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 
@@ -82,32 +84,45 @@ export const TransferTableModal: React.FC<TransferTableModalProps> = ({
           </div>
         ) : (
           <div>
-            <label className="block text-[12px] font-semibold text-[#819189] uppercase tracking-wider mb-2">
+            <label className="block text-[12px] font-semibold text-[#819189] uppercase tracking-wider mb-2.5">
               Select Destination Table
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {availableTables.map((t) => (
-                <button
-                  type="button"
-                  key={t.id}
-                  onClick={() => setTargetTableId(t.id)}
-                  aria-pressed={targetTableId === t.id}
-                  className={`min-h-[58px] p-3 rounded-[10px] text-left transition-all ${
-                    targetTableId === t.id
-                      ? 'border-2 border-[#E07A2F] bg-[#155D43]/22 text-[#F1F5F3]'
-                      : 'border border-[#26302C] bg-[#1D2421] text-[#F1F5F3] hover:border-[#33413B]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[13px] text-[#F1F5F3] truncate">{t.name}</span>
-                    <span className="text-[12px] font-mono tabular-nums font-semibold text-[#4ADE80] shrink-0">
-                      {formatINR(t.ratePerHour)}/hr
-                    </span>
+            <div className="space-y-3.5">
+              {groupTablesByArea(availableTables).map((section) => (
+                <div key={section.area} className="space-y-2">
+                  <TableAreaHeader
+                    area={section.area}
+                    title={section.title}
+                    count={section.items.length}
+                    availableCount={section.availableCount}
+                    compact
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {section.items.map((t) => (
+                      <button
+                        type="button"
+                        key={t.id}
+                        onClick={() => setTargetTableId(t.id)}
+                        aria-pressed={targetTableId === t.id}
+                        className={`min-h-[58px] p-3 rounded-[10px] text-left transition-all ${
+                          targetTableId === t.id
+                            ? 'border-2 border-[#E07A2F] bg-[#155D43]/22 text-[#F1F5F3]'
+                            : 'border border-[#26302C] bg-[#1D2421] text-[#F1F5F3] hover:border-[#33413B]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-[13px] text-[#F1F5F3] truncate">{t.name}</span>
+                          <span className="text-[12px] font-mono tabular-nums font-semibold text-[#4ADE80] shrink-0">
+                            {formatINR(t.ratePerHour)}/hr
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-[#9AA8A1] mt-1 font-mono tabular-nums">
+                          {t.size} · ₹{(t.ratePerMinute ?? t.ratePerHour / 60).toFixed(2)}/m
+                        </div>
+                      </button>
+                    ))}
                   </div>
-                  <div className="text-[11px] text-[#9AA8A1] mt-1 font-mono tabular-nums">
-                    {t.size} · ₹{(t.ratePerMinute ?? t.ratePerHour / 60).toFixed(2)}/m
-                  </div>
-                </button>
+                </div>
               ))}
             </div>
           </div>

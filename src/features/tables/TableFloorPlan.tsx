@@ -13,7 +13,8 @@ import { SettleBillModal } from '../billing/SettleBillModal';
 import { InvoiceReceipt } from '../billing/InvoiceReceipt';
 import { ManualNotebookEntryModal } from '../billing/ManualNotebookEntryModal';
 import { FloorPlanSkeleton } from '../../components/ui/Skeleton';
-import { getTableArea } from '../../utils/tableArea';
+import { getTableArea, groupTablesByArea } from '../../utils/tableArea';
+import { TableAreaHeader } from '../../components/tables/TableAreaHeader';
 import { Sliders, BookOpen, Grid, Plus } from 'lucide-react';
 
 interface TableFloorPlanProps {
@@ -171,18 +172,39 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
         </div>
       </div>
 
-      {/* Separate 3D Cards Grid for All 6 Tables (Clean 2-Column Desktop) */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        {filteredTables.map((table) => (
-          <TableCard
-            key={table.id}
-            table={table}
-            onCardClick={(tbl) => setDetailTable(tbl)}
-            onStartSession={(tbl) => openWalkInModal(tbl.id)}
-            onTransfer={(tbl) => setTransferModalTable(tbl)}
-            onAddCafeOrder={handleAddCafeOrder}
-            onSettleBill={(tbl) => setConfirmEndTable(tbl)}
-          />
+      {/* Separate AC & Non-AC Sections (Clean 2-Column Desktop Grid inside each) */}
+      <div className="space-y-5">
+        {groupTablesByArea(filteredTables).map((section) => (
+          <section
+            key={section.area}
+            data-area-section={section.area}
+            className={`rounded-[14px] p-3.5 sm:p-4 border space-y-3.5 ${
+              section.area === 'ac'
+                ? 'bg-[#12181A]/65 border-[#3B82F6]/20'
+                : 'bg-[#141816]/75 border-[#26302C]'
+            }`}
+          >
+            <TableAreaHeader
+              area={section.area}
+              title={section.title}
+              count={section.items.length}
+              availableCount={section.availableCount}
+              subtitle={section.subtitle}
+            />
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              {section.items.map((table) => (
+                <TableCard
+                  key={table.id}
+                  table={table}
+                  onCardClick={(tbl) => setDetailTable(tbl)}
+                  onStartSession={(tbl) => openWalkInModal(tbl.id)}
+                  onTransfer={(tbl) => setTransferModalTable(tbl)}
+                  onAddCafeOrder={handleAddCafeOrder}
+                  onSettleBill={(tbl) => setConfirmEndTable(tbl)}
+                />
+              ))}
+            </div>
+          </section>
         ))}
       </div>
 

@@ -8,7 +8,8 @@ import { loadFromBranchStorage } from '../../utils/storage';
 import { Bill } from '../../types/billing.types';
 import { Table, TableSession } from '../../types/table.types';
 import { formatINR, formatDateTime, getBillDateString, getOperatingDateString } from '../../utils/formatters';
-import { getTableArea } from '../../utils/tableArea';
+import { getTableArea, groupTablesByArea } from '../../utils/tableArea';
+import { TableAreaHeader } from '../../components/tables/TableAreaHeader';
 import { ActiveNavTab } from '../../components/layout/SidebarNav';
 import { TableCard } from '../tables/TableCard';
 import { TableDetailModal } from '../tables/TableDetailModal';
@@ -335,23 +336,44 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
           </button>
         </div>
 
-        {/* Clean Two-Column Desktop Grid for All 6 Live Tables */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-          {filteredTables.map((table) => (
-            <TableCard
-              key={table.id}
-              table={table}
-              compact
-              onCardClick={(tbl) => setDetailTable(tbl)}
-              onStartSession={(tbl) => openWalkInModal(tbl.id)}
-              onTransfer={(tbl) => setTransferModalTable(tbl)}
-              onAddCafeOrder={(tbl) => {
-                setSelectedTableId(tbl.id);
-                setCartDestination('table');
-                onNavigate('cafe');
-              }}
-              onSettleBill={(tbl) => setConfirmEndTable(tbl)}
-            />
+        {/* Separate AC & Non-AC Sections (2-Column Desktop Grid inside each) */}
+        <div className="space-y-5">
+          {groupTablesByArea(filteredTables).map((section) => (
+            <div
+              key={section.area}
+              data-area-section={section.area}
+              className={`rounded-[14px] p-3.5 sm:p-4 border space-y-3.5 ${
+                section.area === 'ac'
+                  ? 'bg-[#12181A]/65 border-[#3B82F6]/20'
+                  : 'bg-[#141816]/75 border-[#26302C]'
+              }`}
+            >
+              <TableAreaHeader
+                area={section.area}
+                title={section.title}
+                count={section.items.length}
+                availableCount={section.availableCount}
+                subtitle={section.subtitle}
+              />
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                {section.items.map((table) => (
+                  <TableCard
+                    key={table.id}
+                    table={table}
+                    compact
+                    onCardClick={(tbl) => setDetailTable(tbl)}
+                    onStartSession={(tbl) => openWalkInModal(tbl.id)}
+                    onTransfer={(tbl) => setTransferModalTable(tbl)}
+                    onAddCafeOrder={(tbl) => {
+                      setSelectedTableId(tbl.id);
+                      setCartDestination('table');
+                      onNavigate('cafe');
+                    }}
+                    onSettleBill={(tbl) => setConfirmEndTable(tbl)}
+                  />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>

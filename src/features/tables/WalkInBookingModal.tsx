@@ -6,7 +6,8 @@ import { useCustomers } from '../../context/CustomerContext';
 import { useToast } from '../../context/ToastContext';
 import { TableType } from '../../types/table.types';
 import { formatINR, formatTimeOnly, getLocalDateString } from '../../utils/formatters';
-import { getTableArea, getTableAreaLabel } from '../../utils/tableArea';
+import { getTableArea, getTableAreaLabel, groupTablesByArea } from '../../utils/tableArea';
+import { TableAreaHeader } from '../../components/tables/TableAreaHeader';
 import {
   EXTRA_PLAYER_FEE,
   EXTRA_PLAYER_THRESHOLD,
@@ -572,44 +573,57 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
                   <span>All {gameType} tables are currently occupied or under maintenance.</span>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {availableTablesForType.map((tbl) => {
-                    const area = getTableArea(tbl);
-                    const selected = tbl.id === selectedTableId;
-                    return (
-                      <button
-                        key={tbl.id}
-                        type="button"
-                        onClick={() => setSelectedTableId(tbl.id)}
-                        className={`p-2.5 rounded-[10px] border text-left transition-all ${
-                          selected
-                            ? 'bg-[#155D43]/25 border-[#E07A2F] ring-1 ring-[#E07A2F]/50'
-                            : 'bg-[#1D2421] border-[#26302C] hover:border-[#33413B]'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="px-1.5 py-0.5 rounded-[5px] bg-[#0E1110] border border-[#2C3732] text-[#F1F5F3] text-[10px] font-bold">
-                            {tbl.shortCode}
-                          </span>
-                          {selected && <CheckCircle2 className="w-3.5 h-3.5 text-[#F29D5C] shrink-0" />}
-                        </div>
-                        <div className="text-[12px] font-semibold text-[#F1F5F3] mt-1.5 truncate">{tbl.name}</div>
-                        <div className="flex items-center justify-between mt-1 text-[10px]">
-                          <span className="text-[#9AA8A1] inline-flex items-center gap-0.5">
-                            {area === 'ac' ? (
-                              <Snowflake className="w-2.5 h-2.5 text-[#60A5FA]" />
-                            ) : (
-                              <Wind className="w-2.5 h-2.5 text-[#9AA8A1]" />
-                            )}
-                            {getTableAreaLabel(area).replace(' Area', '')}
-                          </span>
-                          <span className="font-semibold text-[#4ADE80] tabular-nums">
-                            {formatINR(tbl.ratePerHour)}/hr
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
+                <div className="space-y-3">
+                  {groupTablesByArea(availableTablesForType).map((section) => (
+                    <div key={section.area} className="space-y-2">
+                      <TableAreaHeader
+                        area={section.area}
+                        title={section.title}
+                        count={section.items.length}
+                        availableCount={section.availableCount}
+                        compact
+                      />
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {section.items.map((tbl) => {
+                          const area = getTableArea(tbl);
+                          const selected = tbl.id === selectedTableId;
+                          return (
+                            <button
+                              key={tbl.id}
+                              type="button"
+                              onClick={() => setSelectedTableId(tbl.id)}
+                              className={`p-2.5 rounded-[10px] border text-left transition-all ${
+                                selected
+                                  ? 'bg-[#155D43]/25 border-[#E07A2F] ring-1 ring-[#E07A2F]/50'
+                                  : 'bg-[#1D2421] border-[#26302C] hover:border-[#33413B]'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-1">
+                                <span className="px-1.5 py-0.5 rounded-[5px] bg-[#0E1110] border border-[#2C3732] text-[#F1F5F3] text-[10px] font-bold">
+                                  {tbl.shortCode}
+                                </span>
+                                {selected && <CheckCircle2 className="w-3.5 h-3.5 text-[#F29D5C] shrink-0" />}
+                              </div>
+                              <div className="text-[12px] font-semibold text-[#F1F5F3] mt-1.5 truncate">{tbl.name}</div>
+                              <div className="flex items-center justify-between mt-1 text-[10px]">
+                                <span className="text-[#9AA8A1] inline-flex items-center gap-0.5">
+                                  {area === 'ac' ? (
+                                    <Snowflake className="w-2.5 h-2.5 text-[#60A5FA]" />
+                                  ) : (
+                                    <Wind className="w-2.5 h-2.5 text-[#9AA8A1]" />
+                                  )}
+                                  {getTableAreaLabel(area).replace(' Area', '')}
+                                </span>
+                                <span className="font-semibold text-[#4ADE80] tabular-nums">
+                                  {formatINR(tbl.ratePerHour)}/hr
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
