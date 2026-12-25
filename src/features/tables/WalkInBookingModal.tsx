@@ -3,9 +3,11 @@ import { Modal } from '../../components/ui/Modal';
 import { Button } from '../../components/ui/Button';
 import { useTables } from '../../context/TableContext';
 import { useCustomers } from '../../context/CustomerContext';
+import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { isExactSecondsBranch } from '../../config/branches';
 import { TableType } from '../../types/table.types';
-import { formatINR, formatTimeOnly, getLocalDateString } from '../../utils/formatters';
+import { formatINR, formatTimeOnly } from '../../utils/formatters';
 import { getTableArea, getTableAreaLabel, groupTablesByArea } from '../../utils/tableArea';
 import { TableAreaHeader } from '../../components/tables/TableAreaHeader';
 import {
@@ -33,26 +35,6 @@ interface WalkInBookingModalProps {
   preselectTableId?: string | null;
   onClose: () => void;
 }
-
-type DurationPreset = 30 | 60 | 90 | 120 | 'custom' | 0;
-
-const MIN_SESSION_MINUTES = 15;
-const MAX_SESSION_MINUTES = 600;
-
-const DURATION_OPTIONS: { id: DurationPreset; label: string; sub: string }[] = [
-  { id: 30, label: '30 min', sub: 'Quick game' },
-  { id: 60, label: '1 hour', sub: 'Standard' },
-  { id: 90, label: '1.5 hours', sub: 'Extended' },
-  { id: 120, label: '2 hours', sub: 'Match play' },
-  { id: 'custom', label: 'Custom', sub: 'Hrs & mins' },
-];
-
-const CUSTOM_DURATION_CHIPS: { label: string; hours: string; mins: string; total: number }[] = [
-  { label: '45m', hours: '0', mins: '45', total: 45 },
-  { label: '1h 15m', hours: '1', mins: '15', total: 75 },
-  { label: '2h 30m', hours: '2', mins: '30', total: 150 },
-  { label: '3h', hours: '3', mins: '0', total: 180 },
-];
 
 const INDIAN_MOBILE_REGEX = /^(?:\+91|91|0)?([6-9]\d{9})$/;
 
@@ -104,17 +86,13 @@ function validateIndianMobile(raw: string): { valid: boolean; normalized: string
   };
 }
 
-function sanitizeIntegerInput(raw: string, maxLen: number): string {
-  return raw.replace(/\D/g, '').slice(0, maxLen);
-}
-
-function formatDurationLabel(mins: number): string {
-  if (mins <= 0) return 'Open Timer';
-  if (mins < 60) return `${mins} minutes`;
-  const h = Math.floor(mins / 60);
-  const rem = mins % 60;
-  if (rem === 0) return h === 1 ? '1 hour' : `${h} hours`;
-  return `${h}h ${rem}m`;
+function formatLiveClockWithSeconds(ms: number): string {
+  return new Date(ms).toLocaleTimeString('en-IN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+  });
 }
 
 export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
@@ -124,14 +102,12 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
 }) => {
   const { tables, startSession, verifyTableAvailability } = useTables();
   const { customers, addCustomer, updateCustomer } = useCustomers();
+  const { activeBranchId } = useAuth();
   const { success, warning, error: toastError } = useToast();
 
   const [gameType, setGameType] = useState<TableType>('pool');
   const [selectedTableId, setSelectedTableId] = useState<string>('');
   const [showTablePicker, setShowTablePicker] = useState<boolean>(true);
-  const [durationPreset, setDurationPreset] = useState<DurationPreset>(60);
-  const [customHours, setCustomHours] = useState<string>('0');
-  const [customMinutes, setCustomMinutes] = useState<string>('45');
   const [playersCount, setPlayersCount] = useState<number>(2);
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
@@ -144,6 +120,7 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
   const guardReadyRef = useRef(false);
   const lastPreselectRef = useRef<string | null | undefined>(preselectTableId);
   const isSubmitting = submitPhase !== 'idle';
+  const exactBranch = isExactSecondsBranch(activeBranchId);
 
   // Only truly available tables for the chosen game type
   const availableTablesForType = useMemo(
@@ -160,21 +137,18 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
     [tables]
   );
 
-  // Keep Start Time & Estimated End Time current while modal stays open
+  // Live wall clock preview so staff sees the exact start time that will be recorded
   useEffect(() => {
     if (!isOpen) return;
     setNowMs(Date.now());
-    const id = setInterval(() => setNowMs(Date.now()), 15_000);
+    const id = setInterval(() => setNowMs(Date.now()), 1_000);
     return () => clearInterval(id);
   }, [isOpen]);
 
-  // Initialize cleanly ONLY when modal opens (prevents resetting form mid-entry on ticker updates)
+  // Initialize cleanly ONLY when modal opens
   useEffect(() => {
     if (!isOpen) return;
 
-    setDurationPreset(60);
-    setCustomHours('0');
-    setCustomMinutes('45');
     setPlayersCount(2);
     setCustomerName('');
     setCustomerPhone('');
@@ -190,7 +164,7 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
       if (target) {
         setGameType(target.type);
         setSelectedTableId(target.id);
-        setShowTablePicker(false); // Preselected! Staff only expands if they explicitly want to change
+        setShowTablePicker(false);
         return;
       }
     }
@@ -212,7 +186,6 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
   }, [isOpen, preselectTableId]);
 
   // Keep selected table valid if availability changes while modal is open
-  // Skip on the opening commit (or preselect change) so stale state from a previous session cannot clobber the new preselection
   useEffect(() => {
     if (!isOpen) {
       guardReadyRef.current = false;
@@ -234,54 +207,13 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
   }, [gameType, availableTablesForType, selectedTableId, isOpen, showTablePicker, preselectTableId]);
 
   const selectedTable = availableTablesForType.find((t) => t.id === selectedTableId) || null;
-  const parsedCustomHours = Math.max(0, parseInt(customHours || '0', 10) || 0);
-  const parsedCustomMinsOnly = Math.max(0, parseInt(customMinutes || '0', 10) || 0);
-  const customTotalMinutes = parsedCustomHours * 60 + parsedCustomMinsOnly;
-
-  const isCustomDurationValid =
-    durationPreset !== 'custom' ||
-    (customTotalMinutes >= MIN_SESSION_MINUTES && customTotalMinutes <= MAX_SESSION_MINUTES);
-
-  const customDurationError =
-    durationPreset !== 'custom'
-      ? null
-      : customTotalMinutes < MIN_SESSION_MINUTES
-      ? `Minimum duration is ${MIN_SESSION_MINUTES} minutes.`
-      : customTotalMinutes > MAX_SESSION_MINUTES
-      ? `Maximum duration is ${MAX_SESSION_MINUTES / 60} hours (${MAX_SESSION_MINUTES} minutes).`
-      : null;
-
-  const effectiveDurationMinutes =
-    durationPreset === 'custom'
-      ? customTotalMinutes
-      : durationPreset;
-
-  const isOpenTimer = durationPreset === 0;
-  const hasValidDuration = isOpenTimer || (effectiveDurationMinutes >= MIN_SESSION_MINUTES && isCustomDurationValid);
-
   const phoneValidation = useMemo(() => validateIndianMobile(customerPhone), [customerPhone]);
-
-  const startDateObj = new Date(nowMs);
-  const startTimeLabel = formatTimeOnly(startDateObj.toISOString());
-  const estimatedEndDateObj =
-    !isOpenTimer && hasValidDuration
-      ? new Date(nowMs + effectiveDurationMinutes * 60_000)
-      : null;
-  const endTimeLabel = estimatedEndDateObj
-    ? `${formatTimeOnly(estimatedEndDateObj.toISOString())}${
-        getLocalDateString(estimatedEndDateObj) !== getLocalDateString(startDateObj) ? ' (+1 day)' : ''
-      }`
-    : null;
+  const liveStartClock = formatLiveClockWithSeconds(nowMs);
 
   const { extraPlayers, extraPlayerFee } = calculateExtraPlayerCharge(playersCount);
   const perMinute = selectedTable
     ? Number((selectedTable.ratePerMinute ?? selectedTable.ratePerHour / 60).toFixed(2))
     : 0;
-  const baseSessionCharge =
-    selectedTable && !isOpenTimer && hasValidDuration
-      ? Math.round((effectiveDurationMinutes / 60) * selectedTable.ratePerHour)
-      : 0;
-  const estimatedTotal = baseSessionCharge + extraPlayerFee;
 
   const handleConfirm = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -292,12 +224,6 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
       const msg = `No ${gameType} tables are currently available.`;
       setFormError(msg);
       warning(msg, 'Select Available Table');
-      return;
-    }
-
-    if (durationPreset === 'custom' && customDurationError) {
-      setFormError(customDurationError);
-      warning(customDurationError, 'Invalid Duration');
       return;
     }
 
@@ -312,7 +238,6 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
     setSubmitPhase('checking');
 
     try {
-      // Backend & local concurrency check before creating session or touching CRM
       const availability = await verifyTableAvailability(selectedTable.id);
       if (!availability.available) {
         const msg =
@@ -362,6 +287,8 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
         }
       }
 
+      // Open-ended walk-in session: exact startTime is stamped automatically inside startSession()
+      // Total elapsed time and charges are calculated automatically when the session ends.
       const result = startSession({
         tableId: selectedTable.id,
         primaryCustomerName: cleanName,
@@ -369,7 +296,7 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
         customerId: finalCustomerId,
         playersCount,
         playerNames: [cleanName],
-        plannedDurationMinutes: isOpenTimer ? undefined : effectiveDurationMinutes,
+        plannedDurationMinutes: undefined,
         notes: notes.trim() || undefined,
       });
 
@@ -382,10 +309,12 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
         return;
       }
 
+      const stampedTime = result.session?.startTime
+        ? formatTimeOnly(result.session.startTime)
+        : formatTimeOnly(new Date().toISOString());
+
       success(
-        `${selectedTable.name} started for ${cleanName} (${formatDurationLabel(
-          isOpenTimer ? 0 : effectiveDurationMinutes
-        )}).`,
+        `${selectedTable.name} started for ${cleanName} at ${stampedTime}. Bill calculates automatically on end.`,
         'Session Started'
       );
       onClose();
@@ -399,14 +328,14 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
   };
 
   const formId = 'walk-in-booking-form';
-  const canSubmit = Boolean(selectedTable) && !isSubmitting && isCustomDurationValid && phoneValidation.valid;
+  const canSubmit = Boolean(selectedTable) && !isSubmitting && phoneValidation.valid;
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={selectedTable && !showTablePicker ? `Book ${selectedTable.name}` : 'New Walk-in Session'}
-      subtitle="Starts a live session timer immediately — no advance booking created"
+      title={selectedTable && !showTablePicker ? `Start ${selectedTable.name}` : 'New Walk-in Session'}
+      subtitle="Start time is recorded automatically — duration & bill calculate when you end the session"
       maxWidth="xl"
       footer={
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full">
@@ -415,12 +344,10 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
               <>
                 <span className="text-[#F1F5F3] font-semibold">{selectedTable.name}</span> ·{' '}
                 <span className="text-[#4ADE80] font-semibold tabular-nums">
-                  {isOpenTimer
-                    ? `₹${perMinute.toFixed(2)}/min${extraPlayerFee > 0 ? ` + ${formatINR(extraPlayerFee)}` : ''}`
-                    : hasValidDuration
-                    ? formatINR(estimatedTotal)
-                    : 'Invalid duration'}
+                  {formatINR(selectedTable.ratePerHour)}/hr
+                  {extraPlayerFee > 0 ? ` + ${formatINR(extraPlayerFee)}` : ''}
                 </span>
+                <span className="text-[#819189]"> · Auto-billed on end</span>
               </>
             ) : (
               'Select an available table to continue'
@@ -630,180 +557,7 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
           </div>
         )}
 
-        {/* Session Duration */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-semibold text-[#F1F5F3] flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#E07A2F]" />
-              Session Duration
-            </span>
-            <button
-              type="button"
-              onClick={() => setDurationPreset(0)}
-              className={`text-[11px] font-medium px-2 py-0.5 rounded-[6px] border transition-colors ${
-                durationPreset === 0
-                  ? 'bg-[#E07A2F]/20 text-[#F29D5C] border-[#E07A2F]/45'
-                  : 'text-[#819189] border-[#26302C] hover:text-[#F1F5F3]'
-              }`}
-            >
-              {durationPreset === 0 ? 'Open Timer Active' : 'Open Timer'}
-            </button>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            {DURATION_OPTIONS.map((opt) => {
-              const active = durationPreset === opt.id;
-              return (
-                <button
-                  key={String(opt.id)}
-                  type="button"
-                  onClick={() => setDurationPreset(opt.id)}
-                  className={`py-2 px-2.5 rounded-[9px] border text-center transition-all ${
-                    active
-                      ? 'bg-[#155D43] border-[#22C55E]/50 text-[#F1F5F3]'
-                      : 'bg-[#1D2421] border-[#26302C] text-[#F1F5F3] hover:border-[#33413B]'
-                  }`}
-                >
-                  <div className="text-[12px] font-semibold">{opt.label}</div>
-                  <div className={`text-[10px] mt-0.5 ${active ? 'text-[#D1FAE5]' : 'text-[#819189]'}`}>
-                    {opt.sub}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {durationPreset === 'custom' && (
-            <div className="p-3 rounded-[10px] bg-[#1D2421] border border-[#2C3732] space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2.5">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <div className="flex items-center gap-1.5">
-                    <label htmlFor="walkin-custom-hours" className="text-[12px] font-medium text-[#9AA8A1]">
-                      Hours
-                    </label>
-                    <input
-                      id="walkin-custom-hours"
-                      type="text"
-                      inputMode="numeric"
-                      aria-invalid={Boolean(customDurationError)}
-                      value={customHours}
-                      onChange={(e) => setCustomHours(sanitizeIntegerInput(e.target.value, 2))}
-                      placeholder="0"
-                      className={`w-16 h-[38px] px-2.5 rounded-[8px] bg-[#161B19] border text-center text-[13px] font-semibold text-[#F1F5F3] tabular-nums focus:outline-none ${
-                        customDurationError
-                          ? 'border-[#EF4444]/65 focus:border-[#EF4444]'
-                          : 'border-[#26302C] focus:border-[#E07A2F]'
-                      }`}
-                    />
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <label htmlFor="walkin-custom-mins" className="text-[12px] font-medium text-[#9AA8A1]">
-                      Minutes
-                    </label>
-                    <input
-                      id="walkin-custom-mins"
-                      type="text"
-                      inputMode="numeric"
-                      aria-invalid={Boolean(customDurationError)}
-                      value={customMinutes}
-                      onChange={(e) => setCustomMinutes(sanitizeIntegerInput(e.target.value, 3))}
-                      placeholder="45"
-                      className={`w-16 h-[38px] px-2.5 rounded-[8px] bg-[#161B19] border text-center text-[13px] font-semibold text-[#F1F5F3] tabular-nums focus:outline-none ${
-                        customDurationError
-                          ? 'border-[#EF4444]/65 focus:border-[#EF4444]'
-                          : 'border-[#26302C] focus:border-[#E07A2F]'
-                      }`}
-                    />
-                  </div>
-                  <span className="text-[11px] text-[#819189] tabular-nums">
-                    {customTotalMinutes > 0
-                      ? `= ${formatDurationLabel(customTotalMinutes)} (${customTotalMinutes} min)`
-                      : 'Enter duration'}
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {CUSTOM_DURATION_CHIPS.map((chip) => (
-                    <button
-                      key={chip.total}
-                      type="button"
-                      onClick={() => {
-                        setCustomHours(chip.hours);
-                        setCustomMinutes(chip.mins);
-                      }}
-                      className={`px-2 py-1 rounded-[6px] text-[11px] font-semibold tabular-nums border transition-colors ${
-                        customTotalMinutes === chip.total
-                          ? 'bg-[#E07A2F]/20 text-[#F29D5C] border-[#E07A2F]/45'
-                          : 'bg-[#161B19] text-[#9AA8A1] border-[#26302C] hover:text-[#F1F5F3]'
-                      }`}
-                    >
-                      {chip.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              {customDurationError ? (
-                <p role="alert" className="text-[11px] text-[#FCA5A5]">
-                  {customDurationError} Allowed range: {MIN_SESSION_MINUTES} min – {MAX_SESSION_MINUTES / 60} hours.
-                </p>
-              ) : (
-                <p className="text-[10px] text-[#819189]">
-                  Allowed range: {MIN_SESSION_MINUTES} min to {MAX_SESSION_MINUTES / 60} hours ({MAX_SESSION_MINUTES} min).
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* Session Start Time & Estimated End Time */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 px-3.5 py-2.5 rounded-[10px] bg-[#121615] border border-[#26302C] text-[12px]">
-            <div className="flex items-center justify-between sm:justify-start sm:gap-2">
-              <span className="text-[#819189]">Start Time</span>
-              <span className="font-semibold text-[#F1F5F3] tabular-nums">{startTimeLabel}</span>
-            </div>
-            <div className="flex items-center justify-between sm:justify-end sm:gap-2">
-              <span className="text-[#819189]">Estimated End</span>
-              {isOpenTimer ? (
-                <span className="font-semibold text-[#F29D5C]">No fixed end time</span>
-              ) : endTimeLabel ? (
-                <span className="font-semibold text-[#4ADE80] tabular-nums">{endTimeLabel}</span>
-              ) : (
-                <span className="font-medium text-[#FCA5A5]">Enter valid duration</span>
-              )}
-            </div>
-          </div>
-
-          {/* Players */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-[10px] bg-[#1D2421] border border-[#26302C]">
-            <div className="flex items-center gap-2 text-[12px] font-medium text-[#F1F5F3]">
-              <Users className="w-3.5 h-3.5 text-[#E07A2F]" />
-              <span>Number of Players</span>
-              <span className="text-[11px] text-[#819189]">
-                (₹{EXTRA_PLAYER_FEE}/extra above {EXTRA_PLAYER_THRESHOLD})
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setPlayersCount((p) => Math.max(1, p - 1))}
-                aria-label="Decrease players"
-                className="w-7 h-7 rounded-[6px] bg-[#161B19] border border-[#2C3732] hover:border-[#E07A2F] flex items-center justify-center text-[#F1F5F3]"
-              >
-                <Minus className="w-3.5 h-3.5" />
-              </button>
-              <span className="w-7 text-center font-bold text-[13px] text-[#F1F5F3] tabular-nums">
-                {playersCount}
-              </span>
-              <button
-                type="button"
-                onClick={() => setPlayersCount((p) => Math.min(12, p + 1))}
-                aria-label="Increase players"
-                className="w-7 h-7 rounded-[6px] bg-[#155D43] hover:bg-[#1B7354] flex items-center justify-center text-[#F1F5F3]"
-              >
-                <Plus className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Customer Details (Optional) */}
+        {/* Customer Details */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-semibold text-[#F1F5F3]">Customer Details</span>
@@ -839,21 +593,54 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
           />
         </div>
 
-        {/* Pricing Summary (Live Backend Rates) */}
-        <div className="rounded-[12px] bg-[#121615] border border-[#2C3732] p-3.5 space-y-1.5 text-[12px]">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#819189] mb-1">
-            Pricing Summary
+        {/* Players */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-[10px] bg-[#1D2421] border border-[#26302C]">
+          <div className="flex items-center gap-2 text-[12px] font-medium text-[#F1F5F3]">
+            <Users className="w-3.5 h-3.5 text-[#E07A2F]" />
+            <span>Number of Players</span>
+            <span className="text-[11px] text-[#819189]">
+              (₹{EXTRA_PLAYER_FEE}/extra above {EXTRA_PLAYER_THRESHOLD})
+            </span>
           </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPlayersCount((p) => Math.max(1, p - 1))}
+              aria-label="Decrease players"
+              className="w-7 h-7 rounded-[6px] bg-[#161B19] border border-[#2C3732] hover:border-[#E07A2F] flex items-center justify-center text-[#F1F5F3]"
+            >
+              <Minus className="w-3.5 h-3.5" />
+            </button>
+            <span className="w-7 text-center font-bold text-[13px] text-[#F1F5F3] tabular-nums">
+              {playersCount}
+            </span>
+            <button
+              type="button"
+              onClick={() => setPlayersCount((p) => Math.min(12, p + 1))}
+              aria-label="Increase players"
+              className="w-7 h-7 rounded-[6px] bg-[#155D43] hover:bg-[#1B7354] flex items-center justify-center text-[#F1F5F3]"
+            >
+              <Plus className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Automatic Start Time & Billing Info */}
+        <div className="rounded-[12px] bg-[#121615] border border-[#2C3732] p-3.5 space-y-2 text-[12px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#26302C]">
+            <div className="flex items-center gap-2 text-[#F1F5F3] font-semibold">
+              <Clock className="w-3.5 h-3.5 text-[#E07A2F]" />
+              <span>Automatic Start Time</span>
+            </div>
+            <span className="font-mono font-bold text-[13px] text-[#4ADE80] tabular-nums">
+              {liveStartClock}
+            </span>
+          </div>
+
           <div className="flex items-center justify-between gap-2 text-[#9AA8A1]">
             <span>Selected Table</span>
             <span className="text-[#F1F5F3] font-medium text-right">
               {selectedTable ? `${selectedTable.shortCode} · ${selectedTable.name}` : 'None selected'}
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-2 text-[#9AA8A1]">
-            <span>Game Type</span>
-            <span className="text-[#F1F5F3] font-medium capitalize">
-              {selectedTable ? selectedTable.type : gameType}
             </span>
           </div>
           <div className="flex items-center justify-between gap-2 text-[#9AA8A1]">
@@ -874,31 +661,9 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
             </span>
           </div>
           <div className="flex items-center justify-between gap-2 text-[#9AA8A1]">
-            <span>Hourly Rate</span>
-            <span className="text-[#F1F5F3] tabular-nums">
-              {selectedTable ? `${formatINR(selectedTable.ratePerHour)}/hr (₹${perMinute.toFixed(2)}/min)` : '—'}
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-2 text-[#9AA8A1]">
-            <span>Session Duration</span>
-            <span className="text-[#F1F5F3] tabular-nums">
-              {isOpenTimer
-                ? 'Open Timer (no fixed duration)'
-                : hasValidDuration
-                ? formatDurationLabel(effectiveDurationMinutes)
-                : 'Invalid duration'}
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-2 text-[#9AA8A1]">
-            <span>Base Amount</span>
+            <span>Rate</span>
             <span className="text-[#F1F5F3] font-medium tabular-nums">
-              {!selectedTable
-                ? '—'
-                : isOpenTimer
-                ? `₹${perMinute.toFixed(2)}/min`
-                : hasValidDuration
-                ? formatINR(baseSessionCharge)
-                : '—'}
+              {selectedTable ? `${formatINR(selectedTable.ratePerHour)}/hr (₹${perMinute.toFixed(2)}/min)` : '—'}
             </span>
           </div>
           {extraPlayers > 0 && (
@@ -909,25 +674,15 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
               <span className="font-semibold tabular-nums">+{formatINR(extraPlayerFee)}</span>
             </div>
           )}
-          <div className="pt-2 mt-1 border-t border-[#26302C] flex items-center justify-between gap-2">
-            <span className="font-semibold text-[#F1F5F3] text-[13px]">Final Estimated Total</span>
-            <span className="text-[17px] font-bold text-[#4ADE80] tabular-nums text-right">
-              {!selectedTable
-                ? '—'
-                : isOpenTimer
-                ? `₹${perMinute.toFixed(2)}/min${extraPlayerFee > 0 ? ` + ${formatINR(extraPlayerFee)}` : ''}`
-                : hasValidDuration
-                ? formatINR(estimatedTotal)
-                : '—'}
-            </span>
+          <div className="flex items-center justify-between gap-2 text-[#9AA8A1] pt-1 border-t border-[#26302C]">
+            <span>Duration &amp; Charges</span>
+            <span className="text-[#4ADE80] font-semibold">Auto-calculated on End</span>
           </div>
-          {selectedTable && (
-            <p className="text-[11px] text-[#819189] pt-0.5">
-              {isOpenTimer
-                ? `Open Timer has no fixed end time — final bill uses live elapsed time (₹${perMinute.toFixed(2)}/min).`
-                : `Actual billing uses live elapsed time & backend pricing rules (₹${perMinute.toFixed(2)}/min).`}
-            </p>
-          )}
+          <p className="text-[11px] text-[#819189]">
+            {exactBranch
+              ? 'No timer selection needed — start time is stamped automatically on Start Session and billed to the exact second (0s grace) when ended.'
+              : 'No timer selection needed — start time is stamped automatically on Start Session and total duration & charges are calculated when ended.'}
+          </p>
         </div>
       </form>
     </Modal>
