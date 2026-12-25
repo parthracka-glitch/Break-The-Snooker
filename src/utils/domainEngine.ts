@@ -1,4 +1,4 @@
-import { Table, TableBooking, TableType } from '../types/table.types';
+import { Table, TableBooking, TableSession, TableType } from '../types/table.types';
 import { Bill } from '../types/billing.types';
 import { ReceiptConfig } from '../types/receipt.types';
 import { formatDateTime, formatINR, formatTimeOnly, getLocalDateString } from './formatters';
@@ -300,4 +300,19 @@ export function buildWhatsAppBillUrl(bill: Bill, config: ReceiptConfig): string 
     return `https://wa.me/${normalizedPhone}?text=${text}`;
   }
   return `https://wa.me/?text=${text}`;
+}
+
+/**
+ * Returns true when a TableSession originated from checking in an advance/online
+ * booking via PIN, so walk-in ledger views never duplicate checked-in bookings.
+ */
+export function isBookingCheckInSession(session: Pick<TableSession, 'notes'>): boolean {
+  return /^Checked in via Booking PIN #/i.test((session.notes || '').trim());
+}
+
+/**
+ * Returns true for non-deleted walk-in table sessions (active, paused, or completed).
+ */
+export function isWalkInSession(session: TableSession): boolean {
+  return !session.isDeleted && !isBookingCheckInSession(session);
 }

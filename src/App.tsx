@@ -175,7 +175,7 @@ export const AppContent: React.FC<{
 
         {currentTab === 'bookings' && (
           <Suspense fallback={<BookingManagerSkeleton />}>
-            <BookingManager />
+            <BookingManager onOpenTables={() => setCurrentTab('tables')} />
           </Suspense>
         )}
 

@@ -1,9 +1,19 @@
 import React, { useState, useMemo } from 'react';
 import { useTables } from '../../context/TableContext';
 import { useAuth } from '../../context/AuthContext';
-import { TableBooking, TableType } from '../../types/table.types';
-import { formatINR, getLocalDateString } from '../../utils/formatters';
-import { findAvailableTableForSlot } from '../../utils/domainEngine';
+import { useBilling } from '../../context/BillingContext';
+import { TableBooking, TableSession, TableType } from '../../types/table.types';
+import { Bill } from '../../types/billing.types';
+import { isExactSecondsBranch } from '../../config/branches';
+import {
+  formatDurationHMS,
+  formatINR,
+  formatTimeOnly,
+  getLocalDateString,
+  getOperatingDateString,
+} from '../../utils/formatters';
+import { calculateElapsedSeconds, calculateSessionCharge } from '../../utils/timer';
+import { findAvailableTableForSlot, isWalkInSession } from '../../utils/domainEngine';
 import {
   Calendar,
   Plus,
@@ -16,12 +26,16 @@ import {
   Edit2,
   Globe,
   CheckCircle2,
+  Building2,
+  ArrowUpRight,
+  Receipt,
 } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Modal } from '../../components/ui/Modal';
 import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { SearchInput } from '../../components/ui/SearchInput';
+import { InvoiceReceipt } from '../billing/InvoiceReceipt';
 import { useCustomers } from '../../context/CustomerContext';
 import { CustomerAutoSuggestInput } from '../../components/ui/CustomerAutoSuggestInput';
 import { KnownCustomerSummary } from '../../hooks/useCustomerLookup';
@@ -29,10 +43,51 @@ import { exportBookingsToCSV, exportBookingsToPDF } from '../../utils/exportBook
 import { OnlineBookingPortal } from './OnlineBookingPortal';
 import { useToast } from '../../context/ToastContext';
 
-export const BookingManager: React.FC = () => {
+interface BookingManagerProps {
+  onOpenTables?: () => void;
+}
+
+type BookingLedgerStatusFilter =
+  | 'all'
+  | 'confirmed'
+  | 'pending_verification'
+  | 'checked-in'
+  | 'completed'
+  | 'cancelled';
+
+type BookingLedgerEntry =
+  | {
+      kind: 'booking';
+      id: string;
+      sortMs: number;
+      date: string;
+      booking: TableBooking;
+    }
+  | {
+      kind: 'walk_in_session';
+      id: string;
+      sortMs: number;
+      date: string;
+      session: TableSession;
+      bill?: Bill;
+      elapsedSeconds: number;
+      amount: number;
+      statusBucket: 'checked-in' | 'completed';
+    };
+
+function toBookingSortMs(bookingDate: string, startTime: string, fallbackIso?: string): number {
+  const parsed = new Date(`${bookingDate}T${startTime || '00:00'}:00`).getTime();
+  if (Number.isFinite(parsed)) return parsed;
+  const fallback = fallbackIso ? new Date(fallbackIso).getTime() : 0;
+  return Number.isFinite(fallback) ? fallback : 0;
+}
+
+export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) => {
   const {
     tables,
     bookings,
+    sessions,
+    tickCounter,
     addBooking,
     updateBooking,
     verifyBookingByPin,
@@ -44,7 +99,15 @@ export const BookingManager: React.FC = () => {
     closeNewBookingModal,
     openWalkInModal,
   } = useTables();
-  const { isAdmin } = useAuth();
+  const {
+    isAdmin,
+    isSuperAdmin,
+    activeBranch,
+    activeBranchId,
+    accessibleBranches,
+    switchBranch,
+  } = useAuth();
+  const { bills, activeBillModal, setActiveBillModal } = useBilling();
   const { customers, addCustomer, updateCustomer } = useCustomers();
   const { success, warning } = useToast();
 
@@ -81,13 +144,13 @@ export const BookingManager: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [dateFilter, setDateFilter] = useState('');
   const [sourceFilter, setSourceFilter] = useState<'all' | 'online' | 'manual'>('all');
-  const [statusFilter, setStatusFilter] = useState<
-    'all' | 'confirmed' | 'pending_verification' | 'checked-in' | 'cancelled'
-  >('all');
+  const [statusFilter, setStatusFilter] = useState<BookingLedgerStatusFilter>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 25;
   const [cancellingBooking, setCancellingBooking] = useState<TableBooking | null>(null);
   const [isClearAllOpen, setIsClearAllOpen] = useState(false);
+
+  const exactBranch = isExactSecondsBranch(activeBranchId);
 
   const previewAutoTable = useMemo(() => {
     if (!autoAllocate) return null;
@@ -101,24 +164,93 @@ export const BookingManager: React.FC = () => {
     );
   }, [autoAllocate, tables, bookings, tableType, bookingDate, startTime, durationMinutes]);
 
+  const billBySessionId = useMemo(() => {
+    const map = new Map<string, Bill>();
+    for (const bill of bills) {
+      if (!bill.isDeleted && bill.status !== 'voided' && bill.sessionId && !map.has(bill.sessionId)) {
+        map.set(bill.sessionId, bill);
+      }
+    }
+    return map;
+  }, [bills]);
+
+  const walkInSessions = useMemo(
+    () => sessions.filter((s) => isWalkInSession(s)),
+    [sessions]
+  );
+
+  const hasLiveWalkIn = useMemo(
+    () => walkInSessions.some((s) => s.status === 'active'),
+    [walkInSessions]
+  );
+  const liveTick = hasLiveWalkIn ? tickCounter : 0;
+
+  const unifiedEntries = useMemo<BookingLedgerEntry[]>(() => {
+    const bookingEntries: BookingLedgerEntry[] = bookings.map((booking) => ({
+      kind: 'booking',
+      id: `bkg:${booking.id}`,
+      sortMs: toBookingSortMs(booking.bookingDate, booking.startTime, booking.createdAt),
+      date: booking.bookingDate,
+      booking,
+    }));
+
+    const sessionEntries: BookingLedgerEntry[] = walkInSessions.map((session) => {
+      const bill = billBySessionId.get(session.id);
+      const billingMode = session.billingMode ?? (exactBranch ? 'exact_seconds' : 'per_minute');
+      const elapsedSeconds =
+        session.status === 'completed' && typeof session.elapsedSecondsBilled === 'number'
+          ? session.elapsedSecondsBilled
+          : calculateElapsedSeconds(session);
+      const computedAmount = calculateSessionCharge(
+        elapsedSeconds,
+        session.ratePerHour,
+        0,
+        session.ratePerMinute,
+        billingMode
+      ).amount;
+      const amount = bill
+        ? bill.finalTotal
+        : session.status === 'completed' && typeof session.tableChargePaise === 'number'
+        ? session.tableChargePaise / 100
+        : computedAmount;
+      const startMs = new Date(session.startTime).getTime();
+
+      return {
+        kind: 'walk_in_session',
+        id: `sess:${session.id}`,
+        sortMs: Number.isFinite(startMs) ? startMs : 0,
+        date: getOperatingDateString(session.startTime, activeBranchId),
+        session,
+        bill,
+        elapsedSeconds,
+        amount,
+        statusBucket: session.status === 'completed' ? 'completed' : 'checked-in',
+      };
+    });
+
+    return [...bookingEntries, ...sessionEntries].sort((a, b) => b.sortMs - a.sortMs);
+  }, [bookings, walkInSessions, billBySessionId, exactBranch, activeBranchId, liveTick]);
+
   const onlineCount = useMemo(
     () => bookings.filter((b) => b.source === 'online').length,
     [bookings]
   );
   const manualCount = useMemo(
-    () => bookings.filter((b) => b.source !== 'online').length,
-    [bookings]
+    () => bookings.filter((b) => b.source !== 'online').length + walkInSessions.length,
+    [bookings, walkInSessions]
   );
 
-  const filteredBookings = useMemo(() => {
-    return bookings
-      .filter((b) => {
+  const filteredEntries = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    return unifiedEntries.filter((entry) => {
+      if (dateFilter && entry.date !== dateFilter) return false;
+
+      if (entry.kind === 'booking') {
+        const b = entry.booking;
         if (sourceFilter === 'online' && b.source !== 'online') return false;
         if (sourceFilter === 'manual' && b.source === 'online') return false;
         if (statusFilter !== 'all' && b.status !== statusFilter) return false;
-        if (dateFilter && b.bookingDate !== dateFilter) return false;
-        if (searchQuery.trim()) {
-          const q = searchQuery.toLowerCase().trim();
+        if (q) {
           const match =
             b.customerName?.toLowerCase().includes(q) ||
             b.customerPhone?.includes(q) ||
@@ -128,12 +260,79 @@ export const BookingManager: React.FC = () => {
           if (!match) return false;
         }
         return true;
-      })
-      .sort((a, b) => `${b.bookingDate} ${b.startTime}`.localeCompare(`${a.bookingDate} ${a.startTime}`));
-  }, [bookings, sourceFilter, statusFilter, dateFilter, searchQuery]);
+      }
 
-  const totalPages = Math.max(1, Math.ceil(filteredBookings.length / pageSize));
-  const paginatedBookings = filteredBookings.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+      const { session, bill, statusBucket } = entry;
+      if (sourceFilter === 'online') return false;
+      if (statusFilter !== 'all' && statusBucket !== statusFilter) return false;
+      if (q) {
+        const match =
+          'walk-in'.includes(q) ||
+          'walkin'.includes(q) ||
+          session.primaryCustomerName?.toLowerCase().includes(q) ||
+          session.primaryCustomerPhone?.includes(q) ||
+          session.tableName?.toLowerCase().includes(q) ||
+          session.id.toLowerCase().includes(q) ||
+          bill?.invoiceNumber?.toLowerCase().includes(q) ||
+          entry.date.includes(q);
+        if (!match) return false;
+      }
+      return true;
+    });
+  }, [unifiedEntries, sourceFilter, statusFilter, dateFilter, searchQuery]);
+
+  const exportableRows = useMemo<TableBooking[]>(() => {
+    return filteredEntries.map((entry) => {
+      if (entry.kind === 'booking') return entry.booking;
+      const { session, bill, elapsedSeconds, amount } = entry;
+      const start24 = new Date(session.startTime).toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      });
+      const end24 = session.endTime
+        ? new Date(session.endTime).toLocaleTimeString('en-GB', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          })
+        : undefined;
+      return {
+        id: session.id,
+        bookingPin: 'WALK-IN',
+        tableId: session.tableId,
+        tableName: session.tableName,
+        tableType: session.tableType,
+        customerId: session.customerId,
+        customerName: session.primaryCustomerName || 'Walk-in Guest',
+        customerPhone: session.primaryCustomerPhone || '',
+        bookingDate: entry.date,
+        startTime: start24,
+        endTime: end24,
+        durationMinutes: Math.max(1, Math.round(elapsedSeconds / 60)),
+        advanceDeposit: bill ? bill.finalTotal : amount,
+        playersCount: session.playersCount || 1,
+        source: 'walk_in',
+        status: 'checked-in',
+        notes: [
+          session.status === 'completed'
+            ? bill
+              ? `Walk-in session completed · Invoice ${bill.invoiceNumber} (${bill.status.toUpperCase()})`
+              : 'Walk-in session completed (unbilled)'
+            : session.status === 'paused'
+            ? 'Walk-in session paused'
+            : 'Walk-in session active',
+          session.notes,
+        ]
+          .filter(Boolean)
+          .join(' — '),
+        createdAt: session.startTime,
+      };
+    });
+  }, [filteredEntries]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredEntries.length / pageSize));
+  const paginatedEntries = filteredEntries.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   const resetForm = () => {
     setCustomerName('');
@@ -278,9 +477,14 @@ export const BookingManager: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#F1F5F3]">Bookings &amp; Reservations</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-[20px] font-semibold text-[#F1F5F3]">Bookings &amp; Reservations</h2>
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1D2421] border border-[#2C3732] text-[#F29D5C]">
+              {activeBranch.shortName}
+            </span>
+          </div>
           <p className="text-[13px] text-[#819189]">
-            Separate online PIN reservations from manual entries with overlap protection
+            Online PIN reservations &amp; live/completed walk-in sessions · {activeBranch.name}
           </p>
         </div>
 
@@ -296,7 +500,7 @@ export const BookingManager: React.FC = () => {
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => exportBookingsToCSV(filteredBookings)}
+            onClick={() => exportBookingsToCSV(exportableRows)}
             icon={<FileSpreadsheet className="w-4 h-4" />}
           >
             CSV
@@ -304,7 +508,7 @@ export const BookingManager: React.FC = () => {
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => exportBookingsToPDF(filteredBookings)}
+            onClick={() => exportBookingsToPDF(exportableRows)}
             icon={<FileText className="w-4 h-4" />}
           >
             PDF
@@ -322,6 +526,45 @@ export const BookingManager: React.FC = () => {
           </Button>
         </div>
       </div>
+
+      {/* Super Admin Branch Switcher (Main Owner ONLY — Branch Admin & Staff stay locked) */}
+      {isSuperAdmin && (
+        <div
+          data-booking-branch-switcher
+          className="bg-[#161B19] border border-[#E07A2F]/35 rounded-[12px] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5"
+        >
+          <div className="flex items-center gap-2 text-[12px] font-semibold text-[#F1F5F3]">
+            <Building2 className="w-4 h-4 text-[#E07A2F] shrink-0" aria-hidden="true" />
+            <span>Switch Branch Bookings:</span>
+          </div>
+          <div className="inline-flex flex-wrap items-center bg-[#121615] border border-[#232B28] p-1 rounded-[9px] gap-1">
+            {accessibleBranches.map((branch) => {
+              const isSelected = branch.id === activeBranchId;
+              return (
+                <button
+                  key={branch.id}
+                  type="button"
+                  onClick={() => switchBranch(branch.id)}
+                  aria-pressed={isSelected}
+                  className={`min-h-[32px] px-3 rounded-[7px] text-[12px] font-semibold transition-colors inline-flex items-center gap-1.5 ${
+                    isSelected
+                      ? 'bg-[#155D43] text-[#F1F5F3] border border-[#22C55E]/35'
+                      : 'text-[#9AA8A1] hover:text-[#F1F5F3] hover:bg-[#1D2421] border border-transparent'
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      isSelected ? 'bg-[#4ADE80]' : 'bg-[#475550]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {branch.shortName}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Staff Booking PIN Verification Strip */}
       <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -370,7 +613,7 @@ export const BookingManager: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex bg-[#121615] border border-[#232B28] p-1 rounded-[10px] gap-1">
             {[
-              { id: 'all', label: `All (${bookings.length})` },
+              { id: 'all', label: `All (${unifiedEntries.length})` },
               { id: 'online', label: `Online Bookings (${onlineCount})` },
               { id: 'manual', label: `Walk-in / Phone (${manualCount})` },
             ].map((src) => (
@@ -438,7 +681,8 @@ export const BookingManager: React.FC = () => {
             { id: 'all', label: 'All Statuses' },
             { id: 'confirmed', label: 'Confirmed' },
             { id: 'pending_verification', label: 'Pending PIN' },
-            { id: 'checked-in', label: 'Checked In' },
+            { id: 'checked-in', label: 'Checked In / Active' },
+            { id: 'completed', label: 'Completed' },
             { id: 'cancelled', label: 'Cancelled' },
           ] as const).map((st) => (
             <button
@@ -460,120 +704,222 @@ export const BookingManager: React.FC = () => {
         </div>
       </div>
 
-      {/* Bookings Table */}
+      {/* Unified Bookings & Walk-in Sessions Table */}
       <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] overflow-hidden">
-        {paginatedBookings.length === 0 ? (
+        {paginatedEntries.length === 0 ? (
           <div className="p-10 text-center text-[13px] text-[#819189]">
             <Calendar className="w-8 h-8 text-[#33413B] mx-auto mb-2" />
-            No bookings found for the selected filter.
+            No bookings or walk-in entries found for {activeBranch.shortName} with the selected filter.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#26302C] bg-[#121615] text-[11px] font-semibold text-[#819189] uppercase tracking-wider">
-                  <th className="py-3 px-4">PIN</th>
-                  <th className="py-3 px-4">Customer</th>
-                  <th className="py-3 px-4">Table</th>
-                  <th className="py-3 px-4">Date &amp; Time</th>
-                  <th className="py-3 px-4">Deposit</th>
-                  <th className="py-3 px-4">Source</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3 px-4 whitespace-nowrap">PIN / Ref</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Customer</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Table</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Date &amp; Time</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Amount</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Source</th>
+                  <th className="py-3 px-4 whitespace-nowrap">Status</th>
+                  <th className="py-3 px-4 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#232B28] text-[13px]">
-                {paginatedBookings.map((b) => (
-                  <tr key={b.id} className="hover:bg-[#1D2421]/60 transition-colors">
-                    <td className="py-3 px-4 font-mono font-bold text-[#F29D5C]">
-                      {b.bookingPin || b.id.slice(-6).toUpperCase()}
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="font-medium text-[#F1F5F3]">{b.customerName}</div>
-                      <div className="text-[11px] text-[#819189] font-mono">{b.customerPhone}</div>
-                    </td>
-                    <td className="py-3 px-4 font-medium text-[#F1F5F3]">{b.tableName}</td>
-                    <td className="py-3 px-4">
-                      <div className="font-medium text-[#F1F5F3]">{b.bookingDate}</div>
-                      <div className="text-[11px] text-[#819189]">
-                        {b.startTime}{b.endTime ? ` – ${b.endTime}` : ''} ({b.durationMinutes}m)
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 font-mono text-[12px]">
-                      {b.advanceDeposit > 0 ? (
-                        <span className="text-[#4ADE80] font-semibold">{formatINR(b.advanceDeposit)}</span>
-                      ) : (
-                        <span className="text-[#819189]">Pay at desk</span>
-                      )}
-                    </td>
-                    <td className="py-3 px-4">
-                      <Badge variant={b.source === 'online' ? 'blue' : 'slate'} size="sm">
-                        {b.source === 'online' ? 'Online' : b.source === 'phone' ? 'Phone' : 'Walk-in'}
-                      </Badge>
-                    </td>
-                    <td className="py-3 px-4">
-                      <Badge
-                        variant={
-                          b.status === 'confirmed'
-                            ? 'emerald'
-                            : b.status === 'checked-in'
-                            ? 'blue'
-                            : b.status === 'pending_verification'
-                            ? 'amber'
-                            : 'rose'
-                        }
-                        size="sm"
+                {paginatedEntries.map((entry) => {
+                  if (entry.kind === 'walk_in_session') {
+                    const { session, bill, elapsedSeconds, amount } = entry;
+                    const isLive = session.status === 'active';
+                    const isPaused = session.status === 'paused';
+                    return (
+                      <tr
+                        key={entry.id}
+                        data-walkin-row={session.id}
+                        className="hover:bg-[#1D2421]/60 transition-colors"
                       >
-                        {b.status === 'pending_verification' ? 'Pending PIN' : b.status}
-                      </Badge>
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="flex items-center justify-end gap-1.5">
-                        {b.status === 'pending_verification' && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const res = verifyBookingByPin(b.bookingPin || b.id.slice(-6));
-                              if (res.success) success(`PIN ${b.bookingPin} verified`, 'Confirmed');
-                            }}
-                            className="px-2.5 py-1.5 rounded-[7px] bg-[#1D2421] border border-[#2C3732] hover:border-[#22C55E]/40 text-[#4ADE80] text-[12px] font-semibold"
+                        <td className="py-3 px-4 whitespace-nowrap">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#E07A2F]/15 border border-[#E07A2F]/30 text-[#F29D5C] text-[10px] font-mono font-bold tracking-wide whitespace-nowrap">
+                            WALK-IN
+                          </span>
+                          <div className="text-[10px] text-[#819189] font-mono mt-0.5">
+                            {bill?.invoiceNumber || `#${session.id.slice(-6).toUpperCase()}`}
+                          </div>
+                        </td>
+                        <td className="py-3 px-4">
+                          <div className="font-medium text-[#F1F5F3]">
+                            {session.primaryCustomerName || 'Walk-in Guest'}
+                          </div>
+                          <div className="text-[11px] text-[#819189] font-mono">
+                            {session.primaryCustomerPhone || `${session.playersCount || 1} player(s)`}
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 whitespace-nowrap">
+                          <div className="font-medium text-[#F1F5F3]">{session.tableName}</div>
+                          <div className="text-[11px] text-[#819189] capitalize">
+                            {session.tableType} · {formatINR(session.ratePerHour)}/hr
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 whitespace-nowrap">
+                          <div className="font-medium text-[#F1F5F3]">{entry.date}</div>
+                          <div className="text-[11px] text-[#819189] font-mono tabular-nums">
+                            {formatTimeOnly(session.startTime)}
+                            {session.endTime
+                              ? ` – ${formatTimeOnly(session.endTime)}`
+                              : isPaused
+                              ? ' · Paused'
+                              : ' · Live'}{' '}
+                            ({formatDurationHMS(elapsedSeconds)})
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 font-mono text-[12px] tabular-nums">
+                          <div className="font-semibold text-[#4ADE80]">
+                            {formatINR(amount, exactBranch)}
+                          </div>
+                          <div className="text-[10px] text-[#819189]">
+                            {bill
+                              ? bill.status === 'settled'
+                                ? `Paid · ${bill.paymentMethod.toUpperCase()}`
+                                : bill.status === 'partial'
+                                ? `Partial · Due ${formatINR(bill.balanceDue ?? 0, exactBranch)}`
+                                : 'Pending bill'
+                              : session.status === 'completed'
+                              ? 'Unbilled'
+                              : 'Running charge'}
+                          </div>
+                        </td>
+                        <td className="py-3 px-4">
+                          <Badge variant="amber" size="sm">
+                            Walk-in
+                          </Badge>
+                        </td>
+                        <td className="py-3 px-4">
+                          <Badge
+                            variant={isLive ? 'emerald' : isPaused ? 'amber' : 'blue'}
+                            size="sm"
                           >
-                            Verify
-                          </button>
+                            {isLive ? 'Active' : isPaused ? 'Paused' : 'Completed'}
+                          </Badge>
+                        </td>
+                        <td className="py-3 px-4">
+                          <div className="flex items-center justify-end gap-1.5">
+                            {(isLive || isPaused) && onOpenTables && (
+                              <button
+                                type="button"
+                                onClick={onOpenTables}
+                                className="px-2.5 py-1.5 rounded-[7px] bg-[#1D2421] border border-[#2C3732] hover:border-[#E07A2F]/45 text-[#F1F5F3] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
+                              >
+                                Open Table <ArrowUpRight className="w-3 h-3 text-[#E07A2F] shrink-0" />
+                              </button>
+                            )}
+                            {session.status === 'completed' && bill && (
+                              <button
+                                type="button"
+                                onClick={() => setActiveBillModal(bill)}
+                                className="px-2.5 py-1.5 rounded-[7px] bg-[#1D2421] border border-[#2C3732] hover:border-[#22C55E]/40 text-[#4ADE80] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
+                              >
+                                <Receipt className="w-3 h-3 shrink-0" /> Invoice
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  }
+
+                  const b = entry.booking;
+                  return (
+                    <tr key={entry.id} className="hover:bg-[#1D2421]/60 transition-colors">
+                      <td className="py-3 px-4 font-mono font-bold text-[#F29D5C]">
+                        {b.bookingPin || b.id.slice(-6).toUpperCase()}
+                      </td>
+                      <td className="py-3 px-4">
+                        <div className="font-medium text-[#F1F5F3]">{b.customerName}</div>
+                        <div className="text-[11px] text-[#819189] font-mono">{b.customerPhone}</div>
+                      </td>
+                      <td className="py-3 px-4 font-medium text-[#F1F5F3] whitespace-nowrap">{b.tableName}</td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <div className="font-medium text-[#F1F5F3]">{b.bookingDate}</div>
+                        <div className="text-[11px] text-[#819189]">
+                          {b.startTime}{b.endTime ? ` – ${b.endTime}` : ''} ({b.durationMinutes}m)
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 font-mono text-[12px]">
+                        {b.advanceDeposit > 0 ? (
+                          <span className="text-[#4ADE80] font-semibold">{formatINR(b.advanceDeposit)}</span>
+                        ) : (
+                          <span className="text-[#819189]">Pay at desk</span>
                         )}
-                        {(b.status === 'confirmed' || b.status === 'pending_verification') && (
-                          <>
+                      </td>
+                      <td className="py-3 px-4">
+                        <Badge variant={b.source === 'online' ? 'blue' : 'slate'} size="sm">
+                          {b.source === 'online' ? 'Online' : b.source === 'phone' ? 'Phone' : 'Walk-in'}
+                        </Badge>
+                      </td>
+                      <td className="py-3 px-4">
+                        <Badge
+                          variant={
+                            b.status === 'confirmed'
+                              ? 'emerald'
+                              : b.status === 'checked-in'
+                              ? 'blue'
+                              : b.status === 'pending_verification'
+                              ? 'amber'
+                              : 'rose'
+                          }
+                          size="sm"
+                        >
+                          {b.status === 'pending_verification' ? 'Pending PIN' : b.status}
+                        </Badge>
+                      </td>
+                      <td className="py-3 px-4">
+                        <div className="flex items-center justify-end gap-1.5">
+                          {b.status === 'pending_verification' && (
                             <button
                               type="button"
-                              onClick={() => handleCheckIn(b)}
-                              className="px-2.5 py-1.5 rounded-[7px] bg-[#155D43] hover:bg-[#1B7354] text-[#F1F5F3] text-[12px] font-semibold inline-flex items-center gap-1"
+                              onClick={() => {
+                                const res = verifyBookingByPin(b.bookingPin || b.id.slice(-6));
+                                if (res.success) success(`PIN ${b.bookingPin} verified`, 'Confirmed');
+                              }}
+                              className="px-2.5 py-1.5 rounded-[7px] bg-[#1D2421] border border-[#2C3732] hover:border-[#22C55E]/40 text-[#4ADE80] text-[12px] font-semibold whitespace-nowrap"
                             >
-                              <Play className="w-3 h-3" /> Check In
+                              Verify
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => openEditBooking(b)}
-                              className="p-1.5 rounded-[7px] border border-[#26302C] hover:bg-[#1D2421] text-[#9AA8A1]"
-                              title="Modify Booking"
-                              aria-label="Modify booking"
-                            >
-                              <Edit2 className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setCancellingBooking(b)}
-                              className="p-1.5 rounded-[7px] border border-[#26302C] hover:bg-[#EF4444]/15 text-[#9AA8A1] hover:text-[#FCA5A5]"
-                              title="Cancel Booking"
-                              aria-label="Cancel booking"
-                            >
-                              <X className="w-3.5 h-3.5" />
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                          )}
+                          {(b.status === 'confirmed' || b.status === 'pending_verification') && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleCheckIn(b)}
+                                className="px-2.5 py-1.5 rounded-[7px] bg-[#155D43] hover:bg-[#1B7354] text-[#F1F5F3] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
+                              >
+                                <Play className="w-3 h-3 shrink-0" /> Check In
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => openEditBooking(b)}
+                                className="p-1.5 rounded-[7px] border border-[#26302C] hover:bg-[#1D2421] text-[#9AA8A1]"
+                                title="Modify Booking"
+                                aria-label="Modify booking"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setCancellingBooking(b)}
+                                className="p-1.5 rounded-[7px] border border-[#26302C] hover:bg-[#EF4444]/15 text-[#9AA8A1] hover:text-[#FCA5A5]"
+                                title="Cancel Booking"
+                                aria-label="Cancel booking"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -806,10 +1152,16 @@ export const BookingManager: React.FC = () => {
           clearAllBookings();
           setIsClearAllOpen(false);
         }}
-        title="Clear All Bookings"
-        message="This will permanently clear all booking records. Continue?"
-        confirmLabel="Clear All"
+        title="Clear Advance Bookings"
+        message="This will permanently clear advance booking records for this branch. Live and completed walk-in sessions are preserved. Continue?"
+        confirmLabel="Clear Bookings"
         variant="danger"
+      />
+
+      <InvoiceReceipt
+        bill={activeBillModal}
+        isOpen={Boolean(activeBillModal)}
+        onClose={() => setActiveBillModal(null)}
       />
     </div>
   );

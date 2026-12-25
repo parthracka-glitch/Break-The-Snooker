@@ -8,6 +8,7 @@ import { loadFromBranchStorage } from '../../utils/storage';
 import { Bill } from '../../types/billing.types';
 import { Table, TableSession } from '../../types/table.types';
 import { formatINR, formatDateTime, getBillDateString, getOperatingDateString } from '../../utils/formatters';
+import { isWalkInSession } from '../../utils/domainEngine';
 import { getTableArea, groupTablesByArea } from '../../utils/tableArea';
 import { TableAreaHeader } from '../../components/tables/TableAreaHeader';
 import { ActiveNavTab } from '../../components/layout/SidebarNav';
@@ -40,7 +41,7 @@ interface DashboardOverviewProps {
 type LiveFilter = 'all' | 'pool' | 'snooker' | 'ac' | 'non_ac';
 
 export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate }) => {
-  const { tables, bookings, activeSessionsMap, openWalkInModal, pauseSession } = useTables();
+  const { tables, bookings, sessions, activeSessionsMap, openWalkInModal, pauseSession } = useTables();
   const { bills, activeBillModal, setActiveBillModal } = useBilling();
   const { lowStockItems, setSelectedTableId, setCartDestination } = useCafe();
   const { isAdmin, isSuperAdmin, activeBranchId, switchBranch } = useAuth();
@@ -79,6 +80,14 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
   const todaysBookings = useMemo(
     () => bookings.filter((b) => b.bookingDate === todayStr && b.status !== 'cancelled'),
     [bookings, todayStr]
+  );
+
+  const todaysWalkInCount = useMemo(
+    () =>
+      sessions.filter(
+        (s) => isWalkInSession(s) && getOperatingDateString(s.startTime, activeBranchId) === todayStr
+      ).length,
+    [sessions, todayStr, activeBranchId]
   );
 
   const activeSessionsCount = Object.keys(activeSessionsMap).length;
@@ -236,10 +245,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
             </span>
           </div>
           <div className="text-[22px] sm:text-[24px] font-bold text-[#F1F5F3] mt-2 tabular-nums tracking-tight">
-            {todaysBookings.length}
+            {todaysBookings.length + todaysWalkInCount}
           </div>
           <div className="text-[11px] text-[#819189] mt-1">
-            {bookings.filter((b) => b.status === 'pending_verification').length} pending PIN
+            {bookings.filter((b) => b.status === 'pending_verification').length} pending PIN · {todaysWalkInCount} walk-in
           </div>
         </div>
       </div>
