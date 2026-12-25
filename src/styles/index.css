@@ -184,31 +184,12 @@
   }
 }
 
-.brk-card, .brex-card, .apple-material-card {
+.brk-card {
   background: #161B19;
   border: 1px solid #26302C;
   border-radius: 14px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
   transition: box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
-}
-
-.brex-card-elevated, .apple-material-modal {
-  background: #161B19;
-  border: 1px solid #26302C;
-  border-radius: 14px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
-}
-
-.brex-container-light {
-  background: #1D2421;
-  border-radius: 10px;
-}
-
-.brex-focus,
-.tcn-focus-visible:focus-visible {
-  outline: none;
-  border-color: #E07A2F;
-  box-shadow: var(--tcn-shadow-focus);
 }
 
 @layer components {
@@ -331,14 +312,6 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #42524B;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 @keyframes shimmerWave {

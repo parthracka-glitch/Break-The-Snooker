@@ -776,14 +776,14 @@ export const dbService = {
         .order('name', { ascending: true });
 
       if (error) {
-        console.warn('[DB Sync] Fetch tables deferred:', error.message);
-        notifyStatus('connected', 'Live connected');
+        logger.warn('DB Sync', 'Fetch tables failed', error.message);
+        notifyStatus('error', `Could not load tables from Supabase: ${error.message}`);
         return null;
       }
 
       if (!data || data.length === 0) {
         // Auto-seed cloud database with branch's default 6 cue tables
-        console.log(`[DB Sync] Empty cloud tables detected for ${branchId}, seeding default 6 tables...`);
+        logger.info('DB Sync', `Empty cloud tables detected for ${branchId}, seeding default 6 tables.`);
         const seededTables = getInitialTablesForBranch(branchId).map((tbl) => ({
           ...tbl,
           id: branchId === DEFAULT_BRANCH_ID ? tbl.id : `${branchId}_${tbl.id}`,
@@ -1830,7 +1830,7 @@ export const dbService = {
               try {
                 const itemsRaw = raw['items'];
                 const items = typeof itemsRaw === 'string' ? JSON.parse(itemsRaw) : itemsRaw;
-                menuListeners.forEach((l) => l(items));
+                if (Array.isArray(items)) menuListeners.forEach((l) => l(items));
               } catch (e) {
                 console.warn('[DB Sync] Realtime menu parse error:', e);
               }
@@ -2149,7 +2149,7 @@ export const dbService = {
 // Automatic online auto-flush trigger
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => {
-    console.info('[TCN Network] Internet connection detected. Flushing offline queue...');
+    logger.info('Network', 'Internet connection detected; flushing offline queue.');
     dbService.flushOfflineQueue();
   });
 }

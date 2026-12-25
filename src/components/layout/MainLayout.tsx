@@ -47,7 +47,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
     return dbService.onStatusChange((status: SyncStatus, message?: string) => {
       if (status === 'error') {
         setSyncErrorMsg(message || 'Cloud database sync failed. Check your connection.');
-      } else if (status === 'connected' || status === 'offline') {
+      } else if (status === 'connected') {
         setSyncErrorMsg(null);
       }
     });

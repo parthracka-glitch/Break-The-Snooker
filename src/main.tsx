@@ -31,8 +31,8 @@ if (typeof window !== 'undefined') {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then((registrations) => {
         for (const registration of registrations) {
-          registration.unregister().then(() => {
-            console.log('[TCN PWA] Unregistered stale dev service worker:', registration.scope);
+          registration.unregister().catch((error) => {
+            console.warn('[BREAK PWA] Failed to unregister dev service worker:', error);
           });
         }
       });
@@ -48,11 +48,8 @@ if (typeof window !== 'undefined') {
     window.addEventListener('load', () => {
       navigator.serviceWorker
         .register('/sw.js')
-        .then((registration) => {
-          console.log('[TCN PWA] ServiceWorker registered with scope:', registration.scope);
-        })
         .catch((error) => {
-          console.warn('[TCN PWA] ServiceWorker registration failed:', error);
+          console.warn('[BREAK PWA] ServiceWorker registration failed:', error);
         });
     });
   }
