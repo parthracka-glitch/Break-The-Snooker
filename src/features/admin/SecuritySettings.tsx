@@ -38,11 +38,11 @@ export const SecuritySettings: React.FC = () => {
 
   if (!isSuperAdmin) {
     return (
-      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[10px] p-8 sm:p-12 text-center max-w-md mx-auto my-12 space-y-4 shadow-[0px_8px_24px_rgba(0,0,0,0.15)]">
-        <div className="w-12 h-12 rounded-[6px] bg-[#DC2626]/12 text-[#B91C1C] flex items-center justify-center mx-auto border border-[#DC2626]/30">
+      <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[10px] p-8 sm:p-12 text-center max-w-md mx-auto my-12 space-y-4 shadow-[0px_8px_24px_rgba(0,0,0,0.15)]">
+        <div className="w-12 h-12 rounded-[6px] bg-[#E5485D]/12 text-[#C53045] flex items-center justify-center mx-auto border border-[#E5485D]/30">
           <ShieldAlert className="w-6 h-6" aria-hidden="true" />
         </div>
-        <h3 className="text-[16px] font-medium text-[#001D39]">Super Admin Clearance Required</h3>
+        <h3 className="text-[16px] font-medium text-[#10243A]">Super Admin Clearance Required</h3>
         <p className="text-[13px] text-[#567C8E]">
           Only the Super Admin (Main Owner) can rotate master passcodes or restore terminal defaults.
         </p>
@@ -175,13 +175,13 @@ export const SecuritySettings: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3ECF2] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2F0F9] pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-[8px] bg-[#0A4174]/22 flex items-center justify-center text-[#15803D] border border-[#16A34A]/25 shrink-0">
+          <div className="w-10 h-10 rounded-[8px] bg-[#1769AA]/22 flex items-center justify-center text-[#0F7B4B] border border-[#16A765]/25 shrink-0">
             <KeyRound className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-[20px] font-medium text-[#001D39]">
+            <h1 className="text-[20px] font-medium text-[#10243A]">
               Terminal Access &amp; Master PIN Security
             </h1>
             <p className="text-[13px] text-[#567C8E]">
@@ -193,65 +193,65 @@ export const SecuritySettings: React.FC = () => {
 
       {/* Active Hash Status Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[10px] p-4 sm:p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] relative overflow-hidden">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[10px] p-4 sm:p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] relative overflow-hidden">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-full bg-[#F3F6F9] text-[#FFFFFF] font-medium text-[14px] flex items-center justify-center shrink-0 border border-[#0A4174]/40">
+              <div className="w-10 h-10 rounded-full bg-[#EAF5FC] text-[#FFFFFF] font-medium text-[14px] flex items-center justify-center shrink-0 border border-[#1769AA]/40">
                 MO
               </div>
               <div className="min-w-0">
-                <h3 className="text-[15px] font-medium text-[#001D39]">Super Admin (Main Owner)</h3>
+                <h3 className="text-[15px] font-medium text-[#10243A]">Super Admin (Main Owner)</h3>
                 <p className="text-[12px] text-[#567C8E]">All 3 Branches · Katraj, Gangadham &amp; Camp</p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#15803D] bg-[#0A4174]/24 px-2.5 py-0.5 rounded-full border border-[#16A34A]/25 shrink-0">
+            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#0F7B4B] bg-[#1769AA]/24 px-2.5 py-0.5 rounded-full border border-[#16A765]/25 shrink-0">
               <CheckCircle2 className="w-3 h-3" aria-hidden="true" /> Active
             </span>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#E3ECF2]/60 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-5 pt-4 border-t border-[#E2F0F9]/60 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="text-[12px] text-[#567C8E] font-medium block">
                 Credential Protection
               </span>
-              <span className="text-[14px] font-mono tabular-nums font-medium text-[#001D39] inline-flex items-center gap-1.5 mt-0.5">
-                <Lock className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+              <span className="text-[14px] font-mono tabular-nums font-medium text-[#10243A] inline-flex items-center gap-1.5 mt-0.5">
+                <Lock className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" />
                 Configured · Salted Hash
               </span>
             </div>
-            <span className="text-[11px] font-medium text-[#567C8E] bg-[#F3F6F9] px-2.5 py-1 rounded-[6px] border border-[#E3ECF2]">
+            <span className="text-[11px] font-medium text-[#567C8E] bg-[#EAF5FC] px-2.5 py-1 rounded-[6px] border border-[#E2F0F9]">
               Non-revealable
             </span>
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[10px] p-4 sm:p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] relative overflow-hidden">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[10px] p-4 sm:p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] relative overflow-hidden">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-full bg-[#0A4174] text-[#FFFFFF] font-medium text-[14px] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#1769AA] text-[#FFFFFF] font-medium text-[14px] flex items-center justify-center shrink-0">
                 ST
               </div>
               <div className="min-w-0">
-                <h3 className="text-[15px] font-medium text-[#001D39]">Default Floor Steward</h3>
+                <h3 className="text-[15px] font-medium text-[#10243A]">Default Floor Steward</h3>
                 <p className="text-[12px] text-[#567C8E]">Katraj Floor Account (usr-staff-01)</p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#15803D] bg-[#0A4174]/24 px-2.5 py-0.5 rounded-full border border-[#16A34A]/25 shrink-0">
+            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#0F7B4B] bg-[#1769AA]/24 px-2.5 py-0.5 rounded-full border border-[#16A765]/25 shrink-0">
               <CheckCircle2 className="w-3 h-3" aria-hidden="true" /> Active
             </span>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#E3ECF2]/60 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-5 pt-4 border-t border-[#E2F0F9]/60 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="text-[12px] text-[#567C8E] font-medium block">
                 Credential Protection
               </span>
-              <span className="text-[14px] font-mono tabular-nums font-medium text-[#001D39] inline-flex items-center gap-1.5 mt-0.5">
-                <Lock className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+              <span className="text-[14px] font-mono tabular-nums font-medium text-[#10243A] inline-flex items-center gap-1.5 mt-0.5">
+                <Lock className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" />
                 Configured · Salted Hash
               </span>
             </div>
-            <span className="text-[11px] font-medium text-[#567C8E] bg-[#F3F6F9] px-2.5 py-1 rounded-[6px] border border-[#E3ECF2]">
+            <span className="text-[11px] font-medium text-[#567C8E] bg-[#EAF5FC] px-2.5 py-1 rounded-[6px] border border-[#E2F0F9]">
               Non-revealable
             </span>
           </div>
@@ -259,19 +259,19 @@ export const SecuritySettings: React.FC = () => {
       </div>
 
       {/* PIN Change Form */}
-      <form onSubmit={handleUpdate} className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[10px] p-4 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-6">
+      <form onSubmit={handleUpdate} className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[10px] p-4 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-6">
         <div>
-          <h2 className="text-[16px] font-medium text-[#001D39]">Rotate Master Passcodes</h2>
+          <h2 className="text-[16px] font-medium text-[#10243A]">Rotate Master Passcodes</h2>
           <p className="text-[13px] text-[#567C8E]">
             Passcodes must contain 4 to 6 numeric digits. Super Admin and Floor Staff PINs must be distinct.
           </p>
         </div>
 
         {/* Current Admin Verification */}
-        <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-4">
-          <label htmlFor="sec-current-admin-pin" className="block text-[12px] font-medium text-[#001D39] mb-1 flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
-            Current Super Admin PIN (Required) <span className="text-[#B91C1C]">*</span>
+        <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-4">
+          <label htmlFor="sec-current-admin-pin" className="block text-[12px] font-medium text-[#10243A] mb-1 flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" />
+            Current Super Admin PIN (Required) <span className="text-[#C53045]">*</span>
           </label>
           <p className="text-[12px] text-[#567C8E] mb-2">
             Enter your existing Super Admin passcode to authorize updates.
@@ -285,16 +285,16 @@ export const SecuritySettings: React.FC = () => {
             onChange={(e) => setCurrentAdminPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
             placeholder="••••"
             required
-            className="tcn-input sm:w-64 font-mono tabular-nums font-medium tracking-widest text-[#001D39]"
+            className="tcn-input sm:w-64 font-mono tabular-nums font-medium tracking-widest text-[#10243A]"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-2">
           {/* Admin PIN Block */}
-          <div className="space-y-4 border border-[#E3ECF2] rounded-[8px] p-4 bg-[#FFFFFF]">
+          <div className="space-y-4 border border-[#E2F0F9] rounded-[8px] p-4 bg-[#FFFFFF]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[14px] font-semibold text-[#001D39] flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
+              <h3 className="text-[14px] font-semibold text-[#10243A] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" />
                 New Super Admin PIN
               </h3>
               <span className="text-[12px] text-[#567C8E]">Optional if unchanged</span>
@@ -302,7 +302,7 @@ export const SecuritySettings: React.FC = () => {
 
             <div className="space-y-3">
               <div>
-                <label htmlFor="sec-new-admin-pin" className="block text-[12px] font-medium text-[#001D39] mb-1">
+                <label htmlFor="sec-new-admin-pin" className="block text-[12px] font-medium text-[#10243A] mb-1">
                   New 4–6 Digit Passcode
                 </label>
                 <div className="relative">
@@ -314,12 +314,12 @@ export const SecuritySettings: React.FC = () => {
                     value={newAdminPin}
                     onChange={(e) => setNewAdminPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     placeholder="Enter 4–6 digits"
-                    className="tcn-input pr-12 font-mono tabular-nums font-medium tracking-widest text-[#001D39]"
+                    className="tcn-input pr-12 font-mono tabular-nums font-medium tracking-widest text-[#10243A]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewAdminPin(!showNewAdminPin)}
-                    className="min-w-[44px] min-h-[44px] absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#567C8E] hover:text-[#001D39]"
+                    className="min-w-[44px] min-h-[44px] absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#567C8E] hover:text-[#10243A]"
                     aria-label="Toggle new Super Admin PIN visibility"
                   >
                     {showNewAdminPin ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
@@ -328,7 +328,7 @@ export const SecuritySettings: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="sec-confirm-admin-pin" className="block text-[12px] font-medium text-[#001D39] mb-1">
+                <label htmlFor="sec-confirm-admin-pin" className="block text-[12px] font-medium text-[#10243A] mb-1">
                   Confirm Super Admin PIN
                 </label>
                 <input
@@ -340,17 +340,17 @@ export const SecuritySettings: React.FC = () => {
                   onChange={(e) => setConfirmAdminPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="Re-enter digits"
                   disabled={newAdminPin.length === 0}
-                  className="tcn-input font-mono tabular-nums font-medium tracking-widest text-[#001D39] disabled:bg-[#F3F6F9] disabled:cursor-not-allowed"
+                  className="tcn-input font-mono tabular-nums font-medium tracking-widest text-[#10243A] disabled:bg-[#EAF5FC] disabled:cursor-not-allowed"
                 />
               </div>
             </div>
           </div>
 
           {/* Staff PIN Block */}
-          <div className="space-y-4 border border-[#E3ECF2] rounded-[8px] p-4 bg-[#FFFFFF]">
+          <div className="space-y-4 border border-[#E2F0F9] rounded-[8px] p-4 bg-[#FFFFFF]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[14px] font-medium text-[#001D39] flex items-center gap-2">
-                <UserCheck className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
+              <h3 className="text-[14px] font-medium text-[#10243A] flex items-center gap-2">
+                <UserCheck className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" />
                 New Default Staff PIN
               </h3>
               <span className="text-[12px] text-[#567C8E]">Optional if unchanged</span>
@@ -358,7 +358,7 @@ export const SecuritySettings: React.FC = () => {
 
             <div className="space-y-3">
               <div>
-                <label htmlFor="sec-new-staff-pin" className="block text-[12px] font-medium text-[#001D39] mb-1">
+                <label htmlFor="sec-new-staff-pin" className="block text-[12px] font-medium text-[#10243A] mb-1">
                   New 4–6 Digit Passcode
                 </label>
                 <div className="relative">
@@ -370,12 +370,12 @@ export const SecuritySettings: React.FC = () => {
                     value={newStaffPin}
                     onChange={(e) => setNewStaffPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     placeholder="Enter 4–6 digits"
-                    className="tcn-input pr-12 font-mono tabular-nums font-medium tracking-widest text-[#001D39]"
+                    className="tcn-input pr-12 font-mono tabular-nums font-medium tracking-widest text-[#10243A]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewStaffPin(!showNewStaffPin)}
-                    className="min-w-[44px] min-h-[44px] absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#567C8E] hover:text-[#001D39]"
+                    className="min-w-[44px] min-h-[44px] absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#567C8E] hover:text-[#10243A]"
                     aria-label="Toggle new Staff PIN visibility"
                   >
                     {showNewStaffPin ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
@@ -384,7 +384,7 @@ export const SecuritySettings: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="sec-confirm-staff-pin" className="block text-[12px] font-medium text-[#001D39] mb-1">
+                <label htmlFor="sec-confirm-staff-pin" className="block text-[12px] font-medium text-[#10243A] mb-1">
                   Confirm Default Staff PIN
                 </label>
                 <input
@@ -396,7 +396,7 @@ export const SecuritySettings: React.FC = () => {
                   onChange={(e) => setConfirmStaffPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="Re-enter digits"
                   disabled={newStaffPin.length === 0}
-                  className="tcn-input font-mono tabular-nums font-medium tracking-widest text-[#001D39] disabled:bg-[#F3F6F9] disabled:cursor-not-allowed"
+                  className="tcn-input font-mono tabular-nums font-medium tracking-widest text-[#10243A] disabled:bg-[#EAF5FC] disabled:cursor-not-allowed"
                 />
               </div>
             </div>
@@ -404,7 +404,7 @@ export const SecuritySettings: React.FC = () => {
         </div>
 
         {/* Submit Actions */}
-        <div className="pt-4 border-t border-[#E3ECF2]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[#E2F0F9]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-[12px] text-[#567C8E]">
             Updates re-salt and re-hash passcodes immediately.
           </p>
@@ -421,13 +421,13 @@ export const SecuritySettings: React.FC = () => {
       </form>
 
       {/* Danger Zone: Factory Reset */}
-      <div className="bg-[#FFFFFF] border border-[#DC2626]/30 rounded-[10px] p-4 sm:p-6 shadow-sm space-y-4">
+      <div className="bg-[#FFFFFF] border border-[#E5485D]/30 rounded-[10px] p-4 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-          <div className="w-9 h-9 rounded-[6px] bg-[#DC2626]/12 text-[#B91C1C] flex items-center justify-center shrink-0 border border-[#DC2626]/30">
+          <div className="w-9 h-9 rounded-[6px] bg-[#E5485D]/12 text-[#C53045] flex items-center justify-center shrink-0 border border-[#E5485D]/30">
             <AlertTriangle className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-[15px] font-semibold text-[#001D39]">Emergency Reset to Factory Defaults</h3>
+            <h3 className="text-[15px] font-semibold text-[#10243A]">Emergency Reset to Factory Defaults</h3>
             <p className="text-[13px] text-[#567C8E] mt-0.5">
               Restores initial setup hashes across all accounts. Rotate all custom PINs immediately after reset.
             </p>

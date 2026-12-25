@@ -78,14 +78,14 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F3F6F9] flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#C7D9E5] rounded-[14px] p-6 sm:p-8 max-w-lg w-full shadow-tcn-overlay text-center space-y-5">
-            <div className="w-14 h-14 rounded-full bg-[#0A4174]/15 border border-[#0A4174]/35 text-[#0A4174] flex items-center justify-center mx-auto">
+        <div className="min-h-screen bg-[#EAF5FC] flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] border border-[#D4E5F0] rounded-[14px] p-6 sm:p-8 max-w-lg w-full shadow-tcn-overlay text-center space-y-5">
+            <div className="w-14 h-14 rounded-full bg-[#1769AA]/15 border border-[#1769AA]/35 text-[#1769AA] flex items-center justify-center mx-auto">
               <AlertTriangle className="w-7 h-7" />
             </div>
 
             <div>
-              <h2 className="text-[18px] font-semibold text-[#001D39]">
+              <h2 className="text-[18px] font-semibold text-[#10243A]">
                 {this.props.fallbackTitle || 'Terminal Interrupted'}
               </h2>
               <p className="text-[14px] text-[#567C8E] mt-2 leading-relaxed">
@@ -94,8 +94,8 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             {this.state.error && (
-              <div className="bg-[#F3F6F9] p-3 rounded-[8px] text-left border border-[#E3ECF2] max-h-48 overflow-y-auto space-y-1">
-                <p className="text-[12px] font-mono text-[#B91C1C] break-words font-semibold">
+              <div className="bg-[#EAF5FC] p-3 rounded-[8px] text-left border border-[#E2F0F9] max-h-48 overflow-y-auto space-y-1">
+                <p className="text-[12px] font-mono text-[#C53045] break-words font-semibold">
                   {this.state.error.name}: {this.state.error.message}
                 </p>
                 {import.meta.env.DEV && this.state.error.stack && (
@@ -110,7 +110,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleResetState}
-                className="min-h-[42px] px-4 rounded-[10px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                className="min-h-[42px] px-4 rounded-[10px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
               >
                 <RefreshCw className="w-4 h-4" />
                 Resume View
@@ -118,7 +118,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="min-h-[42px] px-4 rounded-[10px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[13px] font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                className="min-h-[42px] px-4 rounded-[10px] border border-[#D4E5F0] bg-[#EAF5FC] hover:bg-[#E2F0F9] text-[#10243A] text-[13px] font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
               >
                 <Home className="w-4 h-4" />
                 Reload Terminal
@@ -126,7 +126,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleExportBackup}
-                className="min-h-[42px] px-3 rounded-[10px] border border-[#E3ECF2] hover:bg-[#F3F6F9] text-[#567C8E] text-[13px] flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                className="min-h-[42px] px-3 rounded-[10px] border border-[#E2F0F9] hover:bg-[#EAF5FC] text-[#567C8E] text-[13px] flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 <Download className="w-4 h-4" />
                 Save Backup

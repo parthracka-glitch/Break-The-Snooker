@@ -221,8 +221,8 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
       footer={
         <div className="w-full space-y-2.5">
           <div className="flex items-baseline justify-between">
-            <span className="text-xs sm:text-sm font-medium text-[#001D39]">Net Amount to Collect</span>
-            <span className="text-lg sm:text-xl font-mono tabular-nums font-bold text-[#15803D]">
+            <span className="text-xs sm:text-sm font-medium text-[#10243A]">Net Amount to Collect</span>
+            <span className="text-lg sm:text-xl font-mono tabular-nums font-bold text-[#0F7B4B]">
               {formatINR(finalTotal)}
             </span>
           </div>
@@ -253,8 +253,8 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
     >
       <form id="settle-cafe-bill-form" onSubmit={handleSubmit} className="space-y-4">
         {/* Banner Tag */}
-        <div className="bg-[#F3F6F9] border border-[#16A34A]/30 rounded-[6px] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-[#15803D] font-semibold">
+        <div className="bg-[#EAF5FC] border border-[#16A765]/30 rounded-[6px] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[#0F7B4B] font-semibold">
             <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Standalone Customer (No Table Game Tab)</span>
           </div>
@@ -266,7 +266,7 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
         {/* Customer Details & Service Mode */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label htmlFor="cafe-settle-name" className="block text-xs font-medium text-[#001D39] mb-1">
+            <label htmlFor="cafe-settle-name" className="block text-xs font-medium text-[#10243A] mb-1">
               Customer Name
             </label>
             <div className="relative">
@@ -284,7 +284,7 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
           </div>
 
           <div>
-            <label htmlFor="cafe-settle-phone" className="block text-xs font-medium text-[#001D39] mb-1">
+            <label htmlFor="cafe-settle-phone" className="block text-xs font-medium text-[#10243A] mb-1">
               Mobile Phone (Receipt / CRM)
             </label>
             <div className="relative">
@@ -303,17 +303,17 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#001D39] mb-1">
+            <label className="block text-xs font-medium text-[#10243A] mb-1">
               Dining Mode
             </label>
-            <div className="grid grid-cols-2 gap-2 bg-[#F3F6F9] border border-[#E3ECF2] p-1 rounded-[6px]">
+            <div className="grid grid-cols-2 gap-2 bg-[#EAF5FC] border border-[#E2F0F9] p-1 rounded-[6px]">
               <button
                 type="button"
                 onClick={() => setDestination('counter')}
                 className={`min-h-[44px] px-2 text-xs font-medium rounded-[4px] transition-colors ${
                   destination === 'counter'
-                    ? 'bg-[#0A4174] text-[#FFFFFF] shadow-sm'
-                    : 'text-[#567C8E] hover:text-[#001D39]'
+                    ? 'bg-[#1769AA] text-[#FFFFFF] shadow-sm'
+                    : 'text-[#567C8E] hover:text-[#10243A]'
                 }`}
               >
                 Dine-in / Lounge
@@ -323,8 +323,8 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
                 onClick={() => setDestination('takeaway')}
                 className={`min-h-[44px] px-2 text-xs font-medium rounded-[4px] transition-colors ${
                   destination === 'takeaway'
-                    ? 'bg-[#0A4174] text-[#FFFFFF] shadow-sm'
-                    : 'text-[#567C8E] hover:text-[#001D39]'
+                    ? 'bg-[#1769AA] text-[#FFFFFF] shadow-sm'
+                    : 'text-[#567C8E] hover:text-[#10243A]'
                 }`}
               >
                 Takeaway
@@ -334,10 +334,10 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
         </div>
 
         {/* Ordered Snacks & Drinks Items */}
-        <div className="border border-[#E3ECF2] rounded-[6px] p-3 bg-[#FFFFFF] space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#001D39] border-b border-[#E3ECF2] pb-2">
+        <div className="border border-[#E2F0F9] rounded-[6px] p-3 bg-[#FFFFFF] space-y-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#10243A] border-b border-[#E2F0F9] pb-2">
             <span className="flex items-center gap-1.5">
-              <ShoppingBag className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" />
               Items to Settle ({items.length})
             </span>
             <span className="font-mono tabular-nums text-[#567C8E]">Subtotal: {formatINR(subtotal)}</span>
@@ -352,22 +352,22 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
               items.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[6px] p-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs"
+                  className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[6px] p-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs"
                 >
                   <div className="flex-1 min-w-0 pr-2">
-                    <div className="font-medium text-[#001D39] truncate">{item.name}</div>
+                    <div className="font-medium text-[#10243A] truncate">{item.name}</div>
                     <div className="text-[12px] text-[#567C8E] font-mono tabular-nums">
                       {formatINR(item.price)} each {item.notes ? `· (${item.notes})` : ''}
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <div className="flex items-center bg-[#FFFFFF] border border-[#E3ECF2] rounded-[6px] overflow-hidden">
+                    <div className="flex items-center bg-[#FFFFFF] border border-[#E2F0F9] rounded-[6px] overflow-hidden">
                       <button
                         type="button"
                         onClick={() => handleUpdateQty(item.id, -1)}
                         aria-label={`Decrease ${item.name} quantity`}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#F3F6F9] text-[#001D39]"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#EAF5FC] text-[#10243A]"
                       >
                         <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -376,13 +376,13 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
                         type="button"
                         onClick={() => handleUpdateQty(item.id, 1)}
                         aria-label={`Increase ${item.name} quantity`}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#F3F6F9] text-[#001D39]"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#EAF5FC] text-[#10243A]"
                       >
                         <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </div>
 
-                    <span className="font-mono tabular-nums font-bold text-[#001D39] w-16 text-right">
+                    <span className="font-mono tabular-nums font-bold text-[#10243A] w-16 text-right">
                       {formatINR(item.price * item.quantity)}
                     </span>
 
@@ -390,7 +390,7 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
                       type="button"
                       onClick={() => handleRemoveItem(item.id)}
                       aria-label={`Remove ${item.name} from bill`}
-                      className="min-w-[44px] min-h-[44px] rounded-[6px] hover:bg-[#DC2626]/12 flex items-center justify-center text-[#567C8E] hover:text-[#B91C1C] transition-colors"
+                      className="min-w-[44px] min-h-[44px] rounded-[6px] hover:bg-[#E5485D]/12 flex items-center justify-center text-[#567C8E] hover:text-[#C53045] transition-colors"
                       title="Remove item"
                     >
                       <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -409,10 +409,10 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
-              { id: 'upi' as PaymentMethod, label: 'UPI / QR', icon: QrCode, color: 'text-[#15803D]' },
-              { id: 'cash' as PaymentMethod, label: 'Cash', icon: Banknote, color: 'text-[#15803D]' },
-              { id: 'card' as PaymentMethod, label: 'Card / POS', icon: CreditCard, color: 'text-[#15803D]' },
-              { id: 'split' as PaymentMethod, label: 'Split Pay', icon: Split, color: 'text-[#001D39]' },
+              { id: 'upi' as PaymentMethod, label: 'UPI / QR', icon: QrCode, color: 'text-[#0F7B4B]' },
+              { id: 'cash' as PaymentMethod, label: 'Cash', icon: Banknote, color: 'text-[#0F7B4B]' },
+              { id: 'card' as PaymentMethod, label: 'Card / POS', icon: CreditCard, color: 'text-[#0F7B4B]' },
+              { id: 'split' as PaymentMethod, label: 'Split Pay', icon: Split, color: 'text-[#10243A]' },
             ].map((pm) => {
               const Icon = pm.icon;
               const isSelected = paymentMethod === pm.id;
@@ -423,13 +423,13 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
                   onClick={() => setPaymentMethod(pm.id)}
                   className={`min-h-[44px] px-3 rounded-[6px] border text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
                     isSelected
-                      ? 'border-[#16A34A]/50 bg-[#16A34A]/10 text-[#15803D] ring-1 ring-[#16A34A]/40'
-                      : 'border-[#E3ECF2] bg-[#FFFFFF] text-[#001D39] hover:bg-[#F3F6F9]'
+                      ? 'border-[#16A765]/50 bg-[#16A765]/10 text-[#0F7B4B] ring-1 ring-[#16A765]/40'
+                      : 'border-[#E2F0F9] bg-[#FFFFFF] text-[#10243A] hover:bg-[#EAF5FC]'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isSelected ? 'text-[#15803D]' : pm.color}`} aria-hidden="true" />
+                  <Icon className={`w-4 h-4 ${isSelected ? 'text-[#0F7B4B]' : pm.color}`} aria-hidden="true" />
                   <span>{pm.label}</span>
-                  {isSelected && <Check className="w-3.5 h-3.5 text-[#15803D] ml-auto shrink-0" aria-hidden="true" />}
+                  {isSelected && <Check className="w-3.5 h-3.5 text-[#0F7B4B] ml-auto shrink-0" aria-hidden="true" />}
                 </button>
               );
             })}
@@ -438,13 +438,13 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
 
         {/* Cash Tender & Change Calculator (if Cash chosen) */}
         {paymentMethod === 'cash' && (
-          <div className="p-3 bg-[#F3F6F9] border border-[#E3ECF2] rounded-[6px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="p-3 bg-[#EAF5FC] border border-[#E2F0F9] rounded-[6px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div className="flex-1">
               <label htmlFor="cafe-settle-cash-received" className="block text-[12px] font-semibold text-[#567C8E] uppercase mb-1">
                 Cash Tendered / Received
               </label>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold text-[#001D39]" aria-hidden="true">₹</span>
+                <span className="font-mono text-sm font-bold text-[#10243A]" aria-hidden="true">₹</span>
                 <input
                   id="cafe-settle-cash-received"
                   type="number"
@@ -457,7 +457,7 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setCashReceived(finalTotal)}
-                  className="min-h-[44px] px-3 py-1 bg-[#FFFFFF] border border-[#E3ECF2] rounded-[6px] text-xs font-medium hover:bg-[#001D39]/[0.05] whitespace-nowrap"
+                  className="min-h-[44px] px-3 py-1 bg-[#FFFFFF] border border-[#E2F0F9] rounded-[6px] text-xs font-medium hover:bg-[#10243A]/[0.05] whitespace-nowrap"
                 >
                   Exact
                 </button>
@@ -465,9 +465,9 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
             </div>
 
             {cashChange !== null && (
-              <div className="text-right sm:border-l sm:border-[#E3ECF2] sm:pl-4">
+              <div className="text-right sm:border-l sm:border-[#E2F0F9] sm:pl-4">
                 <span className="text-[12px] text-[#567C8E] uppercase font-semibold">Change to Return</span>
-                <div className="text-base font-mono tabular-nums font-bold text-[#15803D]">
+                <div className="text-base font-mono tabular-nums font-bold text-[#0F7B4B]">
                   {formatINR(cashChange)}
                 </div>
               </div>
@@ -477,8 +477,8 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
 
         {/* Split Details (if Split chosen) */}
         {paymentMethod === 'split' && (
-          <div className="p-3 bg-[#F3F6F9] border border-[#E3ECF2] rounded-[6px] space-y-2 text-xs">
-            <div className="text-xs font-semibold text-[#001D39] uppercase">Split Shares Breakdown</div>
+          <div className="p-3 bg-[#EAF5FC] border border-[#E2F0F9] rounded-[6px] space-y-2 text-xs">
+            <div className="text-xs font-semibold text-[#10243A] uppercase">Split Shares Breakdown</div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="cafe-settle-cash-share" className="block text-[12px] text-[#567C8E] mb-1">Cash Share (₹)</label>
@@ -515,7 +515,7 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
         {/* Optional Discount */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div>
-            <label htmlFor="cafe-settle-discount-amt" className="block text-xs font-medium text-[#001D39] mb-1 flex items-center gap-1">
+            <label htmlFor="cafe-settle-discount-amt" className="block text-xs font-medium text-[#10243A] mb-1 flex items-center gap-1">
               <Tag className="w-3.5 h-3.5 text-[#567C8E]" aria-hidden="true" /> Discount Amount (Optional)
             </label>
             <div className="flex items-center gap-1.5">
@@ -534,7 +534,7 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
           </div>
 
           <div>
-            <label htmlFor="cafe-settle-discount-reason" className="block text-xs font-medium text-[#001D39] mb-1">
+            <label htmlFor="cafe-settle-discount-reason" className="block text-xs font-medium text-[#10243A] mb-1">
               Discount Reason
             </label>
             <input
@@ -544,20 +544,20 @@ export const SettleCafeBillModal: React.FC<SettleCafeBillModalProps> = ({
               onChange={(e) => setDiscountReason(e.target.value)}
               placeholder="e.g. Happy Hour / Friend & Family"
               disabled={!discountAmount}
-              className="tcn-input disabled:bg-[#F3F6F9]"
+              className="tcn-input disabled:bg-[#EAF5FC]"
             />
           </div>
         </div>
 
         {/* Financial Summary */}
-        <div className="border-t border-[#E3ECF2] pt-3 space-y-2">
+        <div className="border-t border-[#E2F0F9] pt-3 space-y-2">
           <div className="flex items-baseline justify-between">
             <span className="text-xs text-[#567C8E]">Total Snacks & Drinks</span>
-            <span className="font-mono tabular-nums font-semibold text-xs text-[#001D39]">{formatINR(subtotal)}</span>
+            <span className="font-mono tabular-nums font-semibold text-xs text-[#10243A]">{formatINR(subtotal)}</span>
           </div>
 
           {discountAmount > 0 && (
-            <div className="flex items-baseline justify-between text-xs text-[#15803D] font-semibold">
+            <div className="flex items-baseline justify-between text-xs text-[#0F7B4B] font-semibold">
               <span>Discount {discountReason ? `(${discountReason})` : ''}</span>
               <span className="font-mono tabular-nums">- {formatINR(discountAmount)}</span>
             </div>

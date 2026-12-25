@@ -36,7 +36,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
 };
 
 export const TableCardSkeleton: React.FC = () => (
-  <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden flex flex-col">
+  <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden flex flex-col">
     <Skeleton height={140} variant="rectangular" className="w-full" />
     <div className="p-4 space-y-3">
       <div className="flex justify-between items-center">
@@ -67,7 +67,7 @@ export const DashboardSkeleton: React.FC = () => (
   <div className="space-y-6">
     <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="bg-[#FFFFFF] p-4 rounded-[14px] border border-[#E3ECF2] space-y-3">
+        <div key={i} className="bg-[#FFFFFF] p-4 rounded-[14px] border border-[#E2F0F9] space-y-3">
           <Skeleton width={90} height={13} />
           <Skeleton width={120} height={26} />
           <Skeleton width={110} height={11} />
@@ -92,14 +92,14 @@ export const CafePOSSkeleton: React.FC = () => (
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[12px] p-3.5 space-y-2">
+          <div key={i} className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[12px] p-3.5 space-y-2">
             <Skeleton width="80%" height={14} />
             <Skeleton width="45%" height={18} />
           </div>
         ))}
       </div>
     </div>
-    <div className="lg:col-span-4 bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 space-y-3">
+    <div className="lg:col-span-4 bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4 space-y-3">
       <Skeleton width={120} height={18} />
       <Skeleton height={42} />
       <Skeleton height={42} />
@@ -111,7 +111,7 @@ export const CafePOSSkeleton: React.FC = () => (
 export const KitchenOrdersSkeleton: React.FC = () => (
   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
     {Array.from({ length: 3 }).map((_, i) => (
-      <div key={i} className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 space-y-3">
+      <div key={i} className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4 space-y-3">
         <Skeleton width={110} height={16} />
         <Skeleton height={92} />
         <Skeleton height={92} />
@@ -123,7 +123,7 @@ export const KitchenOrdersSkeleton: React.FC = () => (
 export const CustomerListSkeleton: React.FC = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     {Array.from({ length: 6 }).map((_, i) => (
-      <div key={i} className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 space-y-3">
+      <div key={i} className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-5 space-y-3">
         <Skeleton width={140} height={16} />
         <Skeleton width={100} height={12} />
         <Skeleton height={54} />
@@ -133,7 +133,7 @@ export const CustomerListSkeleton: React.FC = () => (
 );
 
 export const TransactionHistorySkeleton: React.FC = () => (
-  <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden divide-y divide-[#E3ECF2]">
+  <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden divide-y divide-[#E2F0F9]">
     {Array.from({ length: 6 }).map((_, i) => (
       <div key={i} className="p-4 flex justify-between items-center">
         <Skeleton width={180} height={16} />
@@ -147,13 +147,13 @@ export const RevenueReportsSkeleton: React.FC = () => (
   <div className="space-y-5">
     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 space-y-2">
+        <div key={i} className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4 space-y-2">
           <Skeleton width={90} height={12} />
           <Skeleton width={120} height={26} />
         </div>
       ))}
     </div>
-    <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5">
+    <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-5">
       <Skeleton height={240} />
     </div>
   </div>
@@ -162,7 +162,7 @@ export const RevenueReportsSkeleton: React.FC = () => (
 export const TableStudioSkeleton: React.FC = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     {Array.from({ length: 6 }).map((_, i) => (
-      <div key={i} className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 space-y-3">
+      <div key={i} className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-5 space-y-3">
         <Skeleton width={120} height={16} />
         <Skeleton width={160} height={12} />
         <Skeleton height={38} />
@@ -174,7 +174,7 @@ export const TableStudioSkeleton: React.FC = () => (
 export const BookingManagerSkeleton: React.FC = () => (
   <div className="space-y-4">
     <Skeleton height={60} className="w-full rounded-[14px]" />
-    <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 space-y-3">
+    <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-5 space-y-3">
       {Array.from({ length: 5 }).map((_, i) => (
         <Skeleton key={i} height={42} />
       ))}

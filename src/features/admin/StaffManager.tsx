@@ -38,9 +38,9 @@ export const StaffManager: React.FC = () => {
 
   if (!isAdmin) {
     return (
-      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-8 text-center">
-        <ShieldCheck className="w-8 h-8 text-[#15803D] mx-auto mb-2" />
-        <p className="text-[14px] font-medium text-[#001D39]">Admin access required to manage staff accounts.</p>
+      <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-8 text-center">
+        <ShieldCheck className="w-8 h-8 text-[#0F7B4B] mx-auto mb-2" />
+        <p className="text-[14px] font-medium text-[#10243A]">Admin access required to manage staff accounts.</p>
       </div>
     );
   }
@@ -150,7 +150,7 @@ export const StaffManager: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#001D39]">
+          <h2 className="text-[20px] font-semibold text-[#10243A]">
             {isSuperAdmin ? 'Branch Managers & Staff Directory' : `${activeBranch.shortName} Staff Management`}
           </h2>
           <p className="text-[13px] text-[#567C8E]">
@@ -179,8 +179,8 @@ export const StaffManager: React.FC = () => {
               onClick={() => setBranchFilter(pill.id as 'all' | BranchId)}
               className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium border transition-colors ${
                 branchFilter === pill.id
-                  ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50'
-                  : 'bg-[#FFFFFF] text-[#001D39] border-[#E3ECF2] hover:bg-[#F3F6F9]'
+                  ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50'
+                  : 'bg-[#FFFFFF] text-[#10243A] border-[#E2F0F9] hover:bg-[#EAF5FC]'
               }`}
             >
               {pill.label}
@@ -189,11 +189,11 @@ export const StaffManager: React.FC = () => {
         </div>
       )}
 
-      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden">
+      <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#E3ECF2] bg-[#F3F6F9] text-[12px] font-semibold text-[#001D39] uppercase tracking-wider">
+              <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[12px] font-semibold text-[#10243A] uppercase tracking-wider">
                 <th className="py-3 px-4">Staff Member</th>
                 <th className="py-3 px-4">Branch</th>
                 <th className="py-3 px-4">Role</th>
@@ -203,7 +203,7 @@ export const StaffManager: React.FC = () => {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E3ECF2] text-[13px]">
+            <tbody className="divide-y divide-[#E2F0F9] text-[13px]">
               {visibleStaff.map((member) => {
                 const isSelf = currentUser?.id === member.id;
                 const memberBranchLabel =
@@ -217,14 +217,14 @@ export const StaffManager: React.FC = () => {
                     ? 'Branch Admin'
                     : 'Staff';
                 return (
-                  <tr key={member.id} className="hover:bg-[#F3F6F9]/70">
+                  <tr key={member.id} className="hover:bg-[#EAF5FC]/70">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#0A4174] border border-[#0A4174]/40 text-[#FFFFFF] text-xs font-semibold flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#1769AA] border border-[#1769AA]/40 text-[#FFFFFF] text-xs font-semibold flex items-center justify-center shrink-0">
                           {member.initials}
                         </div>
                         <div>
-                          <div className="font-medium text-[#001D39]">
+                          <div className="font-medium text-[#10243A]">
                             {member.name} {isSelf && <span className="text-[11px] text-[#567C8E]">(You)</span>}
                           </div>
                           <div className="text-[12px] text-[#567C8E]">{member.designation}</div>
@@ -253,7 +253,7 @@ export const StaffManager: React.FC = () => {
                     <td className="py-3 px-4 text-[#567C8E]">{member.shift}</td>
                     <td className="py-3 px-4">
                       <div className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#567C8E]">
-                        <Lock className="w-3 h-3 text-[#15803D]" aria-hidden="true" />
+                        <Lock className="w-3 h-3 text-[#0F7B4B]" aria-hidden="true" />
                         <span>•••• (Hashed)</span>
                       </div>
                     </td>
@@ -274,7 +274,7 @@ export const StaffManager: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openEdit(member)}
-                          className="p-1.5 rounded-[8px] border border-[#E3ECF2] hover:bg-[#F3F6F9] text-[#567C8E] hover:text-[#001D39]"
+                          className="p-1.5 rounded-[8px] border border-[#E2F0F9] hover:bg-[#EAF5FC] text-[#567C8E] hover:text-[#10243A]"
                           aria-label={`Edit ${member.name}`}
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -283,7 +283,7 @@ export const StaffManager: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleDelete(member)}
-                            className="p-1.5 rounded-[8px] border border-[#E3ECF2] hover:bg-[#DC2626]/12 text-[#567C8E] hover:text-[#B91C1C]"
+                            className="p-1.5 rounded-[8px] border border-[#E2F0F9] hover:bg-[#E5485D]/12 text-[#567C8E] hover:text-[#C53045]"
                             aria-label={`Delete ${member.name}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />

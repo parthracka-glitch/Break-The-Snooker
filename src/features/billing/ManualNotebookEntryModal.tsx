@@ -245,7 +245,7 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full">
           <div className="flex items-center justify-between sm:justify-start gap-2">
             <span className="text-[12px] text-[#567C8E] font-medium">Net Total:</span>
-            <span className="text-lg font-mono tabular-nums font-bold text-[#15803D]">
+            <span className="text-lg font-mono tabular-nums font-bold text-[#0F7B4B]">
               {formatINR(finalTotal)}
             </span>
           </div>
@@ -267,12 +267,12 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
         </div>
       }
     >
-      <form id="manual-notebook-form" onSubmit={handleSubmit} className="space-y-4 text-xs text-[#001D39]">
+      <form id="manual-notebook-form" onSubmit={handleSubmit} className="space-y-4 text-xs text-[#10243A]">
         {/* Banner note explaining notebook reconciliation */}
-        <div className="bg-[#F3F6F9] border border-[#16A34A]/30 rounded-[8px] p-3 flex items-start gap-2.5">
-          <BookOpen className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="text-[12px] text-[#001D39] leading-relaxed">
-            <span className="font-semibold text-[#001D39]">Backdated Register Reconciliation: </span>
+        <div className="bg-[#EAF5FC] border border-[#16A765]/30 rounded-[8px] p-3 flex items-start gap-2.5">
+          <BookOpen className="w-4 h-4 text-[#0F7B4B] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="text-[12px] text-[#10243A] leading-relaxed">
+            <span className="font-semibold text-[#10243A]">Backdated Register Reconciliation: </span>
             Record customer sessions written in a notebook during rush hours or offline periods. Immediately updates CRM visits, spend, and revenue reports.
           </div>
         </div>
@@ -289,8 +289,8 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
               aria-pressed={entryType === 'table'}
               className={`min-h-[44px] px-2.5 rounded-[8px] border text-[12px] font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${
                 entryType === 'table'
-                  ? 'bg-[#0A4174] border-[#16A34A]/50 text-white shadow-tcn-sm'
-                  : 'bg-[#FFFFFF] border-[#E3ECF2] text-[#001D39] [@media(hover:hover)]:hover:bg-[#F3F6F9]'
+                  ? 'bg-[#1769AA] border-[#16A765]/50 text-white shadow-tcn-sm'
+                  : 'bg-[#FFFFFF] border-[#E2F0F9] text-[#10243A] [@media(hover:hover)]:hover:bg-[#EAF5FC]'
               }`}
             >
               <Grid className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -302,8 +302,8 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
               aria-pressed={entryType === 'cafe'}
               className={`min-h-[44px] px-2.5 rounded-[8px] border text-[12px] font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${
                 entryType === 'cafe'
-                  ? 'bg-[#0A4174] border-[#16A34A]/50 text-white shadow-tcn-sm'
-                  : 'bg-[#FFFFFF] border-[#E3ECF2] text-[#001D39] [@media(hover:hover)]:hover:bg-[#F3F6F9]'
+                  ? 'bg-[#1769AA] border-[#16A765]/50 text-white shadow-tcn-sm'
+                  : 'bg-[#FFFFFF] border-[#E2F0F9] text-[#10243A] [@media(hover:hover)]:hover:bg-[#EAF5FC]'
               }`}
             >
               <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -315,8 +315,8 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
               aria-pressed={entryType === 'both'}
               className={`min-h-[44px] px-2.5 rounded-[8px] border text-[12px] font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${
                 entryType === 'both'
-                  ? 'bg-[#0A4174] border-[#16A34A]/50 text-white shadow-tcn-sm'
-                  : 'bg-[#FFFFFF] border-[#E3ECF2] text-[#001D39] [@media(hover:hover)]:hover:bg-[#F3F6F9]'
+                  ? 'bg-[#1769AA] border-[#16A765]/50 text-white shadow-tcn-sm'
+                  : 'bg-[#FFFFFF] border-[#E2F0F9] text-[#10243A] [@media(hover:hover)]:hover:bg-[#EAF5FC]'
               }`}
             >
               <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -326,16 +326,16 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
         </div>
 
         {/* 2. Customer Selection / CRM Link */}
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
           <div className="flex items-center justify-between gap-2">
-            <label className="text-[12px] font-semibold text-[#001D39] flex items-center gap-1.5">
-              <User className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Customer &amp; Player Details
+            <label className="text-[12px] font-semibold text-[#10243A] flex items-center gap-1.5">
+              <User className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Customer &amp; Player Details
             </label>
             {selectedCustomer && (
               <button
                 type="button"
                 onClick={handleClearCustomer}
-                className="min-h-[44px] -my-2 px-2 text-[12px] font-medium text-[#15803D] hover:underline"
+                className="min-h-[44px] -my-2 px-2 text-[12px] font-medium text-[#0F7B4B] hover:underline"
               >
                 Change / Clear
               </button>
@@ -358,19 +358,19 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
             />
 
             {showCustomerDropdown && matchingCustomers.length > 0 && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] shadow-tcn-overlay max-h-44 overflow-y-auto z-[60] divide-y divide-[#F4F6FA]">
+              <div className="absolute top-full left-0 right-0 mt-1 bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] shadow-tcn-overlay max-h-44 overflow-y-auto z-[60] divide-y divide-[#F4F6FA]">
                 {matchingCustomers.map((c) => (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => handleSelectCustomer(c)}
-                    className="w-full min-h-[44px] px-3 py-2 text-left [@media(hover:hover)]:hover:bg-[#F3F6F9] flex items-center justify-between gap-2 text-xs"
+                    className="w-full min-h-[44px] px-3 py-2 text-left [@media(hover:hover)]:hover:bg-[#EAF5FC] flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <span className="font-semibold text-[#001D39]">{c.name}</span>
+                      <span className="font-semibold text-[#10243A]">{c.name}</span>
                       <span className="text-[12px] text-[#567C8E] ml-2 font-mono tabular-nums">{c.phone}</span>
                     </div>
-                    <span className="text-[12px] bg-[#F3F6F9] border border-[#E3ECF2] text-[#001D39] px-2 py-0.5 rounded font-mono tabular-nums font-semibold uppercase shrink-0">
+                    <span className="text-[12px] bg-[#EAF5FC] border border-[#E2F0F9] text-[#10243A] px-2 py-0.5 rounded font-mono tabular-nums font-semibold uppercase shrink-0">
                       {c.tier} · {c.totalVisits} visits
                     </span>
                   </button>
@@ -408,7 +408,7 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
 
           <label
             htmlFor="saveCrm"
-            className="relative flex items-center gap-2.5 min-h-[46px] px-3 py-2 rounded-[8px] border border-[#E3ECF2]/70 bg-[#F3F6F9]/70 cursor-pointer focus-within:ring-2 focus-within:ring-[#0A4174]/45"
+            className="relative flex items-center gap-2.5 min-h-[46px] px-3 py-2 rounded-[8px] border border-[#E2F0F9]/70 bg-[#EAF5FC]/70 cursor-pointer focus-within:ring-2 focus-within:ring-[#1769AA]/45"
           >
             <input
               type="checkbox"
@@ -421,8 +421,8 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
               aria-hidden="true"
               className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors ${
                 saveToCrm
-                  ? 'bg-[#0A4174] border-[#16A34A]/50 text-white'
-                  : 'bg-[#FFFFFF] border-[#64748B]'
+                  ? 'bg-[#1769AA] border-[#16A765]/50 text-white'
+                  : 'bg-[#FFFFFF] border-[#71869A]'
               }`}
             >
               {saveToCrm && (
@@ -431,19 +431,19 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
                 </svg>
               )}
             </span>
-            <span className="text-[12px] text-[#001D39] leading-snug">
+            <span className="text-[12px] text-[#10243A] leading-snug">
               Record this visit in CRM profile &amp; increment visit history
             </span>
           </label>
         </div>
 
         {/* 3. Session Date and Timing */}
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[12px] font-semibold text-[#001D39] flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Past Session Date &amp; Timing
+            <span className="text-[12px] font-semibold text-[#10243A] flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Past Session Date &amp; Timing
             </span>
-            <span className="text-[12px] font-mono tabular-nums font-semibold text-[#15803D]">
+            <span className="text-[12px] font-mono tabular-nums font-semibold text-[#0F7B4B]">
               {Math.floor(durationMinutes / 60)}h {durationMinutes % 60}m billed
             </span>
           </div>
@@ -497,8 +497,8 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
                   aria-pressed={durationMinutes === mins}
                   className={`min-h-[44px] min-w-[48px] px-3 rounded-[6px] text-[12px] font-mono tabular-nums border transition-colors ${
                     durationMinutes === mins
-                      ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50 font-bold'
-                      : 'bg-[#F3F6F9] border-[#E3ECF2] text-[#001D39] [@media(hover:hover)]:hover:bg-[#FFFFFF]'
+                      ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50 font-bold'
+                      : 'bg-[#EAF5FC] border-[#E2F0F9] text-[#10243A] [@media(hover:hover)]:hover:bg-[#FFFFFF]'
                   }`}
                 >
                   {mins < 60 ? `${mins}m` : `${mins / 60}h`}
@@ -510,12 +510,12 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
 
         {/* 4. Table Details (Shown for 'table' or 'both') */}
         {entryType !== 'cafe' && (
-          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
+          <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[12px] font-semibold text-[#001D39] flex items-center gap-1.5">
-                <Grid className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Table &amp; Play Charges
+              <span className="text-[12px] font-semibold text-[#10243A] flex items-center gap-1.5">
+                <Grid className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Table &amp; Play Charges
               </span>
-              <label htmlFor="customRate" className="relative flex items-center gap-2 min-h-[46px] px-2.5 rounded-[6px] bg-[#F3F6F9] border border-[#E3ECF2] cursor-pointer focus-within:ring-2 focus-within:ring-[#0A4174]/45">
+              <label htmlFor="customRate" className="relative flex items-center gap-2 min-h-[46px] px-2.5 rounded-[6px] bg-[#EAF5FC] border border-[#E2F0F9] cursor-pointer focus-within:ring-2 focus-within:ring-[#1769AA]/45">
                 <input
                   type="checkbox"
                   id="customRate"
@@ -527,8 +527,8 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
                   aria-hidden="true"
                   className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
                     isCustomRate
-                      ? 'bg-[#0A4174] border-[#16A34A]/50 text-white'
-                      : 'bg-[#FFFFFF] border-[#64748B]'
+                      ? 'bg-[#1769AA] border-[#16A765]/50 text-white'
+                      : 'bg-[#FFFFFF] border-[#71869A]'
                   }`}
                 >
                   {isCustomRate && (
@@ -537,7 +537,7 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
                     </svg>
                   )}
                 </span>
-                <span className="text-[12px] text-[#001D39] font-medium">Custom / Flat Amount</span>
+                <span className="text-[12px] text-[#10243A] font-medium">Custom / Flat Amount</span>
               </label>
             </div>
 
@@ -574,7 +574,7 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
                     className="tcn-input font-mono tabular-nums font-bold"
                   />
                 ) : (
-                  <div className="w-full min-h-[44px] bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] px-3 py-2 text-[12px] font-mono tabular-nums font-bold text-[#001D39] flex items-center justify-between">
+                  <div className="w-full min-h-[44px] bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] px-3 py-2 text-[12px] font-mono tabular-nums font-bold text-[#10243A] flex items-center justify-between">
                     <span>{formatINR(calculatedTableCharge)}</span>
                     <span className="text-[12px] text-[#567C8E] font-normal">
                       {durationMinutes}m @ ₹{ratePerMinute.toFixed(2)}/m
@@ -588,9 +588,9 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
 
         {/* 5. Café Details (Shown for 'cafe' or 'both') */}
         {entryType !== 'table' && (
-          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
-            <span className="text-[12px] font-semibold text-[#001D39] flex items-center gap-1.5">
-              <Coffee className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Café &amp; Refreshment Charges
+          <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
+            <span className="text-[12px] font-semibold text-[#10243A] flex items-center gap-1.5">
+              <Coffee className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Café &amp; Refreshment Charges
             </span>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -624,9 +624,9 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
         )}
 
         {/* 6. Settlement, Discount & Staff Audit */}
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
-          <span className="text-[12px] font-semibold text-[#001D39] flex items-center gap-1.5">
-            <DollarSign className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Settlement &amp; Payment Mode
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-3.5 space-y-3 shadow-tcn-sm">
+          <span className="text-[12px] font-semibold text-[#10243A] flex items-center gap-1.5">
+            <DollarSign className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Settlement &amp; Payment Mode
           </span>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -638,14 +638,14 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
                 aria-pressed={paymentMethod === mode}
                 className={`min-h-[44px] py-2 px-3 rounded-[8px] border text-[12px] font-semibold capitalize flex items-center justify-center gap-1.5 transition-colors ${
                   paymentMethod === mode
-                    ? 'bg-[#F3F6F9] border-[#18202C] text-white shadow-tcn-sm'
-                    : 'bg-[#FFFFFF] border-[#E3ECF2] text-[#001D39] [@media(hover:hover)]:hover:bg-[#F3F6F9]'
+                    ? 'bg-[#EAF5FC] border-[#18202C] text-white shadow-tcn-sm'
+                    : 'bg-[#FFFFFF] border-[#E2F0F9] text-[#10243A] [@media(hover:hover)]:hover:bg-[#EAF5FC]'
                 }`}
               >
-                {mode === 'cash' && <Banknote className="w-4 h-4 text-[#15803D]" aria-hidden="true" />}
-                {mode === 'upi' && <QrCode className="w-4 h-4 text-[#15803D]" aria-hidden="true" />}
-                {mode === 'card' && <CreditCard className="w-4 h-4 text-[#15803D]" aria-hidden="true" />}
-                {mode === 'wallet' && <Wallet className="w-4 h-4 text-[#49769F]" aria-hidden="true" />}
+                {mode === 'cash' && <Banknote className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" />}
+                {mode === 'upi' && <QrCode className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" />}
+                {mode === 'card' && <CreditCard className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" />}
+                {mode === 'wallet' && <Wallet className="w-4 h-4 text-[#2685B5]" aria-hidden="true" />}
                 <span>{mode}</span>
               </button>
             ))}
@@ -704,14 +704,14 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
         </div>
 
         {/* 7. Total Summary Banner */}
-        <div className="bg-[#F3F6F9] text-white rounded-[8px] p-4 flex items-center justify-between gap-3">
+        <div className="bg-[#EAF5FC] text-white rounded-[8px] p-4 flex items-center justify-between gap-3">
           <div>
-            <div className="text-[12px] text-[#001D39]">Net Settlement Total</div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#15803D] tracking-tight">
+            <div className="text-[12px] text-[#10243A]">Net Settlement Total</div>
+            <div className="text-2xl font-bold font-mono tabular-nums text-[#0F7B4B] tracking-tight">
               {formatINR(finalTotal)}
             </div>
           </div>
-          <div className="text-right text-[12px] text-[#001D39] space-y-0.5 tabular-nums">
+          <div className="text-right text-[12px] text-[#10243A] space-y-0.5 tabular-nums">
             <div>
               Subtotal: <span className="font-mono text-white">{formatINR(subtotal)}</span>
             </div>
@@ -721,7 +721,7 @@ export const ManualNotebookEntryModal: React.FC<ManualNotebookEntryModalProps> =
               </div>
             )}
             <div className="capitalize text-white font-medium">
-              Mode: <span className="text-[#15803D]">{paymentMethod}</span>
+              Mode: <span className="text-[#0F7B4B]">{paymentMethod}</span>
             </div>
           </div>
         </div>

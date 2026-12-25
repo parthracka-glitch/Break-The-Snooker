@@ -304,16 +304,16 @@ const AccessDeniedNotice: React.FC<{
   description = 'This section is restricted to BREAK Administrators. Please sign in with an Admin PIN.',
 }) => {
   return (
-    <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-8 sm:p-12 text-center max-w-md mx-auto my-12 space-y-4">
-      <div className="w-12 h-12 rounded-[10px] bg-[#DC2626]/15 text-[#B91C1C] flex items-center justify-center mx-auto border border-[#DC2626]/30">
+    <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-8 sm:p-12 text-center max-w-md mx-auto my-12 space-y-4">
+      <div className="w-12 h-12 rounded-[10px] bg-[#E5485D]/15 text-[#C53045] flex items-center justify-center mx-auto border border-[#E5485D]/30">
         <ShieldAlert className="w-6 h-6" aria-hidden="true" />
       </div>
-      <h3 className="text-[16px] font-semibold text-[#001D39]">{title}</h3>
+      <h3 className="text-[16px] font-semibold text-[#10243A]">{title}</h3>
       <p className="text-[13px] text-[#567C8E] leading-relaxed">{description}</p>
       <button
         type="button"
         onClick={onGoBack}
-        className="min-h-[42px] px-6 rounded-[10px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[13px] font-semibold transition-colors"
+        className="min-h-[42px] px-6 rounded-[10px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[13px] font-semibold transition-colors"
       >
         Return to Overview
       </button>

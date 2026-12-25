@@ -100,7 +100,7 @@ export const Modal: React.FC<ModalProps> = ({
   return (
     <div className="fixed inset-0 z-[50] flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-hidden">
       <div
-        className="fixed inset-0 bg-[#001D39]/50 backdrop-blur-[2px] transition-opacity duration-150"
+        className="fixed inset-0 bg-[#10243A]/48 backdrop-blur-[2px] transition-opacity duration-150"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -111,15 +111,15 @@ export const Modal: React.FC<ModalProps> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={subtitle ? descId : undefined}
-        className={`relative w-full ${maxWidthClass} bg-[#FFFFFF] border border-b-0 sm:border-b border-[#C7D9E5] rounded-t-[16px] sm:rounded-[14px] shadow-tcn-overlay overflow-hidden z-10 flex flex-col max-h-[92dvh] sm:max-h-[90dvh]`}
+        className={`relative w-full ${maxWidthClass} bg-[#FFFFFF] border border-b-0 sm:border-b border-[#D4E5F0] rounded-t-[16px] sm:rounded-[14px] shadow-tcn-overlay overflow-hidden z-10 flex flex-col max-h-[92dvh] sm:max-h-[90dvh]`}
       >
-        <div className="sm:hidden flex justify-center pt-2 pb-0.5 bg-[#F3F6F9] shrink-0" aria-hidden="true">
-          <span className="w-10 h-1 rounded-full bg-[#C7D9E5]" />
+        <div className="sm:hidden flex justify-center pt-2 pb-0.5 bg-[#F7FBFE] shrink-0" aria-hidden="true">
+          <span className="w-10 h-1 rounded-full bg-[#D4E5F0]" />
         </div>
 
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#E3ECF2] bg-[#F3F6F9] shrink-0 gap-2">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#E3EDF4] bg-[#F7FBFE] shrink-0 gap-2">
           <div className="pr-2 min-w-0">
-            <h3 id={titleId} className="text-[16px] sm:text-[17px] font-semibold text-[#001D39] tracking-[-0.015em] leading-[1.25]">
+            <h3 id={titleId} className="text-[16px] sm:text-[17px] font-semibold text-[#10243A] tracking-[-0.015em] leading-[1.25]">
               {title}
             </h3>
             {subtitle && <p id={descId} className="text-[12px] text-[#567C8E] mt-0.5">{subtitle}</p>}
@@ -127,7 +127,7 @@ export const Modal: React.FC<ModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[40px] min-h-[40px] rounded-[8px] hover:bg-[#E3ECF2] flex items-center justify-center text-[#567C8E] hover:text-[#001D39] transition-colors shrink-0"
+            className="min-w-[40px] min-h-[40px] rounded-[8px] hover:bg-[#DCEFFA] flex items-center justify-center text-[#567C8E] hover:text-[#10243A] transition-colors shrink-0"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -136,7 +136,7 @@ export const Modal: React.FC<ModalProps> = ({
 
         <div
           tabIndex={0}
-          className={`p-4 sm:p-6 overflow-y-auto overflow-x-clip flex-1 min-h-0 bg-[#FFFFFF] text-[#001D39] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#49769F]/40 ${
+          className={`p-4 sm:p-6 overflow-y-auto overflow-x-clip flex-1 min-h-0 bg-[#FFFFFF] text-[#243B53] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2685B5]/40 ${
             footer ? '' : 'pb-[max(env(safe-area-inset-bottom,0px),1.25rem)] sm:pb-6'
           }`}
         >
@@ -144,7 +144,7 @@ export const Modal: React.FC<ModalProps> = ({
         </div>
 
         {footer && (
-          <div className="px-4 sm:px-6 py-3 pb-[max(env(safe-area-inset-bottom,0px),0.75rem)] border-t border-[#E3ECF2] bg-[#F3F6F9] shrink-0">
+          <div className="px-4 sm:px-6 py-3 pb-[max(env(safe-area-inset-bottom,0px),0.75rem)] border-t border-[#E3EDF4] bg-[#F7FBFE] shrink-0">
             {footer}
           </div>
         )}

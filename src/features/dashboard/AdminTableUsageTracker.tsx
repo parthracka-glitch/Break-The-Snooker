@@ -293,12 +293,12 @@ export const AdminTableUsageTracker: React.FC = () => {
   return (
     <div
       id="admin-table-ironing-tracker"
-      className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] space-y-6"
+      className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-4 sm:p-6 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] space-y-6"
     >
       {/* Executive Cloth Care Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E3ECF2]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E2F0F9]">
         <div>
-          <h3 className="text-[16px] sm:text-[18px] font-medium text-[#001D39]">
+          <h3 className="text-[16px] sm:text-[18px] font-medium text-[#10243A]">
             Daily Table Usage & Ironing Tracker
           </h3>
           <p className="text-[13px] text-[#567C8E] mt-0.5">
@@ -309,14 +309,14 @@ export const AdminTableUsageTracker: React.FC = () => {
         {/* Controls: Date Picker + Quick Day Switchers + Print */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Quick Day Switchers */}
-          <div className="inline-flex gap-2 p-1 bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] text-[12px]">
+          <div className="inline-flex gap-2 p-1 bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] text-[12px]">
             <button
               type="button"
               onClick={() => setSelectedDate(todayStr)}
               className={`min-h-[44px] px-3 py-1.5 rounded-[6px] transition-colors flex items-center gap-1.5 ${
                 selectedDate === todayStr
-                  ? 'bg-[#FFFFFF] text-[#15803D] font-medium'
-                  : 'text-[#567C8E] hover:text-[#001D39]'
+                  ? 'bg-[#FFFFFF] text-[#0F7B4B] font-medium'
+                  : 'text-[#567C8E] hover:text-[#10243A]'
               }`}
             >
               Today
@@ -332,8 +332,8 @@ export const AdminTableUsageTracker: React.FC = () => {
                 selectedDate !== todayStr &&
                 selectedDate ===
                   getLocalDateString(new Date(Date.now() - 86400000))
-                  ? 'bg-[#FFFFFF] text-[#15803D] font-medium'
-                  : 'text-[#567C8E] hover:text-[#001D39]'
+                  ? 'bg-[#FFFFFF] text-[#0F7B4B] font-medium'
+                  : 'text-[#567C8E] hover:text-[#10243A]'
               }`}
             >
               Yesterday
@@ -341,8 +341,8 @@ export const AdminTableUsageTracker: React.FC = () => {
           </div>
 
           {/* Native Date Picker */}
-          <div className="flex items-center gap-1.5 bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] px-3 min-h-[44px] text-[13px]">
-            <Calendar className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] px-3 min-h-[44px] text-[13px]">
+            <Calendar className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" />
             <input
               id="usage-tracker-date"
               type="date"
@@ -351,7 +351,7 @@ export const AdminTableUsageTracker: React.FC = () => {
               onChange={(e) => {
                 if (e.target.value) setSelectedDate(e.target.value);
               }}
-              className="bg-transparent text-[16px] md:text-[13px] text-[#001D39] font-mono tabular-nums font-normal outline-none cursor-pointer"
+              className="bg-transparent text-[16px] md:text-[13px] text-[#10243A] font-mono tabular-nums font-normal outline-none cursor-pointer"
             />
           </div>
 
@@ -359,7 +359,7 @@ export const AdminTableUsageTracker: React.FC = () => {
           <button
             type="button"
             onClick={handlePrintDailySheet}
-            className="min-h-[44px] px-3.5 rounded-[6px] bg-[#FFFFFF] hover:bg-[#F3F6F9] text-[#001D39] border border-[#E3ECF2] text-[12px] font-medium transition-colors flex items-center gap-1.5 shrink-0"
+            className="min-h-[44px] px-3.5 rounded-[6px] bg-[#FFFFFF] hover:bg-[#EAF5FC] text-[#10243A] border border-[#E2F0F9] text-[12px] font-medium transition-colors flex items-center gap-1.5 shrink-0"
             title="Print A4 Daily Ironing & Maintenance Checklist"
           >
             <Printer className="w-3.5 h-3.5 text-[#567C8E]" aria-hidden="true" />
@@ -371,11 +371,11 @@ export const AdminTableUsageTracker: React.FC = () => {
       {/* Aggregate KPI Summary Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Play Hours */}
-        <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3.5 sm:p-4 shadow-sm">
+        <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3.5 sm:p-4 shadow-sm">
           <div className="text-[12px] font-semibold text-[#567C8E] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-            <Clock className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" /> Total Play Hours
+            <Clock className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" /> Total Play Hours
           </div>
-          <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#001D39]">
+          <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#10243A]">
             {totalArenaUsedHours} <span className="text-xs font-normal text-[#567C8E]">hrs</span>
           </div>
           <div className="text-[12px] text-[#567C8E] mt-1">
@@ -384,11 +384,11 @@ export const AdminTableUsageTracker: React.FC = () => {
         </div>
 
         {/* Total Booked Hours */}
-        <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3.5 sm:p-4 shadow-sm">
+        <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3.5 sm:p-4 shadow-sm">
           <div className="text-[12px] font-semibold text-[#567C8E] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-            <Calendar className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" /> Advance Booked
+            <Calendar className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" /> Advance Booked
           </div>
-          <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#15803D]">
+          <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#0F7B4B]">
             {totalArenaBookedHours} <span className="text-xs font-normal text-[#567C8E]">hrs</span>
           </div>
           <div className="text-[12px] text-[#567C8E] mt-1">
@@ -397,14 +397,14 @@ export const AdminTableUsageTracker: React.FC = () => {
         </div>
 
         {/* Ironing Advisory Needs */}
-        <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3.5 sm:p-4 shadow-sm">
+        <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3.5 sm:p-4 shadow-sm">
           <div className="text-[12px] font-semibold text-[#567C8E] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-            <Flame className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" /> Ironing Required
+            <Flame className="w-3.5 h-3.5 text-[#C53045]" aria-hidden="true" /> Ironing Required
           </div>
-          <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#B91C1C]">
+          <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#C53045]">
             {tablesNeedingIroning.length} <span className="text-xs font-normal text-[#567C8E]">of {tables.length}</span>
           </div>
-          <div className="text-[12px] text-[#15803D] font-medium mt-1">
+          <div className="text-[12px] text-[#0F7B4B] font-medium mt-1">
             {tablesNeedingIroning.length === 0
               ? 'All cloths within light threshold'
               : `${tablesNeedingIroning.length} board(s) need pressing`}
@@ -412,14 +412,14 @@ export const AdminTableUsageTracker: React.FC = () => {
         </div>
 
         {/* Ironing Checklist Completion */}
-        <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3.5 sm:p-4 shadow-sm">
+        <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3.5 sm:p-4 shadow-sm">
           <div className="text-[12px] font-semibold text-[#567C8E] uppercase tracking-wider flex items-center gap-1.5 mb-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" /> Daily Ironed
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" /> Daily Ironed
           </div>
-          <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#15803D]">
+          <div className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-[#0F7B4B]">
             {ironedTablesCount} / {tables.length}
           </div>
-          <div className="text-[12px] text-[#15803D] font-medium mt-1">
+          <div className="text-[12px] text-[#0F7B4B] font-medium mt-1">
             {ironedTablesCount === tables.length ? 'All tables ironed today' : `${tables.length - ironedTablesCount} pending`}
           </div>
         </div>
@@ -433,8 +433,8 @@ export const AdminTableUsageTracker: React.FC = () => {
             onClick={() => setTableFilter('all')}
             className={`min-h-[44px] px-3 py-1.5 rounded-[6px] border transition-colors ${
               tableFilter === 'all'
-                ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50 font-medium'
-                : 'bg-[#F3F6F9] text-[#567C8E] border-[#E3ECF2] hover:text-[#001D39]'
+                ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50 font-medium'
+                : 'bg-[#EAF5FC] text-[#567C8E] border-[#E2F0F9] hover:text-[#10243A]'
             }`}
           >
             All ({tablesUsageData.length})
@@ -444,8 +444,8 @@ export const AdminTableUsageTracker: React.FC = () => {
             onClick={() => setTableFilter('pool')}
             className={`min-h-[44px] px-3 py-1.5 rounded-[6px] border transition-colors ${
               tableFilter === 'pool'
-                ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50 font-medium'
-                : 'bg-[#F3F6F9] text-[#567C8E] border-[#E3ECF2] hover:text-[#001D39]'
+                ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50 font-medium'
+                : 'bg-[#EAF5FC] text-[#567C8E] border-[#E2F0F9] hover:text-[#10243A]'
             }`}
           >
             Pool
@@ -455,8 +455,8 @@ export const AdminTableUsageTracker: React.FC = () => {
             onClick={() => setTableFilter('snooker')}
             className={`min-h-[44px] px-3 py-1.5 rounded-[6px] border transition-colors ${
               tableFilter === 'snooker'
-                ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50 font-medium'
-                : 'bg-[#F3F6F9] text-[#567C8E] border-[#E3ECF2] hover:text-[#001D39]'
+                ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50 font-medium'
+                : 'bg-[#EAF5FC] text-[#567C8E] border-[#E2F0F9] hover:text-[#10243A]'
             }`}
           >
             Snooker
@@ -465,13 +465,13 @@ export const AdminTableUsageTracker: React.FC = () => {
 
         <div className="text-xs text-[#567C8E] hidden sm:flex items-center gap-2">
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Heavy (&gt;4.5h)
+            <span className="w-2.5 h-2.5 rounded-full bg-[#E5485D]" /> Heavy (&gt;4.5h)
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0A4174]" /> Moderate (2-4.5h)
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1769AA]" /> Moderate (2-4.5h)
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A]" /> Light (&lt;2h)
+            <span className="w-2.5 h-2.5 rounded-full bg-[#16A765]" /> Light (&lt;2h)
           </span>
         </div>
       </div>
@@ -507,10 +507,10 @@ export const AdminTableUsageTracker: React.FC = () => {
               key={table.id}
               className={`bg-[#FFFFFF] border rounded-[8px] p-4 sm:p-5 flex flex-col justify-between transition-all shadow-[0px_2px_8px_rgba(0,0,0,0.06)] ${
                 isIroned
-                  ? 'border-[#16A34A]/35 bg-[#0A4174]/15'
+                  ? 'border-[#16A765]/35 bg-[#1769AA]/15'
                   : wearLevel === 'heavy'
-                  ? 'border-[#DC2626]/55 ring-1 ring-[#DC2626]/20'
-                  : 'border-[#E3ECF2] hover:border-[#16A34A]/50'
+                  ? 'border-[#E5485D]/55 ring-1 ring-[#E5485D]/20'
+                  : 'border-[#E2F0F9] hover:border-[#16A765]/50'
               }`}
             >
               <div>
@@ -520,18 +520,18 @@ export const AdminTableUsageTracker: React.FC = () => {
                     <div
                       className={`w-9 h-9 rounded-[8px] font-mono font-bold text-sm flex items-center justify-center shrink-0 border ${
                         isSnooker
-                          ? 'bg-[#16A34A]/10 text-[#15803D] border-[#16A34A]/30'
-                          : 'bg-[#F3F6F9] text-[#15803D] border-[#16A34A]/30'
+                          ? 'bg-[#16A765]/10 text-[#0F7B4B] border-[#16A765]/30'
+                          : 'bg-[#EAF5FC] text-[#0F7B4B] border-[#16A765]/30'
                       }`}
                     >
                       {table.shortCode}
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-[#001D39] flex items-center gap-1.5">
+                      <h4 className="text-sm font-semibold text-[#10243A] flex items-center gap-1.5">
                         {table.name}
                         {isCurrentlyPlaying && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-semibold uppercase bg-[#16A34A]/10 text-[#15803D] border border-[#16A34A]/25">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#0A4174] animate-pulse" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-semibold uppercase bg-[#16A765]/10 text-[#0F7B4B] border border-[#16A765]/25">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1769AA] animate-pulse" aria-hidden="true" />
                             Live
                           </span>
                         )}
@@ -545,22 +545,22 @@ export const AdminTableUsageTracker: React.FC = () => {
                   {/* Wear Level Badge */}
                   <div>
                     {wearLevel === 'heavy' && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[12px] font-bold uppercase tracking-wider bg-[#DC2626]/12 text-[#B91C1C] border border-[#DC2626]/30">
-                        <Flame className="w-3 h-3 text-[#B91C1C]" aria-hidden="true" /> Heavy Wear
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[12px] font-bold uppercase tracking-wider bg-[#E5485D]/12 text-[#C53045] border border-[#E5485D]/30">
+                        <Flame className="w-3 h-3 text-[#C53045]" aria-hidden="true" /> Heavy Wear
                       </span>
                     )}
                     {wearLevel === 'moderate' && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[12px] font-bold uppercase tracking-wider bg-[#F3F6F9] text-[#001D39] border border-[#0A4174]/35">
-                        <Zap className="w-3 h-3 text-[#001D39]" aria-hidden="true" /> Moderate Wear
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[12px] font-bold uppercase tracking-wider bg-[#EAF5FC] text-[#10243A] border border-[#1769AA]/35">
+                        <Zap className="w-3 h-3 text-[#10243A]" aria-hidden="true" /> Moderate Wear
                       </span>
                     )}
                     {wearLevel === 'light' && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[12px] font-bold uppercase tracking-wider bg-[#16A34A]/10 text-[#15803D] border border-[#16A34A]/30">
-                        <Sparkles className="w-3 h-3 text-[#15803D]" aria-hidden="true" /> Light Wear
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[12px] font-bold uppercase tracking-wider bg-[#16A765]/10 text-[#0F7B4B] border border-[#16A765]/30">
+                        <Sparkles className="w-3 h-3 text-[#0F7B4B]" aria-hidden="true" /> Light Wear
                       </span>
                     )}
                     {wearLevel === 'idle' && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] text-[12px] font-semibold uppercase tracking-wider bg-[#F3F6F9] text-[#567C8E] border border-[#E3ECF2]">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] text-[12px] font-semibold uppercase tracking-wider bg-[#EAF5FC] text-[#567C8E] border border-[#E2F0F9]">
                         Idle Board
                       </span>
                     )}
@@ -568,38 +568,38 @@ export const AdminTableUsageTracker: React.FC = () => {
                 </div>
 
                 {/* Primary Metric: Total Play Hours */}
-                <div className="bg-[#F3F6F9] border border-[#E3ECF2]/70 rounded-[6px] p-3 mb-3">
+                <div className="bg-[#EAF5FC] border border-[#E2F0F9]/70 rounded-[6px] p-3 mb-3">
                   <div className="flex items-center justify-between text-[12px] text-[#567C8E] mb-1">
                     <span className="font-semibold uppercase tracking-wider flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[#15803D]" aria-hidden="true" /> Total Hours Played
+                      <Clock className="w-3 h-3 text-[#0F7B4B]" aria-hidden="true" /> Total Hours Played
                     </span>
-                    <span className="font-mono tabular-nums text-[#001D39]">
+                    <span className="font-mono tabular-nums text-[#10243A]">
                       {sessionCount} {sessionCount === 1 ? 'session' : 'sessions'}
                     </span>
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <div className="text-2xl font-mono tabular-nums font-bold text-[#001D39]">
+                    <div className="text-2xl font-mono tabular-nums font-bold text-[#10243A]">
                       {usedHoursFormatted}
                     </div>
                     <div className="text-xs font-mono tabular-nums text-[#567C8E]">
                       ({usedHoursDecimal} hrs)
                     </div>
                     {isCurrentlyPlaying && (
-                      <span className="text-[12px] font-medium text-[#15803D] ml-auto font-mono tabular-nums">
+                      <span className="text-[12px] font-medium text-[#0F7B4B] ml-auto font-mono tabular-nums">
                         +{currentSessionMinutes}m live
                       </span>
                     )}
                   </div>
 
                   {/* Progress bar towards daily wear threshold */}
-                  <div className="w-full bg-[#001D39]/40 h-1.5 rounded-full overflow-hidden mt-2">
+                  <div className="w-full bg-[#10243A]/40 h-1.5 rounded-full overflow-hidden mt-2">
                     <div
                       className={`h-full transition-all duration-300 ${
                         wearLevel === 'heavy'
-                          ? 'bg-[#DC2626]'
+                          ? 'bg-[#E5485D]'
                           : wearLevel === 'moderate'
-                          ? 'bg-[#0A4174]'
-                          : 'bg-[#0A4174]'
+                          ? 'bg-[#1769AA]'
+                          : 'bg-[#1769AA]'
                       }`}
                       style={{ width: `${progressPercent}%` }}
                     />
@@ -608,11 +608,11 @@ export const AdminTableUsageTracker: React.FC = () => {
 
                 {/* Secondary Metrics: Booked Hours & Sessions */}
                 <div className="grid grid-cols-2 gap-2 text-xs mb-3">
-                  <div className="p-2 rounded-[6px] bg-[#FFFFFF] border border-[#E3ECF2]/60">
+                  <div className="p-2 rounded-[6px] bg-[#FFFFFF] border border-[#E2F0F9]/60">
                     <div className="text-[12px] text-[#567C8E] font-semibold uppercase">
                       Advance Booked
                     </div>
-                    <div className="font-mono tabular-nums font-bold text-[#15803D] mt-0.5">
+                    <div className="font-mono tabular-nums font-bold text-[#0F7B4B] mt-0.5">
                       {bookedHoursFormatted} <span className="text-[12px] font-normal text-[#567C8E]">({bookedHoursDecimal}h)</span>
                     </div>
                     <div className="text-[12px] text-[#567C8E]">
@@ -620,17 +620,17 @@ export const AdminTableUsageTracker: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-2 rounded-[6px] bg-[#FFFFFF] border border-[#E3ECF2]/60">
+                  <div className="p-2 rounded-[6px] bg-[#FFFFFF] border border-[#E2F0F9]/60">
                     <div className="text-[12px] text-[#567C8E] font-semibold uppercase">
                       Cloth Friction
                     </div>
                     <div
                       className={`font-semibold mt-0.5 ${
                         wearLevel === 'heavy'
-                          ? 'text-[#B91C1C]'
+                          ? 'text-[#C53045]'
                           : wearLevel === 'moderate'
-                          ? 'text-[#001D39]'
-                          : 'text-[#15803D]'
+                          ? 'text-[#10243A]'
+                          : 'text-[#0F7B4B]'
                       }`}
                     >
                       {wearLevel === 'heavy'
@@ -650,30 +650,30 @@ export const AdminTableUsageTracker: React.FC = () => {
                 </div>
 
                 {/* Maintenance Recommendation Guideline */}
-                <div className="text-[12px] leading-relaxed text-[#567C8E] mb-4 bg-[#F3F6F9] p-2.5 rounded-[6px] border border-[#E3ECF2]/50 flex items-start gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="text-[12px] leading-relaxed text-[#567C8E] mb-4 bg-[#EAF5FC] p-2.5 rounded-[6px] border border-[#E2F0F9]/50 flex items-start gap-1.5">
+                  <Info className="w-3.5 h-3.5 text-[#0F7B4B] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     {isSnooker ? (
                       wearLevel === 'heavy' ? (
                         <span>
-                          <strong className="text-[#B91C1C]">Action:</strong> Brush vigorously with the nap (baulk to black), block, and iron with thermostatic iron at 100°C–110°C.
+                          <strong className="text-[#C53045]">Action:</strong> Brush vigorously with the nap (baulk to black), block, and iron with thermostatic iron at 100°C–110°C.
                         </span>
                       ) : wearLevel === 'moderate' ? (
                         <span>
-                          <strong className="text-[#001D39]">Action:</strong> Standard directional brushing with the nap followed by light thermostatic iron press.
+                          <strong className="text-[#10243A]">Action:</strong> Standard directional brushing with the nap followed by light thermostatic iron press.
                         </span>
                       ) : (
                         <span>
-                          <strong className="text-[#15803D]">Action:</strong> Quick hand-brush with the nap and dust cover. Ironing optional.
+                          <strong className="text-[#0F7B4B]">Action:</strong> Quick hand-brush with the nap and dust cover. Ironing optional.
                         </span>
                       )
                     ) : wearLevel === 'heavy' ? (
                       <span>
-                        <strong className="text-[#B91C1C]">Action:</strong> Directional brush and warm iron press to restore ball speed and prevent cloth nap tracks.
+                        <strong className="text-[#C53045]">Action:</strong> Directional brush and warm iron press to restore ball speed and prevent cloth nap tracks.
                       </span>
                     ) : (
                       <span>
-                        <strong className="text-[#15803D]">Action:</strong> Light brush and wipe rails. Clean table surface.
+                        <strong className="text-[#0F7B4B]">Action:</strong> Light brush and wipe rails. Clean table surface.
                       </span>
                     )}
                   </div>
@@ -681,11 +681,11 @@ export const AdminTableUsageTracker: React.FC = () => {
               </div>
 
               {/* Bottom Actions: Mark as Ironed Toggle & Session Inspector */}
-              <div className="space-y-2 pt-3 border-t border-[#E3ECF2]/50">
+              <div className="space-y-2 pt-3 border-t border-[#E2F0F9]/50">
                 {isIroned ? (
-                  <div className="flex items-center justify-between p-2.5 rounded-[6px] bg-[#0A4174]/28 border border-[#16A34A]/30">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
-                      <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
+                  <div className="flex items-center justify-between p-2.5 rounded-[6px] bg-[#1769AA]/28 border border-[#16A765]/30">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F7B4B]">
+                      <CheckCircle2 className="w-4 h-4 text-[#0F7B4B] shrink-0" aria-hidden="true" />
                       <div>
                         <div>Table Ironed Today</div>
                         <div className="text-[12px] font-normal text-[#567C8E]">
@@ -696,7 +696,7 @@ export const AdminTableUsageTracker: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleToggleIroned(table)}
-                      className="min-h-[44px] px-2.5 text-[12px] font-medium text-[#B91C1C] hover:underline flex items-center gap-1 shrink-0"
+                      className="min-h-[44px] px-2.5 text-[12px] font-medium text-[#C53045] hover:underline flex items-center gap-1 shrink-0"
                       title="Undo ironed checkmark"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Undo
@@ -706,7 +706,7 @@ export const AdminTableUsageTracker: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleToggleIroned(table)}
-                    className="w-full min-h-[44px] rounded-[6px] bg-[#0A4174] hover:bg-[#001D39] active:bg-[#F3F6F9] text-white text-[12px] font-medium transition-colors flex items-center justify-center gap-1.5 border border-[#49769F]/15"
+                    className="w-full min-h-[44px] rounded-[6px] bg-[#1769AA] hover:bg-[#10243A] active:bg-[#EAF5FC] text-white text-[12px] font-medium transition-colors flex items-center justify-center gap-1.5 border border-[#2685B5]/15"
                   >
                     <Flame className="w-3.5 h-3.5" aria-hidden="true" />
                     Mark Table as Ironed
@@ -721,7 +721,7 @@ export const AdminTableUsageTracker: React.FC = () => {
                       onClick={() =>
                         setExpandedTableId(isExpanded ? null : table.id)
                       }
-                      className="w-full min-h-[44px] py-1 text-[12px] font-medium text-[#15803D] hover:underline flex items-center justify-center gap-1 transition-colors"
+                      className="w-full min-h-[44px] py-1 text-[12px] font-medium text-[#0F7B4B] hover:underline flex items-center justify-center gap-1 transition-colors"
                     >
                       {isExpanded ? (
                         <>
@@ -736,17 +736,17 @@ export const AdminTableUsageTracker: React.FC = () => {
 
                     {/* Expandable Session Breakdown */}
                     {isExpanded && (
-                      <div className="mt-2 p-2 bg-[#F3F6F9] rounded-[6px] border border-[#E3ECF2]/60 max-h-48 overflow-y-auto space-y-1.5 text-xs">
+                      <div className="mt-2 p-2 bg-[#EAF5FC] rounded-[6px] border border-[#E2F0F9]/60 max-h-48 overflow-y-auto space-y-1.5 text-xs">
                         <div className="text-[12px] font-semibold uppercase text-[#567C8E] tracking-wider mb-1">
                           Sessions on {selectedDate}:
                         </div>
                         {sessionsList.map((s, idx) => (
                           <div
                             key={s.id || idx}
-                            className="p-2 bg-[#FFFFFF] rounded border border-[#E3ECF2]/50 flex items-center justify-between text-[12px]"
+                            className="p-2 bg-[#FFFFFF] rounded border border-[#E2F0F9]/50 flex items-center justify-between text-[12px]"
                           >
                             <div>
-                              <div className="font-semibold text-[#001D39]">
+                              <div className="font-semibold text-[#10243A]">
                                 {s.customerName}
                               </div>
                               <div className="text-[12px] text-[#567C8E]">
@@ -754,7 +754,7 @@ export const AdminTableUsageTracker: React.FC = () => {
                                 {s.endTime ? ` – ${formatTimeOnly(s.endTime)}` : ' (In Progress)'}
                               </div>
                             </div>
-                            <div className="font-mono tabular-nums font-bold text-[#15803D]">
+                            <div className="font-mono tabular-nums font-bold text-[#0F7B4B]">
                               {s.minutes} mins
                             </div>
                           </div>

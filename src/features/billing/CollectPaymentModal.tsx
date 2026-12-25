@@ -170,30 +170,30 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
         {formError && (
           <div
             role="alert"
-            className="p-3 rounded-[10px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2 font-medium"
+            className="p-3 rounded-[10px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[12px] flex items-center gap-2 font-medium"
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{formError}</span>
           </div>
         )}
 
-        <div className="bg-[#E3ECF2] border border-[#C7D9E5] rounded-[10px] p-3.5 space-y-1.5 text-[12px]">
+        <div className="bg-[#E2F0F9] border border-[#D4E5F0] rounded-[10px] p-3.5 space-y-1.5 text-[12px]">
           <div className="flex justify-between text-[#567C8E]">
             <span>Invoice Total</span>
-            <span className="font-mono text-[#001D39] font-semibold">{formatINR(bill.finalTotal, isExact)}</span>
+            <span className="font-mono text-[#10243A] font-semibold">{formatINR(bill.finalTotal, isExact)}</span>
           </div>
           <div className="flex justify-between text-[#567C8E]">
             <span>Already Paid</span>
-            <span className="font-mono text-[#15803D] font-semibold">{formatINR(prevPaid, isExact)}</span>
+            <span className="font-mono text-[#0F7B4B] font-semibold">{formatINR(prevPaid, isExact)}</span>
           </div>
-          <div className="flex justify-between pt-1.5 border-t border-[#E3ECF2] text-[14px] font-bold">
-            <span className="text-[#001D39]">Remaining Balance</span>
-            <span className="font-mono text-[#0A4174]">{formatINR(remainingDue, isExact)}</span>
+          <div className="flex justify-between pt-1.5 border-t border-[#E2F0F9] text-[14px] font-bold">
+            <span className="text-[#10243A]">Remaining Balance</span>
+            <span className="font-mono text-[#1769AA]">{formatINR(remainingDue, isExact)}</span>
           </div>
         </div>
 
         <div>
-          <label htmlFor="collect-amount-input" className="block text-[12px] font-semibold text-[#001D39] mb-1.5">
+          <label htmlFor="collect-amount-input" className="block text-[12px] font-semibold text-[#10243A] mb-1.5">
             Amount Received Now (₹)
           </label>
           <input
@@ -208,7 +208,7 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
             className="tcn-input font-mono text-[15px] font-bold"
           />
           {amountNum > 0 && Math.round(amountNum * 100) < Math.round(remainingDue * 100) && (
-            <p className="text-[11px] text-[#0A4174] mt-1">
+            <p className="text-[11px] text-[#1769AA] mt-1">
               Balance after this payment: {formatINR((Math.round(remainingDue * 100) - Math.round(amountNum * 100)) / 100, isExact)} (remains Partial)
             </p>
           )}
@@ -239,8 +239,8 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
                   aria-pressed={active}
                   className={`py-2.5 px-3 rounded-[9px] border text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                     active
-                      ? 'bg-[#0A4174]/30 border-[#16A34A]/60 text-[#15803D]'
-                      : 'bg-[#F3F6F9] border-[#E3ECF2] text-[#001D39] hover:border-[#C7D9E5]'
+                      ? 'bg-[#1769AA]/30 border-[#16A765]/60 text-[#0F7B4B]'
+                      : 'bg-[#EAF5FC] border-[#E2F0F9] text-[#10243A] hover:border-[#D4E5F0]'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -252,7 +252,7 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
         </div>
 
         {paymentMethod === 'split' && (
-          <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[10px] p-3 space-y-2">
+          <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[10px] p-3 space-y-2">
             <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label htmlFor="collect-cash-share" className="block text-[11px] text-[#567C8E] mb-1">
@@ -285,7 +285,7 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
             </div>
             <div className="flex justify-between text-[11px] font-medium">
               <span className="text-[#567C8E]">Combined:</span>
-              <span className={`font-mono font-bold ${splitValid ? 'text-[#15803D]' : 'text-[#B91C1C]'}`}>
+              <span className={`font-mono font-bold ${splitValid ? 'text-[#0F7B4B]' : 'text-[#C53045]'}`}>
                 {formatINR(splitSum, isExact)} / {formatINR(Math.max(0, amountNum), isExact)}
               </span>
             </div>
@@ -309,12 +309,12 @@ export const CollectPaymentModal: React.FC<CollectPaymentModalProps> = ({
             </div>
 
             {needsUpiConfirm && (
-              <label className="flex items-start gap-2 text-[12px] text-[#001D39] bg-[#0A4174]/10 border border-[#0A4174]/35 rounded-[8px] p-2.5 cursor-pointer">
+              <label className="flex items-start gap-2 text-[12px] text-[#10243A] bg-[#1769AA]/10 border border-[#1769AA]/35 rounded-[8px] p-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={upiConfirmed}
                   onChange={(e) => setUpiConfirmed(e.target.checked)}
-                  className="mt-0.5 accent-[#0A4174]"
+                  className="mt-0.5 accent-[#1769AA]"
                 />
                 <span>I confirm the UPI payment has been received in the cafe account.</span>
               </label>

@@ -465,13 +465,13 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
     >
       <form id={formId} onSubmit={handleSubmit} className="space-y-5 text-sm">
         {/* Timestamps Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] px-3.5 py-2.5 text-[12px] text-[#567C8E]">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] px-3.5 py-2.5 text-[12px] text-[#567C8E]">
           <div className="flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-[#567C8E]" aria-hidden="true" />
             <span>Created: {formatDateTime(bill.createdAt)}</span>
           </div>
           {bill.updatedAt && (
-            <div className="flex items-center gap-1.5 text-[#15803D] font-semibold">
+            <div className="flex items-center gap-1.5 text-[#0F7B4B] font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Updated: {formatDateTime(bill.updatedAt)}</span>
             </div>
@@ -482,7 +482,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 bg-[#DC2626]/12 border border-[#DC2626]/30 rounded-[8px] p-3 text-[12px] font-medium text-[#B91C1C]"
+            className="flex items-start gap-2 bg-[#E5485D]/12 border border-[#E5485D]/30 rounded-[8px] p-3 text-[12px] font-medium text-[#C53045]"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
             <span>{error}</span>
@@ -490,8 +490,8 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
         )}
 
         {/* Section 1: Customer & Invoice Meta */}
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 space-y-3">
-          <h4 className="text-[13px] font-medium text-[#001D39]">Customer & Invoice Details</h4>
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-4 space-y-3">
+          <h4 className="text-[13px] font-medium text-[#10243A]">Customer & Invoice Details</h4>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -592,17 +592,17 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
         </div>
 
         {/* Section 2: Editable Line Items */}
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 space-y-3">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h4 className="text-[13px] font-medium text-[#001D39]">
+            <h4 className="text-[13px] font-medium text-[#10243A]">
               Line Items ({items.length})
             </h4>
             <button
               type="button"
               onClick={handleAddItem}
-              className="min-h-[44px] px-3 rounded-[6px] bg-[#F3F6F9] hover:bg-[#EAEBF0] border border-[#E3ECF2] text-[12px] font-medium text-[#001D39] inline-flex items-center gap-1.5 transition-colors"
+              className="min-h-[44px] px-3 rounded-[6px] bg-[#EAF5FC] hover:bg-[#EAEBF0] border border-[#E2F0F9] text-[12px] font-medium text-[#10243A] inline-flex items-center gap-1.5 transition-colors"
             >
-              <Plus className="w-3.5 h-3.5 text-[#15803D]" />
+              <Plus className="w-3.5 h-3.5 text-[#0F7B4B]" />
               <span>Add Item</span>
             </button>
           </div>
@@ -616,7 +616,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3 space-y-2.5"
+                  className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3 space-y-2.5"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-start">
                     <div className="sm:col-span-5">
@@ -702,7 +702,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
 
                     <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                       <span className="text-[12px] text-[#567C8E] font-mono">
-                        Total: <strong className="text-[#001D39] font-medium">{formatINR(lineTotal)}</strong>
+                        Total: <strong className="text-[#10243A] font-medium">{formatINR(lineTotal)}</strong>
                       </span>
 
                       <button
@@ -711,7 +711,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                         disabled={items.length <= 1}
                         title="Remove line item"
                         aria-label={`Remove line item ${item.title || idx + 1}`}
-                        className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#DC2626]/30 bg-[#DC2626]/12 [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-white text-[#B91C1C] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center transition-colors"
+                        className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#E5485D]/30 bg-[#E5485D]/12 [@media(hover:hover)]:hover:bg-[#E5485D] [@media(hover:hover)]:hover:text-white text-[#C53045] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center transition-colors"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -724,8 +724,8 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
         </div>
 
         {/* Section 3: Discount, Tax & Live Totals */}
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 space-y-3">
-          <h4 className="text-[13px] font-medium text-[#001D39]">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-4 space-y-3">
+          <h4 className="text-[13px] font-medium text-[#10243A]">
             Discount, Tax & Totals
           </h4>
 
@@ -774,7 +774,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                       key={pct}
                       type="button"
                       onClick={() => applyTaxPercentage(pct)}
-                      className="min-h-[44px] min-w-[44px] px-3 rounded-[6px] bg-[#F3F6F9] [@media(hover:hover)]:hover:bg-[#FFFFFF] border border-[#E3ECF2] text-[12px] font-mono tabular-nums font-medium text-[#001D39] transition-colors"
+                      className="min-h-[44px] min-w-[44px] px-3 rounded-[6px] bg-[#EAF5FC] [@media(hover:hover)]:hover:bg-[#FFFFFF] border border-[#E2F0F9] text-[12px] font-mono tabular-nums font-medium text-[#10243A] transition-colors"
                     >
                       {pct}%
                     </button>
@@ -798,14 +798,14 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
 
             <div>
               <div className="flex items-center justify-between gap-2 mb-1">
-                <label htmlFor="ebm-grand-total" className="text-[12px] text-[#001D39] font-medium">
+                <label htmlFor="ebm-grand-total" className="text-[12px] text-[#10243A] font-medium">
                   Grand Total (₹)
                 </label>
                 {manualFinalTotalStr !== null && (
                   <button
                     type="button"
                     onClick={() => setManualFinalTotalStr(null)}
-                    className="min-h-[44px] px-2 text-[12px] text-[#15803D] hover:underline inline-flex items-center gap-1 font-medium"
+                    className="min-h-[44px] px-2 text-[12px] text-[#0F7B4B] hover:underline inline-flex items-center gap-1 font-medium"
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Recalculate ({formatINR(liveTotals.computedFinal)})</span>
@@ -826,34 +826,34 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                   setManualFinalTotalStr(e.target.value);
                   setError(null);
                 }}
-                className="tcn-input bg-[#F3F6F9] border-[#16A34A]/50 text-[#15803D] font-mono tabular-nums font-semibold"
+                className="tcn-input bg-[#EAF5FC] border-[#16A765]/50 text-[#0F7B4B] font-mono tabular-nums font-semibold"
               />
             </div>
           </div>
 
           {/* Live Financial Summary Strip */}
-          <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[6px] p-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-[12px]">
+          <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[6px] p-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-[12px]">
             <div>
               <span className="text-[#567C8E] block">Table Charges</span>
-              <span className="font-mono text-[#001D39] font-medium">{formatINR(liveTotals.tableCharge)}</span>
+              <span className="font-mono text-[#10243A] font-medium">{formatINR(liveTotals.tableCharge)}</span>
             </div>
             <div>
               <span className="text-[#567C8E] block">Café Charges</span>
-              <span className="font-mono text-[#001D39] font-medium">{formatINR(liveTotals.cafeCharge)}</span>
+              <span className="font-mono text-[#10243A] font-medium">{formatINR(liveTotals.cafeCharge)}</span>
             </div>
             <div>
               <span className="text-[#567C8E] block">Subtotal</span>
-              <span className="font-mono text-[#001D39] font-medium">{formatINR(liveTotals.subtotal)}</span>
+              <span className="font-mono text-[#10243A] font-medium">{formatINR(liveTotals.subtotal)}</span>
             </div>
             <div>
               <span className="text-[#567C8E] block">Payable Total</span>
-              <span className="font-mono text-[#15803D] font-medium">{formatINR(liveTotals.finalTotal)}</span>
+              <span className="font-mono text-[#0F7B4B] font-medium">{formatINR(liveTotals.finalTotal)}</span>
             </div>
           </div>
         </div>
 
         {/* Section 4: Payment Method, Status & Notes */}
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 space-y-4">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-4 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-[12px] text-[#567C8E] mb-1.5">
@@ -875,8 +875,8 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                     }}
                     className={`min-h-[44px] px-3 rounded-[6px] text-[12px] font-medium border transition-colors ${
                       paymentMethod === opt.value
-                        ? 'bg-[#F3F6F9] text-white border-[#18202C]'
-                        : 'bg-[#F3F6F9] text-[#001D39] border-[#E3ECF2] hover:bg-[#EAEBF0]'
+                        ? 'bg-[#EAF5FC] text-white border-[#18202C]'
+                        : 'bg-[#EAF5FC] text-[#10243A] border-[#E2F0F9] hover:bg-[#EAEBF0]'
                     }`}
                   >
                     {opt.label}
@@ -897,8 +897,8 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                     onClick={() => setStatus(opt.value)}
                     className={`min-h-[44px] px-3 rounded-[6px] text-[12px] font-medium border transition-colors ${
                       status === opt.value
-                        ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50'
-                        : 'bg-[#F3F6F9] text-[#001D39] border-[#E3ECF2] hover:bg-[#EAEBF0]'
+                        ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50'
+                        : 'bg-[#EAF5FC] text-[#10243A] border-[#E2F0F9] hover:bg-[#EAEBF0]'
                     }`}
                   >
                     {opt.label}
@@ -910,18 +910,18 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
 
           {/* Split Payment Breakdown */}
           {paymentMethod === 'split' && (
-            <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3 space-y-2.5">
+            <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[12px] font-semibold text-[#001D39] flex items-center gap-1.5">
-                  <Split className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
+                <span className="text-[12px] font-semibold text-[#10243A] flex items-center gap-1.5">
+                  <Split className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" />
                   Split Breakdown
                 </span>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
                     className={`text-[12px] font-mono tabular-nums font-semibold ${
                       Math.abs(splitSum - liveTotals.finalTotal) <= 0.5
-                        ? 'text-[#15803D]'
-                        : 'text-[#B91C1C]'
+                        ? 'text-[#0F7B4B]'
+                        : 'text-[#C53045]'
                     }`}
                   >
                     {formatINR(splitSum)} / {formatINR(liveTotals.finalTotal)}
@@ -929,7 +929,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                   <button
                     type="button"
                     onClick={handleSplitEvenly}
-                    className="min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E3ECF2] text-[12px] font-semibold text-[#15803D] [@media(hover:hover)]:hover:bg-[#0A4174]/24 whitespace-nowrap"
+                    className="min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E2F0F9] text-[12px] font-semibold text-[#0F7B4B] [@media(hover:hover)]:hover:bg-[#1769AA]/24 whitespace-nowrap"
                   >
                     Split Evenly
                   </button>
@@ -938,7 +938,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                     onClick={() =>
                       setSplitShares((prev) => [...prev, { method: 'upi', amountStr: '0' }])
                     }
-                    className="min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E3ECF2] text-[12px] font-semibold text-[#001D39] [@media(hover:hover)]:hover:bg-[#F3F6F9] whitespace-nowrap"
+                    className="min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E2F0F9] text-[12px] font-semibold text-[#10243A] [@media(hover:hover)]:hover:bg-[#EAF5FC] whitespace-nowrap"
                   >
                     + Share
                   </button>
@@ -960,7 +960,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                           )
                         )
                       }
-                      className="min-h-[44px] px-2.5 rounded-[6px] bg-[#FFFFFF] border border-[#E3ECF2] text-[16px] md:text-[13px] text-[#001D39]"
+                      className="min-h-[44px] px-2.5 rounded-[6px] bg-[#FFFFFF] border border-[#E2F0F9] text-[16px] md:text-[13px] text-[#10243A]"
                     >
                       <option value="cash">Cash</option>
                       <option value="upi">UPI</option>
@@ -979,7 +979,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                           prev.map((s, i) => (i === idx ? { ...s, amountStr: e.target.value } : s))
                         )
                       }
-                      className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E3ECF2] text-[16px] md:text-[13px] font-mono tabular-nums text-[#001D39]"
+                      className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E2F0F9] text-[16px] md:text-[13px] font-mono tabular-nums text-[#10243A]"
                     />
                     <button
                       type="button"
@@ -988,7 +988,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
                       onClick={() =>
                         setSplitShares((prev) => prev.filter((_, i) => i !== idx))
                       }
-                      className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#DC2626]/30 bg-[#DC2626]/12 text-[#B91C1C] disabled:opacity-40 inline-flex items-center justify-center"
+                      className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#E5485D]/30 bg-[#E5485D]/12 text-[#C53045] disabled:opacity-40 inline-flex items-center justify-center"
                     >
                       <Trash2 className="w-4 h-4" aria-hidden="true" />
                     </button>
@@ -1031,12 +1031,12 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
 
         {/* Previous Audit Trail */}
         {bill.auditLog && bill.auditLog.length > 0 && (
-          <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3 space-y-1.5 text-[12px] text-[#567C8E]">
-            <div className="font-medium text-[#001D39]">
+          <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3 space-y-1.5 text-[12px] text-[#567C8E]">
+            <div className="font-medium text-[#10243A]">
               Edit History ({bill.auditLog.length})
             </div>
             {bill.auditLog.slice(0, 3).map((entry) => (
-              <div key={entry.id} className="flex flex-wrap justify-between gap-2 border-t border-[#E3ECF2]/50 pt-1">
+              <div key={entry.id} className="flex flex-wrap justify-between gap-2 border-t border-[#E2F0F9]/50 pt-1">
                 <span>
                   {formatINR(entry.originalAmount)} → {formatINR(entry.newAmount)} ({entry.reason})
                 </span>
@@ -1050,9 +1050,9 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
 
         {/* Staff must provide live Admin PIN authorization to modify settled bills */}
         {!isAdmin && (
-          <div className="bg-[#F3F6F9] border border-[#16A34A]/30 rounded-[8px] p-3.5 space-y-2">
-            <label htmlFor="edit-bill-admin-pin" className="block text-xs font-semibold text-[#001D39]">
-              Admin Authorization PIN Required <span className="text-[#B91C1C]">*</span>
+          <div className="bg-[#EAF5FC] border border-[#16A765]/30 rounded-[8px] p-3.5 space-y-2">
+            <label htmlFor="edit-bill-admin-pin" className="block text-xs font-semibold text-[#10243A]">
+              Admin Authorization PIN Required <span className="text-[#C53045]">*</span>
             </label>
             <input
               id="edit-bill-admin-pin"
@@ -1062,7 +1062,7 @@ export const EditBillModal: React.FC<EditBillModalProps> = ({
               value={adminPin}
               onChange={(e) => setAdminPin(e.target.value.replace(/\D/g, ''))}
               placeholder="Enter 4-digit Admin PIN"
-              className="w-full min-h-[44px] px-3 text-center tracking-[0.4em] font-mono font-semibold text-sm bg-[#FFFFFF] border border-[#E3ECF2] rounded-[6px] text-[#001D39]"
+              className="w-full min-h-[44px] px-3 text-center tracking-[0.4em] font-mono font-semibold text-sm bg-[#FFFFFF] border border-[#E2F0F9] rounded-[6px] text-[#10243A]"
             />
           </div>
         )}

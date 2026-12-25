@@ -77,8 +77,8 @@ export const TransferTableModal: React.FC<TransferTableModalProps> = ({
     >
       <form id={formId} onSubmit={handleTransfer} className="space-y-4">
         {availableTables.length === 0 ? (
-          <div className="p-4 bg-[#DC2626]/12 border border-[#DC2626]/30 rounded-[10px] text-center">
-            <p className="text-[13px] text-[#B91C1C] font-semibold">
+          <div className="p-4 bg-[#E5485D]/12 border border-[#E5485D]/30 rounded-[10px] text-center">
+            <p className="text-[13px] text-[#C53045] font-semibold">
               No other tables are currently available for transfer.
             </p>
           </div>
@@ -106,13 +106,13 @@ export const TransferTableModal: React.FC<TransferTableModalProps> = ({
                         aria-pressed={targetTableId === t.id}
                         className={`min-h-[58px] p-3 rounded-[10px] text-left transition-all ${
                           targetTableId === t.id
-                            ? 'border-2 border-[#0A4174] bg-[#0A4174]/22 text-[#001D39]'
-                            : 'border border-[#E3ECF2] bg-[#F3F6F9] text-[#001D39] hover:border-[#C7D9E5]'
+                            ? 'border-2 border-[#1769AA] bg-[#1769AA]/22 text-[#10243A]'
+                            : 'border border-[#E2F0F9] bg-[#EAF5FC] text-[#10243A] hover:border-[#D4E5F0]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-[13px] text-[#001D39] truncate">{t.name}</span>
-                          <span className="text-[12px] font-mono tabular-nums font-semibold text-[#15803D] shrink-0">
+                          <span className="font-semibold text-[13px] text-[#10243A] truncate">{t.name}</span>
+                          <span className="text-[12px] font-mono tabular-nums font-semibold text-[#0F7B4B] shrink-0">
                             {formatINR(t.ratePerHour)}/hr
                           </span>
                         </div>
@@ -129,7 +129,7 @@ export const TransferTableModal: React.FC<TransferTableModalProps> = ({
         )}
 
         <div>
-          <label htmlFor="transfer-table-reason" className="block text-[12px] font-medium text-[#001D39] mb-1.5">
+          <label htmlFor="transfer-table-reason" className="block text-[12px] font-medium text-[#10243A] mb-1.5">
             Reason for Transfer (Optional)
           </label>
           <input

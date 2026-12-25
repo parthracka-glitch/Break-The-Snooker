@@ -176,7 +176,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
     <div className="space-y-6">
       {/* Compact 4-Stat Strip */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 flex flex-col justify-between">
+        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#1769AA] rounded-[14px] p-4 flex flex-col justify-between shadow-brk-card">
           <div className="flex items-center justify-between gap-1 text-[#567C8E] text-[11px] sm:text-[12px] font-medium">
             <span className="truncate">Today&apos;s Revenue</span>
             <div className="flex items-center gap-1.5">
@@ -186,20 +186,20 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
                   onClick={toggleRevenueVisibility}
                   title={isRevenueHidden ? 'Show revenue' : 'Hide revenue'}
                   aria-label={isRevenueHidden ? 'Show revenue' : 'Hide revenue'}
-                  className="w-7 h-7 rounded-[7px] border border-[#E3ECF2] bg-[#F3F6F9] hover:border-[#C7D9E5] text-[#567C8E] hover:text-[#001D39] flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-[7px] border border-[#D4E5F0] bg-[#EAF5FC] hover:bg-[#DCEFFA] text-[#567C8E] hover:text-[#10243A] flex items-center justify-center transition-colors"
                 >
                   {isRevenueHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
               )}
-              <span className="w-7 h-7 rounded-[7px] bg-[#E3ECF2] text-[#0A4174] border border-[#C7D9E5] flex items-center justify-center">
+              <span className="w-7 h-7 rounded-[7px] bg-[#DCEFFA] text-[#1769AA] border border-[#C4DFEF] flex items-center justify-center">
                 <Banknote className="w-4 h-4" />
               </span>
             </div>
           </div>
-          <div className="text-[22px] sm:text-[24px] font-bold text-[#001D39] mt-2 tabular-nums tracking-tight">
+          <div className="text-[22px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight">
             {isRevenueHidden ? '₹ ••••••' : formatINR(todayRevenue)}
           </div>
-          <div className="text-[11px] text-[#567C8E] mt-1 flex items-center justify-between">
+          <div className="text-[11px] text-[#71869A] mt-1 flex items-center justify-between">
             <span>Settled today</span>
             <span className="font-mono text-[#567C8E]">
               Mo: {isRevenueHidden ? '••••' : formatINR(monthlyRevenue)}
@@ -207,47 +207,47 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 flex flex-col justify-between">
+        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#249C9A] rounded-[14px] p-4 flex flex-col justify-between shadow-brk-card">
           <div className="flex items-center justify-between text-[#567C8E] text-[12px] font-medium">
             <span>Available Tables</span>
-            <span className="w-7 h-7 rounded-[7px] bg-[#4E8EA2]/15 text-[#4E8EA2] border border-[#6EA2B3]/35 flex items-center justify-center">
+            <span className="w-7 h-7 rounded-[7px] bg-[#D9F1EF] text-[#249C9A] border border-[#B9E5F2] flex items-center justify-center">
               <Grid className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-[22px] sm:text-[24px] font-bold text-[#001D39] mt-2 tabular-nums tracking-tight">
-            {availableTablesCount} <span className="text-[15px] font-medium text-[#567C8E]">/ {tables.length}</span>
+          <div className="text-[22px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight">
+            {availableTablesCount} <span className="text-[15px] font-medium text-[#71869A]">/ {tables.length}</span>
           </div>
-          <div className="text-[11px] text-[#567C8E] mt-1">
+          <div className="text-[11px] text-[#71869A] mt-1">
             {poolFree} Pool · {snookerFree} Snooker free
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 flex flex-col justify-between">
+        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#2685B5] rounded-[14px] p-4 flex flex-col justify-between shadow-brk-card">
           <div className="flex items-center justify-between text-[#567C8E] text-[12px] font-medium">
             <span>Active Sessions</span>
-            <span className="w-7 h-7 rounded-[7px] bg-[#49769F]/15 text-[#49769F] border border-[#C7D9E5] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-[7px] bg-[#E3F5F8] text-[#2685B5] border border-[#C4DFEF] flex items-center justify-center">
               <Clock className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-[22px] sm:text-[24px] font-bold text-[#001D39] mt-2 tabular-nums tracking-tight">
+          <div className="text-[22px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight">
             {activeSessionsCount}
           </div>
-          <div className="text-[11px] text-[#567C8E] mt-1">
+          <div className="text-[11px] text-[#71869A] mt-1">
             {activeSessionsCount === 0 ? 'All tables idle' : 'Live timers running'}
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 flex flex-col justify-between">
+        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#49769F] rounded-[14px] p-4 flex flex-col justify-between shadow-brk-card">
           <div className="flex items-center justify-between text-[#567C8E] text-[12px] font-medium">
             <span>Today&apos;s Bookings</span>
-            <span className="w-7 h-7 rounded-[7px] bg-[#E3ECF2] text-[#567C8E] border border-[#C7D9E5] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-[7px] bg-[#DCEFFA] text-[#49769F] border border-[#C4DFEF] flex items-center justify-center">
               <Calendar className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-[22px] sm:text-[24px] font-bold text-[#001D39] mt-2 tabular-nums tracking-tight">
+          <div className="text-[22px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight">
             {todaysBookings.length + todaysWalkInCount}
           </div>
-          <div className="text-[11px] text-[#567C8E] mt-1">
+          <div className="text-[11px] text-[#71869A] mt-1">
             {bookings.filter((b) => b.status === 'pending_verification').length} pending PIN · {todaysWalkInCount} walk-in
           </div>
         </div>
@@ -255,17 +255,17 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
 
       {/* Low Stock Alert Strip */}
       {lowStockItems.length > 0 && (
-        <div className="bg-[#0A4174]/10 border border-[#0A4174]/35 rounded-[12px] px-4 py-2.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-[13px] text-[#001D39]">
-            <AlertTriangle className="w-4 h-4 text-[#0A4174] shrink-0" />
+        <div className="bg-[#1769AA]/10 border border-[#1769AA]/35 rounded-[12px] px-4 py-2.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-[13px] text-[#10243A]">
+            <AlertTriangle className="w-4 h-4 text-[#1769AA] shrink-0" />
             <span>
-              <strong className="font-semibold text-[#0A4174]">{lowStockItems.length} item(s)</strong> running low in stock.
+              <strong className="font-semibold text-[#1769AA]">{lowStockItems.length} item(s)</strong> running low in stock.
             </span>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('inventory')}
-            className="text-[12px] font-semibold text-[#0A4174] hover:underline shrink-0"
+            className="text-[12px] font-semibold text-[#1769AA] hover:underline shrink-0"
           >
             Restock →
           </button>
@@ -277,9 +277,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-wrap">
             <div>
-              <h2 className="text-[18px] font-semibold text-[#001D39] flex items-center gap-2">
+              <h2 className="text-[18px] font-semibold text-[#10243A] flex items-center gap-2">
+                <span className="w-[3px] h-5 rounded-full bg-[#2685B5]" aria-hidden="true" />
                 Live Tables
-                <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F3F6F9] border border-[#E3ECF2] text-[#567C8E]">
+                <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#DCEFFA] border border-[#C4DFEF] text-[#1769AA]">
                   {tables.length} total
                 </span>
               </h2>
@@ -290,7 +291,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex flex-wrap gap-1.5 bg-[#E3ECF2] border border-[#E3ECF2] p-1 rounded-[10px]">
+            <div className="flex flex-wrap gap-1.5 bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px]">
               {filterChips.map((chip) => {
                 const active = liveFilter === chip.id;
                 return (
@@ -300,8 +301,8 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
                     onClick={() => setLiveFilter(chip.id)}
                     className={`px-3 py-1.5 rounded-[7px] text-[12px] font-medium transition-colors whitespace-nowrap ${
                       active
-                        ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold'
-                        : 'text-[#567C8E] hover:text-[#001D39] hover:bg-[#F3F6F9]'
+                        ? 'bg-[#1769AA] text-[#FFFFFF] font-semibold'
+                        : 'text-[#567C8E] hover:text-[#10243A] hover:bg-[#EAF5FC]'
                     }`}
                   >
                     {chip.label} <span className="text-[11px] opacity-75 font-mono">{chip.count}</span>
@@ -313,7 +314,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
             <button
               type="button"
               onClick={() => openWalkInModal(null)}
-              className="min-h-[38px] px-3.5 rounded-[10px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[12px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+              className="min-h-[38px] px-3.5 rounded-[10px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[12px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Plus className="w-3.5 h-3.5" /> Walk-in Session
             </button>
@@ -324,22 +325,22 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#567C8E]">
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#16A34A]" /> Available
+              <span className="w-2 h-2 rounded-full bg-[#16A765]" /> Available
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#DC2626]" /> Occupied
+              <span className="w-2 h-2 rounded-full bg-[#E5485D]" /> Occupied
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#49769F]" /> Reserved
+              <span className="w-2 h-2 rounded-full bg-[#2685B5]" /> Reserved
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#6B7280]" /> Maintenance
+              <span className="w-2 h-2 rounded-full bg-[#718096]" /> Maintenance
             </span>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('tables')}
-            className="text-[12px] font-semibold text-[#49769F] hover:text-[#0A4174] inline-flex items-center gap-1"
+            className="text-[12px] font-semibold text-[#2685B5] hover:text-[#1769AA] inline-flex items-center gap-1"
           >
             Manage All Tables <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -353,8 +354,8 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
               data-area-section={section.area}
               className={`rounded-[14px] p-3.5 sm:p-4 border space-y-3.5 ${
                 section.area === 'ac'
-                  ? 'bg-[#E3ECF2]/65 border-[#49769F]/20'
-                  : 'bg-[#FFFFFF]/75 border-[#E3ECF2]'
+                  ? 'bg-[#F7FBFE]/85 border-[#D4E5F0]'
+                  : 'bg-[#F7FBFE]/70 border-[#D4E5F0]'
               }`}
             >
               <TableAreaHeader
@@ -390,11 +391,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
       {/* Bottom: Recent Transactions + Owner Branch Switcher */}
       <div className={`grid grid-cols-1 ${isSuperAdmin ? 'xl:grid-cols-3' : ''} gap-4`}>
         <div
-          className={`${isSuperAdmin ? 'xl:col-span-2' : ''} bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden flex flex-col`}
+          className={`${isSuperAdmin ? 'xl:col-span-2' : ''} bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden flex flex-col`}
         >
-          <div className="px-5 py-4 border-b border-[#E3ECF2] flex flex-wrap items-center justify-between gap-2">
+          <div className="px-5 py-4 border-b border-[#E2F0F9] flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-[15px] font-semibold text-[#001D39]">Recent Transactions</h3>
+              <h3 className="text-[15px] font-semibold text-[#10243A]">Recent Transactions</h3>
               <p className="text-[12px] text-[#567C8E]">Latest settled bills</p>
             </div>
             <div className="flex items-center gap-4">
@@ -402,16 +403,16 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
                 <button
                   type="button"
                   onClick={() => onNavigate('analytics')}
-                  className="text-[12px] font-semibold text-[#567C8E] hover:text-[#001D39] inline-flex items-center gap-1"
+                  className="text-[12px] font-semibold text-[#567C8E] hover:text-[#10243A] inline-flex items-center gap-1"
                 >
-                  <TrendingUp className="w-3.5 h-3.5 text-[#0A4174]" />
+                  <TrendingUp className="w-3.5 h-3.5 text-[#1769AA]" />
                   <span>Analytics</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => onNavigate('billing')}
-                className="text-[12px] font-semibold text-[#15803D] hover:underline inline-flex items-center gap-1"
+                className="text-[12px] font-semibold text-[#0F7B4B] hover:underline inline-flex items-center gap-1"
               >
                 <span>All Bills</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -421,20 +422,20 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
 
           {recentTransactions.length === 0 ? (
             <div className="p-8 text-center text-[13px] text-[#567C8E] flex flex-col items-center justify-center flex-1">
-              <Receipt className="w-6 h-6 text-[#C7D9E5] mb-2" />
+              <Receipt className="w-6 h-6 text-[#D4E5F0] mb-2" />
               No bills recorded yet.
             </div>
           ) : (
-            <div className="divide-y divide-[#E3ECF2] text-[13px]">
+            <div className="divide-y divide-[#E2F0F9] text-[13px]">
               {recentTransactions.map((bill) => (
                 <button
                   key={bill.id}
                   type="button"
                   onClick={() => setActiveBillModal(bill)}
-                  className="w-full px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#F3F6F9] text-left transition-colors"
+                  className="w-full px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#EAF5FC] text-left transition-colors"
                 >
                   <div className="min-w-0">
-                    <div className="font-medium text-[#001D39] truncate">
+                    <div className="font-medium text-[#10243A] truncate">
                       {bill.customerName}{' '}
                       <span className="text-[11px] font-mono text-[#567C8E]">· {bill.invoiceNumber}</span>
                     </div>
@@ -443,7 +444,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono font-semibold text-[#15803D]">{formatINR(bill.finalTotal)}</div>
+                    <div className="font-mono font-semibold text-[#0F7B4B]">{formatINR(bill.finalTotal)}</div>
                     <div className="text-[10px] uppercase text-[#567C8E]">{bill.paymentMethod}</div>
                   </div>
                 </button>
@@ -454,35 +455,35 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
 
         {/* Owner Multi-Branch Consolidated Summary & Switcher */}
         {isSuperAdmin && (
-          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 space-y-3">
+          <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-[7px] bg-[#F3F6F9] border border-[#C7D9E5] text-[#0A4174] flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-[7px] bg-[#EAF5FC] border border-[#D4E5F0] text-[#1769AA] flex items-center justify-center shrink-0">
                   <Building2 className="w-4 h-4" />
                 </span>
                 <div>
-                  <h3 className="text-[14px] font-semibold text-[#001D39]">All 3 Branches</h3>
+                  <h3 className="text-[14px] font-semibold text-[#10243A]">All 3 Branches</h3>
                   <p className="text-[11px] text-[#567C8E]">Consolidated totals &amp; switcher</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('branches')}
-                className="text-[11px] font-semibold text-[#15803D] hover:underline whitespace-nowrap"
+                className="text-[11px] font-semibold text-[#0F7B4B] hover:underline whitespace-nowrap"
               >
                 Manage →
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-2 rounded-[10px] bg-[#E3ECF2] border border-[#E3ECF2] p-2.5 text-[11px]">
+            <div className="grid grid-cols-2 gap-2 rounded-[10px] bg-[#E2F0F9] border border-[#E2F0F9] p-2.5 text-[11px]">
               <div>
                 <div className="text-[#567C8E]">Network Today</div>
-                <div className="text-[14px] font-mono font-bold text-[#15803D] tabular-nums">
+                <div className="text-[14px] font-mono font-bold text-[#0F7B4B] tabular-nums">
                   {isRevenueHidden ? '₹ ••••' : formatINR(consolidatedTotals.revenue)}
                 </div>
               </div>
               <div>
                 <div className="text-[#567C8E]">Active Tables</div>
-                <div className="text-[14px] font-mono font-bold text-[#001D39] tabular-nums">
+                <div className="text-[14px] font-mono font-bold text-[#10243A] tabular-nums">
                   {consolidatedTotals.activeTables}/{consolidatedTotals.totalTables}
                 </div>
               </div>
@@ -497,15 +498,15 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
                     onClick={() => switchBranch(branch.id)}
                     className={`w-full text-left p-3 rounded-[10px] border transition-colors ${
                       isCurrent
-                        ? 'bg-[#0A4174]/25 border-[#16A34A]/40 text-[#001D39]'
-                        : 'bg-[#F3F6F9] border-[#E3ECF2] hover:border-[#C7D9E5] text-[#001D39]'
+                        ? 'bg-[#1769AA]/25 border-[#16A765]/40 text-[#10243A]'
+                        : 'bg-[#EAF5FC] border-[#E2F0F9] hover:border-[#D4E5F0] text-[#10243A]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[13px] font-semibold">{branch.name}</span>
                       <span
                         className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                          isCurrent ? 'bg-[#0A4174] text-[#FFFFFF]' : 'bg-[#E3ECF2] text-[#567C8E] border border-[#E3ECF2]'
+                          isCurrent ? 'bg-[#1769AA] text-[#FFFFFF]' : 'bg-[#E2F0F9] text-[#567C8E] border border-[#E2F0F9]'
                         }`}
                       >
                         {isCurrent ? 'Active' : 'Switch'}
@@ -513,7 +514,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
                     </div>
                     <div className="flex items-center justify-between mt-1.5 text-[11px] text-[#567C8E]">
                       <span>{activeTables}/{totalTables} active</span>
-                      <span className="font-mono font-semibold text-[#15803D]">
+                      <span className="font-mono font-semibold text-[#0F7B4B]">
                         {isRevenueHidden ? '₹ ••••' : formatINR(todayRev)}
                       </span>
                     </div>

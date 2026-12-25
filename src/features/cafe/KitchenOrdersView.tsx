@@ -30,26 +30,26 @@ export const KitchenOrdersView: React.FC = () => {
     {
       id: 'pending',
       title: 'New Tickets',
-      icon: <BellRing className="w-4 h-4 text-[#15803D]" />,
-      color: 'bg-[#FFFFFF] border-[#E3ECF2]',
+      icon: <BellRing className="w-4 h-4 text-[#0F7B4B]" />,
+      color: 'bg-[#FFFFFF] border-[#E2F0F9]',
     },
     {
       id: 'cooking',
       title: 'Preparing',
-      icon: <Flame className="w-4 h-4 text-[#15803D]" />,
-      color: 'bg-[#FFFFFF] border-[#E3ECF2]',
+      icon: <Flame className="w-4 h-4 text-[#0F7B4B]" />,
+      color: 'bg-[#FFFFFF] border-[#E2F0F9]',
     },
     {
       id: 'ready',
       title: 'Ready for Service',
-      icon: <CheckCircle2 className="w-4 h-4 text-[#15803D]" />,
-      color: 'bg-[#FFFFFF] border-[#E3ECF2]',
+      icon: <CheckCircle2 className="w-4 h-4 text-[#0F7B4B]" />,
+      color: 'bg-[#FFFFFF] border-[#E2F0F9]',
     },
     {
       id: 'served',
       title: 'Served to Guest',
       icon: <Clock className="w-4 h-4 text-[#567C8E]" />,
-      color: 'bg-[#F3F6F9] border-[#E3ECF2]',
+      color: 'bg-[#EAF5FC] border-[#E2F0F9]',
     },
   ];
 
@@ -57,8 +57,8 @@ export const KitchenOrdersView: React.FC = () => {
     <div className="space-y-4 sm:space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-lg sm:text-xl font-medium text-[#001D39] flex items-center gap-2">
-          <ChefHat className="w-5 h-5 text-[#15803D]" /> Kitchen Order Ticket (KOT) Display
+        <h2 className="text-lg sm:text-xl font-medium text-[#10243A] flex items-center gap-2">
+          <ChefHat className="w-5 h-5 text-[#0F7B4B]" /> Kitchen Order Ticket (KOT) Display
         </h2>
         <p className="text-xs text-[#567C8E] mt-0.5">
           Real-time kitchen display unit (KDU) for stewards and culinary team
@@ -72,8 +72,8 @@ export const KitchenOrdersView: React.FC = () => {
           onClick={() => setMobileStage('all')}
           className={`min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium whitespace-nowrap transition-colors ${
             mobileStage === 'all'
-              ? 'bg-[#0A4174] text-[#FFFFFF]'
-              : 'bg-[#FFFFFF] text-[#001D39] border border-[#E3ECF2]'
+              ? 'bg-[#1769AA] text-[#FFFFFF]'
+              : 'bg-[#FFFFFF] text-[#10243A] border border-[#E2F0F9]'
           }`}
         >
           All Tickets ({activeOrders.length})
@@ -87,8 +87,8 @@ export const KitchenOrdersView: React.FC = () => {
               onClick={() => setMobileStage(col.id)}
               className={`min-h-[44px] px-3 py-1.5 rounded-[6px] text-xs font-medium whitespace-nowrap transition-colors ${
                 mobileStage === col.id
-                  ? 'bg-[#0A4174] text-[#FFFFFF]'
-                  : 'bg-[#FFFFFF] text-[#001D39] border border-[#E3ECF2]'
+                  ? 'bg-[#1769AA] text-[#FFFFFF]'
+                  : 'bg-[#FFFFFF] text-[#10243A] border border-[#E2F0F9]'
               }`}
             >
               {col.title} ({count})
@@ -111,12 +111,12 @@ export const KitchenOrdersView: React.FC = () => {
               }`}
             >
               {/* Column Header */}
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E3ECF2] px-1">
-                <div className="flex items-center gap-2 font-semibold text-xs text-[#001D39] uppercase tracking-wider">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E2F0F9] px-1">
+                <div className="flex items-center gap-2 font-semibold text-xs text-[#10243A] uppercase tracking-wider">
                   {col.icon}
                   <span>{col.title}</span>
                 </div>
-                <span className="text-xs font-mono font-bold bg-[#F3F6F9] border border-[#E3ECF2] px-2 py-0.5 rounded-[6px] text-[#001D39]">
+                <span className="text-xs font-mono font-bold bg-[#EAF5FC] border border-[#E2F0F9] px-2 py-0.5 rounded-[6px] text-[#10243A]">
                   {colOrders.length}
                 </span>
               </div>
@@ -131,12 +131,12 @@ export const KitchenOrdersView: React.FC = () => {
                   colOrders.map((order) => (
                     <div
                       key={order.id}
-                      className="bg-[#FCFCFD] border border-[#E3ECF2] rounded-[6px] p-4 space-y-3"
+                      className="bg-[#FCFCFD] border border-[#E2F0F9] rounded-[6px] p-4 space-y-3"
                     >
                       {/* Ticket Meta */}
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#001D39] font-mono tabular-nums flex items-center gap-2 flex-wrap">
+                          <div className="text-xs font-bold text-[#10243A] font-mono tabular-nums flex items-center gap-2 flex-wrap">
                             <span>{order.orderNumber}</span>
                             {order.tableName ? (
                               <Badge variant="amber" size="sm">
@@ -161,7 +161,7 @@ export const KitchenOrdersView: React.FC = () => {
                             type="button"
                             onClick={() => setDeletingOrder(order)}
                             aria-label={`Delete order ${order.orderNumber}`}
-                            className="min-w-[44px] min-h-[44px] rounded-[6px] hover:bg-[#DC2626]/12 text-[#567C8E] hover:text-[#B91C1C] flex items-center justify-center transition-colors"
+                            className="min-w-[44px] min-h-[44px] rounded-[6px] hover:bg-[#E5485D]/12 text-[#567C8E] hover:text-[#C53045] flex items-center justify-center transition-colors"
                             title="Delete order ticket (Admin PIN required)"
                           >
                             <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -170,15 +170,15 @@ export const KitchenOrdersView: React.FC = () => {
                       </div>
 
                       {/* Items List */}
-                      <div className="space-y-1.5 py-2 border-y border-[#E3ECF2] text-xs">
+                      <div className="space-y-1.5 py-2 border-y border-[#E2F0F9] text-xs">
                         {order.items.map((item, idx) => (
                           <div key={idx} className="flex justify-between items-start gap-2">
-                            <span className="text-[#001D39]">
+                            <span className="text-[#10243A]">
                               <strong className="font-mono font-medium mr-1">{item.quantity}x</strong>{' '}
                               {item.name}
                             </span>
                             {item.notes && (
-                              <span className="text-[12px] text-[#15803D] font-normal shrink-0">
+                              <span className="text-[12px] text-[#0F7B4B] font-normal shrink-0">
                                 ({item.notes})
                               </span>
                             )}
@@ -215,7 +215,7 @@ export const KitchenOrdersView: React.FC = () => {
                             <Button
                               variant="primary"
                               size="sm"
-                              className="w-full text-xs font-medium bg-[#0A4174] hover:bg-[#001D39] border-transparent text-white"
+                              className="w-full text-xs font-medium bg-[#1769AA] hover:bg-[#10243A] border-transparent text-white"
                               onClick={() => updateOrderStatus(order.id, 'served')}
                             >
                               Confirm Served
@@ -223,8 +223,8 @@ export const KitchenOrdersView: React.FC = () => {
                           )}
 
                           {order.status === 'served' && (
-                            <div className="text-[12px] text-[#15803D] font-semibold flex items-center justify-center w-full py-1.5">
-                              <CheckCircle2 className="w-4 h-4 mr-1 text-[#15803D]" aria-hidden="true" /> Served
+                            <div className="text-[12px] text-[#0F7B4B] font-semibold flex items-center justify-center w-full py-1.5">
+                              <CheckCircle2 className="w-4 h-4 mr-1 text-[#0F7B4B]" aria-hidden="true" /> Served
                             </div>
                           )}
                         </div>
@@ -232,16 +232,16 @@ export const KitchenOrdersView: React.FC = () => {
                         {/* Separate Snacks & Drinks Customer Bill Generation */}
                         {(!order.tableName || order.destination === 'counter' || order.destination === 'takeaway') && (
                           order.isBilled ? (
-                            <div className="text-[12px] font-mono text-[#15803D] font-semibold text-center bg-[#0A4174]/25 border border-[#16A34A]/30 py-1.5 rounded-[6px]">
+                            <div className="text-[12px] font-mono text-[#0F7B4B] font-semibold text-center bg-[#1769AA]/25 border border-[#16A765]/30 py-1.5 rounded-[6px]">
                               ✓ Bill Settled
                             </div>
                           ) : (
                             <Button
                               variant="secondary"
                               size="sm"
-                              className="w-full text-xs font-semibold text-[#15803D] border-[#16A34A]/35 hover:bg-[#F3F6F9]"
+                              className="w-full text-xs font-semibold text-[#0F7B4B] border-[#16A765]/35 hover:bg-[#EAF5FC]"
                               onClick={() => setOrderToSettle(order)}
-                              icon={<Receipt className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />}
+                              icon={<Receipt className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" />}
                             >
                               Generate Bill ({formatINR(order.subtotal)})
                             </Button>

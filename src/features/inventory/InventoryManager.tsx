@@ -637,7 +637,7 @@ export const InventoryManager: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#001D39]">Cafe Stock &amp; Inventory</h2>
+          <h2 className="text-[20px] font-semibold text-[#10243A]">Cafe Stock &amp; Inventory</h2>
           <p className="text-[13px] text-[#567C8E]">
             Stock levels, receiving, write-offs, suppliers, movement history, and multi-branch transfers
           </p>
@@ -663,9 +663,9 @@ export const InventoryManager: React.FC = () => {
 
       {/* 5 KPI Cards (Real Data Only) */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4">
           <div className="text-[12px] text-[#567C8E]">Total Products</div>
-          <div className="text-xl font-bold text-[#001D39] mt-1 tabular-nums">{activeProducts.length}</div>
+          <div className="text-xl font-bold text-[#10243A] mt-1 tabular-nums">{activeProducts.length}</div>
         </div>
         <button
           type="button"
@@ -673,10 +673,10 @@ export const InventoryManager: React.FC = () => {
             setActiveSubTab('stock');
             setStatusFilter('low_stock');
           }}
-          className="text-left bg-[#FFFFFF] border border-[#E3ECF2] hover:border-[#0A4174]/50 rounded-[14px] p-4 transition-colors"
+          className="text-left bg-[#FFFFFF] border border-[#E2F0F9] hover:border-[#1769AA]/50 rounded-[14px] p-4 transition-colors"
         >
           <div className="text-[12px] text-[#567C8E]">Low Stock</div>
-          <div className={`text-xl font-bold mt-1 tabular-nums ${lowOnlyItems.length > 0 ? 'text-[#0A4174]' : 'text-[#15803D]'}`}>
+          <div className={`text-xl font-bold mt-1 tabular-nums ${lowOnlyItems.length > 0 ? 'text-[#1769AA]' : 'text-[#0F7B4B]'}`}>
             {lowOnlyItems.length}
           </div>
         </button>
@@ -686,33 +686,33 @@ export const InventoryManager: React.FC = () => {
             setActiveSubTab('stock');
             setStatusFilter('out_of_stock');
           }}
-          className="text-left bg-[#FFFFFF] border border-[#E3ECF2] hover:border-[#DC2626]/50 rounded-[14px] p-4 transition-colors"
+          className="text-left bg-[#FFFFFF] border border-[#E2F0F9] hover:border-[#E5485D]/50 rounded-[14px] p-4 transition-colors"
         >
           <div className="text-[12px] text-[#567C8E]">Out of Stock</div>
-          <div className={`text-xl font-bold mt-1 tabular-nums ${outOfStockItems.length > 0 ? 'text-[#B91C1C]' : 'text-[#15803D]'}`}>
+          <div className={`text-xl font-bold mt-1 tabular-nums ${outOfStockItems.length > 0 ? 'text-[#C53045]' : 'text-[#0F7B4B]'}`}>
             {outOfStockItems.length}
           </div>
         </button>
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4">
           <div className="text-[12px] text-[#567C8E]">Stock Cost Value</div>
-          <div className="text-xl font-bold text-[#15803D] mt-1 tabular-nums font-mono">
+          <div className="text-xl font-bold text-[#0F7B4B] mt-1 tabular-nums font-mono">
             {formatINR(totalInventoryValue)}
           </div>
         </div>
         <button
           type="button"
           onClick={() => setActiveSubTab('history')}
-          className="text-left bg-[#FFFFFF] border border-[#E3ECF2] hover:border-[#16A34A]/40 rounded-[14px] p-4 transition-colors col-span-2 md:col-span-1"
+          className="text-left bg-[#FFFFFF] border border-[#E2F0F9] hover:border-[#16A765]/40 rounded-[14px] p-4 transition-colors col-span-2 md:col-span-1"
         >
           <div className="text-[12px] text-[#567C8E]">Movements Today</div>
-          <div className="text-xl font-bold text-[#001D39] mt-1 tabular-nums">{movementsToday}</div>
+          <div className="text-xl font-bold text-[#10243A] mt-1 tabular-nums">{movementsToday}</div>
         </button>
       </div>
 
       {/* Low Stock Alerts Strip with Suggested Reorder */}
       {lowStockItems.length > 0 && activeSubTab === 'stock' && (
-        <div className="bg-[#0A4174]/12 border border-[#0A4174]/35 rounded-[12px] p-3.5 space-y-2">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0A4174]">
+        <div className="bg-[#1769AA]/12 border border-[#1769AA]/35 rounded-[12px] p-3.5 space-y-2">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-[#1769AA]">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>Low &amp; Out-of-Stock Alerts ({lowStockItems.length})</span>
           </div>
@@ -722,17 +722,17 @@ export const InventoryManager: React.FC = () => {
               return (
                 <div
                   key={i.id}
-                  className="inline-flex items-center gap-2 bg-[#FFFFFF] border border-[#C7D9E5] rounded-[8px] px-2.5 py-1.5 text-[12px]"
+                  className="inline-flex items-center gap-2 bg-[#FFFFFF] border border-[#D4E5F0] rounded-[8px] px-2.5 py-1.5 text-[12px]"
                 >
-                  <span className="font-medium text-[#001D39]">{i.name}</span>
-                  <span className={`font-mono font-semibold ${(i.stockQuantity ?? 0) <= 0 ? 'text-[#B91C1C]' : 'text-[#0A4174]'}`}>
+                  <span className="font-medium text-[#10243A]">{i.name}</span>
+                  <span className={`font-mono font-semibold ${(i.stockQuantity ?? 0) <= 0 ? 'text-[#C53045]' : 'text-[#1769AA]'}`}>
                     {i.stockQuantity ?? 0} left
                   </span>
                   <span className="text-[#567C8E] text-[11px]">· Reorder +{suggested}</span>
                   <button
                     type="button"
                     onClick={() => openStockIn(i, suggested)}
-                    className="px-2 py-0.5 rounded bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[11px] font-semibold"
+                    className="px-2 py-0.5 rounded bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[11px] font-semibold"
                   >
                     Restock
                   </button>
@@ -745,7 +745,7 @@ export const InventoryManager: React.FC = () => {
 
       {/* Sub-navigation tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap bg-[#FFFFFF] border border-[#E3ECF2] p-1 rounded-[10px] gap-1">
+        <div className="inline-flex flex-wrap bg-[#FFFFFF] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
           {([
             { id: 'stock', label: 'Stock Table', icon: Package },
             { id: 'suppliers', label: 'Suppliers', icon: Truck },
@@ -758,8 +758,8 @@ export const InventoryManager: React.FC = () => {
               onClick={() => setActiveSubTab(id)}
               className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 transition-colors ${
                 activeSubTab === id
-                  ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold'
-                  : 'text-[#567C8E] hover:text-[#001D39]'
+                  ? 'bg-[#1769AA] text-[#FFFFFF] font-semibold'
+                  : 'text-[#567C8E] hover:text-[#10243A]'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
@@ -807,7 +807,7 @@ export const InventoryManager: React.FC = () => {
 
       {/* TAB 1: Stock Table */}
       {activeSubTab === 'stock' && (
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden">
           {filteredProducts.length === 0 ? (
             <div className="p-8 text-center text-[13px] text-[#567C8E]">
               No products match your current filter.
@@ -816,7 +816,7 @@ export const InventoryManager: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[780px]">
                 <thead>
-                  <tr className="border-b border-[#E3ECF2] bg-[#F3F6F9] text-[12px] font-semibold text-[#001D39] uppercase tracking-wider">
+                  <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[12px] font-semibold text-[#10243A] uppercase tracking-wider">
                     <th className="py-3 px-4">Product / SKU</th>
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4">Supplier</th>
@@ -826,7 +826,7 @@ export const InventoryManager: React.FC = () => {
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3ECF2] text-[13px]">
+                <tbody className="divide-y divide-[#E2F0F9] text-[13px]">
                   {filteredProducts.map((item) => {
                     const qty = item.stockQuantity ?? 0;
                     const min = item.minStockThreshold ?? 5;
@@ -841,18 +841,18 @@ export const InventoryManager: React.FC = () => {
                     );
 
                     return (
-                      <tr key={item.id} className="hover:bg-[#F3F6F9]/70 transition-colors">
+                      <tr key={item.id} className="hover:bg-[#EAF5FC]/70 transition-colors">
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-2.5">
                             {item.imageUrl ? (
                               <img
                                 src={item.imageUrl}
                                 alt=""
-                                className="w-8 h-8 rounded-[6px] object-cover border border-[#C7D9E5] shrink-0"
+                                className="w-8 h-8 rounded-[6px] object-cover border border-[#D4E5F0] shrink-0"
                               />
                             ) : null}
                             <div>
-                              <div className="font-medium text-[#001D39]">{item.name}</div>
+                              <div className="font-medium text-[#10243A]">{item.name}</div>
                               <div className="text-[11px] text-[#567C8E] font-mono">
                                 {item.sku || item.id.slice(0, 8)} · Alert ≤ {min}
                               </div>
@@ -865,7 +865,7 @@ export const InventoryManager: React.FC = () => {
                         <td className="py-3 px-4 text-[#567C8E] text-[12px]">
                           {item.supplierName || '—'}
                         </td>
-                        <td className="py-3 px-4 font-mono font-semibold text-[#001D39]">
+                        <td className="py-3 px-4 font-mono font-semibold text-[#10243A]">
                           {qty}{' '}
                           <span className="text-[11px] font-normal text-[#567C8E]">
                             {item.unit || 'pcs'}
@@ -874,7 +874,7 @@ export const InventoryManager: React.FC = () => {
                         <td className="py-3 px-4 font-mono text-[12px]">
                           <span className="text-[#567C8E]">{formatINR(item.purchasePrice || 0)}</span>
                           <span className="text-[#567C8E] mx-1">/</span>
-                          <span className="font-semibold text-[#15803D]">{formatINR(item.price)}</span>
+                          <span className="font-semibold text-[#0F7B4B]">{formatINR(item.price)}</span>
                         </td>
                         <td className="py-3 px-4">{statusBadge}</td>
                         <td className="py-3 px-4">
@@ -884,7 +884,7 @@ export const InventoryManager: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => openStockIn(item)}
-                                  className="px-2.5 py-1.5 rounded-[8px] bg-[#0A4174]/25 hover:bg-[#0A4174]/40 text-[#15803D] text-[12px] font-semibold inline-flex items-center gap-1"
+                                  className="px-2.5 py-1.5 rounded-[8px] bg-[#1769AA]/25 hover:bg-[#1769AA]/40 text-[#0F7B4B] text-[12px] font-semibold inline-flex items-center gap-1"
                                   title="Receive Stock (Stock In)"
                                 >
                                   <Plus className="w-3.5 h-3.5" /> In
@@ -892,7 +892,7 @@ export const InventoryManager: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => openStockOut(item)}
-                                  className="px-2.5 py-1.5 rounded-[8px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#0A4174]/50 text-[#001D39] text-[12px] font-medium inline-flex items-center gap-1"
+                                  className="px-2.5 py-1.5 rounded-[8px] bg-[#EAF5FC] border border-[#D4E5F0] hover:border-[#1769AA]/50 text-[#10243A] text-[12px] font-medium inline-flex items-center gap-1"
                                   title="Remove Stock (Damaged / Expired / Adjust)"
                                 >
                                   <Minus className="w-3.5 h-3.5" /> Out
@@ -904,7 +904,7 @@ export const InventoryManager: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => openEditProduct(item)}
-                                  className="p-1.5 rounded-[8px] border border-[#E3ECF2] hover:bg-[#F3F6F9] text-[#567C8E] hover:text-[#001D39]"
+                                  className="p-1.5 rounded-[8px] border border-[#E2F0F9] hover:bg-[#EAF5FC] text-[#567C8E] hover:text-[#10243A]"
                                   title="Edit Product"
                                   aria-label={`Edit ${item.name}`}
                                 >
@@ -913,7 +913,7 @@ export const InventoryManager: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleArchiveToggle(item)}
-                                  className="p-1.5 rounded-[8px] border border-[#E3ECF2] hover:bg-[#F3F6F9] text-[#567C8E] hover:text-[#0A4174]"
+                                  className="p-1.5 rounded-[8px] border border-[#E2F0F9] hover:bg-[#EAF5FC] text-[#567C8E] hover:text-[#1769AA]"
                                   title={item.isArchived ? 'Restore Product' : 'Archive Product'}
                                   aria-label={item.isArchived ? `Restore ${item.name}` : `Archive ${item.name}`}
                                 >
@@ -941,9 +941,9 @@ export const InventoryManager: React.FC = () => {
       {activeSubTab === 'suppliers' && (
         <div className="space-y-4">
           {suppliers.length === 0 ? (
-            <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-10 text-center space-y-3">
+            <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-10 text-center space-y-3">
               <Truck className="w-8 h-8 text-[#567C8E] mx-auto" />
-              <div className="text-[14px] font-semibold text-[#001D39]">No suppliers added yet</div>
+              <div className="text-[14px] font-semibold text-[#10243A]">No suppliers added yet</div>
               <p className="text-[12px] text-[#567C8E]">
                 {isAdmin
                   ? 'Add beverage, snack, and cafe suppliers to link with products and stock deliveries.'
@@ -962,24 +962,24 @@ export const InventoryManager: React.FC = () => {
                 return (
                   <div
                     key={sup.id}
-                    className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 flex flex-col justify-between gap-3"
+                    className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4 flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="text-[15px] font-semibold text-[#001D39]">{sup.name}</div>
+                          <div className="text-[15px] font-semibold text-[#10243A]">{sup.name}</div>
                           {sup.businessName && (
-                            <div className="text-[12px] text-[#15803D] font-medium">{sup.businessName}</div>
+                            <div className="text-[12px] text-[#0F7B4B] font-medium">{sup.businessName}</div>
                           )}
                         </div>
                         <Badge variant="slate" size="sm">{linkedCount} items</Badge>
                       </div>
                       <div className="text-[12px] text-[#567C8E] space-y-0.5 pt-1">
-                        {sup.contactPerson && <div>Contact: <span className="text-[#001D39]">{sup.contactPerson}</span></div>}
-                        <div className="font-mono text-[#001D39]">{sup.phone}</div>
+                        {sup.contactPerson && <div>Contact: <span className="text-[#10243A]">{sup.contactPerson}</span></div>}
+                        <div className="font-mono text-[#10243A]">{sup.phone}</div>
                         {sup.email && <div className="text-[#567C8E] break-all">{sup.email}</div>}
                         {sup.gstin && (
-                          <div className="font-mono text-[11px] text-[#15803D]">
+                          <div className="font-mono text-[11px] text-[#0F7B4B]">
                             GSTIN: {sup.gstin}
                           </div>
                         )}
@@ -988,18 +988,18 @@ export const InventoryManager: React.FC = () => {
                       </div>
                     </div>
                     {isAdmin && (
-                      <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E3ECF2]">
+                      <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E2F0F9]">
                         <button
                           type="button"
                           onClick={() => openEditSupplier(sup)}
-                          className="px-2.5 py-1.5 rounded-[7px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#16A34A]/40 text-[#001D39] text-[12px] inline-flex items-center gap-1"
+                          className="px-2.5 py-1.5 rounded-[7px] bg-[#EAF5FC] border border-[#D4E5F0] hover:border-[#16A765]/40 text-[#10243A] text-[12px] inline-flex items-center gap-1"
                         >
                           <Edit2 className="w-3.5 h-3.5" /> Edit
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteSupplier(sup)}
-                          className="p-1.5 rounded-[7px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] hover:bg-[#DC2626] hover:text-white"
+                          className="p-1.5 rounded-[7px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] hover:bg-[#E5485D] hover:text-white"
                           aria-label={`Delete supplier ${sup.name}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1018,12 +1018,12 @@ export const InventoryManager: React.FC = () => {
       {isSuperAdmin && activeSubTab === 'transfers' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex flex-wrap bg-[#FFFFFF] border border-[#E3ECF2] p-1 rounded-[10px] gap-1">
+            <div className="inline-flex flex-wrap bg-[#FFFFFF] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
               <button
                 type="button"
                 onClick={() => setBranchView('all')}
                 className={`px-3 py-1.5 rounded-[7px] text-[12px] font-medium ${
-                  branchView === 'all' ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
+                  branchView === 'all' ? 'bg-[#1769AA] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#10243A]'
                 }`}
               >
                 Consolidated (All 3)
@@ -1034,7 +1034,7 @@ export const InventoryManager: React.FC = () => {
                   type="button"
                   onClick={() => setBranchView(b.id)}
                   className={`px-3 py-1.5 rounded-[7px] text-[12px] font-medium ${
-                    branchView === b.id ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
+                    branchView === b.id ? 'bg-[#1769AA] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#10243A]'
                   }`}
                 >
                   {b.shortName}
@@ -1043,11 +1043,11 @@ export const InventoryManager: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden">
+          <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="border-b border-[#E3ECF2] bg-[#F3F6F9] text-[12px] font-semibold text-[#001D39] uppercase tracking-wider">
+                  <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[12px] font-semibold text-[#10243A] uppercase tracking-wider">
                     <th className="py-3 px-4">Product</th>
                     <th className="py-3 px-4">Category</th>
                     {(branchView === 'all' || branchView === 'katraj') && <th className="py-3 px-4 text-right">Katraj</th>}
@@ -1056,22 +1056,22 @@ export const InventoryManager: React.FC = () => {
                     {branchView === 'all' && <th className="py-3 px-4 text-right">Total</th>}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3ECF2] text-[13px]">
+                <tbody className="divide-y divide-[#E2F0F9] text-[13px]">
                   {consolidatedRows.rows.map((r) => (
-                    <tr key={r.name} className="hover:bg-[#F3F6F9]/60">
-                      <td className="py-2.5 px-4 font-medium text-[#001D39]">{r.name}</td>
+                    <tr key={r.name} className="hover:bg-[#EAF5FC]/60">
+                      <td className="py-2.5 px-4 font-medium text-[#10243A]">{r.name}</td>
                       <td className="py-2.5 px-4 capitalize text-[#567C8E]">{r.category.replace('_', ' ')}</td>
                       {(branchView === 'all' || branchView === 'katraj') && (
-                        <td className="py-2.5 px-4 text-right font-mono text-[#001D39]">{r.katraj}</td>
+                        <td className="py-2.5 px-4 text-right font-mono text-[#10243A]">{r.katraj}</td>
                       )}
                       {(branchView === 'all' || branchView === 'gangadham') && (
-                        <td className="py-2.5 px-4 text-right font-mono text-[#001D39]">{r.gangadham}</td>
+                        <td className="py-2.5 px-4 text-right font-mono text-[#10243A]">{r.gangadham}</td>
                       )}
                       {(branchView === 'all' || branchView === 'camp') && (
-                        <td className="py-2.5 px-4 text-right font-mono text-[#001D39]">{r.camp}</td>
+                        <td className="py-2.5 px-4 text-right font-mono text-[#10243A]">{r.camp}</td>
                       )}
                       {branchView === 'all' && (
-                        <td className="py-2.5 px-4 text-right font-mono font-bold text-[#15803D]">
+                        <td className="py-2.5 px-4 text-right font-mono font-bold text-[#0F7B4B]">
                           {r.total} <span className="text-[11px] font-normal text-[#567C8E]">{r.unit}</span>
                         </td>
                       )}
@@ -1082,8 +1082,8 @@ export const InventoryManager: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#E3ECF2] text-[13px] font-semibold text-[#001D39]">
+          <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[#E2F0F9] text-[13px] font-semibold text-[#10243A]">
               Branch Transfer History ({stockTransfers.length})
             </div>
             {stockTransfers.length === 0 ? (
@@ -1094,7 +1094,7 @@ export const InventoryManager: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[680px]">
                   <thead>
-                    <tr className="border-b border-[#E3ECF2] bg-[#F3F6F9] text-[11px] font-semibold text-[#567C8E] uppercase tracking-wider">
+                    <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[11px] font-semibold text-[#567C8E] uppercase tracking-wider">
                       <th className="py-2.5 px-4">Ref #</th>
                       <th className="py-2.5 px-4">Date</th>
                       <th className="py-2.5 px-4">Product</th>
@@ -1104,14 +1104,14 @@ export const InventoryManager: React.FC = () => {
                       <th className="py-2.5 px-4">By</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E3ECF2] text-[12px]">
+                  <tbody className="divide-y divide-[#E2F0F9] text-[12px]">
                     {stockTransfers.map((trf) => (
                       <tr key={trf.id}>
-                        <td className="py-2.5 px-4 font-mono font-semibold text-[#15803D]">{trf.transferRef}</td>
+                        <td className="py-2.5 px-4 font-mono font-semibold text-[#0F7B4B]">{trf.transferRef}</td>
                         <td className="py-2.5 px-4 text-[#567C8E] whitespace-nowrap">{formatDateTime(trf.createdAt)}</td>
-                        <td className="py-2.5 px-4 font-medium text-[#001D39]">{trf.itemName}</td>
-                        <td className="py-2.5 px-4 font-mono text-[#001D39]">{trf.quantity} {trf.unit}</td>
-                        <td className="py-2.5 px-4 text-[#001D39] capitalize">{trf.fromBranchId} → {trf.toBranchId}</td>
+                        <td className="py-2.5 px-4 font-medium text-[#10243A]">{trf.itemName}</td>
+                        <td className="py-2.5 px-4 font-mono text-[#10243A]">{trf.quantity} {trf.unit}</td>
+                        <td className="py-2.5 px-4 text-[#10243A] capitalize">{trf.fromBranchId} → {trf.toBranchId}</td>
                         <td className="py-2.5 px-4"><Badge variant="emerald" size="sm">{trf.status}</Badge></td>
                         <td className="py-2.5 px-4 text-[#567C8E]">{trf.performedBy}</td>
                       </tr>
@@ -1162,14 +1162,14 @@ export const InventoryManager: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setHistDate('')}
-                className="text-[12px] text-[#567C8E] hover:text-[#001D39] px-2"
+                className="text-[12px] text-[#567C8E] hover:text-[#10243A] px-2"
               >
                 Clear date
               </button>
             )}
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden">
+          <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden">
             {filteredHistory.length === 0 ? (
               <div className="p-8 text-center text-[13px] text-[#567C8E]">
                 No stock movements match the current filter.
@@ -1178,7 +1178,7 @@ export const InventoryManager: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[820px]">
                   <thead>
-                    <tr className="border-b border-[#E3ECF2] bg-[#F3F6F9] text-[12px] font-semibold text-[#001D39] uppercase tracking-wider">
+                    <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[12px] font-semibold text-[#10243A] uppercase tracking-wider">
                       <th className="py-3 px-4">Date &amp; Time</th>
                       <th className="py-3 px-4">Product</th>
                       <th className="py-3 px-4">Type</th>
@@ -1189,13 +1189,13 @@ export const InventoryManager: React.FC = () => {
                       <th className="py-3 px-4">Staff</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E3ECF2] text-[13px]">
+                  <tbody className="divide-y divide-[#E2F0F9] text-[13px]">
                     {filteredHistory.map((txn) => (
                       <tr key={txn.id}>
                         <td className="py-3 px-4 text-[#567C8E] whitespace-nowrap text-[12px]">
                           {formatDateTime(txn.timestamp)}
                         </td>
-                        <td className="py-3 px-4 font-medium text-[#001D39]">{txn.itemName}</td>
+                        <td className="py-3 px-4 font-medium text-[#10243A]">{txn.itemName}</td>
                         <td className="py-3 px-4">
                           <Badge variant={getTxnBadgeVariant(txn.type, txn.quantityDelta)} size="sm">
                             {formatTxnLabel(txn.type)}
@@ -1203,15 +1203,15 @@ export const InventoryManager: React.FC = () => {
                         </td>
                         <td
                           className={`py-3 px-4 font-mono font-semibold ${
-                            txn.quantityDelta >= 0 ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                            txn.quantityDelta >= 0 ? 'text-[#0F7B4B]' : 'text-[#C53045]'
                           }`}
                         >
                           {txn.quantityDelta >= 0 ? `+${txn.quantityDelta}` : txn.quantityDelta}
                         </td>
                         <td className="py-3 px-4 font-mono text-[#567C8E] text-[12px]">
-                          {txn.quantityBefore} → <span className="text-[#001D39] font-semibold">{txn.quantityAfter}</span>
+                          {txn.quantityBefore} → <span className="text-[#10243A] font-semibold">{txn.quantityAfter}</span>
                         </td>
-                        <td className="py-3 px-4 font-mono text-[12px] text-[#15803D] whitespace-nowrap">
+                        <td className="py-3 px-4 font-mono text-[12px] text-[#0F7B4B] whitespace-nowrap">
                           {txn.referenceNumber || (txn.referenceBillId ? `#${txn.referenceBillId.slice(-6).toUpperCase()}` : txn.referenceOrderId ? `#${txn.referenceOrderId.slice(-6).toUpperCase()}` : '—')}
                         </td>
                         <td className="py-3 px-4 text-[#567C8E] text-[12px]">
@@ -1253,7 +1253,7 @@ export const InventoryManager: React.FC = () => {
       >
         <form id="stock-in-form" onSubmit={handleStockInSubmit} className="space-y-3.5">
           {inError && (
-            <div role="alert" className="p-2.5 rounded-[8px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2">
+            <div role="alert" className="p-2.5 rounded-[8px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[12px] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{inError}</span>
             </div>
@@ -1370,7 +1370,7 @@ export const InventoryManager: React.FC = () => {
       >
         <form id="stock-out-form" onSubmit={handleStockOutSubmit} className="space-y-3.5">
           {outError && (
-            <div role="alert" className="p-2.5 rounded-[8px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2">
+            <div role="alert" className="p-2.5 rounded-[8px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[12px] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{outError}</span>
             </div>
@@ -1390,8 +1390,8 @@ export const InventoryManager: React.FC = () => {
                 }}
                 className={`p-2 rounded-[8px] border text-left transition-colors ${
                   outType === opt.id
-                    ? 'bg-[#0A4174]/30 border-[#16A34A]/55 text-[#001D39]'
-                    : 'bg-[#F3F6F9] border-[#E3ECF2] text-[#567C8E] hover:text-[#001D39]'
+                    ? 'bg-[#1769AA]/30 border-[#16A765]/55 text-[#10243A]'
+                    : 'bg-[#EAF5FC] border-[#E2F0F9] text-[#567C8E] hover:text-[#10243A]'
                 }`}
               >
                 <div className="text-[12px] font-semibold">{opt.label}</div>
@@ -1440,8 +1440,8 @@ export const InventoryManager: React.FC = () => {
             />
           </div>
           {outRequiresAdminPin && (
-            <div className="bg-[#0A4174]/12 border border-[#0A4174]/35 rounded-[8px] p-3 space-y-1.5">
-              <label htmlFor="stockout-pin" className="text-[12px] font-semibold text-[#0A4174] flex items-center gap-1.5">
+            <div className="bg-[#1769AA]/12 border border-[#1769AA]/35 rounded-[8px] p-3 space-y-1.5">
+              <label htmlFor="stockout-pin" className="text-[12px] font-semibold text-[#1769AA] flex items-center gap-1.5">
                 <KeyRound className="w-3.5 h-3.5" /> Admin PIN Required
               </label>
               <input
@@ -1479,7 +1479,7 @@ export const InventoryManager: React.FC = () => {
       >
         <form id="product-save-form" noValidate onSubmit={handleProductSave} className="space-y-3.5">
           {pError && (
-            <div role="alert" className="p-2.5 rounded-[8px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2">
+            <div role="alert" className="p-2.5 rounded-[8px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[12px] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{pError}</span>
             </div>
@@ -1662,7 +1662,7 @@ export const InventoryManager: React.FC = () => {
       >
         <form id="supplier-save-form" noValidate onSubmit={handleSupplierSave} className="space-y-3">
           {sError && (
-            <div role="alert" className="p-2.5 rounded-[8px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2">
+            <div role="alert" className="p-2.5 rounded-[8px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[12px] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{sError}</span>
             </div>
@@ -1778,7 +1778,7 @@ export const InventoryManager: React.FC = () => {
       >
         <form id="branch-transfer-form" onSubmit={handleTransferSubmit} className="space-y-3.5">
           {trfError && (
-            <div role="alert" className="p-2.5 rounded-[8px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2">
+            <div role="alert" className="p-2.5 rounded-[8px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[12px] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{trfError}</span>
             </div>

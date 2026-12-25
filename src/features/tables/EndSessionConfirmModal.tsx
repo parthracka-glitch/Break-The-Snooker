@@ -56,25 +56,25 @@ export const EndSessionConfirmModal: React.FC<EndSessionConfirmModalProps> = ({
       }
     >
       <div className="space-y-4">
-        <div className="p-3 rounded-[10px] bg-[#0A4174]/12 border border-[#0A4174]/35 flex items-start gap-2.5 text-[12px] text-[#0A4174]">
+        <div className="p-3 rounded-[10px] bg-[#1769AA]/12 border border-[#1769AA]/35 flex items-start gap-2.5 text-[12px] text-[#1769AA]">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
             Confirming pauses the timer and opens the billing screen to settle payment via Cash, UPI, Card, Wallet, or Split.
           </span>
         </div>
 
-        <div className="rounded-[12px] bg-[#F3F6F9] border border-[#E3ECF2] p-3.5 space-y-2 text-[13px]">
+        <div className="rounded-[12px] bg-[#EAF5FC] border border-[#E2F0F9] p-3.5 space-y-2 text-[13px]">
           <div className="flex items-center justify-between text-[#567C8E]">
             <span>Customer</span>
-            <span className="font-semibold text-[#001D39] truncate max-w-[190px]">
+            <span className="font-semibold text-[#10243A] truncate max-w-[190px]">
               {session.primaryCustomerName}
             </span>
           </div>
           <div className="flex items-center justify-between text-[#567C8E]">
             <span className="inline-flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-[#0A4174]" /> Elapsed Time
+              <Clock className="w-3.5 h-3.5 text-[#1769AA]" /> Elapsed Time
             </span>
-            <span className="font-semibold text-[#001D39] tabular-nums">
+            <span className="font-semibold text-[#10243A] tabular-nums">
               {formatDurationHMS(folio.elapsedSeconds)}{' '}
               {folio.billingMode === 'exact_seconds'
                 ? `(${folio.elapsedSeconds}s exact)`
@@ -83,12 +83,12 @@ export const EndSessionConfirmModal: React.FC<EndSessionConfirmModalProps> = ({
           </div>
           <div className="flex items-center justify-between text-[#567C8E]">
             <span>Table Charge ({formatINR(table.ratePerHour)}/hr)</span>
-            <span className="text-[#001D39] tabular-nums">
+            <span className="text-[#10243A] tabular-nums">
               {formatINR(folio.baseTableCharge, folio.billingMode === 'exact_seconds')}
             </span>
           </div>
           {folio.extraPlayerFee > 0 && (
-            <div className="flex items-center justify-between text-[#0A4174]">
+            <div className="flex items-center justify-between text-[#1769AA]">
               <span>Extra Players ({folio.extraPlayers})</span>
               <span className="tabular-nums">
                 +{formatINR(folio.extraPlayerFee, folio.billingMode === 'exact_seconds')}
@@ -98,22 +98,22 @@ export const EndSessionConfirmModal: React.FC<EndSessionConfirmModalProps> = ({
           {folio.cafeCharge > 0 && (
             <div className="flex items-center justify-between text-[#567C8E]">
               <span>Café Items</span>
-              <span className="text-[#001D39] tabular-nums">
+              <span className="text-[#10243A] tabular-nums">
                 +{formatINR(folio.cafeCharge, folio.billingMode === 'exact_seconds')}
               </span>
             </div>
           )}
           {folio.tierDiscountAmount > 0 && (
-            <div className="flex items-center justify-between text-[#15803D]">
+            <div className="flex items-center justify-between text-[#0F7B4B]">
               <span>Member Discount</span>
               <span className="tabular-nums">
                 -{formatINR(folio.tierDiscountAmount, folio.billingMode === 'exact_seconds')}
               </span>
             </div>
           )}
-          <div className="pt-2 border-t border-[#E3ECF2] flex items-center justify-between">
-            <span className="font-semibold text-[#001D39]">Estimated Final Amount</span>
-            <span className="text-[18px] font-bold text-[#15803D] tabular-nums">
+          <div className="pt-2 border-t border-[#E2F0F9] flex items-center justify-between">
+            <span className="font-semibold text-[#10243A]">Estimated Final Amount</span>
+            <span className="text-[18px] font-bold text-[#0F7B4B] tabular-nums">
               {formatINR(folio.estimatedTotal, folio.billingMode === 'exact_seconds')}
             </span>
           </div>

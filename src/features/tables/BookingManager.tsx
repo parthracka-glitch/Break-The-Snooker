@@ -478,8 +478,8 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[20px] font-semibold text-[#001D39]">Bookings &amp; Reservations</h2>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F3F6F9] border border-[#C7D9E5] text-[#0A4174]">
+            <h2 className="text-[20px] font-semibold text-[#10243A]">Bookings &amp; Reservations</h2>
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF5FC] border border-[#D4E5F0] text-[#1769AA]">
               {activeBranch.shortName}
             </span>
           </div>
@@ -493,7 +493,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
             variant="secondary"
             size="sm"
             onClick={() => setIsOnlinePortalOpen(true)}
-            icon={<Globe className="w-4 h-4 text-[#49769F]" />}
+            icon={<Globe className="w-4 h-4 text-[#2685B5]" />}
           >
             Online Portal
           </Button>
@@ -531,13 +531,13 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
       {isSuperAdmin && (
         <div
           data-booking-branch-switcher
-          className="bg-[#FFFFFF] border border-[#0A4174]/35 rounded-[12px] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5"
+          className="bg-[#FFFFFF] border border-[#1769AA]/35 rounded-[12px] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5"
         >
-          <div className="flex items-center gap-2 text-[12px] font-semibold text-[#001D39]">
-            <Building2 className="w-4 h-4 text-[#0A4174] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[12px] font-semibold text-[#10243A]">
+            <Building2 className="w-4 h-4 text-[#1769AA] shrink-0" aria-hidden="true" />
             <span>Switch Branch Bookings:</span>
           </div>
-          <div className="inline-flex flex-wrap items-center bg-[#E3ECF2] border border-[#E3ECF2] p-1 rounded-[9px] gap-1">
+          <div className="inline-flex flex-wrap items-center bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[9px] gap-1">
             {accessibleBranches.map((branch) => {
               const isSelected = branch.id === activeBranchId;
               return (
@@ -548,13 +548,13 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                   aria-pressed={isSelected}
                   className={`min-h-[32px] px-3 rounded-[7px] text-[12px] font-semibold transition-colors inline-flex items-center gap-1.5 ${
                     isSelected
-                      ? 'bg-[#0A4174] text-[#FFFFFF] border border-[#16A34A]/35'
-                      : 'text-[#567C8E] hover:text-[#001D39] hover:bg-[#F3F6F9] border border-transparent'
+                      ? 'bg-[#1769AA] text-[#FFFFFF] border border-[#16A765]/35'
+                      : 'text-[#567C8E] hover:text-[#10243A] hover:bg-[#EAF5FC] border border-transparent'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isSelected ? 'bg-[#15803D]' : 'bg-[#567C8E]'
+                      isSelected ? 'bg-[#0F7B4B]' : 'bg-[#567C8E]'
                     }`}
                     aria-hidden="true"
                   />
@@ -567,10 +567,10 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
       )}
 
       {/* Staff Booking PIN Verification Strip */}
-      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <form onSubmit={handleVerifyPin} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-[#001D39] shrink-0">
-            <KeyRound className="w-4 h-4 text-[#0A4174]" />
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-[#10243A] shrink-0">
+            <KeyRound className="w-4 h-4 text-[#1769AA]" />
             <span>Verify Online PIN:</span>
           </div>
           <input
@@ -586,10 +586,10 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
         </form>
 
         {verifiedBooking && (
-          <div className="flex flex-wrap items-center gap-3 bg-[#0A4174]/20 border border-[#16A34A]/35 rounded-[10px] px-3.5 py-2 text-[13px]">
-            <CheckCircle2 className="w-4 h-4 text-[#15803D]" />
+          <div className="flex flex-wrap items-center gap-3 bg-[#1769AA]/20 border border-[#16A765]/35 rounded-[10px] px-3.5 py-2 text-[13px]">
+            <CheckCircle2 className="w-4 h-4 text-[#0F7B4B]" />
             <div>
-              <span className="font-semibold text-[#001D39]">{verifiedBooking.customerName}</span>
+              <span className="font-semibold text-[#10243A]">{verifiedBooking.customerName}</span>
               <span className="text-[#567C8E] ml-2">
                 {verifiedBooking.tableName} · {verifiedBooking.bookingDate} {verifiedBooking.startTime}
               </span>
@@ -611,7 +611,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
       {/* Source Tabs + Search & Date Filter */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex bg-[#E3ECF2] border border-[#E3ECF2] p-1 rounded-[10px] gap-1">
+          <div className="inline-flex bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
             {[
               { id: 'all', label: `All (${unifiedEntries.length})` },
               { id: 'online', label: `Online Bookings (${onlineCount})` },
@@ -626,8 +626,8 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                 }}
                 className={`px-3 py-1.5 rounded-[7px] text-[12px] font-semibold transition-colors whitespace-nowrap ${
                   sourceFilter === src.id
-                    ? 'bg-[#0A4174] text-[#FFFFFF]'
-                    : 'text-[#567C8E] hover:text-[#001D39]'
+                    ? 'bg-[#1769AA] text-[#FFFFFF]'
+                    : 'text-[#567C8E] hover:text-[#10243A]'
                 }`}
               >
                 {src.label}
@@ -644,13 +644,13 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                 setCurrentPage(1);
               }}
               aria-label="Filter by date"
-              className="h-[40px] px-3 rounded-[10px] bg-[#F3F6F9] border border-[#E3ECF2] text-[12px] text-[#001D39] focus:outline-none focus:border-[#0A4174]"
+              className="h-[40px] px-3 rounded-[10px] bg-[#EAF5FC] border border-[#E2F0F9] text-[12px] text-[#10243A] focus:outline-none focus:border-[#1769AA]"
             />
             {dateFilter && (
               <button
                 type="button"
                 onClick={() => setDateFilter('')}
-                className="text-[12px] text-[#0A4174] hover:underline px-2"
+                className="text-[12px] text-[#1769AA] hover:underline px-2"
               >
                 Clear date
               </button>
@@ -668,7 +668,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
               <button
                 type="button"
                 onClick={() => setIsClearAllOpen(true)}
-                className="min-h-[40px] px-3 rounded-[8px] border border-[#DC2626]/30 bg-[#DC2626]/10 hover:bg-[#DC2626]/20 text-[#B91C1C] text-[12px] font-medium inline-flex items-center gap-1"
+                className="min-h-[40px] px-3 rounded-[8px] border border-[#E5485D]/30 bg-[#E5485D]/10 hover:bg-[#E5485D]/20 text-[#C53045] text-[12px] font-medium inline-flex items-center gap-1"
               >
                 <Trash2 className="w-3.5 h-3.5" /> Clear
               </button>
@@ -694,8 +694,8 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
               }}
               className={`px-3 py-1 rounded-[7px] text-[12px] font-medium border transition-colors ${
                 statusFilter === st.id
-                  ? 'bg-[#0A4174]/18 text-[#0A4174] border-[#0A4174]/40'
-                  : 'bg-[#FFFFFF] text-[#567C8E] border-[#E3ECF2] hover:text-[#001D39]'
+                  ? 'bg-[#1769AA]/18 text-[#1769AA] border-[#1769AA]/40'
+                  : 'bg-[#FFFFFF] text-[#567C8E] border-[#E2F0F9] hover:text-[#10243A]'
               }`}
             >
               {st.label}
@@ -705,17 +705,17 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
       </div>
 
       {/* Unified Bookings & Walk-in Sessions Table */}
-      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden">
+      <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden">
         {paginatedEntries.length === 0 ? (
           <div className="p-10 text-center text-[13px] text-[#567C8E]">
-            <Calendar className="w-8 h-8 text-[#C7D9E5] mx-auto mb-2" />
+            <Calendar className="w-8 h-8 text-[#D4E5F0] mx-auto mb-2" />
             No bookings or walk-in entries found for {activeBranch.shortName} with the selected filter.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E3ECF2] bg-[#E3ECF2] text-[11px] font-semibold text-[#567C8E] uppercase tracking-wider">
+                <tr className="border-b border-[#E2F0F9] bg-[#E2F0F9] text-[11px] font-semibold text-[#567C8E] uppercase tracking-wider">
                   <th className="py-3 px-4 whitespace-nowrap">PIN / Ref</th>
                   <th className="py-3 px-4 whitespace-nowrap">Customer</th>
                   <th className="py-3 px-4 whitespace-nowrap">Table</th>
@@ -726,7 +726,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                   <th className="py-3 px-4 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3ECF2] text-[13px]">
+              <tbody className="divide-y divide-[#E2F0F9] text-[13px]">
                 {paginatedEntries.map((entry) => {
                   if (entry.kind === 'walk_in_session') {
                     const { session, bill, elapsedSeconds, amount } = entry;
@@ -736,10 +736,10 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                       <tr
                         key={entry.id}
                         data-walkin-row={session.id}
-                        className="hover:bg-[#F3F6F9]/60 transition-colors"
+                        className="hover:bg-[#EAF5FC]/60 transition-colors"
                       >
                         <td className="py-3 px-4 whitespace-nowrap">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#0A4174]/15 border border-[#0A4174]/30 text-[#0A4174] text-[10px] font-mono font-bold tracking-wide whitespace-nowrap">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#1769AA]/15 border border-[#1769AA]/30 text-[#1769AA] text-[10px] font-mono font-bold tracking-wide whitespace-nowrap">
                             WALK-IN
                           </span>
                           <div className="text-[10px] text-[#567C8E] font-mono mt-0.5">
@@ -747,7 +747,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                           </div>
                         </td>
                         <td className="py-3 px-4">
-                          <div className="font-medium text-[#001D39]">
+                          <div className="font-medium text-[#10243A]">
                             {session.primaryCustomerName || 'Walk-in Guest'}
                           </div>
                           <div className="text-[11px] text-[#567C8E] font-mono">
@@ -755,13 +755,13 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                           </div>
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap">
-                          <div className="font-medium text-[#001D39]">{session.tableName}</div>
+                          <div className="font-medium text-[#10243A]">{session.tableName}</div>
                           <div className="text-[11px] text-[#567C8E] capitalize">
                             {session.tableType} · {formatINR(session.ratePerHour)}/hr
                           </div>
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap">
-                          <div className="font-medium text-[#001D39]">{entry.date}</div>
+                          <div className="font-medium text-[#10243A]">{entry.date}</div>
                           <div className="text-[11px] text-[#567C8E] font-mono tabular-nums">
                             {formatTimeOnly(session.startTime)}
                             {session.endTime
@@ -773,7 +773,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                           </div>
                         </td>
                         <td className="py-3 px-4 font-mono text-[12px] tabular-nums">
-                          <div className="font-semibold text-[#15803D]">
+                          <div className="font-semibold text-[#0F7B4B]">
                             {formatINR(amount, exactBranch)}
                           </div>
                           <div className="text-[10px] text-[#567C8E]">
@@ -807,16 +807,16 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                               <button
                                 type="button"
                                 onClick={onOpenTables}
-                                className="px-2.5 py-1.5 rounded-[7px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#0A4174]/45 text-[#001D39] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
+                                className="px-2.5 py-1.5 rounded-[7px] bg-[#EAF5FC] border border-[#D4E5F0] hover:border-[#1769AA]/45 text-[#10243A] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
                               >
-                                Open Table <ArrowUpRight className="w-3 h-3 text-[#0A4174] shrink-0" />
+                                Open Table <ArrowUpRight className="w-3 h-3 text-[#1769AA] shrink-0" />
                               </button>
                             )}
                             {session.status === 'completed' && bill && (
                               <button
                                 type="button"
                                 onClick={() => setActiveBillModal(bill)}
-                                className="px-2.5 py-1.5 rounded-[7px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#16A34A]/40 text-[#15803D] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
+                                className="px-2.5 py-1.5 rounded-[7px] bg-[#EAF5FC] border border-[#D4E5F0] hover:border-[#16A765]/40 text-[#0F7B4B] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
                               >
                                 <Receipt className="w-3 h-3 shrink-0" /> Invoice
                               </button>
@@ -829,24 +829,24 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
 
                   const b = entry.booking;
                   return (
-                    <tr key={entry.id} className="hover:bg-[#F3F6F9]/60 transition-colors">
-                      <td className="py-3 px-4 font-mono font-bold text-[#0A4174]">
+                    <tr key={entry.id} className="hover:bg-[#EAF5FC]/60 transition-colors">
+                      <td className="py-3 px-4 font-mono font-bold text-[#1769AA]">
                         {b.bookingPin || b.id.slice(-6).toUpperCase()}
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-medium text-[#001D39]">{b.customerName}</div>
+                        <div className="font-medium text-[#10243A]">{b.customerName}</div>
                         <div className="text-[11px] text-[#567C8E] font-mono">{b.customerPhone}</div>
                       </td>
-                      <td className="py-3 px-4 font-medium text-[#001D39] whitespace-nowrap">{b.tableName}</td>
+                      <td className="py-3 px-4 font-medium text-[#10243A] whitespace-nowrap">{b.tableName}</td>
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="font-medium text-[#001D39]">{b.bookingDate}</div>
+                        <div className="font-medium text-[#10243A]">{b.bookingDate}</div>
                         <div className="text-[11px] text-[#567C8E]">
                           {b.startTime}{b.endTime ? ` – ${b.endTime}` : ''} ({b.durationMinutes}m)
                         </div>
                       </td>
                       <td className="py-3 px-4 font-mono text-[12px]">
                         {b.advanceDeposit > 0 ? (
-                          <span className="text-[#15803D] font-semibold">{formatINR(b.advanceDeposit)}</span>
+                          <span className="text-[#0F7B4B] font-semibold">{formatINR(b.advanceDeposit)}</span>
                         ) : (
                           <span className="text-[#567C8E]">Pay at desk</span>
                         )}
@@ -881,7 +881,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                                 const res = verifyBookingByPin(b.bookingPin || b.id.slice(-6));
                                 if (res.success) success(`PIN ${b.bookingPin} verified`, 'Confirmed');
                               }}
-                              className="px-2.5 py-1.5 rounded-[7px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#16A34A]/40 text-[#15803D] text-[12px] font-semibold whitespace-nowrap"
+                              className="px-2.5 py-1.5 rounded-[7px] bg-[#EAF5FC] border border-[#D4E5F0] hover:border-[#16A765]/40 text-[#0F7B4B] text-[12px] font-semibold whitespace-nowrap"
                             >
                               Verify
                             </button>
@@ -891,14 +891,14 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                               <button
                                 type="button"
                                 onClick={() => handleCheckIn(b)}
-                                className="px-2.5 py-1.5 rounded-[7px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
+                                className="px-2.5 py-1.5 rounded-[7px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[12px] font-semibold inline-flex items-center gap-1 whitespace-nowrap"
                               >
                                 <Play className="w-3 h-3 shrink-0" /> Check In
                               </button>
                               <button
                                 type="button"
                                 onClick={() => openEditBooking(b)}
-                                className="p-1.5 rounded-[7px] border border-[#E3ECF2] hover:bg-[#F3F6F9] text-[#567C8E]"
+                                className="p-1.5 rounded-[7px] border border-[#E2F0F9] hover:bg-[#EAF5FC] text-[#567C8E]"
                                 title="Modify Booking"
                                 aria-label="Modify booking"
                               >
@@ -907,7 +907,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                               <button
                                 type="button"
                                 onClick={() => setCancellingBooking(b)}
-                                className="p-1.5 rounded-[7px] border border-[#E3ECF2] hover:bg-[#DC2626]/15 text-[#567C8E] hover:text-[#B91C1C]"
+                                className="p-1.5 rounded-[7px] border border-[#E2F0F9] hover:bg-[#E5485D]/15 text-[#567C8E] hover:text-[#C53045]"
                                 title="Cancel Booking"
                                 aria-label="Cancel booking"
                               >
@@ -950,7 +950,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
       >
         <form onSubmit={handleCreateBooking} className="space-y-4">
           {errorMessage && (
-            <div className="p-3 rounded-[10px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[13px] font-medium">
+            <div className="p-3 rounded-[10px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[13px] font-medium">
               {errorMessage}
             </div>
           )}
@@ -988,15 +988,15 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
             </div>
           </div>
 
-          <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[10px] p-3.5 space-y-3">
+          <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[10px] p-3.5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[13px] font-medium text-[#001D39]">Table Allocation</span>
+              <span className="text-[13px] font-medium text-[#10243A]">Table Allocation</span>
               <div className="flex gap-1.5">
                 <button
                   type="button"
                   onClick={() => setAutoAllocate(true)}
                   className={`px-3 py-1 rounded-[6px] text-[12px] font-semibold ${
-                    autoAllocate ? 'bg-[#0A4174] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#567C8E] border border-[#E3ECF2]'
+                    autoAllocate ? 'bg-[#1769AA] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#567C8E] border border-[#E2F0F9]'
                   }`}
                 >
                   Auto-Allocate
@@ -1005,7 +1005,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                   type="button"
                   onClick={() => setAutoAllocate(false)}
                   className={`px-3 py-1 rounded-[6px] text-[12px] font-semibold ${
-                    !autoAllocate ? 'bg-[#0A4174] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#567C8E] border border-[#E3ECF2]'
+                    !autoAllocate ? 'bg-[#1769AA] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#567C8E] border border-[#E2F0F9]'
                   }`}
                 >
                   Pick Table
@@ -1021,9 +1021,9 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                 </select>
                 <div className="text-[12px] font-medium">
                   {previewAutoTable ? (
-                    <span className="text-[#15803D]">Will assign: {previewAutoTable.name}</span>
+                    <span className="text-[#0F7B4B]">Will assign: {previewAutoTable.name}</span>
                   ) : (
-                    <span className="text-[#B91C1C]">No free table in this slot</span>
+                    <span className="text-[#C53045]">No free table in this slot</span>
                   )}
                 </div>
               </div>

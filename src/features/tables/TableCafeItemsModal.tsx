@@ -123,7 +123,7 @@ export const TableCafeItemsModal: React.FC<TableCafeItemsModalProps> = ({
         <div className="flex items-center justify-between gap-3 w-full">
           <div>
             <span className="text-[12px] text-[#567C8E] block">Current Café Total</span>
-            <div className="text-lg font-mono tabular-nums font-bold text-[#15803D]">
+            <div className="text-lg font-mono tabular-nums font-bold text-[#0F7B4B]">
               {formatINR(cafeSubtotal)}
             </div>
           </div>
@@ -138,37 +138,37 @@ export const TableCafeItemsModal: React.FC<TableCafeItemsModalProps> = ({
         <div>
           <div className="flex items-center justify-between mb-2 gap-2">
             <span className="text-[12px] uppercase font-bold tracking-wider text-[#567C8E] flex items-center gap-1.5">
-              <Utensils className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+              <Utensils className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" />
               Attached Café Orders ({flattenedItems.length})
             </span>
-            <span className="text-[12px] font-mono tabular-nums font-semibold text-[#15803D]">
+            <span className="text-[12px] font-mono tabular-nums font-semibold text-[#0F7B4B]">
               Subtotal: {formatINR(cafeSubtotal)}
             </span>
           </div>
 
           {flattenedItems.length === 0 ? (
-            <div className="bg-[#F3F6F9] border border-dashed border-[#E3ECF2] rounded-[8px] p-5 text-center space-y-1.5">
+            <div className="bg-[#EAF5FC] border border-dashed border-[#E2F0F9] rounded-[8px] p-5 text-center space-y-1.5">
               <Coffee className="w-7 h-7 text-[#567C8E] mx-auto opacity-75" aria-hidden="true" />
-              <p className="text-[13px] font-semibold text-[#001D39]">No drinks or snacks ordered yet</p>
+              <p className="text-[13px] font-semibold text-[#10243A]">No drinks or snacks ordered yet</p>
               <p className="text-[12px] text-[#567C8E]">
                 Tap items below or add a custom off-menu item onto {table.name} ({isSnooker ? 'Snooker' : 'Pool'}).
               </p>
             </div>
           ) : (
-            <div className="border border-[#E3ECF2] rounded-[8px] overflow-hidden divide-y divide-[#E3ECF2] bg-[#FFFFFF]">
+            <div className="border border-[#E2F0F9] rounded-[8px] overflow-hidden divide-y divide-[#E2F0F9] bg-[#FFFFFF]">
               {flattenedItems.map((item, idx) => (
                 <div
                   key={`${item.orderId}_${idx}`}
-                  className="p-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 [@media(hover:hover)]:hover:bg-[#F3F6F9]/70 transition-colors"
+                  className="p-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 [@media(hover:hover)]:hover:bg-[#EAF5FC]/70 transition-colors"
                 >
                   {/* Item Details */}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[13px] font-semibold text-[#001D39] truncate">
+                      <span className="text-[13px] font-semibold text-[#10243A] truncate">
                         {item.name}
                       </span>
                       {item.notes && (
-                        <span className="text-[12px] text-[#15803D] bg-[#F3F6F9] px-1.5 py-0.5 rounded-[4px] border border-[#16A34A]/25">
+                        <span className="text-[12px] text-[#0F7B4B] bg-[#EAF5FC] px-1.5 py-0.5 rounded-[4px] border border-[#16A765]/25">
                           {item.notes}
                         </span>
                       )}
@@ -189,19 +189,19 @@ export const TableCafeItemsModal: React.FC<TableCafeItemsModalProps> = ({
                       <button
                         type="button"
                         onClick={() => updateTableOrderItemQty(item.orderId, item.itemIndex, -1)}
-                        className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#E3ECF2] bg-[#FFFFFF] flex items-center justify-center [@media(hover:hover)]:hover:bg-[#F3F6F9] text-[#001D39] transition-colors"
+                        className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#E2F0F9] bg-[#FFFFFF] flex items-center justify-center [@media(hover:hover)]:hover:bg-[#EAF5FC] text-[#10243A] transition-colors"
                         title="Decrease quantity"
                         aria-label={`Decrease ${item.name} quantity`}
                       >
                         <Minus className="w-4 h-4" aria-hidden="true" />
                       </button>
-                      <span className="w-7 text-center text-[13px] font-mono tabular-nums font-bold text-[#001D39]">
+                      <span className="w-7 text-center text-[13px] font-mono tabular-nums font-bold text-[#10243A]">
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => updateTableOrderItemQty(item.orderId, item.itemIndex, 1)}
-                        className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#E3ECF2] bg-[#FFFFFF] flex items-center justify-center [@media(hover:hover)]:hover:bg-[#F3F6F9] text-[#001D39] transition-colors"
+                        className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#E2F0F9] bg-[#FFFFFF] flex items-center justify-center [@media(hover:hover)]:hover:bg-[#EAF5FC] text-[#10243A] transition-colors"
                         title="Increase quantity"
                         aria-label={`Increase ${item.name} quantity`}
                       >
@@ -209,14 +209,14 @@ export const TableCafeItemsModal: React.FC<TableCafeItemsModalProps> = ({
                       </button>
                     </div>
 
-                    <span className="w-16 text-right font-mono tabular-nums font-bold text-[13px] text-[#001D39]">
+                    <span className="w-16 text-right font-mono tabular-nums font-bold text-[13px] text-[#10243A]">
                       {formatINR(item.price * item.quantity)}
                     </span>
 
                     <button
                       type="button"
                       onClick={() => removeTableOrderItem(item.orderId, item.itemIndex)}
-                      className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#DC2626]/30 bg-[#DC2626]/12 text-[#B91C1C] [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-white flex items-center justify-center transition-colors"
+                      className="min-w-[44px] min-h-[44px] rounded-[6px] border border-[#E5485D]/30 bg-[#E5485D]/12 text-[#C53045] [@media(hover:hover)]:hover:bg-[#E5485D] [@media(hover:hover)]:hover:text-white flex items-center justify-center transition-colors"
                       title="Remove item"
                       aria-label={`Remove ${item.name} from table`}
                     >
@@ -230,10 +230,10 @@ export const TableCafeItemsModal: React.FC<TableCafeItemsModalProps> = ({
         </div>
 
         {/* Fast 1-Tap Add Section */}
-        <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3.5 sm:p-4 space-y-3">
+        <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3.5 sm:p-4 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <span className="text-[12px] uppercase font-bold tracking-wider text-[#001D39] flex items-center gap-1.5">
-              <PlusCircle className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> 1-Tap Add to Table
+            <span className="text-[12px] uppercase font-bold tracking-wider text-[#10243A] flex items-center gap-1.5">
+              <PlusCircle className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> 1-Tap Add to Table
             </span>
 
             {/* Category Filter Pills & Search */}
@@ -247,8 +247,8 @@ export const TableCafeItemsModal: React.FC<TableCafeItemsModalProps> = ({
                     aria-pressed={categoryFilter === cat}
                     className={`min-h-[44px] min-w-[44px] px-3 text-[12px] rounded-[6px] border font-medium transition-colors whitespace-nowrap ${
                       categoryFilter === cat
-                        ? 'bg-[#0A4174] border-[#16A34A]/50 text-white font-semibold'
-                        : 'bg-[#FFFFFF] border-[#E3ECF2] text-[#001D39] [@media(hover:hover)]:hover:bg-[#F3F6F9]'
+                        ? 'bg-[#1769AA] border-[#16A765]/50 text-white font-semibold'
+                        : 'bg-[#FFFFFF] border-[#E2F0F9] text-[#10243A] [@media(hover:hover)]:hover:bg-[#EAF5FC]'
                     }`}
                   >
                     {cat === 'all' ? 'All' : cat === 'beverages' ? 'Beverages' : 'Snacks'}
@@ -300,25 +300,25 @@ export const TableCafeItemsModal: React.FC<TableCafeItemsModalProps> = ({
                     }}
                     className={`min-h-[60px] p-3 rounded-[8px] border text-left flex flex-col justify-between transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                       countInTab > 0
-                        ? 'bg-[#F3F6F9] border-[#16A34A]/50 shadow-tcn-sm'
-                        : 'bg-[#FFFFFF] border-[#E3ECF2] [@media(hover:hover)]:hover:border-[#16A34A]/50'
+                        ? 'bg-[#EAF5FC] border-[#16A765]/50 shadow-tcn-sm'
+                        : 'bg-[#FFFFFF] border-[#E2F0F9] [@media(hover:hover)]:hover:border-[#16A765]/50'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-semibold text-[13px] text-[#001D39] leading-tight line-clamp-1">
+                      <span className="font-semibold text-[13px] text-[#10243A] leading-tight line-clamp-1">
                         {item.name}
                       </span>
                       {countInTab > 0 && (
-                        <span className="bg-[#0A4174] text-[#FFFFFF] text-[12px] font-mono tabular-nums font-bold px-2 py-0.5 rounded-full shrink-0 leading-none">
+                        <span className="bg-[#1769AA] text-[#FFFFFF] text-[12px] font-mono tabular-nums font-bold px-2 py-0.5 rounded-full shrink-0 leading-none">
                           ×{countInTab}
                         </span>
                       )}
                     </div>
                     <div className="flex items-center justify-between mt-1.5 text-[12px]">
-                      <span className="font-mono tabular-nums font-bold text-[#15803D]">
+                      <span className="font-mono tabular-nums font-bold text-[#0F7B4B]">
                         {formatINR(item.price)}
                       </span>
-                      <span className="text-[#15803D] font-semibold flex items-center gap-0.5">
+                      <span className="text-[#0F7B4B] font-semibold flex items-center gap-0.5">
                         <Plus className="w-3.5 h-3.5" aria-hidden="true" /> Tap to Add
                       </span>
                     </div>
@@ -328,9 +328,9 @@ export const TableCafeItemsModal: React.FC<TableCafeItemsModalProps> = ({
           </div>
 
           {/* Quick 1-Line Custom Item Row */}
-          <div className="pt-3 border-t border-[#E3ECF2]">
+          <div className="pt-3 border-t border-[#E2F0F9]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span className="text-[12px] font-semibold text-[#001D39]">Or Add Off-Menu Item:</span>
+              <span className="text-[12px] font-semibold text-[#10243A]">Or Add Off-Menu Item:</span>
               <span className="text-[12px] text-[#567C8E]">e.g. Soda, Beverage, Snack</span>
             </div>
             <form onSubmit={handleAddCustom} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">

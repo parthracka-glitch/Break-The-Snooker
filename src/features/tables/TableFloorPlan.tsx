@@ -64,20 +64,20 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
     return (
       <div className="space-y-5">
         <div className="flex items-center justify-between">
-          <div className="inline-flex bg-[#E3ECF2] border border-[#E3ECF2] p-1 rounded-[10px] gap-1">
+          <div className="inline-flex bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
             <button
               type="button"
               onClick={() => setSubTab('floor')}
-              className="px-3.5 py-2 rounded-[8px] text-[13px] font-medium text-[#567C8E] hover:text-[#001D39] flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-[8px] text-[13px] font-medium text-[#567C8E] hover:text-[#10243A] flex items-center gap-1.5"
             >
               <Grid className="w-4 h-4" /> All Tables
             </button>
             <button
               type="button"
               onClick={() => setSubTab('studio')}
-              className="px-3.5 py-2 rounded-[8px] text-[13px] font-semibold bg-[#0A4174] text-[#FFFFFF] flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-[8px] text-[13px] font-semibold bg-[#1769AA] text-[#FFFFFF] flex items-center gap-1.5"
             >
-              <Sliders className="w-4 h-4 text-[#0A4174]" /> Table Setup &amp; Rates
+              <Sliders className="w-4 h-4 text-[#1769AA]" /> Table Setup &amp; Rates
             </button>
           </div>
         </div>
@@ -101,10 +101,10 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#001D39]">Table Management</h2>
+          <h2 className="text-[20px] font-semibold text-[#10243A]">Table Management</h2>
           <p className="text-[13px] text-[#567C8E]">
-            <span className="text-[#15803D] font-medium">{availableCount} available</span> ·{' '}
-            <span className="text-[#B91C1C] font-medium">{occupiedCount} active</span>
+            <span className="text-[#0F7B4B] font-medium">{availableCount} available</span> ·{' '}
+            <span className="text-[#C53045] font-medium">{occupiedCount} active</span>
             {maintenanceCount > 0 ? ` · ${maintenanceCount} maintenance` : ''} · {tables.length} total tables
           </p>
         </div>
@@ -113,7 +113,7 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
           <button
             type="button"
             onClick={() => openWalkInModal(null)}
-            className="min-h-[40px] px-4 rounded-[10px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[13px] font-bold inline-flex items-center gap-1.5 transition-colors"
+            className="min-h-[40px] px-4 rounded-[10px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[13px] font-bold inline-flex items-center gap-1.5 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>New Walk-in</span>
@@ -122,18 +122,18 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
             <button
               type="button"
               onClick={() => setSubTab('studio')}
-              className="min-h-[40px] px-3.5 rounded-[10px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#49769F] text-[#001D39] text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors"
+              className="min-h-[40px] px-3.5 rounded-[10px] bg-[#EAF5FC] border border-[#D4E5F0] hover:border-[#2685B5] text-[#10243A] text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors"
             >
-              <Sliders className="w-4 h-4 text-[#15803D]" />
+              <Sliders className="w-4 h-4 text-[#0F7B4B]" />
               <span>Pricing &amp; Setup</span>
             </button>
           )}
           <button
             type="button"
             onClick={() => setIsManualModalOpen(true)}
-            className="min-h-[40px] px-3.5 rounded-[10px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#49769F] text-[#001D39] text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors"
+            className="min-h-[40px] px-3.5 rounded-[10px] bg-[#EAF5FC] border border-[#D4E5F0] hover:border-[#2685B5] text-[#10243A] text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors"
           >
-            <BookOpen className="w-4 h-4 text-[#0A4174]" />
+            <BookOpen className="w-4 h-4 text-[#1769AA]" />
             <span>Manual Entry</span>
           </button>
         </div>
@@ -141,7 +141,7 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
 
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap bg-[#E3ECF2] border border-[#E3ECF2] p-1 rounded-[10px] gap-1">
+        <div className="inline-flex flex-wrap bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
           {[
             { id: 'all', label: `All Tables (${tables.length})` },
             { id: 'pool', label: `Pool (${tables.filter((t) => t.type === 'pool').length})` },
@@ -155,8 +155,8 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
               onClick={() => setFilter(tab.id as TableViewFilter)}
               className={`min-h-[36px] px-3.5 rounded-[8px] text-[12px] font-semibold transition-colors whitespace-nowrap ${
                 filter === tab.id
-                  ? 'bg-[#0A4174] text-[#FFFFFF]'
-                  : 'text-[#567C8E] hover:text-[#001D39] hover:bg-[#F3F6F9]'
+                  ? 'bg-[#1769AA] text-[#FFFFFF]'
+                  : 'text-[#567C8E] hover:text-[#10243A] hover:bg-[#EAF5FC]'
               }`}
             >
               {tab.label}
@@ -165,10 +165,10 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
         </div>
 
         <div className="hidden sm:flex items-center gap-3 text-[11px] text-[#567C8E]">
-          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#16A34A]" />Available</span>
-          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#DC2626]" />Occupied</span>
-          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#49769F]" />Reserved</span>
-          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#6B7280]" />Maintenance</span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#16A765]" />Available</span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#E5485D]" />Occupied</span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#2685B5]" />Reserved</span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#718096]" />Maintenance</span>
         </div>
       </div>
 
@@ -180,8 +180,8 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
             data-area-section={section.area}
             className={`rounded-[14px] p-3.5 sm:p-4 border space-y-3.5 ${
               section.area === 'ac'
-                ? 'bg-[#E3ECF2]/65 border-[#49769F]/20'
-                : 'bg-[#FFFFFF]/75 border-[#E3ECF2]'
+                ? 'bg-[#F7FBFE]/85 border-[#D4E5F0]'
+                : 'bg-[#F7FBFE]/70 border-[#D4E5F0]'
             }`}
           >
             <TableAreaHeader

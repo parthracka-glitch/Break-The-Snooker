@@ -128,30 +128,30 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
   };
 
   const containerClass = embedded
-    ? 'bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 sm:p-6'
-    : 'min-h-screen bg-[#F3F6F9] text-[#001D39] flex flex-col items-center justify-center p-4 sm:p-6';
+    ? 'bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-5 sm:p-6'
+    : 'min-h-screen bg-[#EAF5FC] text-[#10243A] flex flex-col items-center justify-center p-4 sm:p-6';
 
   const cardClass = embedded
     ? 'w-full'
-    : 'w-full max-w-xl bg-[#FFFFFF] border border-[#E3ECF2] rounded-[16px] p-6 sm:p-8 shadow-sm';
+    : 'w-full max-w-xl bg-[#FFFFFF] border border-[#E2F0F9] rounded-[16px] p-6 sm:p-8 shadow-sm';
 
   return (
     <div className={containerClass}>
       <div className={cardClass}>
-        <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E3ECF2] mb-5">
+        <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2F0F9] mb-5">
           <div className="flex items-center gap-3">
             {onBack && (
               <button
                 type="button"
                 onClick={onBack}
-                className="min-w-[40px] min-h-[40px] rounded-[10px] border border-[#E3ECF2] hover:bg-[#F3F6F9] flex items-center justify-center text-[#001D39]"
+                className="min-w-[40px] min-h-[40px] rounded-[10px] border border-[#E2F0F9] hover:bg-[#EAF5FC] flex items-center justify-center text-[#10243A]"
                 aria-label="Back to login"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
             <div>
-              <div className="text-[16px] font-bold text-[#15803D] tracking-tight">
+              <div className="text-[16px] font-bold text-[#0F7B4B] tracking-tight">
                 BREAK – The Snook Cafe
               </div>
               <div className="text-[12px] text-[#567C8E]">
@@ -160,7 +160,7 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
             </div>
           </div>
 
-          <div className="flex bg-[#F3F6F9] p-1 rounded-[10px] border border-[#E3ECF2] gap-1">
+          <div className="flex bg-[#EAF5FC] p-1 rounded-[10px] border border-[#E2F0F9] gap-1">
             <button
               type="button"
               onClick={() => {
@@ -168,7 +168,7 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
                 setConfirmedBooking(null);
               }}
               className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium transition-colors ${
-                mode === 'book' ? 'bg-[#0A4174] text-[#FFFFFF]' : 'text-[#567C8E] hover:text-[#001D39]'
+                mode === 'book' ? 'bg-[#1769AA] text-[#FFFFFF]' : 'text-[#567C8E] hover:text-[#10243A]'
               }`}
             >
               Book Table
@@ -177,7 +177,7 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
               type="button"
               onClick={() => setMode('status')}
               className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium transition-colors ${
-                mode === 'status' ? 'bg-[#0A4174] text-[#FFFFFF]' : 'text-[#567C8E] hover:text-[#001D39]'
+                mode === 'status' ? 'bg-[#1769AA] text-[#FFFFFF]' : 'text-[#567C8E] hover:text-[#10243A]'
               }`}
             >
               Check PIN
@@ -187,28 +187,28 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
 
         {mode === 'book' ? (
           confirmedBooking ? (
-            <div className="bg-[#F3F6F9] border border-[#C7D9E5] rounded-[14px] p-5 sm:p-6 space-y-4 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#0A4174] text-[#FFFFFF] flex items-center justify-center mx-auto">
+            <div className="bg-[#EAF5FC] border border-[#D4E5F0] rounded-[14px] p-5 sm:p-6 space-y-4 text-center">
+              <div className="w-12 h-12 rounded-full bg-[#1769AA] text-[#FFFFFF] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-[18px] font-semibold text-[#001D39]">Reservation Created</h3>
+                <h3 className="text-[18px] font-semibold text-[#10243A]">Reservation Created</h3>
                 <p className="text-[13px] text-[#567C8E] mt-1">
                   Show this Booking PIN at the BREAK counter to check in.
                 </p>
               </div>
-              <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[12px] py-4 px-5 inline-block">
+              <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[12px] py-4 px-5 inline-block">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[#567C8E]">
                   Unique Booking PIN
                 </div>
-                <div className="text-3xl font-mono font-bold tracking-[0.22em] text-[#15803D] mt-1">
+                <div className="text-3xl font-mono font-bold tracking-[0.22em] text-[#0F7B4B] mt-1">
                   {confirmedBooking.bookingPin}
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3 text-left bg-[#FFFFFF] border border-[#E3ECF2] rounded-[12px] p-4 text-[13px]">
+              <div className="grid grid-cols-2 gap-3 text-left bg-[#FFFFFF] border border-[#E2F0F9] rounded-[12px] p-4 text-[13px]">
                 <div>
                   <span className="text-[#567C8E] block text-[11px]">Allocated Table</span>
-                  <span className="font-semibold text-[#001D39]">{confirmedBooking.tableName}</span>
+                  <span className="font-semibold text-[#10243A]">{confirmedBooking.tableName}</span>
                 </div>
                 <div>
                   <span className="text-[#567C8E] block text-[11px]">Status</span>
@@ -216,13 +216,13 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
                 </div>
                 <div>
                   <span className="text-[#567C8E] block text-[11px]">Date &amp; Time</span>
-                  <span className="font-medium text-[#001D39]">
+                  <span className="font-medium text-[#10243A]">
                     {confirmedBooking.bookingDate} · {confirmedBooking.startTime}–{confirmedBooking.endTime}
                   </span>
                 </div>
                 <div>
                   <span className="text-[#567C8E] block text-[11px]">Customer</span>
-                  <span className="font-medium text-[#001D39]">{confirmedBooking.customerName}</span>
+                  <span className="font-medium text-[#10243A]">{confirmedBooking.customerName}</span>
                 </div>
               </div>
               <Button variant="primary" onClick={() => setConfirmedBooking(null)} className="w-full">
@@ -232,7 +232,7 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
           ) : (
             <form onSubmit={handleOnlineSubmit} className="space-y-4">
               {error && (
-                <div className="p-3 rounded-[10px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[13px] font-medium">
+                <div className="p-3 rounded-[10px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[13px] font-medium">
                   {error}
                 </div>
               )}
@@ -249,8 +249,8 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
                       onClick={() => setTableType(type)}
                       className={`min-h-[44px] px-4 rounded-[10px] border text-[13px] font-semibold capitalize transition-colors ${
                         tableType === type
-                          ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50'
-                          : 'bg-[#FFFFFF] text-[#001D39] border-[#E3ECF2] hover:bg-[#F3F6F9]'
+                          ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50'
+                          : 'bg-[#FFFFFF] text-[#10243A] border-[#E2F0F9] hover:bg-[#EAF5FC]'
                       }`}
                     >
                       {type} Table
@@ -305,14 +305,14 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-[10px] px-3.5 py-2.5 bg-[#F3F6F9] border border-[#E3ECF2] flex items-center justify-between text-[13px]">
+              <div className="rounded-[10px] px-3.5 py-2.5 bg-[#EAF5FC] border border-[#E2F0F9] flex items-center justify-between text-[13px]">
                 <span className="text-[#567C8E]">Auto-Allocated Slot:</span>
                 {previewAllocatedTable ? (
-                  <span className="font-semibold text-[#15803D]">
+                  <span className="font-semibold text-[#0F7B4B]">
                     {previewAllocatedTable.name} ({formatINR(previewAllocatedTable.ratePerHour)}/hr)
                   </span>
                 ) : (
-                  <span className="font-semibold text-[#B91C1C]">No table free in this slot</span>
+                  <span className="font-semibold text-[#C53045]">No table free in this slot</span>
                 )}
               </div>
 
@@ -413,15 +413,15 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
             </form>
 
             {lookupError && (
-              <div className="p-3 rounded-[10px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[13px]">
+              <div className="p-3 rounded-[10px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[13px]">
                 {lookupError}
               </div>
             )}
 
             {lookupResult && (
-              <div className="p-4 rounded-[12px] bg-[#F3F6F9] border border-[#E3ECF2] space-y-2 text-[13px]">
+              <div className="p-4 rounded-[12px] bg-[#EAF5FC] border border-[#E2F0F9] space-y-2 text-[13px]">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#001D39]">{lookupResult.customerName}</span>
+                  <span className="font-semibold text-[#10243A]">{lookupResult.customerName}</span>
                   <Badge
                     variant={
                       lookupResult.status === 'confirmed' || lookupResult.status === 'checked-in'
@@ -436,10 +436,10 @@ export const OnlineBookingPortal: React.FC<OnlineBookingPortalProps> = ({
                   </Badge>
                 </div>
                 <div className="text-[#567C8E]">
-                  Table: <span className="text-[#001D39] font-medium">{lookupResult.tableName}</span>
+                  Table: <span className="text-[#10243A] font-medium">{lookupResult.tableName}</span>
                 </div>
                 <div className="text-[#567C8E]">
-                  Slot: <span className="text-[#001D39] font-medium">{lookupResult.bookingDate} · {lookupResult.startTime} ({lookupResult.durationMinutes}m)</span>
+                  Slot: <span className="text-[#10243A] font-medium">{lookupResult.bookingDate} · {lookupResult.startTime} ({lookupResult.durationMinutes}m)</span>
                 </div>
               </div>
             )}

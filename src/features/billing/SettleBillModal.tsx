@@ -369,11 +369,11 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
   };
 
   const paymentOptions: { id: PaymentMethod; label: string; icon: React.ReactNode }[] = [
-    { id: 'upi', label: 'UPI / QR Code', icon: <QrCode className="w-4 h-4 text-[#15803D]" /> },
-    { id: 'cash', label: 'Cash Drawer', icon: <Banknote className="w-4 h-4 text-[#15803D]" /> },
-    { id: 'card', label: 'Card POS Terminal', icon: <CreditCard className="w-4 h-4 text-[#49769F]" /> },
-    { id: 'wallet', label: 'Member Wallet', icon: <Wallet className="w-4 h-4 text-[#4E8EA2]" /> },
-    { id: 'split', label: 'Split Payment', icon: <Split className="w-4 h-4 text-[#001D39]" /> },
+    { id: 'upi', label: 'UPI / QR Code', icon: <QrCode className="w-4 h-4 text-[#0F7B4B]" /> },
+    { id: 'cash', label: 'Cash Drawer', icon: <Banknote className="w-4 h-4 text-[#0F7B4B]" /> },
+    { id: 'card', label: 'Card POS Terminal', icon: <CreditCard className="w-4 h-4 text-[#2685B5]" /> },
+    { id: 'wallet', label: 'Member Wallet', icon: <Wallet className="w-4 h-4 text-[#249C9A]" /> },
+    { id: 'split', label: 'Split Payment', icon: <Split className="w-4 h-4 text-[#10243A]" /> },
   ];
 
   const handleDismiss = () => {
@@ -397,7 +397,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
             <button
               type="button"
               onClick={() => setIsDeletingSession(true)}
-              className="min-h-[42px] px-2.5 text-[12px] font-medium text-[#567C8E] [@media(hover:hover)]:hover:text-[#B91C1C] [@media(hover:hover)]:hover:bg-[#DC2626]/12 rounded-[8px] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors self-start sm:self-auto"
+              className="min-h-[42px] px-2.5 text-[12px] font-medium text-[#567C8E] [@media(hover:hover)]:hover:text-[#C53045] [@media(hover:hover)]:hover:bg-[#E5485D]/12 rounded-[8px] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors self-start sm:self-auto"
               title="Delete session without billing (Admin PIN required)"
             >
               <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -424,7 +424,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
               form="settle-bill-main-form"
               disabled={isSettling}
               icon={<Check className="w-4 h-4 text-white" aria-hidden="true" />}
-              className="w-full sm:w-auto font-bold text-[13px] whitespace-nowrap shrink-0 bg-[#0A4174] [@media(hover:hover)]:hover:bg-[#001D39] active:bg-[#F3F6F9] border-none shadow-tcn-sm"
+              className="w-full sm:w-auto font-bold text-[13px] whitespace-nowrap shrink-0 bg-[#1769AA] [@media(hover:hover)]:hover:bg-[#10243A] active:bg-[#EAF5FC] border-none shadow-tcn-sm"
             >
               {isSettling
                 ? 'Confirming...'
@@ -442,7 +442,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
         {settleError && (
           <div
             role="alert"
-            className="bg-[#DC2626]/12 border border-[#DC2626]/30 rounded-[8px] px-3 py-2 text-[12px] font-medium text-[#B91C1C] flex items-start gap-2"
+            className="bg-[#E5485D]/12 border border-[#E5485D]/30 rounded-[8px] px-3 py-2 text-[12px] font-medium text-[#C53045] flex items-start gap-2"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
             <span>{settleError}</span>
@@ -450,33 +450,33 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
         )}
 
         {autoPausedForPreview && (
-          <div className="bg-[#F3F6F9] border border-[#0A4174]/35 rounded-[8px] px-3 py-2 text-[12px] font-medium text-[#001D39] flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
+          <div className="bg-[#EAF5FC] border border-[#1769AA]/35 rounded-[8px] px-3 py-2 text-[12px] font-medium text-[#10243A] flex items-center gap-2">
+            <Clock className="w-4 h-4 text-[#0F7B4B] shrink-0" aria-hidden="true" />
             <span>Timer paused for checkout preview — cancelling resumes the live game clock.</span>
           </div>
         )}
 
         {/* Customer Details Header Bar (Editable in Preview) */}
-        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-3.5 space-y-2">
-          <div className="text-xs font-semibold text-[#001D39] flex items-center justify-between gap-2 flex-wrap">
+        <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-3.5 space-y-2">
+          <div className="text-xs font-semibold text-[#10243A] flex items-center justify-between gap-2 flex-wrap">
             <span className="flex items-center gap-1.5">
-              <User className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Guest Contact &amp; Billing Info
+              <User className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Guest Contact &amp; Billing Info
             </span>
             <span className="text-[12px] text-[#567C8E] inline-flex items-center gap-2 flex-wrap font-mono">
               <span>{table.shortCode} · {table.type.toUpperCase()}</span>
               <span className="inline-flex items-center gap-1 font-sans">
                 {getTableArea(table) === 'ac' ? (
-                  <Snowflake className="w-3 h-3 text-[#49769F]" />
+                  <Snowflake className="w-3 h-3 text-[#2685B5]" />
                 ) : (
                   <Wind className="w-3 h-3 text-[#567C8E]" />
                 )}
                 {getTableAreaLabel(getTableArea(table))}
               </span>
               <span className="inline-flex items-center gap-1 font-sans">
-                <Users className="w-3 h-3 text-[#0A4174]" />
+                <Users className="w-3 h-3 text-[#1769AA]" />
                 {session.playersCount}p
               </span>
-              <span className="text-[#0A4174] font-semibold">
+              <span className="text-[#1769AA] font-semibold">
                 {formatDurationHMS(folio.elapsedSeconds)}
               </span>
             </span>
@@ -522,10 +522,10 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
         </div>
 
         {/* Itemized Folio Details (Interactive with Remove & Add) */}
-        <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3.5 sm:p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-2 border-b border-[#E3ECF2]">
-            <span className="font-semibold text-[#001D39] flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Game Session &amp; Table Charge
+        <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3.5 sm:p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-2 border-b border-[#E2F0F9]">
+            <span className="font-semibold text-[#10243A] flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Game Session &amp; Table Charge
             </span>
             <span className="text-[#567C8E] font-mono text-[12px] font-medium tabular-nums">
               {formatTimeOnly(session.startTime)} → {formatTimeOnly(sessionEndTime)}
@@ -536,7 +536,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           <div className="space-y-1.5 text-xs">
             <div className="flex justify-between items-center gap-2">
               <div className="min-w-0">
-                <div className="font-semibold text-[13px] text-[#001D39]">
+                <div className="font-semibold text-[13px] text-[#10243A]">
                   {isExact
                     ? `${table.name} (${formatDurationHMS(folio.elapsedSeconds)} exact)`
                     : `${table.name} (${folio.billedMinutes} mins @ ₹${(session.ratePerMinute ?? folio.ratePerMinute ?? (session.ratePerHour / 60)).toFixed(2)}/min)`}
@@ -546,23 +546,23 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                     ? `${formatINR(session.ratePerHour)}/hr · ${folio.elapsedSeconds}s exact · 0s grace`
                     : `${formatINR(session.ratePerHour)}/hr · Total: ${folio.billedMinutes} mins`}
                   {folio.overtimeMinutes > 0 && (
-                    <span className="ml-1.5 text-[#0A4174] font-semibold">
+                    <span className="ml-1.5 text-[#1769AA] font-semibold">
                       (+{folio.overtimeMinutes}m overtime · +{formatINR(folio.overtimeCharge, isExact)})
                     </span>
                   )}
                 </div>
               </div>
-              <span className="font-mono tabular-nums font-bold text-[#15803D] text-sm shrink-0">
+              <span className="font-mono tabular-nums font-bold text-[#0F7B4B] text-sm shrink-0">
                 {formatINR(folio.baseTableCharge, isExact)}
               </span>
             </div>
 
             {folio.extraPlayers > 0 && (
-              <div className="flex justify-between items-center gap-2 pt-1.5 border-t border-dashed border-[#E3ECF2]">
-                <div className="text-[12px] text-[#0A4174] font-medium">
+              <div className="flex justify-between items-center gap-2 pt-1.5 border-t border-dashed border-[#E2F0F9]">
+                <div className="text-[12px] text-[#1769AA] font-medium">
                   Extra Players ({folio.extraPlayers} above 4 × ₹30)
                 </div>
-                <span className="font-mono tabular-nums font-semibold text-[#0A4174]">
+                <span className="font-mono tabular-nums font-semibold text-[#1769AA]">
                   +{formatINR(folio.extraPlayerFee)}
                 </span>
               </div>
@@ -570,10 +570,10 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           {/* Consumables & Beverages List (With 44px Remove & Quantity Adjusters) */}
-          <div className="pt-2 border-t border-[#E3ECF2] space-y-2">
+          <div className="pt-2 border-t border-[#E2F0F9] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[12px] font-semibold text-[#567C8E] uppercase tracking-wider flex items-center gap-1.5">
-                <CupSoda className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" /> Beverages &amp; Café ({itemsList.length})
+                <CupSoda className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" /> Beverages &amp; Café ({itemsList.length})
               </span>
               <div className="flex items-center gap-2">
                 <span className="text-[12px] text-[#567C8E] font-mono tabular-nums">
@@ -582,7 +582,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCafeSheetOpen(true)}
-                  className="min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E3ECF2] [@media(hover:hover)]:hover:bg-[#F3F6F9] text-[12px] font-semibold text-[#15803D] flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                  className="min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E2F0F9] [@media(hover:hover)]:hover:bg-[#EAF5FC] text-[12px] font-semibold text-[#0F7B4B] flex items-center gap-1.5 transition-colors whitespace-nowrap"
                   title="Open full Café Items sheet to manage drinks and snacks"
                 >
                   <Utensils className="w-3.5 h-3.5" aria-hidden="true" />
@@ -592,15 +592,15 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
             </div>
 
             {itemsList.length === 0 ? (
-              <div className="text-[12px] text-[#567C8E] py-3 bg-[#FFFFFF] rounded-[6px] p-2.5 text-center border border-dashed border-[#E3ECF2]">
+              <div className="text-[12px] text-[#567C8E] py-3 bg-[#FFFFFF] rounded-[6px] p-2.5 text-center border border-dashed border-[#E2F0F9]">
                 No beverages or food items attached yet. You can add extra items below.
               </div>
             ) : (
-              <div className="space-y-1.5 bg-[#FFFFFF] rounded-[6px] p-2.5 border border-[#E3ECF2] max-h-48 overflow-y-auto">
+              <div className="space-y-1.5 bg-[#FFFFFF] rounded-[6px] p-2.5 border border-[#E2F0F9] max-h-48 overflow-y-auto">
                 {itemsList.map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs text-[#001D39] p-1.5 rounded-[6px] [@media(hover:hover)]:hover:bg-[#F3F6F9] transition-colors"
+                    className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs text-[#10243A] p-1.5 rounded-[6px] [@media(hover:hover)]:hover:bg-[#EAF5FC] transition-colors"
                   >
                     <div className="flex items-center gap-2 flex-1 min-w-0">
                       <span className="font-semibold text-[13px] truncate">{item.name}</span>
@@ -615,7 +615,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleUpdateQty(item.id, -1)}
-                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[6px] bg-[#F3F6F9] border border-[#E3ECF2] [@media(hover:hover)]:hover:bg-[#FFFFFF] text-[#001D39] transition-colors"
+                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[6px] bg-[#EAF5FC] border border-[#E2F0F9] [@media(hover:hover)]:hover:bg-[#FFFFFF] text-[#10243A] transition-colors"
                           title="Decrease quantity"
                           aria-label={`Decrease ${item.name} quantity`}
                         >
@@ -627,7 +627,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleUpdateQty(item.id, 1)}
-                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[6px] bg-[#F3F6F9] border border-[#E3ECF2] [@media(hover:hover)]:hover:bg-[#FFFFFF] text-[#001D39] transition-colors"
+                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[6px] bg-[#EAF5FC] border border-[#E2F0F9] [@media(hover:hover)]:hover:bg-[#FFFFFF] text-[#10243A] transition-colors"
                           title="Increase quantity"
                           aria-label={`Increase ${item.name} quantity`}
                         >
@@ -636,7 +636,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                       </div>
 
                       {/* Line Total */}
-                      <span className="font-mono tabular-nums font-semibold text-[#001D39] w-14 text-right text-[13px]">
+                      <span className="font-mono tabular-nums font-semibold text-[#10243A] w-14 text-right text-[13px]">
                         {formatINR(item.price * item.quantity)}
                       </span>
 
@@ -644,7 +644,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(item.id)}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#B91C1C] bg-[#DC2626]/12 border border-[#DC2626]/30 [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-white rounded-[6px] transition-colors"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#C53045] bg-[#E5485D]/12 border border-[#E5485D]/30 [@media(hover:hover)]:hover:bg-[#E5485D] [@media(hover:hover)]:hover:text-white rounded-[6px] transition-colors"
                         title="Remove this entry from bill"
                         aria-label={`Remove ${item.name} from bill`}
                       >
@@ -658,15 +658,15 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           {/* Quick-Add Extra Item / Beverage / Bottle Section */}
-          <div className="pt-2 border-t border-[#E3ECF2]">
+          <div className="pt-2 border-t border-[#E2F0F9]">
             {!showCustomItemRow ? (
               <div className="space-y-2">
-                <div className="text-[12px] font-semibold text-[#001D39] flex flex-wrap items-center justify-between gap-2">
+                <div className="text-[12px] font-semibold text-[#10243A] flex flex-wrap items-center justify-between gap-2">
                   <span>+ Add Extra Bottle / Beverage / Snack to Bill</span>
                   <button
                     type="button"
                     onClick={() => setShowCustomItemRow(true)}
-                    className="min-h-[44px] px-2.5 text-[#15803D] hover:underline font-medium text-[12px] rounded-[6px]"
+                    className="min-h-[44px] px-2.5 text-[#0F7B4B] hover:underline font-medium text-[12px] rounded-[6px]"
                   >
                     Custom item not in menu?
                   </button>
@@ -706,20 +706,20 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                     type="button"
                     onClick={() => handleAddFromMenu()}
                     disabled={!selectedMenuItemId}
-                    className="min-h-[44px] px-3.5 bg-[#FFFFFF] border border-[#E3ECF2] [@media(hover:hover)]:hover:bg-[#F3F6F9] disabled:opacity-40 text-[12px] font-semibold text-[#001D39] rounded-[8px] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                    className="min-h-[44px] px-3.5 bg-[#FFFFFF] border border-[#E2F0F9] [@media(hover:hover)]:hover:bg-[#EAF5FC] disabled:opacity-40 text-[12px] font-semibold text-[#10243A] rounded-[8px] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
                   >
-                    <Plus className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Add Item
+                    <Plus className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Add Item
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-3 space-y-2.5">
-                <div className="flex items-center justify-between text-[12px] font-semibold text-[#001D39]">
+              <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-3 space-y-2.5">
+                <div className="flex items-center justify-between text-[12px] font-semibold text-[#10243A]">
                   <span>Add Custom Off-Menu Item (e.g. Bottle, Juice)</span>
                   <button
                     type="button"
                     onClick={() => setShowCustomItemRow(false)}
-                    className="min-h-[44px] px-2.5 text-[#567C8E] hover:text-[#001D39] text-[12px] rounded-[6px]"
+                    className="min-h-[44px] px-2.5 text-[#567C8E] hover:text-[#10243A] text-[12px] rounded-[6px]"
                   >
                     Cancel
                   </button>
@@ -748,7 +748,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddCustomItem}
-                    className="min-h-[44px] bg-[#0A4174] [@media(hover:hover)]:hover:bg-[#001D39] text-white rounded-[8px] text-[12px] font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
+                    className="min-h-[44px] bg-[#1769AA] [@media(hover:hover)]:hover:bg-[#10243A] text-white rounded-[8px] text-[12px] font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
                   >
                     <Plus className="w-4 h-4" aria-hidden="true" /> Add to Tab
                   </button>
@@ -758,18 +758,18 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           {/* Subtotal Display */}
-          <div className="pt-2 border-t border-[#E3ECF2] flex justify-between text-[13px] font-semibold text-[#001D39]">
+          <div className="pt-2 border-t border-[#E2F0F9] flex justify-between text-[13px] font-semibold text-[#10243A]">
             <span>{itemsList.length > 0 ? 'Subtotal (Table + Beverages)' : 'Subtotal (Table Time)'}</span>
-            <span className="font-mono tabular-nums font-bold text-sm text-[#001D39]">
+            <span className="font-mono tabular-nums font-bold text-sm text-[#10243A]">
               {formatINR(calculatedSubtotal, isExact)}
             </span>
           </div>
 
           {/* Tier Discount Display */}
           {folio.tierDiscountAmount > 0 && (
-            <div className="flex justify-between text-[12px] text-[#15803D] font-semibold">
+            <div className="flex justify-between text-[12px] text-[#0F7B4B] font-semibold">
               <span className="flex items-center gap-1">
-                <Tag className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" /> Member Tier Benefit ({customer?.tier?.toUpperCase()})
+                <Tag className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" /> Member Tier Benefit ({customer?.tier?.toUpperCase()})
               </span>
               <span className="font-mono tabular-nums font-bold">- {formatINR(folio.tierDiscountAmount)}</span>
             </div>
@@ -801,10 +801,10 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           {/* Grand Total */}
-          <div className="pt-2 border-t border-[#E3ECF2]">
+          <div className="pt-2 border-t border-[#E2F0F9]">
             <div className="flex justify-between items-center text-sm font-semibold gap-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[#001D39]">Final Amount to Collect</span>
+                <span className="text-[#10243A]">Final Amount to Collect</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -817,7 +817,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                     settledOrDeletedRef.current = false;
                     setIsEditLiveAmountOpen(true);
                   }}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#15803D] bg-[#F3F6F9] [@media(hover:hover)]:hover:bg-[#0A4174]/20 px-3 rounded-[6px] border border-[#16A34A]/30 transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0F7B4B] bg-[#EAF5FC] [@media(hover:hover)]:hover:bg-[#1769AA]/20 px-3 rounded-[6px] border border-[#16A765]/30 transition-colors"
                   title="Edit final settlement amount (Admin PIN required)"
                 >
                   <FileEdit className="w-3.5 h-3.5" aria-hidden="true" />
@@ -827,14 +827,14 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setAmountOverride(null)}
-                    className="min-h-[44px] text-[12px] text-[#15803D] hover:text-[#B91C1C] font-mono tabular-nums font-bold bg-[#16A34A]/10 px-2.5 rounded-[6px] border border-[#16A34A]/30"
+                    className="min-h-[44px] text-[12px] text-[#0F7B4B] hover:text-[#C53045] font-mono tabular-nums font-bold bg-[#16A765]/10 px-2.5 rounded-[6px] border border-[#16A765]/30"
                     title="Click to reset to standard calculated total"
                   >
                     Adjusted: {formatINR(amountOverride)} ✕
                   </button>
                 )}
               </div>
-              <span className="text-xl font-mono tabular-nums text-[#15803D] font-bold shrink-0">
+              <span className="text-xl font-mono tabular-nums text-[#0F7B4B] font-bold shrink-0">
                 {formatINR(finalTotal, isExact)}
               </span>
             </div>
@@ -847,7 +847,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
             <label className="block text-[12px] font-semibold text-[#567C8E] uppercase tracking-wider">
               Payment Status &amp; Mode
             </label>
-            <div className="inline-flex bg-[#E3ECF2] p-0.5 rounded-[8px] border border-[#E3ECF2] gap-0.5">
+            <div className="inline-flex bg-[#E2F0F9] p-0.5 rounded-[8px] border border-[#E2F0F9] gap-0.5">
               {([
                 { id: 'full', label: 'Paid Full' },
                 { id: 'partial', label: 'Partial' },
@@ -866,9 +866,9 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                   className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors ${
                     paymentTiming === opt.id
                       ? opt.id === 'unpaid'
-                        ? 'bg-[#0A4174]/25 text-[#0A4174]'
-                        : 'bg-[#0A4174] text-[#FFFFFF]'
-                      : 'text-[#567C8E] hover:text-[#001D39]'
+                        ? 'bg-[#1769AA]/25 text-[#1769AA]'
+                        : 'bg-[#1769AA] text-[#FFFFFF]'
+                      : 'text-[#567C8E] hover:text-[#10243A]'
                   }`}
                 >
                   {opt.label}
@@ -878,7 +878,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           {paymentTiming === 'partial' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#E3ECF2] border border-[#E3ECF2] rounded-[8px] p-3 text-[12px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#E2F0F9] border border-[#E2F0F9] rounded-[8px] p-3 text-[12px]">
               <div>
                 <label htmlFor="settle-bill-partial-paid" className="block text-[11px] text-[#567C8E] mb-1">
                   Amount Paid Now (₹)
@@ -896,7 +896,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
               </div>
               <div className="flex flex-col justify-center sm:items-end">
                 <span className="text-[11px] text-[#567C8E]">Remaining Balance</span>
-                <span className="font-mono font-bold text-[#0A4174] text-[16px]">
+                <span className="font-mono font-bold text-[#1769AA] text-[16px]">
                   {formatINR(remainingBalance, isExact)}
                 </span>
               </div>
@@ -904,7 +904,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           )}
 
           {paymentTiming === 'unpaid' && (
-            <div className="bg-[#0A4174]/10 border border-[#0A4174]/35 rounded-[8px] px-3 py-2 text-[12px] text-[#0A4174] flex items-center justify-between gap-2">
+            <div className="bg-[#1769AA]/10 border border-[#1769AA]/35 rounded-[8px] px-3 py-2 text-[12px] text-[#1769AA] flex items-center justify-between gap-2">
               <span>Invoice will be saved as <strong>PENDING / UNPAID</strong>.</span>
               <span className="font-mono font-bold shrink-0">Due: {formatINR(finalTotal, isExact)}</span>
             </div>
@@ -924,8 +924,8 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
                   aria-pressed={paymentMethod === opt.id}
                   className={`p-3 rounded-[8px] text-left flex items-center gap-2 transition-colors duration-150 min-h-[44px] active:scale-[0.98] ${
                     paymentMethod === opt.id
-                      ? 'border-2 border-[#16A34A]/50 bg-[#F3F6F9] text-[#15803D] font-semibold'
-                      : 'border border-[#E3ECF2] bg-[#FFFFFF] text-[#001D39] [@media(hover:hover)]:hover:bg-[#001D39]/[0.04]'
+                      ? 'border-2 border-[#16A765]/50 bg-[#EAF5FC] text-[#0F7B4B] font-semibold'
+                      : 'border border-[#E2F0F9] bg-[#FFFFFF] text-[#10243A] [@media(hover:hover)]:hover:bg-[#10243A]/[0.04]'
                   }`}
                 >
                   {opt.icon}
@@ -938,8 +938,8 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
 
         {/* Split Payment Share Inputs */}
         {paymentTiming !== 'unpaid' && paymentMethod === 'split' && (
-          <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3 space-y-2">
-            <div className="text-xs font-semibold text-[#001D39]">Enter Split Breakdown</div>
+          <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3 space-y-2">
+            <div className="text-xs font-semibold text-[#10243A]">Enter Split Breakdown</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label htmlFor="settle-bill-cash-share" className="block text-[12px] text-[#567C8E] mb-1 font-medium">Cash Share (₹)</label>
@@ -972,7 +972,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
             </div>
             <div className="text-[12px] text-[#567C8E] flex justify-between pt-1 font-medium">
               <span>Remaining to allocate:</span>
-              <span className={`font-mono tabular-nums font-bold ${toPaise(amountPaidNow) - splitSumPaise === 0 ? 'text-[#15803D]' : 'text-[#B91C1C]'}`}>
+              <span className={`font-mono tabular-nums font-bold ${toPaise(amountPaidNow) - splitSumPaise === 0 ? 'text-[#0F7B4B]' : 'text-[#C53045]'}`}>
                 {formatINR((toPaise(amountPaidNow) - splitSumPaise) / 100, isExact)}
               </span>
             </div>
@@ -996,12 +996,12 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
               />
             </div>
             {needsUpiConfirm && (
-              <label className="flex items-start gap-2 text-[12px] text-[#001D39] bg-[#0A4174]/10 border border-[#0A4174]/35 rounded-[8px] p-2.5 cursor-pointer">
+              <label className="flex items-start gap-2 text-[12px] text-[#10243A] bg-[#1769AA]/10 border border-[#1769AA]/35 rounded-[8px] p-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={upiConfirmed}
                   onChange={(e) => setUpiConfirmed(e.target.checked)}
-                  className="mt-0.5 accent-[#0A4174]"
+                  className="mt-0.5 accent-[#1769AA]"
                 />
                 <span>I confirm the UPI payment has been received in the cafe account.</span>
               </label>
@@ -1011,18 +1011,18 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
 
         {/* Member Wallet Balance Check */}
         {paymentMethod === 'wallet' && customer && (
-          <div className="p-3 bg-[#0A4174]/24 border border-[#16A34A]/30 rounded-[8px] flex items-center justify-between text-xs gap-2">
+          <div className="p-3 bg-[#1769AA]/24 border border-[#16A765]/30 rounded-[8px] flex items-center justify-between text-xs gap-2">
             <div>
-              <div className="text-[#001D39] font-medium">Available Member Credit</div>
-              <div className="text-[#15803D] font-mono tabular-nums font-bold text-sm">
+              <div className="text-[#10243A] font-medium">Available Member Credit</div>
+              <div className="text-[#0F7B4B] font-mono tabular-nums font-bold text-sm">
                 {formatINR(customer.walletBalance)}
               </div>
             </div>
             {customer.walletBalance < finalTotal ? (
-              <span className="text-[#B91C1C] text-[12px] font-semibold">Insufficient Balance</span>
+              <span className="text-[#C53045] text-[12px] font-semibold">Insufficient Balance</span>
             ) : (
-              <span className="text-[#15803D] text-[12px] font-semibold flex items-center gap-1">
-                <Check className="w-4 h-4 text-[#15803D]" aria-hidden="true" /> Sufficient Credit
+              <span className="text-[#0F7B4B] text-[12px] font-semibold flex items-center gap-1">
+                <Check className="w-4 h-4 text-[#0F7B4B]" aria-hidden="true" /> Sufficient Credit
               </span>
             )}
           </div>
@@ -1110,10 +1110,10 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           }}
           className="space-y-4"
         >
-          <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] p-3 text-xs space-y-1">
+          <div className="bg-[#EAF5FC] border border-[#E2F0F9] rounded-[8px] p-3 text-xs space-y-1">
             <div className="flex justify-between items-center text-[#567C8E]">
-              <span>Table: <strong className="text-[#001D39]">{table.name}</strong></span>
-              <span>Calculated Total: <strong className="text-[#001D39] font-mono tabular-nums">{formatINR(standardFinalTotal)}</strong></span>
+              <span>Table: <strong className="text-[#10243A]">{table.name}</strong></span>
+              <span>Calculated Total: <strong className="text-[#10243A] font-mono tabular-nums">{formatINR(standardFinalTotal)}</strong></span>
             </div>
             <p className="text-[12px] text-[#567C8E]">
               Only the final settlement amount will be overridden. Time and café tab items remain logged.
@@ -1121,8 +1121,8 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           <div>
-            <label htmlFor="settle-bill-override-total" className="block text-[12px] font-semibold text-[#001D39] mb-1.5">
-              New Settlement Total (₹) <span className="text-[#B91C1C]">*</span>
+            <label htmlFor="settle-bill-override-total" className="block text-[12px] font-semibold text-[#10243A] mb-1.5">
+              New Settlement Total (₹) <span className="text-[#C53045]">*</span>
             </label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#567C8E] font-mono" aria-hidden="true">₹</span>
@@ -1142,8 +1142,8 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           <div>
-            <label htmlFor="settle-bill-override-reason" className="block text-[12px] font-semibold text-[#001D39] mb-1.5">
-              Reason for Adjustment <span className="text-[#B91C1C]">*</span>
+            <label htmlFor="settle-bill-override-reason" className="block text-[12px] font-semibold text-[#10243A] mb-1.5">
+              Reason for Adjustment <span className="text-[#C53045]">*</span>
             </label>
             <input
               id="settle-bill-override-reason"
@@ -1157,9 +1157,9 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           <div>
-            <label htmlFor="settle-bill-override-pin" className="block text-[12px] font-semibold text-[#001D39] mb-1.5 flex items-center justify-between gap-2">
+            <label htmlFor="settle-bill-override-pin" className="block text-[12px] font-semibold text-[#10243A] mb-1.5 flex items-center justify-between gap-2">
               <span className="flex items-center gap-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" /> Admin Authorization PIN <span className="text-[#B91C1C]">*</span>
+                <KeyRound className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" /> Admin Authorization PIN <span className="text-[#C53045]">*</span>
               </span>
               <span className="text-[12px] text-[#567C8E] font-medium">Admin Required</span>
             </label>
@@ -1177,7 +1177,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           </div>
 
           {editPinError && (
-            <div role="alert" className="text-[12px] text-[#B91C1C] font-semibold bg-[#DC2626]/12 p-2.5 rounded-[6px] border border-[#DC2626]/30">
+            <div role="alert" className="text-[12px] text-[#C53045] font-semibold bg-[#E5485D]/12 p-2.5 rounded-[6px] border border-[#E5485D]/30">
               {editPinError}
             </div>
           )}

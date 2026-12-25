@@ -342,8 +342,8 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
           <div className="text-[12px] text-[#567C8E] hidden sm:block min-w-0 truncate">
             {selectedTable ? (
               <>
-                <span className="text-[#001D39] font-semibold">{selectedTable.name}</span> ·{' '}
-                <span className="text-[#15803D] font-semibold tabular-nums">
+                <span className="text-[#10243A] font-semibold">{selectedTable.name}</span> ·{' '}
+                <span className="text-[#0F7B4B] font-semibold tabular-nums">
                   {formatINR(selectedTable.ratePerHour)}/hr
                   {extraPlayerFee > 0 ? ` + ${formatINR(extraPlayerFee)}` : ''}
                 </span>
@@ -386,7 +386,7 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
         {formError && (
           <div
             role="alert"
-            className="p-3 rounded-[10px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2 font-medium"
+            className="p-3 rounded-[10px] bg-[#E5485D]/12 border border-[#E5485D]/30 text-[#C53045] text-[12px] flex items-center gap-2 font-medium"
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{formError}</span>
@@ -395,15 +395,15 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
 
         {/* Selected Table Summary Card (when preselected) OR Game Type + Table Picker */}
         {selectedTable && !showTablePicker ? (
-          <div className="rounded-[12px] bg-[#0A4174]/20 border border-[#16A34A]/35 p-3.5 flex items-center justify-between gap-3">
+          <div className="rounded-[12px] bg-[#1769AA]/20 border border-[#16A765]/35 p-3.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="px-2 py-1 rounded-[7px] bg-[#F3F6F9] border border-[#C7D9E5] text-[#001D39] text-[12px] font-bold shrink-0">
+              <span className="px-2 py-1 rounded-[7px] bg-[#EAF5FC] border border-[#D4E5F0] text-[#10243A] text-[12px] font-bold shrink-0">
                 {selectedTable.shortCode}
               </span>
               <div className="min-w-0">
-                <div className="text-[14px] font-semibold text-[#001D39] truncate flex items-center gap-2">
+                <div className="text-[14px] font-semibold text-[#10243A] truncate flex items-center gap-2">
                   <span>{selectedTable.name}</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#16A34A]/15 text-[#15803D] font-semibold">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#16A765]/15 text-[#0F7B4B] font-semibold">
                     Available
                   </span>
                 </div>
@@ -412,14 +412,14 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
                   <span>·</span>
                   <span className="inline-flex items-center gap-1">
                     {getTableArea(selectedTable) === 'ac' ? (
-                      <Snowflake className="w-3 h-3 text-[#49769F]" />
+                      <Snowflake className="w-3 h-3 text-[#2685B5]" />
                     ) : (
                       <Wind className="w-3 h-3 text-[#567C8E]" />
                     )}
                     {getTableAreaLabel(getTableArea(selectedTable))}
                   </span>
                   <span>·</span>
-                  <span className="text-[#15803D] font-semibold tabular-nums">
+                  <span className="text-[#0F7B4B] font-semibold tabular-nums">
                     {formatINR(selectedTable.ratePerHour)}/hr
                   </span>
                 </div>
@@ -428,9 +428,9 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
             <button
               type="button"
               onClick={() => setShowTablePicker(true)}
-              className="px-3 py-1.5 rounded-[8px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#0A4174] text-[#001D39] text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+              className="px-3 py-1.5 rounded-[8px] bg-[#EAF5FC] border border-[#D4E5F0] hover:border-[#1769AA] text-[#10243A] text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
             >
-              <ArrowRightLeft className="w-3 h-3 text-[#0A4174]" />
+              <ArrowRightLeft className="w-3 h-3 text-[#1769AA]" />
               Change table
             </button>
           </div>
@@ -438,8 +438,8 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
           <div className="space-y-3.5">
             {/* Step 1: Game Type */}
             <div className="space-y-2">
-              <span className="text-[12px] font-semibold text-[#001D39] flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#0A4174] text-[#FFFFFF] text-[11px] font-bold flex items-center justify-center">
+              <span className="text-[12px] font-semibold text-[#10243A] flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#1769AA] text-[#FFFFFF] text-[11px] font-bold flex items-center justify-center">
                   1
                 </span>
                 Select Game Type
@@ -459,17 +459,17 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
                       onClick={() => setGameType(opt.id)}
                       className={`p-3 rounded-[10px] border text-left transition-all ${
                         active
-                          ? 'bg-[#0A4174]/25 border-[#16A34A]/55'
-                          : 'bg-[#F3F6F9] border-[#E3ECF2] hover:border-[#C7D9E5]'
+                          ? 'bg-[#1769AA]/25 border-[#16A765]/55'
+                          : 'bg-[#EAF5FC] border-[#E2F0F9] hover:border-[#D4E5F0]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[13px] font-semibold text-[#001D39]">{opt.label}</span>
+                        <span className="text-[13px] font-semibold text-[#10243A]">{opt.label}</span>
                         <span
                           className={`text-[10px] px-2 py-0.5 rounded-full font-semibold tabular-nums ${
                             opt.count > 0
-                              ? 'bg-[#16A34A]/15 text-[#15803D]'
-                              : 'bg-[#DC2626]/15 text-[#B91C1C]'
+                              ? 'bg-[#16A765]/15 text-[#0F7B4B]'
+                              : 'bg-[#E5485D]/15 text-[#C53045]'
                           }`}
                         >
                           {opt.count} free
@@ -485,8 +485,8 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
             {/* Step 2: Available Tables Only */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[12px] font-semibold text-[#001D39] flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#0A4174] text-[#FFFFFF] text-[11px] font-bold flex items-center justify-center">
+                <span className="text-[12px] font-semibold text-[#10243A] flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-[#1769AA] text-[#FFFFFF] text-[11px] font-bold flex items-center justify-center">
                     2
                   </span>
                   Select Available Table
@@ -495,7 +495,7 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
               </div>
 
               {availableTablesForType.length === 0 ? (
-                <div className="p-3.5 rounded-[10px] bg-[#DC2626]/10 border border-[#DC2626]/25 flex items-center gap-2 text-[12px] text-[#B91C1C]">
+                <div className="p-3.5 rounded-[10px] bg-[#E5485D]/10 border border-[#E5485D]/25 flex items-center gap-2 text-[12px] text-[#C53045]">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>All {gameType} tables are currently occupied or under maintenance.</span>
                 </div>
@@ -521,27 +521,27 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
                               onClick={() => setSelectedTableId(tbl.id)}
                               className={`p-2.5 rounded-[10px] border text-left transition-all ${
                                 selected
-                                  ? 'bg-[#0A4174]/25 border-[#0A4174] ring-1 ring-[#0A4174]/50'
-                                  : 'bg-[#F3F6F9] border-[#E3ECF2] hover:border-[#C7D9E5]'
+                                  ? 'bg-[#1769AA]/25 border-[#1769AA] ring-1 ring-[#1769AA]/50'
+                                  : 'bg-[#EAF5FC] border-[#E2F0F9] hover:border-[#D4E5F0]'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-1">
-                                <span className="px-1.5 py-0.5 rounded-[5px] bg-[#F3F6F9] border border-[#C7D9E5] text-[#001D39] text-[10px] font-bold">
+                                <span className="px-1.5 py-0.5 rounded-[5px] bg-[#EAF5FC] border border-[#D4E5F0] text-[#10243A] text-[10px] font-bold">
                                   {tbl.shortCode}
                                 </span>
-                                {selected && <CheckCircle2 className="w-3.5 h-3.5 text-[#0A4174] shrink-0" />}
+                                {selected && <CheckCircle2 className="w-3.5 h-3.5 text-[#1769AA] shrink-0" />}
                               </div>
-                              <div className="text-[12px] font-semibold text-[#001D39] mt-1.5 truncate">{tbl.name}</div>
+                              <div className="text-[12px] font-semibold text-[#10243A] mt-1.5 truncate">{tbl.name}</div>
                               <div className="flex items-center justify-between mt-1 text-[10px]">
                                 <span className="text-[#567C8E] inline-flex items-center gap-0.5">
                                   {area === 'ac' ? (
-                                    <Snowflake className="w-2.5 h-2.5 text-[#49769F]" />
+                                    <Snowflake className="w-2.5 h-2.5 text-[#2685B5]" />
                                   ) : (
                                     <Wind className="w-2.5 h-2.5 text-[#567C8E]" />
                                   )}
                                   {getTableAreaLabel(area).replace(' Area', '')}
                                 </span>
-                                <span className="font-semibold text-[#15803D] tabular-nums">
+                                <span className="font-semibold text-[#0F7B4B] tabular-nums">
                                   {formatINR(tbl.ratePerHour)}/hr
                                 </span>
                               </div>
@@ -560,7 +560,7 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
         {/* Customer Details */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[12px] font-semibold text-[#001D39]">Customer Details</span>
+            <span className="text-[12px] font-semibold text-[#10243A]">Customer Details</span>
             <span className="text-[11px] text-[#567C8E]">Optional for walk-ins</span>
           </div>
 
@@ -594,9 +594,9 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
         </div>
 
         {/* Players */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-[10px] bg-[#F3F6F9] border border-[#E3ECF2]">
-          <div className="flex items-center gap-2 text-[12px] font-medium text-[#001D39]">
-            <Users className="w-3.5 h-3.5 text-[#0A4174]" />
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-[10px] bg-[#EAF5FC] border border-[#E2F0F9]">
+          <div className="flex items-center gap-2 text-[12px] font-medium text-[#10243A]">
+            <Users className="w-3.5 h-3.5 text-[#1769AA]" />
             <span>Number of Players</span>
             <span className="text-[11px] text-[#567C8E]">
               (₹{EXTRA_PLAYER_FEE}/extra above {EXTRA_PLAYER_THRESHOLD})
@@ -607,18 +607,18 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
               type="button"
               onClick={() => setPlayersCount((p) => Math.max(1, p - 1))}
               aria-label="Decrease players"
-              className="w-7 h-7 rounded-[6px] bg-[#FFFFFF] border border-[#C7D9E5] hover:border-[#0A4174] flex items-center justify-center text-[#001D39]"
+              className="w-7 h-7 rounded-[6px] bg-[#FFFFFF] border border-[#D4E5F0] hover:border-[#1769AA] flex items-center justify-center text-[#10243A]"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
-            <span className="w-7 text-center font-bold text-[13px] text-[#001D39] tabular-nums">
+            <span className="w-7 text-center font-bold text-[13px] text-[#10243A] tabular-nums">
               {playersCount}
             </span>
             <button
               type="button"
               onClick={() => setPlayersCount((p) => Math.min(12, p + 1))}
               aria-label="Increase players"
-              className="w-7 h-7 rounded-[6px] bg-[#0A4174] hover:bg-[#001D39] flex items-center justify-center text-[#FFFFFF]"
+              className="w-7 h-7 rounded-[6px] bg-[#1769AA] hover:bg-[#10243A] flex items-center justify-center text-[#FFFFFF]"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
@@ -626,30 +626,30 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
         </div>
 
         {/* Automatic Start Time & Billing Info */}
-        <div className="rounded-[12px] bg-[#E3ECF2] border border-[#C7D9E5] p-3.5 space-y-2 text-[12px]">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E3ECF2]">
-            <div className="flex items-center gap-2 text-[#001D39] font-semibold">
-              <Clock className="w-3.5 h-3.5 text-[#0A4174]" />
+        <div className="rounded-[12px] bg-[#E2F0F9] border border-[#D4E5F0] p-3.5 space-y-2 text-[12px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E2F0F9]">
+            <div className="flex items-center gap-2 text-[#10243A] font-semibold">
+              <Clock className="w-3.5 h-3.5 text-[#1769AA]" />
               <span>Automatic Start Time</span>
             </div>
-            <span className="font-mono font-bold text-[13px] text-[#15803D] tabular-nums">
+            <span className="font-mono font-bold text-[13px] text-[#0F7B4B] tabular-nums">
               {liveStartClock}
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-2 text-[#567C8E]">
             <span>Selected Table</span>
-            <span className="text-[#001D39] font-medium text-right">
+            <span className="text-[#10243A] font-medium text-right">
               {selectedTable ? `${selectedTable.shortCode} · ${selectedTable.name}` : 'None selected'}
             </span>
           </div>
           <div className="flex items-center justify-between gap-2 text-[#567C8E]">
             <span>Area</span>
-            <span className="text-[#001D39] font-medium inline-flex items-center gap-1">
+            <span className="text-[#10243A] font-medium inline-flex items-center gap-1">
               {selectedTable ? (
                 <>
                   {getTableArea(selectedTable) === 'ac' ? (
-                    <Snowflake className="w-3 h-3 text-[#49769F]" />
+                    <Snowflake className="w-3 h-3 text-[#2685B5]" />
                   ) : (
                     <Wind className="w-3 h-3 text-[#567C8E]" />
                   )}
@@ -662,21 +662,21 @@ export const WalkInBookingModal: React.FC<WalkInBookingModalProps> = ({
           </div>
           <div className="flex items-center justify-between gap-2 text-[#567C8E]">
             <span>Rate</span>
-            <span className="text-[#001D39] font-medium tabular-nums">
+            <span className="text-[#10243A] font-medium tabular-nums">
               {selectedTable ? `${formatINR(selectedTable.ratePerHour)}/hr (₹${perMinute.toFixed(2)}/min)` : '—'}
             </span>
           </div>
           {extraPlayers > 0 && (
-            <div className="flex items-center justify-between gap-2 text-[#0A4174]">
+            <div className="flex items-center justify-between gap-2 text-[#1769AA]">
               <span>
                 Additional Players ({extraPlayers} above {EXTRA_PLAYER_THRESHOLD} × ₹{EXTRA_PLAYER_FEE})
               </span>
               <span className="font-semibold tabular-nums">+{formatINR(extraPlayerFee)}</span>
             </div>
           )}
-          <div className="flex items-center justify-between gap-2 text-[#567C8E] pt-1 border-t border-[#E3ECF2]">
+          <div className="flex items-center justify-between gap-2 text-[#567C8E] pt-1 border-t border-[#E2F0F9]">
             <span>Duration &amp; Charges</span>
-            <span className="text-[#15803D] font-semibold">Auto-calculated on End</span>
+            <span className="text-[#0F7B4B] font-semibold">Auto-calculated on End</span>
           </div>
           <p className="text-[11px] text-[#567C8E]">
             {exactBranch

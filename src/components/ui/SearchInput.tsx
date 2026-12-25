@@ -25,13 +25,13 @@ export const SearchInput: React.FC<SearchInputProps> = ({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel || placeholder}
-        className="w-full min-h-[42px] bg-[#F3F6F9] border border-[#E3ECF2] hover:border-[#C7D9E5] focus:border-[#0A4174] rounded-[10px] pl-9 pr-10 text-[16px] md:text-[13px] text-[#001D39] placeholder-[#567C8E] focus:outline-none focus:shadow-[0px_0px_0px_3px_rgba(224,122,47,0.22)] transition-colors duration-150"
+        className="w-full min-h-[42px] bg-[#EAF5FC] border border-[#E2F0F9] hover:border-[#D4E5F0] focus:border-[#1769AA] rounded-[10px] pl-9 pr-10 text-[16px] md:text-[13px] text-[#10243A] placeholder-[#567C8E] focus:outline-none focus:shadow-[0px_0px_0px_3px_rgba(224,122,47,0.22)] transition-colors duration-150"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange('')}
-          className="absolute right-0 min-w-[40px] min-h-[40px] flex items-center justify-center text-[#567C8E] hover:text-[#001D39] rounded-[8px] transition-colors"
+          className="absolute right-0 min-w-[40px] min-h-[40px] flex items-center justify-center text-[#567C8E] hover:text-[#10243A] rounded-[8px] transition-colors"
           title="Clear search"
           aria-label="Clear search input"
         >

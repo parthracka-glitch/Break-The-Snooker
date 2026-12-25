@@ -105,10 +105,10 @@ export const DatabaseSettings: React.FC = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="text-xs uppercase font-semibold text-[#15803D] tracking-wider flex items-center gap-1.5 mb-1">
-            <Database className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" /> Cloud Infrastructure
+          <div className="text-xs uppercase font-semibold text-[#0F7B4B] tracking-wider flex items-center gap-1.5 mb-1">
+            <Database className="w-3.5 h-3.5 text-[#0F7B4B]" aria-hidden="true" /> Cloud Infrastructure
           </div>
-          <h2 className="text-xl font-medium text-[#001D39]">
+          <h2 className="text-xl font-medium text-[#10243A]">
             Database Connection & Live Status
           </h2>
           <p className="text-xs text-[#567C8E] mt-0.5">
@@ -130,16 +130,16 @@ export const DatabaseSettings: React.FC = () => {
       </div>
 
       {/* Connection Status Card */}
-      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E3ECF2] gap-3">
+      <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E2F0F9] gap-3">
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded-[6px] shrink-0 flex items-center justify-center ${
-              isConnected ? 'bg-[#16A34A]/10 text-[#15803D]' : 'bg-[#0A4174]/14 text-[#001D39]'
+              isConnected ? 'bg-[#16A765]/10 text-[#0F7B4B]' : 'bg-[#1769AA]/14 text-[#10243A]'
             }`}>
               <Server className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <div className="text-sm font-medium text-[#001D39]">
+              <div className="text-sm font-medium text-[#10243A]">
                 {isConnected ? 'PostgreSQL Cloud Database Active' : 'Operating in Sanitized Local Mode'}
               </div>
               <div className="text-xs text-[#567C8E]">
@@ -154,7 +154,7 @@ export const DatabaseSettings: React.FC = () => {
             type="button"
             disabled={isTesting}
             onClick={handleTestConnection}
-            className="min-h-[44px] px-3.5 rounded-[8px] border border-[#18202C] bg-[#FFFFFF] hover:bg-[#001D39]/[0.05] text-xs font-normal text-[#001D39] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto active:scale-[0.98]"
+            className="min-h-[44px] px-3.5 rounded-[8px] border border-[#18202C] bg-[#FFFFFF] hover:bg-[#10243A]/[0.05] text-xs font-normal text-[#10243A] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto active:scale-[0.98]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isTesting ? 'animate-spin' : ''}`} />
             <span>Test Connection</span>
@@ -166,19 +166,19 @@ export const DatabaseSettings: React.FC = () => {
           <div
             className={`p-4 rounded-[6px] text-xs font-medium border flex items-start gap-3 ${
               testResult.success
-                ? 'bg-[#0A4174]/24 border-[#16A34A]/30 text-[#15803D]'
-                : 'bg-[#DC2626]/10 border-[#DC2626]/30 text-[#B91C1C]'
+                ? 'bg-[#1769AA]/24 border-[#16A765]/30 text-[#0F7B4B]'
+                : 'bg-[#E5485D]/10 border-[#E5485D]/30 text-[#C53045]'
             }`}
           >
             {testResult.success ? (
-              <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
+              <CheckCircle2 className="w-4 h-4 text-[#0F7B4B] shrink-0 mt-0.5" aria-hidden="true" />
             ) : (
-              <XCircle className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" aria-hidden="true" />
+              <XCircle className="w-4 h-4 text-[#C53045] shrink-0 mt-0.5" aria-hidden="true" />
             )}
             <div>
               <div className="font-semibold">{testResult.message}</div>
               {testResult.latencyMs && (
-                <div className="text-[12px] text-[#15803D] font-mono tabular-nums mt-0.5 flex items-center gap-1">
+                <div className="text-[12px] text-[#0F7B4B] font-mono tabular-nums mt-0.5 flex items-center gap-1">
                   <Zap className="w-3 h-3" aria-hidden="true" /> Round-trip Latency: {testResult.latencyMs}ms
                 </div>
               )}
@@ -189,7 +189,7 @@ export const DatabaseSettings: React.FC = () => {
         {/* Credentials Form */}
         <form onSubmit={handleSaveCredentials} className="space-y-4 pt-2 text-xs">
           <div>
-            <label htmlFor="db-supabase-url" className="block font-medium text-xs text-[#001D39] mb-1">
+            <label htmlFor="db-supabase-url" className="block font-medium text-xs text-[#10243A] mb-1">
               Supabase Project URL
             </label>
             <input
@@ -207,7 +207,7 @@ export const DatabaseSettings: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="db-supabase-key" className="block font-medium text-xs text-[#001D39] mb-1">
+            <label htmlFor="db-supabase-key" className="block font-medium text-xs text-[#10243A] mb-1">
               Supabase Anon Public API Key
             </label>
             <input
@@ -227,7 +227,7 @@ export const DatabaseSettings: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
             <button
               type="submit"
-              className="min-h-[44px] px-5 rounded-[8px] bg-[#0A4174] hover:bg-[#001D39] active:bg-[#F3F6F9] text-white font-medium transition-colors border border-[rgba(66,87,138,0.15)] flex items-center justify-center gap-2 shadow-none w-full sm:w-auto"
+              className="min-h-[44px] px-5 rounded-[8px] bg-[#1769AA] hover:bg-[#10243A] active:bg-[#EAF5FC] text-white font-medium transition-colors border border-[rgba(66,87,138,0.15)] flex items-center justify-center gap-2 shadow-none w-full sm:w-auto"
             >
               <Save className="w-4 h-4" aria-hidden="true" /> Save &amp; Connect Database
             </button>
@@ -237,7 +237,7 @@ export const DatabaseSettings: React.FC = () => {
                 type="button"
                 disabled={isSyncing}
                 onClick={handleSyncTablesToLiveDb}
-                className="min-h-[44px] px-4 rounded-[8px] border border-[#18202C] bg-[#FFFFFF] hover:bg-[#001D39]/[0.05] text-[#001D39] font-medium transition-colors flex items-center justify-center gap-2 w-full sm:w-auto"
+                className="min-h-[44px] px-4 rounded-[8px] border border-[#18202C] bg-[#FFFFFF] hover:bg-[#10243A]/[0.05] text-[#10243A] font-medium transition-colors flex items-center justify-center gap-2 w-full sm:w-auto"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} aria-hidden="true" />
                 <span>Upload Sanitized Tables to Cloud</span>
@@ -246,7 +246,7 @@ export const DatabaseSettings: React.FC = () => {
           </div>
 
           {syncStatus && (
-            <div className="bg-[#0A4174]/24 border border-[#16A34A]/30 p-3 rounded-[6px] text-xs font-semibold text-[#15803D]">
+            <div className="bg-[#1769AA]/24 border border-[#16A765]/30 p-3 rounded-[6px] text-xs font-semibold text-[#0F7B4B]">
               {syncStatus}
             </div>
           )}
@@ -254,22 +254,22 @@ export const DatabaseSettings: React.FC = () => {
       </div>
 
       {/* Supabase Cloud Project & Schema Card */}
-      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#E3ECF2] gap-3">
+      <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#E2F0F9] gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-[6px] shrink-0 bg-[#16A34A]/10 text-[#15803D] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[6px] shrink-0 bg-[#16A765]/10 text-[#0F7B4B] flex items-center justify-center">
               <FileCode className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-medium text-[#001D39]">
-                Connected Cloud Project: <span className="font-mono text-[#15803D]">{projectRef}</span>
+              <div className="text-sm font-medium text-[#10243A]">
+                Connected Cloud Project: <span className="font-mono text-[#0F7B4B]">{projectRef}</span>
               </div>
               <div className="text-xs text-[#567C8E]">
-                Pending Offline Queue: <span className="font-mono tabular-nums text-[#001D39]">{queueDepth}</span> · Recent Errors:{' '}
-                <span className="font-mono tabular-nums text-[#001D39]">{logger.getRecentDiagnostics().filter((e) => e.level === 'error').length}</span>
+                Pending Offline Queue: <span className="font-mono tabular-nums text-[#10243A]">{queueDepth}</span> · Recent Errors:{' '}
+                <span className="font-mono tabular-nums text-[#10243A]">{logger.getRecentDiagnostics().filter((e) => e.level === 'error').length}</span>
               </div>
               <div className="text-xs text-[#567C8E] mt-0.5 break-words">
-                PostgreSQL schema setup script is prepared in <span className="font-mono text-[#001D39]">supabase/full_schema_setup.sql</span>
+                PostgreSQL schema setup script is prepared in <span className="font-mono text-[#10243A]">supabase/full_schema_setup.sql</span>
               </div>
             </div>
           </div>
@@ -279,7 +279,7 @@ export const DatabaseSettings: React.FC = () => {
               href={`https://supabase.com/dashboard/project/${projectRef}/sql/new`}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] px-3.5 rounded-[6px] border border-[#16A34A]/50 bg-[#0A4174]/24 hover:bg-[#0A4174]/28 text-xs font-medium text-[#15803D] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap shrink-0"
+              className="min-h-[44px] px-3.5 rounded-[6px] border border-[#16A765]/50 bg-[#1769AA]/24 hover:bg-[#1769AA]/28 text-xs font-medium text-[#0F7B4B] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap shrink-0"
             >
               <span>Open Supabase SQL Editor</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -287,21 +287,21 @@ export const DatabaseSettings: React.FC = () => {
           )}
         </div>
 
-        <div className="text-xs text-[#567C8E] space-y-1.5 bg-[#F3F6F9] p-3 rounded-[6px] border border-[#E3ECF2]">
-          <div className="font-semibold text-[#001D39]">Quick 1-Click Sync Instructions:</div>
+        <div className="text-xs text-[#567C8E] space-y-1.5 bg-[#EAF5FC] p-3 rounded-[6px] border border-[#E2F0F9]">
+          <div className="font-semibold text-[#10243A]">Quick 1-Click Sync Instructions:</div>
           <ol className="list-decimal list-inside space-y-1">
             <li>Click <strong>Open Supabase SQL Editor</strong> above.</li>
-            <li>Copy and paste the contents of <span className="font-mono text-[#001D39]">supabase/full_schema_setup.sql</span>.</li>
+            <li>Copy and paste the contents of <span className="font-mono text-[#10243A]">supabase/full_schema_setup.sql</span>.</li>
             <li>Click <strong>Run</strong> in Supabase. All tables, RLS policies, and realtime publications will instantly be created!</li>
           </ol>
         </div>
       </div>
 
       {/* Data Hygiene & Sanitization Utility Card */}
-      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
+      <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[8px] p-4 sm:p-6 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.08)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-medium text-[#001D39]">
+            <h3 className="text-sm font-medium text-[#10243A]">
               Data Sanitization &amp; Reset
             </h3>
             <p className="text-xs text-[#567C8E] mt-0.5">
@@ -312,7 +312,7 @@ export const DatabaseSettings: React.FC = () => {
           <button
             type="button"
             onClick={handleWipeData}
-            className="min-h-[44px] px-4 rounded-[8px] bg-[#DC2626]/10 hover:bg-[#DC2626]/18 text-[#B91C1C] border border-[#DC2626]/30 text-xs font-medium transition-colors flex items-center justify-center gap-1.5 w-full sm:w-auto shrink-0"
+            className="min-h-[44px] px-4 rounded-[8px] bg-[#E5485D]/10 hover:bg-[#E5485D]/18 text-[#C53045] border border-[#E5485D]/30 text-xs font-medium transition-colors flex items-center justify-center gap-1.5 w-full sm:w-auto shrink-0"
           >
             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" /> Purge Cache &amp; Reset
           </button>
