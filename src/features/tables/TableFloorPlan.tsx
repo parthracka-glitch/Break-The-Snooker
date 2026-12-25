@@ -141,25 +141,26 @@ export const TableFloorPlan: React.FC<TableFloorPlanProps> = ({
 
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
+        <div className="flex flex-nowrap overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px] gap-1 w-full sm:w-auto">
           {[
-            { id: 'all', label: `All Tables (${tables.length})` },
-            { id: 'pool', label: `Pool (${tables.filter((t) => t.type === 'pool').length})` },
-            { id: 'snooker', label: `Snooker (${tables.filter((t) => t.type === 'snooker').length})` },
-            { id: 'ac', label: `AC (${tables.filter((t) => getTableArea(t) === 'ac').length})` },
-            { id: 'non_ac', label: `Non-AC (${tables.filter((t) => getTableArea(t) === 'non_ac').length})` },
+            { id: 'all', label: `All (${tables.length})`, desktopLabel: `All Tables (${tables.length})` },
+            { id: 'pool', label: `Pool (${tables.filter((t) => t.type === 'pool').length})`, desktopLabel: `Pool (${tables.filter((t) => t.type === 'pool').length})` },
+            { id: 'snooker', label: `Snooker (${tables.filter((t) => t.type === 'snooker').length})`, desktopLabel: `Snooker (${tables.filter((t) => t.type === 'snooker').length})` },
+            { id: 'ac', label: `AC (${tables.filter((t) => getTableArea(t) === 'ac').length})`, desktopLabel: `AC (${tables.filter((t) => getTableArea(t) === 'ac').length})` },
+            { id: 'non_ac', label: `Non-AC (${tables.filter((t) => getTableArea(t) === 'non_ac').length})`, desktopLabel: `Non-AC (${tables.filter((t) => getTableArea(t) === 'non_ac').length})` },
           ].map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id as TableViewFilter)}
-              className={`min-h-[36px] px-3.5 rounded-[8px] text-[12px] font-semibold transition-colors whitespace-nowrap ${
+              className={`min-h-[36px] px-2.5 sm:px-3.5 rounded-[8px] text-[11px] sm:text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 filter === tab.id
                   ? 'bg-[#1769AA] text-[#FFFFFF]'
                   : 'text-[#567C8E] hover:text-[#10243A] hover:bg-[#EAF5FC]'
               }`}
             >
-              {tab.label}
+              <span className="sm:hidden">{tab.label}</span>
+              <span className="hidden sm:inline">{tab.desktopLabel}</span>
             </button>
           ))}
         </div>

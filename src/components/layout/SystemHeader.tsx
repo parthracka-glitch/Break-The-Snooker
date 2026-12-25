@@ -56,6 +56,27 @@ const TAB_TITLES: Record<ActiveNavTab, string> = {
   security: 'Settings · Security',
 };
 
+const MOBILE_TAB_TITLES: Record<ActiveNavTab, string> = {
+  dashboard: 'Overview',
+  bookings: 'Bookings',
+  tables: 'Tables',
+  'table-studio': 'Table Setup',
+  cafe: 'Billing & POS',
+  'cafe-studio': 'Menu Setup',
+  kitchen: 'Kitchen KOT',
+  billing: 'Bills',
+  inventory: 'Inventory',
+  crm: 'Customers',
+  staff: 'Staff',
+  branches: 'Branches',
+  reports: 'Reports',
+  analytics: 'Analytics',
+  settings: 'Settings',
+  'receipt-settings': 'Receipts',
+  database: 'Database',
+  security: 'Security',
+};
+
 export const SystemHeader: React.FC<SystemHeaderProps> = ({
   currentTab,
   onSelectTab,
@@ -175,9 +196,9 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-[30] h-[64px] bg-[#FFFFFF] border-b border-[#D4E5F0] px-3 sm:px-6 flex items-center justify-between gap-3 shrink-0 select-none tcn-landscape-compact-header shadow-[0_1px_6px_rgba(16,36,58,0.04)]">
+    <header className="sticky top-0 z-[30] h-[64px] bg-[#FFFFFF] border-b border-[#D4E5F0] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 shrink-0 select-none tcn-landscape-compact-header shadow-[0_1px_6px_rgba(16,36,58,0.04)]">
       {/* Left: Mobile Trigger + Title + Date */}
-      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 md:flex-initial">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 md:flex-initial">
         {onToggleMobileMenu && (
           <button
             type="button"
@@ -190,7 +211,8 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
         )}
         <div className="min-w-0">
           <h1 className="text-[15px] sm:text-[18px] font-semibold text-[#10243A] truncate leading-tight">
-            {TAB_TITLES[currentTab] || 'BREAK'}
+            <span className="sm:hidden">{MOBILE_TAB_TITLES[currentTab] || 'BREAK'}</span>
+            <span className="hidden sm:inline">{TAB_TITLES[currentTab] || 'BREAK'}</span>
           </h1>
           <div className="hidden sm:flex items-center gap-1.5 text-[11px] sm:text-[12px] text-[#567C8E] mt-0.5">
             <CalendarDays className="w-3.5 h-3.5 shrink-0 text-[#1769AA]" aria-hidden="true" />
@@ -304,7 +326,7 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
       )}
 
       {/* Right Controls */}
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         {isSuperAdmin ? (
           <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 h-[36px] rounded-[8px] bg-[#FFFFFF] border border-[#D4E5F0] hover:border-[#8FC8E4] text-[11px] sm:text-[12px] font-semibold text-[#10243A] shrink-0">
             <Building2 className="w-3.5 h-3.5 text-[#1769AA] shrink-0" aria-hidden="true" />

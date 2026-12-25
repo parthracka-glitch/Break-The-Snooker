@@ -32,35 +32,37 @@ export const SettingsHub: React.FC<SettingsHubProps> = ({ initialSection = 'rece
           </p>
         </div>
 
-        <div className="inline-flex bg-[#FFFFFF] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
+        <div className="flex w-full sm:w-auto overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#FFFFFF] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
           <button
             type="button"
             onClick={() => setSection('receipt')}
-            className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-2 rounded-[8px] text-[11px] sm:text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               section === 'receipt' ? 'bg-[#1769AA] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#10243A]'
             }`}
           >
-            <Printer className="w-4 h-4" /> Receipt &amp; Tax
+            <Printer className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> Receipt &amp; Tax
           </button>
           {isSuperAdmin && (
             <>
               <button
                 type="button"
                 onClick={() => setSection('database')}
-                className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-2 rounded-[8px] text-[11px] sm:text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   section === 'database' ? 'bg-[#1769AA] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#10243A]'
                 }`}
               >
-                <Database className="w-4 h-4" /> Database
+                <Database className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> Database
               </button>
               <button
                 type="button"
                 onClick={() => setSection('security')}
-                className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-2 rounded-[8px] text-[11px] sm:text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   section === 'security' ? 'bg-[#1769AA] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#10243A]'
                 }`}
               >
-                <KeyRound className="w-4 h-4" /> Security &amp; PINs
+                <KeyRound className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span className="sm:hidden">Security</span>
+                <span className="hidden sm:inline">Security &amp; PINs</span>
               </button>
             </>
           )}

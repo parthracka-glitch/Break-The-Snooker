@@ -165,32 +165,126 @@ export const StaffManager: React.FC = () => {
       </div>
 
       {isSuperAdmin && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-nowrap overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden items-center gap-1.5 sm:gap-2 pb-0.5">
           {[
-            { id: 'all', label: `All Branches (${staffList.length})` },
+            { id: 'all', label: `All (${staffList.length})`, desktopLabel: `All Branches (${staffList.length})` },
             ...BRANCHES.map((b) => ({
               id: b.id,
               label: `${b.shortName} (${staffList.filter((u) => u.branchId === b.id).length})`,
+              desktopLabel: `${b.shortName} (${staffList.filter((u) => u.branchId === b.id).length})`,
             })),
           ].map((pill) => (
             <button
               key={pill.id}
               type="button"
               onClick={() => setBranchFilter(pill.id as 'all' | BranchId)}
-              className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium border transition-colors ${
+              className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium border transition-colors whitespace-nowrap shrink-0 ${
                 branchFilter === pill.id
-                  ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50'
+                  ? 'bg-[#1769AA] text-[#FFFFFF] border-[#1769AA]'
                   : 'bg-[#FFFFFF] text-[#10243A] border-[#E2F0F9] hover:bg-[#EAF5FC]'
               }`}
             >
-              {pill.label}
+              <span className="sm:hidden">{pill.label}</span>
+              <span className="hidden sm:inline">{pill.desktopLabel}</span>
             </button>
           ))}
         </div>
       )}
 
       <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Staff Card List (< md) */}
+        <div className="md:hidden divide-y divide-[#E2F0F9]">
+          {visibleStaff.map((member) => {
+            const isSelf = currentUser?.id === member.id;
+            const memberBranchLabel =
+              member.role === 'super_admin' || member.branchId === 'all'
+                ? 'All Branches'
+                : getBranchById(member.branchId).shortName;
+            const roleLabel =
+              member.role === 'super_admin'
+                ? 'Super Admin'
+                : member.role === 'admin'
+                ? 'Branch Admin'
+                : 'Staff';
+            return (
+              <div key={`mob-${member.id}`} className="p-3.5 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-full bg-[#1769AA] text-[#FFFFFF] text-xs font-semibold flex items-center justify-center shrink-0">
+                      {member.initials}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-semibold text-[14px] text-[#10243A] leading-snug">
+                        {member.name}{' '}
+                        {isSelf && <span className="text-[11px] font-normal text-[#567C8E]">(You)</span>}
+                      </div>
+                      <div className="text-[12px] text-[#567C8E] leading-snug">{member.designation}</div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={isSelf}
+                    onClick={() => handleToggleActive(member)}
+                    className="disabled:opacity-60 shrink-0"
+                  >
+                    <Badge variant={member.active !== false ? 'emerald' : 'rose'} size="sm">
+                      {member.active !== false ? 'Active' : 'Inactive'}
+                    </Badge>
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge variant={member.role === 'super_admin' ? 'gold' : 'slate'} size="sm">
+                    {memberBranchLabel}
+                  </Badge>
+                  <Badge
+                    variant={
+                      member.role === 'super_admin'
+                        ? 'gold'
+                        : member.role === 'admin'
+                        ? 'emerald'
+                        : 'slate'
+                    }
+                    size="sm"
+                  >
+                    {roleLabel}
+                  </Badge>
+                  <span className="text-[11px] text-[#567C8E] ml-auto font-medium">{member.shift}</span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E2F0F9]">
+                  <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#567C8E]">
+                    <Lock className="w-3 h-3 text-[#0F7B4B]" aria-hidden="true" />
+                    <span>•••• (Hashed)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openEdit(member)}
+                      className="min-h-[34px] px-3 rounded-[8px] border border-[#D4E5F0] bg-[#EAF5FC] text-[#10243A] text-[12px] font-medium inline-flex items-center gap-1"
+                      aria-label={`Edit ${member.name}`}
+                    >
+                      <Edit2 className="w-3.5 h-3.5" /> Edit
+                    </button>
+                    {!isSelf && (
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(member)}
+                        className="min-w-[34px] min-h-[34px] rounded-[8px] border border-[#E5485D]/30 bg-[#E5485D]/10 text-[#C53045] inline-flex items-center justify-center"
+                        aria-label={`Delete ${member.name}`}
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table (>= md) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[12px] font-semibold text-[#10243A] uppercase tracking-wider">

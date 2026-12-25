@@ -611,11 +611,11 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
       {/* Source Tabs + Search & Date Filter */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px] gap-1">
+          <div className="flex flex-nowrap overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px] gap-1 w-full sm:w-auto">
             {[
               { id: 'all', label: `All (${unifiedEntries.length})` },
-              { id: 'online', label: `Online Bookings (${onlineCount})` },
-              { id: 'manual', label: `Walk-in / Phone (${manualCount})` },
+              { id: 'online', label: `Online (${onlineCount})`, desktopLabel: `Online Bookings (${onlineCount})` },
+              { id: 'manual', label: `Walk-in (${manualCount})`, desktopLabel: `Walk-in / Phone (${manualCount})` },
             ].map((src) => (
               <button
                 key={src.id}
@@ -624,13 +624,14 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                   setSourceFilter(src.id as typeof sourceFilter);
                   setCurrentPage(1);
                 }}
-                className={`px-3 py-1.5 rounded-[7px] text-[12px] font-semibold transition-colors whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-[7px] text-[11px] sm:text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 flex-1 sm:flex-initial ${
                   sourceFilter === src.id
                     ? 'bg-[#1769AA] text-[#FFFFFF]'
                     : 'text-[#567C8E] hover:text-[#10243A]'
                 }`}
               >
-                {src.label}
+                <span className="sm:hidden">{src.label}</span>
+                <span className="hidden sm:inline">{'desktopLabel' in src ? src.desktopLabel : src.label}</span>
               </button>
             ))}
           </div>
@@ -712,7 +713,211 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
             No bookings or walk-in entries found for {activeBranch.shortName} with the selected filter.
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            {/* Mobile Card List (< md) */}
+            <div className="md:hidden divide-y divide-[#E2F0F9]">
+              {paginatedEntries.map((entry) => {
+                if (entry.kind === 'walk_in_session') {
+                  const { session, bill, elapsedSeconds, amount } = entry;
+                  const isLive = session.status === 'active';
+                  const isPaused = session.status === 'paused';
+                  return (
+                    <div
+                      key={`mob-${entry.id}`}
+                      data-walkin-card={session.id}
+                      className="p-3.5 space-y-2.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#1769AA]/15 border border-[#1769AA]/30 text-[#1769AA] text-[10px] font-mono font-bold tracking-wide">
+                              WALK-IN
+                            </span>
+                            <span className="text-[11px] font-mono text-[#567C8E]">
+                              {bill?.invoiceNumber || `#${session.id.slice(-6).toUpperCase()}`}
+                            </span>
+                          </div>
+                          <div className="text-[14px] font-semibold text-[#10243A] mt-1">
+                            {session.primaryCustomerName || 'Walk-in Guest'}
+                          </div>
+                          <div className="text-[11px] text-[#567C8E] font-mono">
+                            {session.primaryCustomerPhone || `${session.playersCount || 1} player(s)`}
+                          </div>
+                        </div>
+                        <Badge
+                          variant={isLive ? 'emerald' : isPaused ? 'amber' : 'blue'}
+                          size="sm"
+                        >
+                          {isLive ? 'Active' : isPaused ? 'Paused' : 'Completed'}
+                        </Badge>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-[12px] bg-[#F4FAFE] border border-[#E3EDF4] rounded-[10px] p-2.5">
+                        <div>
+                          <div className="text-[10px] text-[#71869A] uppercase">Table</div>
+                          <div className="font-semibold text-[#10243A]">{session.tableName}</div>
+                          <div className="text-[11px] text-[#567C8E] capitalize">
+                            {session.tableType} · {formatINR(session.ratePerHour)}/hr
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-[10px] text-[#71869A] uppercase">Amount</div>
+                          <div className="font-mono font-bold text-[#0F7B4B] tabular-nums">
+                            {formatINR(amount, exactBranch)}
+                          </div>
+                          <div className="text-[10px] text-[#567C8E]">
+                            {bill
+                              ? bill.status === 'settled'
+                                ? `Paid · ${bill.paymentMethod.toUpperCase()}`
+                                : bill.status === 'partial'
+                                ? `Partial · Due ${formatINR(bill.balanceDue ?? 0, exactBranch)}`
+                                : 'Pending bill'
+                              : session.status === 'completed'
+                              ? 'Unbilled'
+                              : 'Running charge'}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#567C8E] font-mono tabular-nums">
+                        <span>
+                          {entry.date} · {formatTimeOnly(session.startTime)}
+                          {session.endTime
+                            ? ` – ${formatTimeOnly(session.endTime)}`
+                            : isPaused
+                            ? ' · Paused'
+                            : ' · Live'}
+                        </span>
+                        <span className="font-semibold text-[#1769AA]">{formatDurationHMS(elapsedSeconds)}</span>
+                      </div>
+
+                      {((isLive || isPaused) && onOpenTables) || (session.status === 'completed' && bill) ? (
+                        <div className="flex items-center gap-2 pt-1">
+                          {(isLive || isPaused) && onOpenTables && (
+                            <button
+                              type="button"
+                              onClick={onOpenTables}
+                              className="flex-1 min-h-[38px] px-3 rounded-[8px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[12px] font-semibold inline-flex items-center justify-center gap-1"
+                            >
+                              Open Table <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                            </button>
+                          )}
+                          {session.status === 'completed' && bill && (
+                            <button
+                              type="button"
+                              onClick={() => setActiveBillModal(bill)}
+                              className="flex-1 min-h-[38px] px-3 rounded-[8px] bg-[#EAF5FC] border border-[#D4E5F0] text-[#0F7B4B] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5"
+                            >
+                              <Receipt className="w-3.5 h-3.5 shrink-0" /> View Invoice
+                            </button>
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                }
+
+                const b = entry.booking;
+                return (
+                  <div key={`mob-${entry.id}`} className="p-3.5 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="font-mono text-[12px] font-bold text-[#1769AA]">
+                            {b.bookingPin || b.id.slice(-6).toUpperCase()}
+                          </span>
+                          <Badge variant={b.source === 'online' ? 'blue' : 'slate'} size="sm">
+                            {b.source === 'online' ? 'Online' : b.source === 'phone' ? 'Phone' : 'Walk-in'}
+                          </Badge>
+                        </div>
+                        <div className="text-[14px] font-semibold text-[#10243A] mt-1">{b.customerName}</div>
+                        <div className="text-[11px] text-[#567C8E] font-mono">{b.customerPhone}</div>
+                      </div>
+                      <Badge
+                        variant={
+                          b.status === 'confirmed'
+                            ? 'emerald'
+                            : b.status === 'checked-in'
+                            ? 'blue'
+                            : b.status === 'pending_verification'
+                            ? 'amber'
+                            : 'rose'
+                        }
+                        size="sm"
+                      >
+                        {b.status === 'pending_verification' ? 'Pending PIN' : b.status}
+                      </Badge>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-[12px] bg-[#F4FAFE] border border-[#E3EDF4] rounded-[10px] p-2.5">
+                      <div>
+                        <div className="text-[10px] text-[#71869A] uppercase">Table</div>
+                        <div className="font-semibold text-[#10243A]">{b.tableName}</div>
+                        <div className="text-[11px] text-[#567C8E]">{b.bookingDate}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-[10px] text-[#71869A] uppercase">Slot / Deposit</div>
+                        <div className="font-mono text-[#10243A] text-[11px]">
+                          {b.startTime}{b.endTime ? ` – ${b.endTime}` : ''} ({b.durationMinutes}m)
+                        </div>
+                        <div className="font-mono text-[11px] mt-0.5">
+                          {b.advanceDeposit > 0 ? (
+                            <span className="text-[#0F7B4B] font-semibold">{formatINR(b.advanceDeposit)}</span>
+                          ) : (
+                            <span className="text-[#567C8E]">Pay at desk</span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {(b.status === 'pending_verification' || b.status === 'confirmed') && (
+                      <div className="flex items-center gap-2 pt-1 flex-wrap">
+                        {b.status === 'pending_verification' && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const res = verifyBookingByPin(b.bookingPin || b.id.slice(-6));
+                              if (res.success) success(`PIN ${b.bookingPin} verified`, 'Confirmed');
+                            }}
+                            className="flex-1 min-h-[38px] px-3 rounded-[8px] bg-[#EAF5FC] border border-[#D4E5F0] text-[#0F7B4B] text-[12px] font-semibold"
+                          >
+                            Verify PIN
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleCheckIn(b)}
+                          className="flex-1 min-h-[38px] px-3 rounded-[8px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[12px] font-semibold inline-flex items-center justify-center gap-1"
+                        >
+                          <Play className="w-3.5 h-3.5 shrink-0" /> Check In
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openEditBooking(b)}
+                          className="min-w-[38px] min-h-[38px] rounded-[8px] border border-[#D4E5F0] bg-[#FFFFFF] text-[#567C8E] inline-flex items-center justify-center"
+                          title="Modify Booking"
+                          aria-label="Modify booking"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCancellingBooking(b)}
+                          className="min-w-[38px] min-h-[38px] rounded-[8px] border border-[#E5485D]/30 bg-[#E5485D]/10 text-[#C53045] inline-flex items-center justify-center"
+                          title="Cancel Booking"
+                          aria-label="Cancel booking"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table (>= md) */}
+            <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2F0F9] bg-[#E2F0F9] text-[11px] font-semibold text-[#567C8E] uppercase tracking-wider">
@@ -922,7 +1127,8 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onOpenTables }) 
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
 

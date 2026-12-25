@@ -813,7 +813,113 @@ export const InventoryManager: React.FC = () => {
               No products match your current filter.
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+              {/* Mobile Product Cards (< md) */}
+              <div className="md:hidden divide-y divide-[#E2F0F9]">
+                {filteredProducts.map((item) => {
+                  const qty = item.stockQuantity ?? 0;
+                  const min = item.minStockThreshold ?? 5;
+                  const statusBadge = item.isArchived ? (
+                    <Badge variant="slate" size="sm">Archived</Badge>
+                  ) : qty <= 0 ? (
+                    <Badge variant="rose" size="sm">Out of Stock</Badge>
+                  ) : qty <= min ? (
+                    <Badge variant="amber" size="sm">Low Stock</Badge>
+                  ) : (
+                    <Badge variant="emerald" size="sm">In Stock</Badge>
+                  );
+                  return (
+                    <div key={`mob-${item.id}`} className="p-3.5 space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {item.imageUrl ? (
+                            <img
+                              src={item.imageUrl}
+                              alt=""
+                              className="w-10 h-10 rounded-[8px] object-cover border border-[#D4E5F0] shrink-0"
+                            />
+                          ) : null}
+                          <div className="min-w-0">
+                            <div className="text-[14px] font-semibold text-[#10243A] leading-snug">{item.name}</div>
+                            <div className="text-[11px] text-[#567C8E] font-mono">
+                              {item.sku || item.id.slice(0, 8)} · Alert ≤ {min}
+                            </div>
+                            <div className="text-[11px] text-[#71869A] capitalize mt-0.5">
+                              {item.category.replace('_', ' ')}
+                              {item.supplierName ? ` · ${item.supplierName}` : ''}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="shrink-0">{statusBadge}</div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-[12px] bg-[#F4FAFE] border border-[#E3EDF4] rounded-[10px] p-2.5">
+                        <div>
+                          <div className="text-[10px] text-[#71869A] uppercase">Stock Available</div>
+                          <div className="font-mono font-bold text-[#10243A] text-[14px]">
+                            {qty}{' '}
+                            <span className="text-[11px] font-normal text-[#567C8E]">{item.unit || 'pcs'}</span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-[10px] text-[#71869A] uppercase">Cost / Sell</div>
+                          <div className="font-mono text-[13px]">
+                            <span className="text-[#567C8E]">{formatINR(item.purchasePrice || 0)}</span>
+                            <span className="text-[#567C8E] mx-1">/</span>
+                            <span className="font-bold text-[#0F7B4B]">{formatINR(item.price)}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-0.5">
+                        {!item.isArchived && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => openStockIn(item)}
+                              className="flex-1 min-h-[38px] px-3 rounded-[8px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[12px] font-semibold inline-flex items-center justify-center gap-1"
+                            >
+                              <Plus className="w-3.5 h-3.5" /> Stock In
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openStockOut(item)}
+                              className="flex-1 min-h-[38px] px-3 rounded-[8px] bg-[#EAF5FC] border border-[#D4E5F0] text-[#10243A] text-[12px] font-semibold inline-flex items-center justify-center gap-1"
+                            >
+                              <Minus className="w-3.5 h-3.5" /> Stock Out
+                            </button>
+                          </>
+                        )}
+                        {isAdmin && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => openEditProduct(item)}
+                              className="min-w-[38px] min-h-[38px] rounded-[8px] border border-[#D4E5F0] bg-[#FFFFFF] text-[#567C8E] hover:text-[#10243A] inline-flex items-center justify-center"
+                              title="Edit Product"
+                              aria-label={`Edit ${item.name}`}
+                            >
+                              <Edit2 className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleArchiveToggle(item)}
+                              className="min-w-[38px] min-h-[38px] rounded-[8px] border border-[#D4E5F0] bg-[#FFFFFF] text-[#567C8E] hover:text-[#1769AA] inline-flex items-center justify-center"
+                              title={item.isArchived ? 'Restore Product' : 'Archive Product'}
+                              aria-label={item.isArchived ? `Restore ${item.name}` : `Archive ${item.name}`}
+                            >
+                              {item.isArchived ? <RotateCcw className="w-4 h-4" /> : <Archive className="w-4 h-4" />}
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table (>= md) */}
+              <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[780px]">
                 <thead>
                   <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[12px] font-semibold text-[#10243A] uppercase tracking-wider">
@@ -932,7 +1038,8 @@ export const InventoryManager: React.FC = () => {
                   })}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           )}
         </div>
       )}
@@ -1044,7 +1151,47 @@ export const InventoryManager: React.FC = () => {
           </div>
 
           <div className="bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] overflow-hidden">
-            <div className="overflow-x-auto">
+            {/* Mobile Branch Stock Cards (< md) */}
+            <div className="md:hidden divide-y divide-[#E2F0F9]">
+              {consolidatedRows.rows.map((r) => (
+                <div key={`mob-br-${r.name}`} className="p-3.5 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="text-[14px] font-semibold text-[#10243A]">{r.name}</div>
+                      <div className="text-[11px] text-[#567C8E] capitalize">{r.category.replace('_', ' ')}</div>
+                    </div>
+                    {branchView === 'all' && (
+                      <div className="font-mono font-bold text-[#0F7B4B] text-[13px] whitespace-nowrap">
+                        {r.total} <span className="text-[11px] font-normal text-[#567C8E]">{r.unit}</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-center bg-[#F4FAFE] border border-[#E3EDF4] rounded-[10px] p-2 text-[12px]">
+                    {(branchView === 'all' || branchView === 'katraj') && (
+                      <div>
+                        <div className="text-[10px] text-[#71869A]">Katraj</div>
+                        <div className="font-mono font-semibold text-[#10243A]">{r.katraj}</div>
+                      </div>
+                    )}
+                    {(branchView === 'all' || branchView === 'gangadham') && (
+                      <div>
+                        <div className="text-[10px] text-[#71869A]">Gangadham</div>
+                        <div className="font-mono font-semibold text-[#10243A]">{r.gangadham}</div>
+                      </div>
+                    )}
+                    {(branchView === 'all' || branchView === 'camp') && (
+                      <div>
+                        <div className="text-[10px] text-[#71869A]">Camp</div>
+                        <div className="font-mono font-semibold text-[#10243A]">{r.camp}</div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table (>= md) */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
                   <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[12px] font-semibold text-[#10243A] uppercase tracking-wider">
@@ -1091,7 +1238,30 @@ export const InventoryManager: React.FC = () => {
                 No inter-branch stock transfers recorded yet.
               </div>
             ) : (
-              <div className="overflow-x-auto">
+              <>
+                {/* Mobile Transfer History Cards (< md) */}
+                <div className="md:hidden divide-y divide-[#E2F0F9]">
+                  {stockTransfers.map((trf) => (
+                    <div key={`mob-trf-${trf.id}`} className="p-3.5 space-y-1.5 text-[12px]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono font-semibold text-[#0F7B4B]">{trf.transferRef}</span>
+                        <Badge variant="emerald" size="sm">{trf.status}</Badge>
+                      </div>
+                      <div className="text-[13px] font-semibold text-[#10243A]">
+                        {trf.itemName}{' '}
+                        <span className="font-mono font-normal text-[#567C8E]">· {trf.quantity} {trf.unit}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#567C8E]">
+                        <span className="capitalize text-[#10243A] font-medium">{trf.fromBranchId} → {trf.toBranchId}</span>
+                        <span>{formatDateTime(trf.createdAt)}</span>
+                      </div>
+                      <div className="text-[11px] text-[#71869A]">By {trf.performedBy}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table (>= md) */}
+                <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[680px]">
                   <thead>
                     <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[11px] font-semibold text-[#567C8E] uppercase tracking-wider">
@@ -1118,7 +1288,8 @@ export const InventoryManager: React.FC = () => {
                     ))}
                   </tbody>
                 </table>
-              </div>
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -1175,7 +1346,48 @@ export const InventoryManager: React.FC = () => {
                 No stock movements match the current filter.
               </div>
             ) : (
-              <div className="overflow-x-auto">
+              <>
+                {/* Mobile Movement History Cards (< md) */}
+                <div className="md:hidden divide-y divide-[#E2F0F9]">
+                  {filteredHistory.map((txn) => (
+                    <div key={`mob-txn-${txn.id}`} className="p-3.5 space-y-1.5 text-[12px]">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="text-[13px] font-semibold text-[#10243A]">{txn.itemName}</div>
+                          <div className="text-[11px] text-[#71869A]">{formatDateTime(txn.timestamp)}</div>
+                        </div>
+                        <span
+                          className={`font-mono font-bold text-[14px] shrink-0 ${
+                            txn.quantityDelta >= 0 ? 'text-[#0F7B4B]' : 'text-[#C53045]'
+                          }`}
+                        >
+                          {txn.quantityDelta >= 0 ? `+${txn.quantityDelta}` : txn.quantityDelta}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <Badge variant={getTxnBadgeVariant(txn.type, txn.quantityDelta)} size="sm">
+                          {formatTxnLabel(txn.type)}
+                        </Badge>
+                        <span className="font-mono text-[11px] text-[#567C8E]">
+                          {txn.quantityBefore} → <strong className="text-[#10243A]">{txn.quantityAfter}</strong>
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-[#567C8E]">
+                        {txn.reason}
+                        {txn.notes ? ` · ${txn.notes}` : ''}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#71869A]">
+                        <span className="font-mono text-[#0F7B4B]">
+                          {txn.referenceNumber || (txn.referenceBillId ? `#${txn.referenceBillId.slice(-6).toUpperCase()}` : txn.referenceOrderId ? `#${txn.referenceOrderId.slice(-6).toUpperCase()}` : '—')}
+                        </span>
+                        <span>By {txn.performedBy}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table (>= md) */}
+                <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[820px]">
                   <thead>
                     <tr className="border-b border-[#E2F0F9] bg-[#EAF5FC] text-[12px] font-semibold text-[#10243A] uppercase tracking-wider">
@@ -1223,7 +1435,8 @@ export const InventoryManager: React.FC = () => {
                     ))}
                   </tbody>
                 </table>
-              </div>
+                </div>
+              </>
             )}
           </div>
         </div>

@@ -176,30 +176,30 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
     <div className="space-y-6">
       {/* Compact 4-Stat Strip */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#1769AA] rounded-[14px] p-4 flex flex-col justify-between shadow-brk-card">
-          <div className="flex items-center justify-between gap-1 text-[#567C8E] text-[11px] sm:text-[12px] font-medium">
-            <span className="truncate">Today&apos;s Revenue</span>
-            <div className="flex items-center gap-1.5">
+        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#1769AA] rounded-[14px] p-3.5 sm:p-4 flex flex-col justify-between shadow-brk-card min-w-0">
+          <div className="flex items-start justify-between gap-1.5 text-[#567C8E] text-[11px] sm:text-[12px] font-medium">
+            <span className="leading-tight">Today&apos;s Revenue</span>
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               {isAdmin && (
                 <button
                   type="button"
                   onClick={toggleRevenueVisibility}
                   title={isRevenueHidden ? 'Show revenue' : 'Hide revenue'}
                   aria-label={isRevenueHidden ? 'Show revenue' : 'Hide revenue'}
-                  className="w-7 h-7 rounded-[7px] border border-[#D4E5F0] bg-[#EAF5FC] hover:bg-[#DCEFFA] text-[#567C8E] hover:text-[#10243A] flex items-center justify-center transition-colors"
+                  className="w-6 h-6 sm:w-7 sm:h-7 rounded-[7px] border border-[#D4E5F0] bg-[#EAF5FC] hover:bg-[#DCEFFA] text-[#567C8E] hover:text-[#10243A] flex items-center justify-center transition-colors shrink-0"
                 >
-                  {isRevenueHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  {isRevenueHidden ? <EyeOff className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
                 </button>
               )}
-              <span className="w-7 h-7 rounded-[7px] bg-[#DCEFFA] text-[#1769AA] border border-[#C4DFEF] flex items-center justify-center">
-                <Banknote className="w-4 h-4" />
+              <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-[7px] bg-[#DCEFFA] text-[#1769AA] border border-[#C4DFEF] flex items-center justify-center shrink-0">
+                <Banknote className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </span>
             </div>
           </div>
-          <div className="text-[22px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight">
+          <div className="text-[20px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight leading-tight">
             {isRevenueHidden ? '₹ ••••••' : formatINR(todayRevenue)}
           </div>
-          <div className="text-[11px] text-[#71869A] mt-1 flex items-center justify-between">
+          <div className="text-[10px] sm:text-[11px] text-[#71869A] mt-1 flex items-center justify-between gap-1 flex-wrap">
             <span>Settled today</span>
             <span className="font-mono text-[#567C8E]">
               Mo: {isRevenueHidden ? '••••' : formatINR(monthlyRevenue)}
@@ -207,47 +207,47 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#249C9A] rounded-[14px] p-4 flex flex-col justify-between shadow-brk-card">
-          <div className="flex items-center justify-between text-[#567C8E] text-[12px] font-medium">
-            <span>Available Tables</span>
-            <span className="w-7 h-7 rounded-[7px] bg-[#D9F1EF] text-[#249C9A] border border-[#B9E5F2] flex items-center justify-center">
-              <Grid className="w-4 h-4" />
+        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#249C9A] rounded-[14px] p-3.5 sm:p-4 flex flex-col justify-between shadow-brk-card min-w-0">
+          <div className="flex items-start justify-between gap-1.5 text-[#567C8E] text-[11px] sm:text-[12px] font-medium">
+            <span className="leading-tight">Available Tables</span>
+            <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-[7px] bg-[#D9F1EF] text-[#249C9A] border border-[#B9E5F2] flex items-center justify-center shrink-0">
+              <Grid className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </span>
           </div>
-          <div className="text-[22px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight">
-            {availableTablesCount} <span className="text-[15px] font-medium text-[#71869A]">/ {tables.length}</span>
+          <div className="text-[20px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight leading-tight">
+            {availableTablesCount} <span className="text-[14px] sm:text-[15px] font-medium text-[#71869A]">/ {tables.length}</span>
           </div>
-          <div className="text-[11px] text-[#71869A] mt-1">
+          <div className="text-[10px] sm:text-[11px] text-[#71869A] mt-1">
             {poolFree} Pool · {snookerFree} Snooker free
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#2685B5] rounded-[14px] p-4 flex flex-col justify-between shadow-brk-card">
-          <div className="flex items-center justify-between text-[#567C8E] text-[12px] font-medium">
-            <span>Active Sessions</span>
-            <span className="w-7 h-7 rounded-[7px] bg-[#E3F5F8] text-[#2685B5] border border-[#C4DFEF] flex items-center justify-center">
-              <Clock className="w-4 h-4" />
+        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#2685B5] rounded-[14px] p-3.5 sm:p-4 flex flex-col justify-between shadow-brk-card min-w-0">
+          <div className="flex items-start justify-between gap-1.5 text-[#567C8E] text-[11px] sm:text-[12px] font-medium">
+            <span className="leading-tight">Active Sessions</span>
+            <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-[7px] bg-[#E3F5F8] text-[#2685B5] border border-[#C4DFEF] flex items-center justify-center shrink-0">
+              <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </span>
           </div>
-          <div className="text-[22px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight">
+          <div className="text-[20px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight leading-tight">
             {activeSessionsCount}
           </div>
-          <div className="text-[11px] text-[#71869A] mt-1">
+          <div className="text-[10px] sm:text-[11px] text-[#71869A] mt-1">
             {activeSessionsCount === 0 ? 'All tables idle' : 'Live timers running'}
           </div>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#49769F] rounded-[14px] p-4 flex flex-col justify-between shadow-brk-card">
-          <div className="flex items-center justify-between text-[#567C8E] text-[12px] font-medium">
-            <span>Today&apos;s Bookings</span>
-            <span className="w-7 h-7 rounded-[7px] bg-[#DCEFFA] text-[#49769F] border border-[#C4DFEF] flex items-center justify-center">
-              <Calendar className="w-4 h-4" />
+        <div className="bg-[#FFFFFF] border border-[#D4E5F0] border-l-[3px] border-l-[#49769F] rounded-[14px] p-3.5 sm:p-4 flex flex-col justify-between shadow-brk-card min-w-0">
+          <div className="flex items-start justify-between gap-1.5 text-[#567C8E] text-[11px] sm:text-[12px] font-medium">
+            <span className="leading-tight">Today&apos;s Bookings</span>
+            <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-[7px] bg-[#DCEFFA] text-[#49769F] border border-[#C4DFEF] flex items-center justify-center shrink-0">
+              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </span>
           </div>
-          <div className="text-[22px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight">
+          <div className="text-[20px] sm:text-[24px] font-bold text-[#10243A] mt-2 tabular-nums tracking-tight leading-tight">
             {todaysBookings.length + todaysWalkInCount}
           </div>
-          <div className="text-[11px] text-[#71869A] mt-1">
+          <div className="text-[10px] sm:text-[11px] text-[#71869A] mt-1">
             {bookings.filter((b) => b.status === 'pending_verification').length} pending PIN · {todaysWalkInCount} walk-in
           </div>
         </div>
@@ -290,8 +290,8 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex flex-wrap gap-1.5 bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px]">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
+            <div className="flex flex-nowrap overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-1 sm:gap-1.5 bg-[#E2F0F9] border border-[#E2F0F9] p-1 rounded-[10px]">
               {filterChips.map((chip) => {
                 const active = liveFilter === chip.id;
                 return (
@@ -299,13 +299,13 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
                     key={chip.id}
                     type="button"
                     onClick={() => setLiveFilter(chip.id)}
-                    className={`px-3 py-1.5 rounded-[7px] text-[12px] font-medium transition-colors whitespace-nowrap ${
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-[7px] text-[11px] sm:text-[12px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-[#1769AA] text-[#FFFFFF] font-semibold'
                         : 'text-[#567C8E] hover:text-[#10243A] hover:bg-[#EAF5FC]'
                     }`}
                   >
-                    {chip.label} <span className="text-[11px] opacity-75 font-mono">{chip.count}</span>
+                    {chip.label} <span className="text-[10px] sm:text-[11px] opacity-75 font-mono">{chip.count}</span>
                   </button>
                 );
               })}
@@ -314,7 +314,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
             <button
               type="button"
               onClick={() => openWalkInModal(null)}
-              className="min-h-[38px] px-3.5 rounded-[10px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[12px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+              className="w-full sm:w-auto justify-center min-h-[40px] sm:min-h-[38px] px-3.5 rounded-[10px] bg-[#1769AA] hover:bg-[#10243A] text-[#FFFFFF] text-[12px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Plus className="w-3.5 h-3.5" /> Walk-in Session
             </button>

@@ -114,6 +114,8 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitLockRef = useRef(false);
+  const billingPanelRef = useRef<HTMLDivElement | null>(null);
+  const [isBillingPanelVisible, setIsBillingPanelVisible] = useState(false);
 
   const receiptConfig = getReceiptConfig();
   const taxPercent = receiptConfig.taxPercent || 0;
@@ -122,6 +124,19 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
   useEffect(() => {
     setSubTab(initialSubTab);
   }, [initialSubTab]);
+
+  // Track whether the stacked Billing & Checkout card is visible on mobile/tablet
+  useEffect(() => {
+    if (subTab !== 'pos') return;
+    const node = billingPanelRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => setIsBillingPanelVisible(Boolean(entries[0]?.isIntersecting)),
+      { threshold: 0.12 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [subTab]);
 
   // Real-data Billing Dashboard KPIs
   const billingStats = useMemo(() => {
@@ -700,15 +715,15 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                 onChange={setSearch}
                 placeholder="Search menu items..."
               />
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-nowrap overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-1.5 pb-0.5">
                 {CATEGORY_TABS.map((cat) => (
                   <button
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium border transition-colors ${
+                    className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium border transition-colors whitespace-nowrap shrink-0 ${
                       selectedCategory === cat.id
-                        ? 'bg-[#1769AA] text-[#FFFFFF] border-[#16A765]/50'
+                        ? 'bg-[#1769AA] text-[#FFFFFF] border-[#1769AA]'
                         : 'bg-[#EAF5FC] text-[#10243A] border-[#E2F0F9] hover:border-[#16A765]/50'
                     }`}
                   >
@@ -795,7 +810,11 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
           </div>
 
           {/* RIGHT SECTION: Live Session Billing, Additional Items, Breakdown, Payment, Generate Bill */}
-          <div className="lg:col-span-5 xl:col-span-4 bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4 sm:p-5 space-y-4 lg:sticky lg:top-20">
+          <div
+            ref={billingPanelRef}
+            id="pos-billing-panel"
+            className="lg:col-span-5 xl:col-span-4 bg-[#FFFFFF] border border-[#E2F0F9] rounded-[14px] p-4 sm:p-5 space-y-4 lg:sticky lg:top-20 scroll-mt-20"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#E2F0F9]">
               <h3 className="text-[16px] font-semibold text-[#10243A]">Billing &amp; Checkout</h3>
               {cart.length > 0 && (
@@ -1335,6 +1354,31 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
           </div>
         </div>
       )}
+
+      {/* Mobile Quick-Jump to Billing & Checkout */}
+      {subTab === 'pos' &&
+        !isBillingPanelVisible &&
+        (cart.length > 0 || (cartDestination === 'table' && Boolean(selectedTableFolio))) && (
+          <div className="lg:hidden fixed bottom-[calc(64px+max(env(safe-area-inset-bottom),6px)+8px)] left-3 right-3 z-[25] flex justify-center pointer-events-none">
+            <button
+              type="button"
+              onClick={() => billingPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="pointer-events-auto w-full max-w-sm min-h-[44px] px-4 rounded-[12px] bg-[#10243A] hover:bg-[#1769AA] text-[#FFFFFF] shadow-[0_8px_24px_rgba(16,36,58,0.28)] border border-[#68B8C5]/40 flex items-center justify-between gap-3 text-[13px] font-semibold transition-colors"
+            >
+              <span className="inline-flex items-center gap-2 truncate">
+                <Receipt className="w-4 h-4 text-[#68B8C5] shrink-0" />
+                <span className="truncate">
+                  {cartDestination === 'table' && selectedTableFolio
+                    ? `${selectedTable?.name || 'Table'} Bill`
+                    : `${cart.reduce((s, c) => s + c.quantity, 0)} item(s) in cart`}
+                </span>
+              </span>
+              <span className="font-mono tabular-nums text-[#68B8C5] shrink-0">
+                {formatINR(totals.finalTotal)} ↓
+              </span>
+            </button>
+          </div>
+        )}
 
       <InvoiceReceipt
         bill={activeBillModal}
