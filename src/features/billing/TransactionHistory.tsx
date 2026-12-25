@@ -70,15 +70,15 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
   const getMethodIcon = (method: string) => {
     switch (method) {
       case 'upi':
-        return <QrCode className="w-3.5 h-3.5 text-[#4ADE80]" />;
+        return <QrCode className="w-3.5 h-3.5 text-[#15803D]" />;
       case 'cash':
-        return <Banknote className="w-3.5 h-3.5 text-[#4ADE80]" />;
+        return <Banknote className="w-3.5 h-3.5 text-[#15803D]" />;
       case 'card':
-        return <CreditCard className="w-3.5 h-3.5 text-[#60A5FA]" />;
+        return <CreditCard className="w-3.5 h-3.5 text-[#49769F]" />;
       case 'wallet':
-        return <Wallet className="w-3.5 h-3.5 text-[#A78BFA]" />;
+        return <Wallet className="w-3.5 h-3.5 text-[#4E8EA2]" />;
       case 'split':
-        return <Split className="w-3.5 h-3.5 text-[#F1F5F3]" />;
+        return <Split className="w-3.5 h-3.5 text-[#001D39]" />;
       default:
         return null;
     }
@@ -104,10 +104,10 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
       {/* Header & Stats */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold text-[#F1F5F3] flex items-center gap-2">
-            <Receipt className="w-5 h-5 text-[#4ADE80]" aria-hidden="true" /> Billing &amp; Invoice Register
+          <h2 className="text-xl font-semibold text-[#001D39] flex items-center gap-2">
+            <Receipt className="w-5 h-5 text-[#15803D]" aria-hidden="true" /> Billing &amp; Invoice Register
           </h2>
-          <p className="text-[12px] sm:text-[13px] text-[#9AA8A1] mt-0.5">
+          <p className="text-[12px] sm:text-[13px] text-[#567C8E] mt-0.5">
             Audit history of all settled table folios, counter sales, and tax receipts
           </p>
         </div>
@@ -115,30 +115,30 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
         <div className="flex flex-wrap items-stretch sm:items-center gap-2.5">
           {/* Revenue Summary (Admin only) */}
           {isAdmin && (
-            <div className="w-full sm:w-auto bg-[#161B19] border border-[#26302C] px-3.5 py-2.5 rounded-[8px] flex flex-wrap items-center justify-between gap-3">
+            <div className="w-full sm:w-auto bg-[#FFFFFF] border border-[#E3ECF2] px-3.5 py-2.5 rounded-[8px] flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-col">
-                <span className="text-[12px] text-[#9AA8A1] font-medium">
+                <span className="text-[12px] text-[#567C8E] font-medium">
                   {adminRevenueFilter === 'per_day' ? "Today's Collected" : 'Overall Collected'}
                 </span>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-base font-mono tabular-nums font-bold text-[#4ADE80]">
+                  <span className="text-base font-mono tabular-nums font-bold text-[#15803D]">
                     {formatINR(adminRevenueFilter === 'per_day' ? todaySettledRevenue : totalSettledRevenue)}
                   </span>
-                  <span className="text-[12px] text-[#9AA8A1] tabular-nums">
+                  <span className="text-[12px] text-[#567C8E] tabular-nums">
                     ({adminRevenueFilter === 'per_day' ? `${todayBills.length} today` : `${overallBills.length} total`})
                   </span>
                 </div>
               </div>
 
-              <div className="inline-flex p-1 bg-[#1D2421] border border-[#26302C] rounded-[8px] gap-2 text-[12px]">
+              <div className="inline-flex p-1 bg-[#F3F6F9] border border-[#E3ECF2] rounded-[8px] gap-2 text-[12px]">
                 <button
                   type="button"
                   onClick={() => setAdminRevenueFilter('per_day')}
                   aria-pressed={adminRevenueFilter === 'per_day'}
                   className={`min-h-[44px] px-3.5 rounded-[6px] transition-colors ${
                     adminRevenueFilter === 'per_day'
-                      ? 'bg-[#161B19] text-[#4ADE80] font-semibold shadow-tcn-sm'
-                      : 'text-[#9AA8A1] [@media(hover:hover)]:hover:text-[#F1F5F3]'
+                      ? 'bg-[#FFFFFF] text-[#15803D] font-semibold shadow-tcn-sm'
+                      : 'text-[#567C8E] [@media(hover:hover)]:hover:text-[#001D39]'
                   }`}
                 >
                   Today
@@ -149,8 +149,8 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   aria-pressed={adminRevenueFilter === 'overall'}
                   className={`min-h-[44px] px-3.5 rounded-[6px] transition-colors ${
                     adminRevenueFilter === 'overall'
-                      ? 'bg-[#161B19] text-[#4ADE80] font-semibold shadow-tcn-sm'
-                      : 'text-[#9AA8A1] [@media(hover:hover)]:hover:text-[#F1F5F3]'
+                      ? 'bg-[#FFFFFF] text-[#15803D] font-semibold shadow-tcn-sm'
+                      : 'text-[#567C8E] [@media(hover:hover)]:hover:text-[#001D39]'
                   }`}
                 >
                   Overall
@@ -174,10 +174,10 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
               type="button"
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className="min-h-[44px] px-3.5 bg-[#161B19] border border-[#26302C] [@media(hover:hover)]:hover:bg-[#1D2421] rounded-[8px] text-[13px] font-medium text-[#F1F5F3] inline-flex items-center gap-1.5 transition-colors"
+              className="min-h-[44px] px-3.5 bg-[#FFFFFF] border border-[#E3ECF2] [@media(hover:hover)]:hover:bg-[#F3F6F9] rounded-[8px] text-[13px] font-medium text-[#001D39] inline-flex items-center gap-1.5 transition-colors"
               title="Sync latest register from cloud database"
             >
-              <RefreshCw className={`w-4 h-4 text-[#4ADE80] ${isRefreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <RefreshCw className={`w-4 h-4 text-[#15803D] ${isRefreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>Sync</span>
             </button>
 
@@ -185,7 +185,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
               <button
                 type="button"
                 onClick={() => setIsClearConfirmOpen(true)}
-                className="min-h-[44px] px-3.5 bg-[#EF4444]/12 border border-[#EF4444]/30 [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-[#FFFFFF] rounded-[8px] text-[13px] font-semibold text-[#FCA5A5] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                className="min-h-[44px] px-3.5 bg-[#DC2626]/12 border border-[#DC2626]/30 [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-[#FFFFFF] rounded-[8px] text-[13px] font-semibold text-[#B91C1C] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                 title="Clear all invoices from register"
               >
                 <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -204,7 +204,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
           placeholder="Search invoice #, customer, phone, or table..."
           className="w-full sm:w-96"
         />
-        <div className="inline-flex flex-wrap bg-[#161B19] border border-[#26302C] p-1 rounded-[10px] gap-1 self-start">
+        <div className="inline-flex flex-wrap bg-[#FFFFFF] border border-[#E3ECF2] p-1 rounded-[10px] gap-1 self-start">
           {([
             { id: 'all', label: 'All' },
             { id: 'pending', label: 'Pending / Unpaid' },
@@ -217,8 +217,8 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
               onClick={() => setStatusFilter(tab.id)}
               className={`px-3 py-1.5 rounded-[7px] text-[12px] font-medium transition-colors ${
                 statusFilter === tab.id
-                  ? 'bg-[#155D43] text-[#F1F5F3] font-semibold'
-                  : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                  ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold'
+                  : 'text-[#567C8E] hover:text-[#001D39]'
               }`}
             >
               {tab.label}
@@ -228,42 +228,42 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
       </div>
 
       {/* Bills Container (Mobile Cards + Desktop Table) */}
-      <div className="bg-[#161B19] border border-[#26302C] rounded-[8px] overflow-hidden shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] overflow-hidden shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
         {/* Mobile Card View (< md) */}
-        <div className="md:hidden divide-y divide-[#232B28]">
+        <div className="md:hidden divide-y divide-[#E3ECF2]">
           {filteredBills.length === 0 ? (
-            <div className="p-8 text-center text-[13px] text-[#9AA8A1]">
+            <div className="p-8 text-center text-[13px] text-[#567C8E]">
               No matching invoices found in register.
             </div>
           ) : (
             filteredBills.map((bill) => (
-              <div key={bill.id} className="p-4 space-y-3 text-[13px] text-[#F1F5F3]">
+              <div key={bill.id} className="p-4 space-y-3 text-[13px] text-[#001D39]">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-mono tabular-nums text-[13px] font-semibold text-[#F1F5F3]">
+                    <div className="font-mono tabular-nums text-[13px] font-semibold text-[#001D39]">
                       {bill.invoiceNumber}
                     </div>
-                    <div className="text-[12px] text-[#9AA8A1] font-mono tabular-nums">
+                    <div className="text-[12px] text-[#567C8E] font-mono tabular-nums">
                       {formatDateTime(bill.settledAt || bill.createdAt)}
                     </div>
                     {bill.updatedAt && (
-                      <div className="text-[12px] text-[#4ADE80] font-mono tabular-nums">
+                      <div className="text-[12px] text-[#15803D] font-mono tabular-nums">
                         Updated: {formatDateTime(bill.updatedAt)}
                       </div>
                     )}
                   </div>
                   <div className="text-right">
-                    <div className="font-mono tabular-nums text-[15px] font-semibold text-[#F1F5F3]">
+                    <div className="font-mono tabular-nums text-[15px] font-semibold text-[#001D39]">
                       {formatINR(bill.finalTotal)}
                     </div>
-                    <div className="text-[12px] uppercase text-[#9AA8A1]">
+                    <div className="text-[12px] uppercase text-[#567C8E]">
                       {bill.paymentMethod} · {bill.status}
                     </div>
                     {(bill.status === 'pending' || bill.status === 'partial') && (() => {
                       const paid = bill.paidAmount ?? 0;
                       const due = bill.balanceDue ?? Math.max(0, bill.finalTotal - paid);
                       return due > 0 ? (
-                        <div className="text-[11px] font-mono text-[#F29D5C] font-semibold">
+                        <div className="text-[11px] font-mono text-[#0A4174] font-semibold">
                           Due: {formatINR(due)}
                         </div>
                       ) : null;
@@ -272,20 +272,20 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <div className="font-medium text-[#F1F5F3]">{bill.customerName}</div>
+                  <div className="font-medium text-[#001D39]">{bill.customerName}</div>
                   {bill.customerPhone && (
-                    <div className="text-[12px] text-[#4ADE80] font-mono tabular-nums flex items-center gap-1">
+                    <div className="text-[12px] text-[#15803D] font-mono tabular-nums flex items-center gap-1">
                       <Phone className="w-3.5 h-3.5" aria-hidden="true" /> {bill.customerPhone}
                     </div>
                   )}
-                  <div className="text-[12px] text-[#9AA8A1] tabular-nums">
+                  <div className="text-[12px] text-[#567C8E] tabular-nums">
                     {bill.tableName ? `${bill.tableName} · ` : ''}
                     Table: {formatINR(bill.tableCharge)} · Café: {formatINR(bill.cafeCharge)}
                     {bill.taxGstAmount > 0 ? ` · Tax: ${formatINR(bill.taxGstAmount)}` : ''}
                     {bill.discountAmount > 0 ? ` · Disc: -${formatINR(bill.discountAmount)}` : ''}
                   </div>
                   {bill.notes && (
-                    <div className="text-[12px] text-[#9AA8A1]">{bill.notes}</div>
+                    <div className="text-[12px] text-[#567C8E]">{bill.notes}</div>
                   )}
                 </div>
 
@@ -295,7 +295,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                       <button
                         type="button"
                         onClick={() => setCollectingBill(bill)}
-                        className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#E07A2F] hover:bg-[#EB8B43] text-[#0E1110] text-[12px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                        className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[12px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <Banknote className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Collect</span>
@@ -304,7 +304,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   <button
                     type="button"
                     onClick={() => setEditingBill(bill)}
-                    className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#1D2421] border border-[#22C55E]/35 text-[#4ADE80] [@media(hover:hover)]:hover:bg-[#155D43] [@media(hover:hover)]:hover:text-white text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                    className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#F3F6F9] border border-[#16A34A]/35 text-[#15803D] [@media(hover:hover)]:hover:bg-[#0A4174] [@media(hover:hover)]:hover:text-white text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Edit</span>
@@ -312,7 +312,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   <button
                     type="button"
                     onClick={() => setPreviewBill(bill)}
-                    className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#1D2421] border border-[#26302C] text-[#F1F5F3] [@media(hover:hover)]:hover:bg-[#161B19] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                    className="flex-1 min-h-[44px] px-3 rounded-[6px] bg-[#F3F6F9] border border-[#E3ECF2] text-[#001D39] [@media(hover:hover)]:hover:bg-[#FFFFFF] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Receipt</span>
@@ -320,7 +320,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   <button
                     type="button"
                     onClick={() => setDeletingBill(bill)}
-                    className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#EF4444]/12 border border-[#EF4444]/30 text-[#FCA5A5] [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-white inline-flex items-center justify-center transition-colors"
+                    className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-white inline-flex items-center justify-center transition-colors"
                     title="Delete invoice"
                     aria-label={`Delete invoice ${bill.invoiceNumber}`}
                   >
@@ -335,7 +335,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
         {/* Desktop Table View (>= md) */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full min-w-[740px] text-left text-[13px]">
-            <thead className="bg-[#1D2421] text-[#9AA8A1] font-semibold border-b border-[#26302C] text-[12px]">
+            <thead className="bg-[#F3F6F9] text-[#567C8E] font-semibold border-b border-[#E3ECF2] text-[12px]">
               <tr>
                 <th className="p-4">Invoice</th>
                 <th className="p-4">Date &amp; Time</th>
@@ -346,77 +346,77 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 <th className="p-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#232B28] text-[#F1F5F3]">
+            <tbody className="divide-y divide-[#E3ECF2] text-[#001D39]">
               {filteredBills.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-[#9AA8A1]">
+                  <td colSpan={7} className="p-8 text-center text-[#567C8E]">
                     No matching invoices found in register.
                   </td>
                 </tr>
               ) : (
                 filteredBills.map((bill) => (
-                  <tr key={bill.id} className="[@media(hover:hover)]:hover:bg-[#1B7354]/[0.02] transition-colors">
-                    <td className="p-4 font-mono tabular-nums font-medium text-[#F1F5F3]">
+                  <tr key={bill.id} className="[@media(hover:hover)]:hover:bg-[#001D39]/[0.02] transition-colors">
+                    <td className="p-4 font-mono tabular-nums font-medium text-[#001D39]">
                       <div>{bill.invoiceNumber}</div>
                       {bill.status !== 'settled' && (
-                        <span className="text-[12px] uppercase text-[#FCA5A5] font-sans font-semibold">
+                        <span className="text-[12px] uppercase text-[#B91C1C] font-sans font-semibold">
                           {bill.status}
                         </span>
                       )}
                     </td>
-                    <td className="p-4 text-[#9AA8A1] font-mono tabular-nums text-[12px]">
+                    <td className="p-4 text-[#567C8E] font-mono tabular-nums text-[12px]">
                       <div>{formatDateTime(bill.settledAt || bill.createdAt)}</div>
                       {bill.updatedAt && (
-                        <div className="text-[12px] text-[#4ADE80] mt-0.5">
+                        <div className="text-[12px] text-[#15803D] mt-0.5">
                           Updated: {formatDateTime(bill.updatedAt)}
                         </div>
                       )}
                     </td>
                     <td className="p-4">
-                      <div className="font-medium text-[#F1F5F3]">{bill.customerName}</div>
+                      <div className="font-medium text-[#001D39]">{bill.customerName}</div>
                       {bill.customerPhone && (
-                        <div className="mt-0.5 inline-flex items-center gap-1 font-mono tabular-nums text-[12px] text-[#4ADE80]">
-                          <Phone className="w-3 h-3 text-[#4ADE80]" aria-hidden="true" />
+                        <div className="mt-0.5 inline-flex items-center gap-1 font-mono tabular-nums text-[12px] text-[#15803D]">
+                          <Phone className="w-3 h-3 text-[#15803D]" aria-hidden="true" />
                           {bill.customerPhone}
                         </div>
                       )}
                       {bill.tableName && (
-                        <div className="text-[12px] text-[#9AA8A1] mt-0.5">{bill.tableName}</div>
+                        <div className="text-[12px] text-[#567C8E] mt-0.5">{bill.tableName}</div>
                       )}
                       {bill.notes && (
-                        <div className="text-[12px] text-[#9AA8A1] truncate max-w-[200px]" title={bill.notes}>
+                        <div className="text-[12px] text-[#567C8E] truncate max-w-[200px]" title={bill.notes}>
                           {bill.notes}
                         </div>
                       )}
                     </td>
                     <td className="p-4 text-[12px] tabular-nums">
-                      <div className="text-[#9AA8A1]">
+                      <div className="text-[#567C8E]">
                         Table: {formatINR(bill.tableCharge)} | Café: {formatINR(bill.cafeCharge)}
                       </div>
                       {bill.taxGstAmount > 0 && (
-                        <div className="text-[12px] text-[#9AA8A1]">
+                        <div className="text-[12px] text-[#567C8E]">
                           Tax / GST: +{formatINR(bill.taxGstAmount)}
                         </div>
                       )}
                       {bill.discountAmount > 0 && (
-                        <div className="text-[12px] text-[#4ADE80]">
+                        <div className="text-[12px] text-[#15803D]">
                           Discount: -{formatINR(bill.discountAmount)}
                         </div>
                       )}
                     </td>
                     <td className="p-4">
-                      <div className="flex items-center gap-1.5 capitalize text-[#F1F5F3] text-[12px] whitespace-nowrap">
+                      <div className="flex items-center gap-1.5 capitalize text-[#001D39] text-[12px] whitespace-nowrap">
                         {getMethodIcon(bill.paymentMethod)}
                         <span>{bill.paymentMethod}</span>
                       </div>
                     </td>
-                    <td className="p-4 text-right font-mono tabular-nums font-semibold text-sm text-[#F1F5F3]">
+                    <td className="p-4 text-right font-mono tabular-nums font-semibold text-sm text-[#001D39]">
                       <div>{formatINR(bill.finalTotal)}</div>
                       {(bill.status === 'pending' || bill.status === 'partial') && (() => {
                         const paid = bill.paidAmount ?? 0;
                         const due = bill.balanceDue ?? Math.max(0, bill.finalTotal - paid);
                         return due > 0 ? (
-                          <div className="text-[11px] font-medium text-[#F29D5C] mt-0.5">
+                          <div className="text-[11px] font-medium text-[#0A4174] mt-0.5">
                             Paid {formatINR(paid)} · Due {formatINR(due)}
                           </div>
                         ) : null;
@@ -429,7 +429,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                             <button
                               type="button"
                               onClick={() => setCollectingBill(bill)}
-                              className="min-h-[44px] px-3 rounded-[6px] bg-[#E07A2F] hover:bg-[#EB8B43] text-[#0E1110] inline-flex items-center gap-1.5 text-[12px] font-bold transition-colors whitespace-nowrap"
+                              className="min-h-[44px] px-3 rounded-[6px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] inline-flex items-center gap-1.5 text-[12px] font-bold transition-colors whitespace-nowrap"
                               title="Collect pending balance"
                             >
                               <Banknote className="w-3.5 h-3.5" aria-hidden="true" />
@@ -439,7 +439,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                         <button
                           type="button"
                           onClick={() => setEditingBill(bill)}
-                          className="min-h-[44px] px-3 rounded-[6px] bg-[#1D2421] border border-[#22C55E]/35 [@media(hover:hover)]:hover:bg-[#155D43] [@media(hover:hover)]:hover:text-white inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#4ADE80] transition-colors whitespace-nowrap"
+                          className="min-h-[44px] px-3 rounded-[6px] bg-[#F3F6F9] border border-[#16A34A]/35 [@media(hover:hover)]:hover:bg-[#0A4174] [@media(hover:hover)]:hover:text-white inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#15803D] transition-colors whitespace-nowrap"
                           title="Edit all invoice fields"
                         >
                           <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
@@ -448,7 +448,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                         <button
                           type="button"
                           onClick={() => setPreviewBill(bill)}
-                          className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#1D2421] border border-[#26302C] [@media(hover:hover)]:hover:bg-[#161B19] inline-flex items-center justify-center text-[#9AA8A1] hover:text-[#F1F5F3] transition-colors"
+                          className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#F3F6F9] border border-[#E3ECF2] [@media(hover:hover)]:hover:bg-[#FFFFFF] inline-flex items-center justify-center text-[#567C8E] hover:text-[#001D39] transition-colors"
                           title="View & Re-print Receipt"
                           aria-label={`View receipt for ${bill.invoiceNumber}`}
                         >
@@ -457,7 +457,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                         <button
                           type="button"
                           onClick={() => setDeletingBill(bill)}
-                          className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#EF4444]/12 border border-[#EF4444]/30 [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-[#FFFFFF] inline-flex items-center justify-center text-[#FCA5A5] transition-colors"
+                          className="min-w-[44px] min-h-[44px] rounded-[6px] bg-[#DC2626]/12 border border-[#DC2626]/30 [@media(hover:hover)]:hover:bg-[#DC2626] [@media(hover:hover)]:hover:text-[#FFFFFF] inline-flex items-center justify-center text-[#B91C1C] transition-colors"
                           title="Delete invoice"
                           aria-label={`Delete invoice ${bill.invoiceNumber}`}
                         >

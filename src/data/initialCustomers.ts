@@ -6,28 +6,28 @@ export const MEMBERSHIP_BENEFITS: Record<string, TierBenefit> = {
     label: 'Standard Guest',
     tableDiscountPercent: 0,
     cafeDiscountPercent: 0,
-    colorHex: '#94A3B8',
+    colorHex: '#567C8E',
   },
   silver: {
     tier: 'silver',
     label: 'Silver Cue Club',
     tableDiscountPercent: 10,
     cafeDiscountPercent: 5,
-    colorHex: '#CBD5E1',
+    colorHex: '#2F4157',
   },
   gold: {
     tier: 'gold',
     label: 'Gold Pro Member',
     tableDiscountPercent: 15,
     cafeDiscountPercent: 10,
-    colorHex: '#E5B869',
+    colorHex: '#4E8EA2',
   },
   platinum: {
     tier: 'platinum',
     label: 'Platinum Masters',
     tableDiscountPercent: 20,
     cafeDiscountPercent: 15,
-    colorHex: '#60A5FA',
+    colorHex: '#49769F',
   },
 };
 

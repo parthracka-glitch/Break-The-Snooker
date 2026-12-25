@@ -18,7 +18,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center max-w-full min-w-0 whitespace-nowrap font-medium select-none transition-all duration-150 active:scale-[0.98] disabled:opacity-45 disabled:bg-[#1D2421] disabled:text-[#819189] disabled:border-[#26302C] disabled:shadow-none disabled:active:scale-100 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E07A2F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1110]';
+    'inline-flex items-center justify-center max-w-full min-w-0 whitespace-nowrap font-medium select-none transition-all duration-150 active:scale-[0.98] disabled:opacity-60 disabled:bg-[#E3ECF2] disabled:text-[#567C8E] disabled:border-[#C7D9E5] disabled:shadow-none disabled:active:scale-100 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#49769F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]';
 
   const sizeStyles = {
     sm: 'h-[38px] min-h-[38px] text-[13px] px-3.5 gap-1.5 rounded-[8px]',
@@ -28,17 +28,17 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'bg-[#155D43] hover:bg-[#1B7354] active:bg-[#0E3F2E] text-[#F1F5F3] border border-[#1E7A59]/70 font-semibold shadow-tcn-sm',
+      'bg-[#0A4174] hover:bg-[#001D39] active:bg-[#001D39] text-[#FFFFFF] border border-[#0A4174] font-semibold shadow-tcn-sm',
     secondary:
-      'bg-[#1D2421] hover:bg-[#252E2A] active:bg-[#1A201E] text-[#F1F5F3] border border-[#2C3732] hover:border-[#3A4A43] font-medium',
+      'bg-[#E3ECF2] hover:bg-[#C7D9E5] active:bg-[#BDD8E9] text-[#0A4174] border border-[#C7D9E5] font-medium',
     gold:
-      'bg-[#E07A2F] hover:bg-[#EB8B43] active:bg-[#C96822] text-[#0E1110] border border-[#F29D5C]/40 font-semibold shadow-tcn-sm',
+      'bg-[#0A4174] hover:bg-[#001D39] active:bg-[#001D39] text-[#FFFFFF] border border-[#0A4174] font-semibold shadow-tcn-sm',
     danger:
-      'bg-[#B91C1C] hover:bg-[#DC2626] active:bg-[#991B1B] text-[#FFFFFF] border border-[#EF4444]/40 font-semibold',
+      'bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-[#FFFFFF] border border-[#DC2626] font-semibold',
     ghost:
-      'bg-transparent hover:bg-[#1D2421] text-[#9AA8A1] hover:text-[#F1F5F3] px-2.5',
+      'bg-transparent hover:bg-[#E3ECF2] text-[#49769F] hover:text-[#0A4174] px-2.5',
     outline:
-      'bg-transparent border border-[#2C3732] text-[#F1F5F3] hover:bg-[#1D2421] hover:border-[#3A4A43]',
+      'bg-transparent border border-[#49769F] text-[#0A4174] hover:bg-[#E3ECF2] hover:border-[#0A4174] font-medium',
   };
 
   return (

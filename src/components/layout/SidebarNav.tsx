@@ -135,16 +135,16 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
         {/* Brand Header */}
         <div
           className={clsx(
-            'px-4 h-[64px] border-b border-[#232B28] flex items-center justify-between gap-2 shrink-0',
+            'px-4 h-[64px] border-b border-[#C7D9E5]/15 flex items-center justify-between gap-2 shrink-0',
             isDesktopRail && (iconOnly ? 'lg:justify-center lg:px-2' : 'md:justify-center md:px-2 lg:justify-between lg:px-4')
           )}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-[10px] bg-[#155D43] border border-[#22C55E]/30 flex items-center justify-center shrink-0 shadow-sm relative">
+            <div className="w-9 h-9 rounded-[10px] bg-[#0A4174] border border-[#7BBDE8]/30 flex items-center justify-center shrink-0 relative">
               <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" fill="#0E1110" stroke="#E07A2F" strokeWidth="1.6" />
-                <circle cx="12" cy="10.5" r="3.6" fill="#F1F5F3" />
-                <text x="12" y="12.6" textAnchor="middle" fill="#0E1110" fontSize="5.4" fontWeight="800">
+                <circle cx="12" cy="12" r="9" fill="#001D39" stroke="#7BBDE8" strokeWidth="1.6" />
+                <circle cx="12" cy="10.5" r="3.6" fill="#FFFFFF" />
+                <text x="12" y="12.6" textAnchor="middle" fill="#001D39" fontSize="5.4" fontWeight="800">
                   B
                 </text>
               </svg>
@@ -155,10 +155,10 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                 isDesktopRail && (iconOnly ? 'hidden' : 'md:hidden lg:block')
               )}
             >
-              <div className="text-[15px] font-bold tracking-[0.08em] text-[#F1F5F3] leading-tight">
+              <div className="text-[15px] font-bold tracking-[0.08em] text-[#FFFFFF] leading-tight">
                 BREAK
               </div>
-              <div className="text-[11px] font-medium text-[#819189] truncate">
+              <div className="text-[11px] font-medium text-[#A2C1D1] truncate">
                 The Snook Cafe · {activeBranch.shortName}
               </div>
             </div>
@@ -171,7 +171,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               className={clsx(
-                'hidden lg:flex w-7 h-7 rounded-[7px] text-[#819189] hover:text-[#F1F5F3] hover:bg-[#1D2421] items-center justify-center shrink-0 transition-colors',
+                'hidden lg:flex w-7 h-7 rounded-[7px] text-[#A2C1D1] hover:text-[#FFFFFF] hover:bg-[#2F4157] items-center justify-center shrink-0 transition-colors',
                 iconOnly && 'hidden'
               )}
             >
@@ -188,7 +188,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               onClick={onToggleCollapse}
               title="Expand sidebar"
               aria-label="Expand sidebar"
-              className="w-full min-h-[38px] mb-1 rounded-[9px] text-[#819189] hover:text-[#F1F5F3] hover:bg-[#1D2421] flex items-center justify-center transition-colors"
+              className="w-full min-h-[38px] mb-1 rounded-[9px] text-[#A2C1D1] hover:text-[#FFFFFF] hover:bg-[#2F4157] flex items-center justify-center transition-colors"
             >
               <PanelLeftOpen className="w-4 h-4" />
             </button>
@@ -212,14 +212,14 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                       : 'md:justify-center md:px-2 lg:justify-between lg:px-3 py-2'
                     : 'justify-between px-3 py-2',
                   active
-                    ? 'bg-[#155D43]/28 text-[#F1F5F3] font-semibold border border-[#22C55E]/30 shadow-sm'
-                    : 'text-[#9AA8A1] font-medium hover:bg-[#1D2421] hover:text-[#F1F5F3] border border-transparent'
+                    ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold'
+                    : 'text-[#C7D9E5] font-medium hover:bg-[#2F4157] hover:text-[#FFFFFF]'
                 )}
               >
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#E07A2F]"
+                    className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#7BBDE8]"
                   />
                 )}
                 <div
@@ -231,7 +231,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                   <Icon
                     className={clsx(
                       'w-[17px] h-[17px] shrink-0 transition-colors',
-                      active ? 'text-[#4ADE80]' : 'text-[#819189] group-hover:text-[#F1F5F3]'
+                      active ? 'text-[#7BBDE8]' : 'text-[#A2C1D1] group-hover:text-[#FFFFFF]'
                     )}
                     aria-hidden="true"
                   />
@@ -253,10 +253,10 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                           ? 'absolute top-1 right-1'
                           : 'md:absolute md:top-1 md:right-1 lg:static lg:top-auto lg:right-auto'),
                       item.badgeTone === 'alert'
-                        ? 'bg-[#E07A2F] text-[#0E1110]'
+                        ? 'bg-[#D97706] text-[#FFFFFF]'
                         : active
-                        ? 'bg-[#22C55E]/20 text-[#4ADE80]'
-                        : 'bg-[#1D2421] text-[#9AA8A1] border border-[#2C3732]'
+                        ? 'bg-[#7BBDE8]/25 text-[#FFFFFF]'
+                        : 'bg-[#2F4157] text-[#C7D9E5]'
                     )}
                   >
                     {item.badge}
@@ -268,14 +268,14 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
         </nav>
 
         {/* Bottom CTA, User Info & Logout */}
-        <div className="p-3 border-t border-[#232B28] bg-[#101413] space-y-2.5 shrink-0">
+        <div className="p-3 border-t border-[#C7D9E5]/15 bg-[#001D39] space-y-2.5 shrink-0">
           <button
             type="button"
             onClick={() => {
               onCloseMobile?.();
               openWalkInModal(null);
             }}
-            className="w-full min-h-[40px] px-3 rounded-[10px] bg-[#E07A2F] hover:bg-[#EB8B43] active:bg-[#C96822] text-[#0E1110] text-[13px] font-bold whitespace-nowrap flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+            className="w-full min-h-[40px] px-3 rounded-[10px] bg-[#0A4174] hover:bg-[#49769F] active:bg-[#2F4157] border border-[#7BBDE8]/30 text-[#FFFFFF] text-[13px] font-semibold whitespace-nowrap flex items-center justify-center gap-1.5 transition-colors"
             title="New Walk-in Booking"
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -300,14 +300,14 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                 isDesktopRail && (iconOnly ? 'justify-center' : 'md:hidden lg:flex')
               )}
             >
-              <div className="w-8 h-8 rounded-full bg-[#155D43] border border-[#22C55E]/35 text-[#F1F5F3] flex items-center justify-center text-[11px] font-bold shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#0A4174] border border-[#7BBDE8]/35 text-[#FFFFFF] flex items-center justify-center text-[11px] font-bold shrink-0">
                 {currentUser?.initials || (isAdmin ? 'AD' : 'ST')}
               </div>
               <div className={clsx('truncate', isDesktopRail && iconOnly && 'hidden')}>
-                <div className="text-[12px] font-semibold text-[#F1F5F3] truncate">
+                <div className="text-[12px] font-semibold text-[#FFFFFF] truncate">
                   {currentUser?.name || (isAdmin ? 'Cafe Admin' : 'Floor Steward')}
                 </div>
-                <div className="text-[11px] text-[#819189] truncate">
+                <div className="text-[11px] text-[#A2C1D1] truncate">
                   {isSuperAdmin ? 'Main Owner' : isAdmin ? `${activeBranch.shortName} Manager` : `${activeBranch.shortName} Staff`}
                 </div>
               </div>
@@ -318,7 +318,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               onClick={logout}
               title="Logout / Lock Terminal"
               aria-label="Logout and lock terminal"
-              className="min-w-[36px] min-h-[36px] rounded-[8px] hover:bg-[#EF4444]/15 text-[#819189] hover:text-[#FCA5A5] flex items-center justify-center transition-colors shrink-0"
+              className="min-w-[36px] min-h-[36px] rounded-[8px] hover:bg-[#DC2626]/20 text-[#A2C1D1] hover:text-[#FCA5A5] flex items-center justify-center transition-colors shrink-0"
             >
               <LogOut className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -332,7 +332,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     <>
       <aside
         className={clsx(
-          'hidden md:flex bg-[#121615] border-r border-[#232B28] flex-col shrink-0 overflow-hidden select-none z-10 transition-[width] duration-200',
+          'hidden md:flex bg-[#001D39] border-r border-[#C7D9E5]/10 flex-col shrink-0 overflow-hidden select-none z-10 transition-[width] duration-200',
           collapsed ? 'md:w-[72px]' : 'md:w-[72px] lg:w-64'
         )}
       >
@@ -342,17 +342,17 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
       {isMobileOpen && (
         <div className="md:hidden fixed inset-0 z-[40] flex">
           <div
-            className="fixed inset-0 bg-[#050807]/72 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#001D39]/55 backdrop-blur-[2px]"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative w-72 max-w-[85vw] h-full bg-[#121615] flex flex-col z-10 shadow-tcn-overlay border-r border-[#26302C]">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#232B28] bg-[#101413] shrink-0">
-              <span className="text-[12px] font-semibold text-[#9AA8A1] uppercase tracking-wider">Navigation</span>
+          <aside className="relative w-72 max-w-[85vw] h-full bg-[#001D39] flex flex-col z-10 shadow-tcn-overlay border-r border-[#C7D9E5]/15">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#C7D9E5]/15 bg-[#001D39] shrink-0">
+              <span className="text-[12px] font-semibold text-[#C7D9E5] uppercase tracking-wider">Navigation</span>
               <button
                 type="button"
                 onClick={onCloseMobile}
-                className="min-w-[38px] min-h-[38px] rounded-[8px] hover:bg-[#1D2421] text-[#9AA8A1] hover:text-[#F1F5F3] flex items-center justify-center"
+                className="min-w-[38px] min-h-[38px] rounded-[8px] hover:bg-[#2F4157] text-[#C7D9E5] hover:text-[#FFFFFF] flex items-center justify-center"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" aria-hidden="true" />

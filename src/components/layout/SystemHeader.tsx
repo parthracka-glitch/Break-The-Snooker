@@ -175,28 +175,28 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-[30] h-[64px] bg-[#121615]/95 backdrop-blur-md border-b border-[#232B28] px-3 sm:px-6 flex items-center justify-between gap-3 shrink-0 select-none tcn-landscape-compact-header">
+    <header className="sticky top-0 z-[30] h-[64px] bg-[#FFFFFF] border-b border-[#E3ECF2] px-3 sm:px-6 flex items-center justify-between gap-3 shrink-0 select-none tcn-landscape-compact-header">
       {/* Left: Mobile Trigger + Title + Date */}
       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 md:flex-initial">
         {onToggleMobileMenu && (
           <button
             type="button"
             onClick={onToggleMobileMenu}
-            className="md:hidden min-w-[38px] min-h-[38px] rounded-[10px] text-[#F1F5F3] hover:bg-[#1D2421] border border-[#26302C] inline-flex items-center justify-center shrink-0"
+            className="md:hidden min-w-[38px] min-h-[38px] rounded-[10px] text-[#001D39] hover:bg-[#E3ECF2] border border-[#C7D9E5] inline-flex items-center justify-center shrink-0"
             aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         )}
         <div className="min-w-0">
-          <h1 className="text-[15px] sm:text-[18px] font-semibold text-[#F1F5F3] truncate leading-tight">
+          <h1 className="text-[15px] sm:text-[18px] font-semibold text-[#001D39] truncate leading-tight">
             {TAB_TITLES[currentTab] || 'BREAK'}
           </h1>
-          <div className="hidden sm:flex items-center gap-1.5 text-[11px] sm:text-[12px] text-[#819189] mt-0.5">
-            <CalendarDays className="w-3.5 h-3.5 shrink-0 text-[#E07A2F]" aria-hidden="true" />
+          <div className="hidden sm:flex items-center gap-1.5 text-[11px] sm:text-[12px] text-[#567C8E] mt-0.5">
+            <CalendarDays className="w-3.5 h-3.5 shrink-0 text-[#49769F]" aria-hidden="true" />
             <span className="truncate">{dateString}</span>
           </div>
-          <div className="sm:hidden text-[10px] text-[#819189] truncate leading-tight mt-0.5">
+          <div className="sm:hidden text-[10px] text-[#567C8E] truncate leading-tight mt-0.5">
             {dateString}
           </div>
         </div>
@@ -206,7 +206,7 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
       {onGlobalSearchChange && (
         <div className="hidden lg:flex items-center flex-1 max-w-sm mx-2 relative" ref={searchRef}>
           <div className="relative w-full">
-            <Search className="w-4 h-4 text-[#819189] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            <Search className="w-4 h-4 text-[#567C8E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
               type="search"
               value={globalSearch}
@@ -217,18 +217,18 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
               }}
               placeholder="Search tables, bookings, bills, players..."
               aria-label="Global search"
-              className="w-full h-[38px] pl-9 pr-3 rounded-[10px] bg-[#1A201E] border border-[#26302C] hover:border-[#33413B] focus:border-[#E07A2F] text-[13px] text-[#F1F5F3] placeholder:text-[#819189] focus:outline-none transition-colors"
+              className="w-full h-[38px] pl-9 pr-3 rounded-[10px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#49769F] focus:border-[#49769F] focus:bg-[#FFFFFF] text-[13px] text-[#001D39] placeholder:text-[#567C8E] focus:outline-none focus:ring-2 focus:ring-[#49769F]/20 transition-colors"
             />
           </div>
 
           {searchOpen && searchResults && (
-            <div className="absolute top-full mt-2 left-0 right-0 bg-[#161B19] border border-[#2C3732] rounded-[12px] shadow-tcn-overlay overflow-hidden z-50">
+            <div className="absolute top-full mt-2 left-0 right-0 bg-[#FFFFFF] border border-[#C7D9E5] rounded-[12px] shadow-tcn-overlay overflow-hidden z-50">
               {totalSearchHits === 0 ? (
-                <div className="p-4 text-center text-[12px] text-[#819189]">
+                <div className="p-4 text-center text-[12px] text-[#567C8E]">
                   No matches for &ldquo;{globalSearch}&rdquo;
                 </div>
               ) : (
-                <div className="max-h-80 overflow-y-auto divide-y divide-[#232B28]">
+                <div className="max-h-80 overflow-y-auto divide-y divide-[#E3ECF2]">
                   {searchResults.tables.map((t) => (
                     <button
                       key={`st-${t.id}`}
@@ -237,12 +237,12 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
                         setSearchOpen(false);
                         onSelectTab('tables');
                       }}
-                      className="w-full px-3.5 py-2.5 text-left hover:bg-[#1D2421] flex items-center justify-between gap-2 text-[12px]"
+                      className="w-full px-3.5 py-2.5 text-left hover:bg-[#F3F6F9] flex items-center justify-between gap-2 text-[12px]"
                     >
-                      <span className="flex items-center gap-2 text-[#F1F5F3]">
-                        <Grid className="w-3.5 h-3.5 text-[#4ADE80]" /> {t.name}
+                      <span className="flex items-center gap-2 text-[#001D39]">
+                        <Grid className="w-3.5 h-3.5 text-[#4E8EA2]" /> {t.name}
                       </span>
-                      <span className="capitalize text-[#819189]">{t.status}</span>
+                      <span className="capitalize text-[#567C8E]">{t.status}</span>
                     </button>
                   ))}
                   {searchResults.bookings.map((b) => (
@@ -253,13 +253,13 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
                         setSearchOpen(false);
                         onSelectTab('bookings');
                       }}
-                      className="w-full px-3.5 py-2.5 text-left hover:bg-[#1D2421] flex items-center justify-between gap-2 text-[12px]"
+                      className="w-full px-3.5 py-2.5 text-left hover:bg-[#F3F6F9] flex items-center justify-between gap-2 text-[12px]"
                     >
-                      <span className="flex items-center gap-2 text-[#F1F5F3] truncate">
-                        <KeyRound className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
+                      <span className="flex items-center gap-2 text-[#001D39] truncate">
+                        <KeyRound className="w-3.5 h-3.5 text-[#49769F] shrink-0" />
                         <span className="truncate">{b.customerName} · {b.bookingPin || b.tableName}</span>
                       </span>
-                      <span className="text-[#819189] shrink-0">{b.bookingDate}</span>
+                      <span className="text-[#567C8E] shrink-0">{b.bookingDate}</span>
                     </button>
                   ))}
                   {searchResults.bills.map((bill) => (
@@ -270,13 +270,13 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
                         setSearchOpen(false);
                         setActiveBillModal(bill);
                       }}
-                      className="w-full px-3.5 py-2.5 text-left hover:bg-[#1D2421] flex items-center justify-between gap-2 text-[12px]"
+                      className="w-full px-3.5 py-2.5 text-left hover:bg-[#F3F6F9] flex items-center justify-between gap-2 text-[12px]"
                     >
-                      <span className="flex items-center gap-2 text-[#F1F5F3] truncate">
-                        <Receipt className="w-3.5 h-3.5 text-[#E07A2F] shrink-0" />
+                      <span className="flex items-center gap-2 text-[#001D39] truncate">
+                        <Receipt className="w-3.5 h-3.5 text-[#0A4174] shrink-0" />
                         <span className="truncate">{bill.invoiceNumber} · {bill.customerName}</span>
                       </span>
-                      <span className="font-mono text-[#4ADE80] shrink-0">{formatINR(bill.finalTotal)}</span>
+                      <span className="font-mono text-[#0A4174] font-semibold shrink-0">{formatINR(bill.finalTotal)}</span>
                     </button>
                   ))}
                   {searchResults.customers.map((c) => (
@@ -287,13 +287,13 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
                         setSearchOpen(false);
                         onSelectTab('crm');
                       }}
-                      className="w-full px-3.5 py-2.5 text-left hover:bg-[#1D2421] flex items-center justify-between gap-2 text-[12px]"
+                      className="w-full px-3.5 py-2.5 text-left hover:bg-[#F3F6F9] flex items-center justify-between gap-2 text-[12px]"
                     >
-                      <span className="flex items-center gap-2 text-[#F1F5F3] truncate">
-                        <Users className="w-3.5 h-3.5 text-[#9AA8A1] shrink-0" />
+                      <span className="flex items-center gap-2 text-[#001D39] truncate">
+                        <Users className="w-3.5 h-3.5 text-[#567C8E] shrink-0" />
                         <span className="truncate">{c.name}</span>
                       </span>
-                      <span className="font-mono text-[#819189] shrink-0">{c.phone}</span>
+                      <span className="font-mono text-[#567C8E] shrink-0">{c.phone}</span>
                     </button>
                   ))}
                 </div>
@@ -306,17 +306,17 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
       {/* Right Controls */}
       <div className="flex items-center gap-2 shrink-0">
         {isSuperAdmin ? (
-          <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 h-[36px] rounded-[8px] bg-[#1A201E] border border-[#E07A2F]/45 text-[11px] sm:text-[12px] font-semibold text-[#F1F5F3] shrink-0">
-            <Building2 className="w-3.5 h-3.5 text-[#E07A2F] shrink-0" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 h-[36px] rounded-[8px] bg-[#FFFFFF] border border-[#49769F] text-[11px] sm:text-[12px] font-semibold text-[#0A4174] shrink-0">
+            <Building2 className="w-3.5 h-3.5 text-[#0A4174] shrink-0" aria-hidden="true" />
             <select
               value={activeBranchId}
               onChange={(e) => switchBranch(e.target.value as BranchId)}
               aria-label="Active Branch"
               title="Switch Active Branch"
-              className="bg-transparent text-[#F1F5F3] text-[11px] sm:text-[12px] font-semibold focus:outline-none cursor-pointer pr-0.5 max-w-[82px] sm:max-w-none"
+              className="bg-transparent text-[#0A4174] text-[11px] sm:text-[12px] font-semibold focus:outline-none cursor-pointer pr-0.5 max-w-[82px] sm:max-w-none"
             >
               {accessibleBranches.map((branch) => (
-                <option key={branch.id} value={branch.id} className="bg-[#161B19] text-[#F1F5F3]">
+                <option key={branch.id} value={branch.id} className="bg-[#FFFFFF] text-[#001D39]">
                   {branch.shortName}
                 </option>
               ))}
@@ -324,10 +324,10 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
           </div>
         ) : (
           <div
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 h-[36px] rounded-[8px] bg-[#1A201E] border border-[#26302C] text-[12px] font-medium text-[#F1F5F3]"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 h-[36px] rounded-[8px] bg-[#FFFFFF] border border-[#C7D9E5] text-[12px] font-medium text-[#0A4174]"
             title={`Locked to ${activeBranch.name}`}
           >
-            <MapPin className="w-3.5 h-3.5 text-[#E07A2F] shrink-0" aria-hidden="true" />
+            <MapPin className="w-3.5 h-3.5 text-[#0A4174] shrink-0" aria-hidden="true" />
             <span>{activeBranch.shortName}</span>
           </div>
         )}
@@ -336,19 +336,19 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
           type="button"
           onClick={handleManualSync}
           title={syncStatus === 'connected' ? 'Cloud Sync Active' : 'Local Offline Mode (Click to Sync)'}
-          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 h-[36px] rounded-[8px] bg-[#1A201E] border border-[#26302C] hover:border-[#33413B] text-[12px] font-medium text-[#9AA8A1] hover:text-[#F1F5F3] transition-colors"
+          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 h-[36px] rounded-[8px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#49769F] text-[12px] font-medium text-[#2F4157] hover:text-[#001D39] transition-colors"
         >
           <span
             className={`w-2 h-2 rounded-full ${
               syncStatus === 'connected'
-                ? 'bg-[#22C55E]'
+                ? 'bg-[#16A34A]'
                 : syncStatus === 'syncing'
-                ? 'bg-[#E07A2F]'
-                : 'bg-[#819189]'
+                ? 'bg-[#D97706]'
+                : 'bg-[#567C8E]'
             }`}
           />
           <span>{syncStatus === 'connected' ? 'Live' : syncStatus === 'syncing' ? 'Syncing' : 'Local'}</span>
-          <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin text-[#E07A2F]' : ''}`} />
+          <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin text-[#0A4174]' : ''}`} />
         </button>
 
         {/* Notifications */}
@@ -356,26 +356,26 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
           <button
             type="button"
             onClick={() => setNotifOpen((prev) => !prev)}
-            className="relative min-w-[38px] min-h-[38px] rounded-[10px] bg-[#1A201E] border border-[#26302C] hover:border-[#33413B] flex items-center justify-center text-[#9AA8A1] hover:text-[#F1F5F3] transition-colors"
+            className="relative min-w-[38px] min-h-[38px] rounded-[10px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#49769F] flex items-center justify-center text-[#2F4157] hover:text-[#0A4174] transition-colors"
             aria-label="Notifications"
           >
             <Bell className="w-4 h-4" />
             {totalNotifications > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#E07A2F] text-[#0E1110] text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#0A4174] text-[#FFFFFF] text-[10px] font-bold flex items-center justify-center">
                 {totalNotifications}
               </span>
             )}
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 max-w-[90vw] bg-[#161B19] border border-[#2C3732] rounded-[12px] shadow-tcn-overlay z-50 overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#26302C] bg-[#121615] flex items-center justify-between">
-                <span className="text-[13px] font-semibold text-[#F1F5F3]">Notifications</span>
-                <span className="text-[11px] font-medium text-[#819189]">{totalNotifications} active</span>
+            <div className="absolute right-0 mt-2 w-80 max-w-[90vw] bg-[#FFFFFF] border border-[#C7D9E5] rounded-[12px] shadow-tcn-overlay z-50 overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#E3ECF2] bg-[#F3F6F9] flex items-center justify-between">
+                <span className="text-[13px] font-semibold text-[#001D39]">Notifications</span>
+                <span className="text-[11px] font-medium text-[#567C8E]">{totalNotifications} active</span>
               </div>
-              <div className="max-h-72 overflow-y-auto divide-y divide-[#232B28]">
+              <div className="max-h-72 overflow-y-auto divide-y divide-[#E3ECF2]">
                 {totalNotifications === 0 ? (
-                  <div className="p-5 text-center text-[13px] text-[#819189]">
+                  <div className="p-5 text-center text-[13px] text-[#567C8E]">
                     All systems clear. No alerts.
                   </div>
                 ) : (
@@ -388,12 +388,12 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
                           setNotifOpen(false);
                           onSelectTab('inventory');
                         }}
-                        className="w-full px-4 py-3 text-left hover:bg-[#1D2421] flex items-start gap-2.5"
+                        className="w-full px-4 py-3 text-left hover:bg-[#F3F6F9] flex items-start gap-2.5"
                       >
-                        <AlertTriangle className="w-4 h-4 text-[#E07A2F] shrink-0 mt-0.5" />
+                        <AlertTriangle className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
                         <div>
-                          <div className="text-[12px] font-semibold text-[#F1F5F3]">Low Stock: {item.name}</div>
-                          <div className="text-[11px] text-[#819189]">
+                          <div className="text-[12px] font-semibold text-[#001D39]">Low Stock: {item.name}</div>
+                          <div className="text-[11px] text-[#567C8E]">
                             {item.stockQuantity ?? 0} {item.unit || 'pcs'} left (min {item.minStockThreshold ?? 5})
                           </div>
                         </div>
@@ -407,14 +407,14 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
                           setNotifOpen(false);
                           onSelectTab('bookings');
                         }}
-                        className="w-full px-4 py-3 text-left hover:bg-[#1D2421] flex items-start gap-2.5"
+                        className="w-full px-4 py-3 text-left hover:bg-[#F3F6F9] flex items-start gap-2.5"
                       >
-                        <KeyRound className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
+                        <KeyRound className="w-4 h-4 text-[#49769F] shrink-0 mt-0.5" />
                         <div>
-                          <div className="text-[12px] font-semibold text-[#F1F5F3]">
+                          <div className="text-[12px] font-semibold text-[#001D39]">
                             Pending PIN: {bkg.customerName}
                           </div>
-                          <div className="text-[11px] text-[#819189]">
+                          <div className="text-[11px] text-[#567C8E]">
                             {bkg.tableName} · {bkg.bookingDate} {bkg.startTime}
                           </div>
                         </div>
@@ -428,14 +428,14 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
                           setNotifOpen(false);
                           onSelectTab('kitchen');
                         }}
-                        className="w-full px-4 py-3 text-left hover:bg-[#1D2421] flex items-start gap-2.5"
+                        className="w-full px-4 py-3 text-left hover:bg-[#F3F6F9] flex items-start gap-2.5"
                       >
-                        <ChefHat className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                        <ChefHat className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                         <div>
-                          <div className="text-[12px] font-semibold text-[#F1F5F3]">
+                          <div className="text-[12px] font-semibold text-[#001D39]">
                             {activeKitchenOrders.length} Active Kitchen Order(s)
                           </div>
-                          <div className="text-[11px] text-[#819189]">Tap to view KOT queue</div>
+                          <div className="text-[11px] text-[#567C8E]">Tap to view KOT queue</div>
                         </div>
                       </button>
                     )}
@@ -447,11 +447,11 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
         </div>
 
         {/* User Profile */}
-        <div className="hidden lg:flex items-center gap-2 px-2.5 h-[38px] rounded-[10px] bg-[#1A201E] border border-[#26302C]">
-          <div className="w-6 h-6 rounded-full bg-[#155D43] text-[#F1F5F3] text-[10px] font-bold flex items-center justify-center">
+        <div className="hidden lg:flex items-center gap-2 px-2.5 h-[38px] rounded-[10px] bg-[#F3F6F9] border border-[#C7D9E5]">
+          <div className="w-6 h-6 rounded-full bg-[#0A4174] text-[#FFFFFF] text-[10px] font-bold flex items-center justify-center">
             {currentUser?.initials || (isAdmin ? 'AD' : 'ST')}
           </div>
-          <span className="text-[12px] font-medium text-[#F1F5F3] max-w-[110px] truncate">
+          <span className="text-[12px] font-medium text-[#001D39] max-w-[110px] truncate">
             {currentUser?.name || (isAdmin ? 'Admin' : 'Staff')}
           </span>
         </div>
@@ -459,7 +459,7 @@ export const SystemHeader: React.FC<SystemHeaderProps> = ({
         <button
           type="button"
           onClick={logout}
-          className="min-w-[38px] min-h-[38px] px-2.5 rounded-[10px] bg-[#1A201E] border border-[#26302C] hover:border-[#EF4444]/40 hover:text-[#FCA5A5] text-[#9AA8A1] flex items-center justify-center gap-1.5 text-[12px] font-medium transition-colors"
+          className="min-w-[38px] min-h-[38px] px-2.5 rounded-[10px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#DC2626]/40 hover:bg-[#DC2626]/10 hover:text-[#B91C1C] text-[#2F4157] flex items-center justify-center gap-1.5 text-[12px] font-medium transition-colors"
           title="Lock Terminal"
           aria-label="Lock Terminal"
         >

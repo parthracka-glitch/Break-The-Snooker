@@ -101,10 +101,10 @@ ${config.footerMessage1}`;
         <div
           className={`rounded-[6px] p-3 flex flex-wrap items-center justify-between gap-2 text-xs print:hidden ${
             currentBill.status === 'voided'
-              ? 'bg-[#EF4444]/12 border border-[#EF4444]/30 text-[#FCA5A5]'
+              ? 'bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C]'
               : currentBill.status === 'pending' || currentBill.status === 'partial'
-              ? 'bg-[#E07A2F]/12 border border-[#E07A2F]/35 text-[#F29D5C]'
-              : 'bg-[#155D43]/24 border border-[#22C55E]/30 text-[#4ADE80]'
+              ? 'bg-[#0A4174]/12 border border-[#0A4174]/35 text-[#0A4174]'
+              : 'bg-[#16A34A]/10 border border-[#16A34A]/30 text-[#15803D]'
           }`}
         >
           <div className="flex items-center gap-2 font-medium">
@@ -123,7 +123,7 @@ ${config.footerMessage1}`;
             <button
               type="button"
               onClick={() => setIsCollectModalOpen(true)}
-              className="px-2.5 py-1 rounded-[6px] bg-[#E07A2F] hover:bg-[#EB8B43] text-[#0E1110] font-bold text-[11px] inline-flex items-center gap-1 transition-colors"
+              className="px-2.5 py-1 rounded-[6px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] font-bold text-[11px] inline-flex items-center gap-1 transition-colors"
             >
               <Banknote className="w-3.5 h-3.5" aria-hidden="true" />
               Collect Balance
@@ -138,7 +138,7 @@ ${config.footerMessage1}`;
         {/* Thermal Receipt Paper Card */}
         <div
           id="tcn-thermal-receipt-card"
-          className="bg-[#FFFFFF] text-[#18202C] border border-[#E2E8E0] rounded-[8px] p-5 sm:p-7 font-mono text-xs shadow-[0px_4px_16px_rgba(0,0,0,0.06)] space-y-3.5 max-w-[380px] mx-auto print:border-none print:shadow-none print:p-0 print:m-0 print:w-full"
+          className="bg-[#FFFFFF] text-[#18202C] border border-[#001D39] rounded-[8px] p-5 sm:p-7 font-mono text-xs shadow-[0px_4px_16px_rgba(0,0,0,0.06)] space-y-3.5 max-w-[380px] mx-auto print:border-none print:shadow-none print:p-0 print:m-0 print:w-full"
         >
           {/* Brand Header */}
           <div className="text-center space-y-1">
@@ -260,7 +260,7 @@ ${config.footerMessage1}`;
             </div>
 
             {currentBill.discountAmount > 0 && (
-              <div className="flex justify-between text-[#1B2436] font-medium">
+              <div className="flex justify-between text-[#001D39] font-medium">
                 <span>Discount ({currentBill.discountReason || 'Promo'}):</span>
                 <span className="tabular-nums">
                   - {formatINR(currentBill.discountAmount, currentBill.billingMode === 'exact_seconds')}
@@ -287,7 +287,7 @@ ${config.footerMessage1}`;
                   ? 'VOIDED:'
                   : 'TOTAL PAID:'}
               </span>
-              <span className="font-mono tabular-nums font-bold text-[#1B2436] text-base">
+              <span className="font-mono tabular-nums font-bold text-[#001D39] text-base">
                 {formatINR(currentBill.finalTotal, currentBill.billingMode === 'exact_seconds')}
               </span>
             </div>
@@ -330,7 +330,7 @@ ${config.footerMessage1}`;
               </div>
             )}
             {currentBill.notes && (
-              <div className="text-[10px] text-[#555555] pt-1 border-t border-dashed border-[#E2E8E0]">
+              <div className="text-[10px] text-[#555555] pt-1 border-t border-dashed border-[#001D39]">
                 Note: {currentBill.notes}
               </div>
             )}
@@ -355,7 +355,7 @@ ${config.footerMessage1}`;
         </div>
 
         {/* Modal Action Buttons (Hidden when printing) */}
-        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 pt-3 border-t border-[#26302C] print:hidden">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 pt-3 border-t border-[#E3ECF2] print:hidden">
           <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
             <Button
               variant="outline"
@@ -363,16 +363,16 @@ ${config.footerMessage1}`;
               onClick={copyReceiptSummary}
               className="w-full sm:w-auto min-h-[42px] px-3 whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5"
             >
-              <Copy className="w-4 h-4 text-[#9AA8A1] shrink-0" aria-hidden="true" />
+              <Copy className="w-4 h-4 text-[#567C8E] shrink-0" aria-hidden="true" />
               <span>Copy</span>
             </Button>
             <Button
               variant="outline"
               size="md"
               onClick={handleWhatsAppShare}
-              className="w-full sm:w-auto min-h-[42px] px-3 whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5 border-[#2C3732] bg-[#1D2421] text-[#4ADE80]"
+              className="w-full sm:w-auto min-h-[42px] px-3 whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5 border-[#C7D9E5] bg-[#F3F6F9] text-[#15803D]"
             >
-              <MessageCircle className="w-4 h-4 text-[#4ADE80] shrink-0" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
               <span>WhatsApp</span>
             </Button>
             <Button
@@ -381,7 +381,7 @@ ${config.footerMessage1}`;
               onClick={() => setIsEditModalOpen(true)}
               className="w-full sm:w-auto min-h-[42px] px-3 whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5"
             >
-              <Pencil className="w-4 h-4 text-[#4ADE80] shrink-0" aria-hidden="true" />
+              <Pencil className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
               <span>Edit</span>
             </Button>
           </div>

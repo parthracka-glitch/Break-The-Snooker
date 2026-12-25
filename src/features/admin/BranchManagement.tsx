@@ -97,10 +97,10 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
 
   if (!isSuperAdmin) {
     return (
-      <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-10 text-center max-w-md mx-auto my-10 space-y-3">
-        <ShieldAlert className="w-8 h-8 text-[#FCA5A5] mx-auto" />
-        <h3 className="text-[16px] font-semibold text-[#F1F5F3]">Super Admin Only</h3>
-        <p className="text-[13px] text-[#9AA8A1]">
+      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-10 text-center max-w-md mx-auto my-10 space-y-3">
+        <ShieldAlert className="w-8 h-8 text-[#B91C1C] mx-auto" />
+        <h3 className="text-[16px] font-semibold text-[#001D39]">Super Admin Only</h3>
+        <p className="text-[13px] text-[#567C8E]">
           Branch Management and multi-branch audit logs are restricted exclusively to the Main Owner.
         </p>
       </div>
@@ -177,20 +177,20 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#F1F5F3]">Branch Management (3 Locations)</h2>
-          <p className="text-[13px] text-[#9AA8A1]">
+          <h2 className="text-[20px] font-semibold text-[#001D39]">Branch Management (3 Locations)</h2>
+          <p className="text-[13px] text-[#567C8E]">
             Manage independent Branch Admins, rotate hashed PINs, and inspect consolidated performance
           </p>
         </div>
         <div className="flex flex-wrap gap-2 text-[12px]">
-          <span className="px-3 py-1.5 rounded-[9px] bg-[#161B19] border border-[#26302C] text-[#F1F5F3]">
-            Combined Today: <strong className="text-[#4ADE80] font-mono">{formatINR(consolidatedToday)}</strong>
+          <span className="px-3 py-1.5 rounded-[9px] bg-[#FFFFFF] border border-[#E3ECF2] text-[#001D39]">
+            Combined Today: <strong className="text-[#15803D] font-mono">{formatINR(consolidatedToday)}</strong>
           </span>
-          <span className="px-3 py-1.5 rounded-[9px] bg-[#161B19] border border-[#26302C] text-[#F1F5F3]">
-            Active Tables: <strong className="text-[#F29D5C] font-mono">{consolidatedActive}</strong>
+          <span className="px-3 py-1.5 rounded-[9px] bg-[#FFFFFF] border border-[#E3ECF2] text-[#001D39]">
+            Active Tables: <strong className="text-[#0A4174] font-mono">{consolidatedActive}</strong>
           </span>
-          <span className="px-3 py-1.5 rounded-[9px] bg-[#161B19] border border-[#26302C] text-[#F1F5F3]">
-            Low Stock: <strong className={consolidatedLow > 0 ? 'text-[#FCA5A5] font-mono' : 'text-[#4ADE80] font-mono'}>{consolidatedLow}</strong>
+          <span className="px-3 py-1.5 rounded-[9px] bg-[#FFFFFF] border border-[#E3ECF2] text-[#001D39]">
+            Low Stock: <strong className={consolidatedLow > 0 ? 'text-[#B91C1C] font-mono' : 'text-[#15803D] font-mono'}>{consolidatedLow}</strong>
           </span>
         </div>
       </div>
@@ -203,19 +203,19 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
           return (
             <div
               key={branch.id}
-              className={`bg-[#161B19] border rounded-[14px] p-5 flex flex-col justify-between gap-4 ${
-                isCurrent ? 'border-[#E07A2F]/60 ring-1 ring-[#E07A2F]/25' : 'border-[#26302C]'
+              className={`bg-[#FFFFFF] border rounded-[14px] p-5 flex flex-col justify-between gap-4 ${
+                isCurrent ? 'border-[#0A4174]/60 ring-1 ring-[#0A4174]/25' : 'border-[#E3ECF2]'
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-10 h-10 rounded-[10px] bg-[#155D43]/25 border border-[#22C55E]/30 flex items-center justify-center shrink-0">
-                      <Building2 className="w-5 h-5 text-[#4ADE80]" />
+                    <div className="w-10 h-10 rounded-[10px] bg-[#E3ECF2] border border-[#C7D9E5] flex items-center justify-center shrink-0">
+                      <Building2 className="w-5 h-5 text-[#0A4174]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[15px] font-semibold text-[#F1F5F3] truncate">{branch.name}</div>
-                      <div className="text-[11px] font-mono text-[#819189]">{branch.code} · {branch.phone}</div>
+                      <div className="text-[15px] font-semibold text-[#001D39] truncate">{branch.name}</div>
+                      <div className="text-[11px] font-mono text-[#567C8E]">{branch.code} · {branch.phone}</div>
                     </div>
                   </div>
                   <Badge variant={isActiveAdmin ? 'emerald' : 'rose'} size="sm">
@@ -223,49 +223,49 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
                   </Badge>
                 </div>
 
-                <div className="bg-[#121615] border border-[#26302C] rounded-[10px] p-3 space-y-1 text-[12px]">
+                <div className="bg-[#E3ECF2] border border-[#E3ECF2] rounded-[10px] p-3 space-y-1 text-[12px]">
                   <div className="flex justify-between">
-                    <span className="text-[#819189]">Branch Admin</span>
-                    <span className="text-[#F1F5F3] font-medium">{admin?.name || 'Unassigned'}</span>
+                    <span className="text-[#567C8E]">Branch Admin</span>
+                    <span className="text-[#001D39] font-medium">{admin?.name || 'Unassigned'}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#819189]">Username</span>
-                    <span className="text-[#9AA8A1] font-mono">{admin?.username || '—'}</span>
+                    <span className="text-[#567C8E]">Username</span>
+                    <span className="text-[#567C8E] font-mono">{admin?.username || '—'}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#819189]">PIN Security</span>
-                    <span className="text-[#4ADE80] font-mono">•••• (Hashed)</span>
+                    <span className="text-[#567C8E]">PIN Security</span>
+                    <span className="text-[#15803D] font-mono">•••• (Hashed)</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#819189]">Last Login</span>
-                    <span className="text-[#9AA8A1]">{admin?.lastLoginAt ? formatDateTime(admin.lastLoginAt) : 'Never'}</span>
+                    <span className="text-[#567C8E]">Last Login</span>
+                    <span className="text-[#567C8E]">{admin?.lastLoginAt ? formatDateTime(admin.lastLoginAt) : 'Never'}</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
-                  <div className="bg-[#1D2421] rounded-[8px] p-2">
-                    <div className="text-[#819189]">Active</div>
-                    <div className="font-mono font-bold text-[#F1F5F3]">{activeCount}/{totalTables}</div>
+                  <div className="bg-[#F3F6F9] rounded-[8px] p-2">
+                    <div className="text-[#567C8E]">Active</div>
+                    <div className="font-mono font-bold text-[#001D39]">{activeCount}/{totalTables}</div>
                   </div>
-                  <div className="bg-[#1D2421] rounded-[8px] p-2">
-                    <div className="text-[#819189]">Today</div>
-                    <div className="font-mono font-bold text-[#4ADE80]">{formatINR(todayRev)}</div>
+                  <div className="bg-[#F3F6F9] rounded-[8px] p-2">
+                    <div className="text-[#567C8E]">Today</div>
+                    <div className="font-mono font-bold text-[#15803D]">{formatINR(todayRev)}</div>
                   </div>
-                  <div className="bg-[#1D2421] rounded-[8px] p-2">
-                    <div className="text-[#819189]">Low Stock</div>
-                    <div className={`font-mono font-bold ${lowStock > 0 ? 'text-[#F29D5C]' : 'text-[#4ADE80]'}`}>{lowStock}</div>
+                  <div className="bg-[#F3F6F9] rounded-[8px] p-2">
+                    <div className="text-[#567C8E]">Low Stock</div>
+                    <div className={`font-mono font-bold ${lowStock > 0 ? 'text-[#0A4174]' : 'text-[#15803D]'}`}>{lowStock}</div>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-[#26302C]">
+              <div className="space-y-2 pt-2 border-t border-[#E3ECF2]">
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => openManage(branch.id)}
-                    className="min-h-[38px] px-2.5 rounded-[8px] bg-[#1D2421] border border-[#2C3732] hover:border-[#22C55E]/40 text-[#F1F5F3] text-[12px] font-medium inline-flex items-center justify-center gap-1.5"
+                    className="min-h-[38px] px-2.5 rounded-[8px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#49769F] text-[#001D39] text-[12px] font-medium inline-flex items-center justify-center gap-1.5"
                   >
-                    <UserCog className="w-3.5 h-3.5 text-[#4ADE80]" />
+                    <UserCog className="w-3.5 h-3.5 text-[#0A4174]" />
                     Manage Admin
                   </button>
                   <button
@@ -278,9 +278,9 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
                       setResetPinConfirm('');
                       setResetError(null);
                     }}
-                    className="min-h-[38px] px-2.5 rounded-[8px] bg-[#1D2421] border border-[#2C3732] hover:border-[#E07A2F]/40 text-[#F1F5F3] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
+                    className="min-h-[38px] px-2.5 rounded-[8px] bg-[#F3F6F9] border border-[#C7D9E5] hover:border-[#0A4174]/40 text-[#001D39] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
                   >
-                    <KeyRound className="w-3.5 h-3.5 text-[#E07A2F]" />
+                    <KeyRound className="w-3.5 h-3.5 text-[#0A4174]" />
                     Reset PIN
                   </button>
                 </div>
@@ -289,7 +289,7 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
                     type="button"
                     disabled={!admin}
                     onClick={() => admin && handleToggleActive(admin.id, admin.name, isActiveAdmin)}
-                    className="min-h-[38px] px-2.5 rounded-[8px] bg-[#121615] border border-[#26302C] hover:border-[#EF4444]/40 text-[#9AA8A1] hover:text-[#F1F5F3] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
+                    className="min-h-[38px] px-2.5 rounded-[8px] bg-[#E3ECF2] border border-[#E3ECF2] hover:border-[#DC2626]/40 text-[#567C8E] hover:text-[#001D39] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
                   >
                     <Power className="w-3.5 h-3.5" />
                     {isActiveAdmin ? 'Deactivate' : 'Activate'}
@@ -300,7 +300,7 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
                       switchBranch(branch.id);
                       onOpenBranchDashboard(branch.id);
                     }}
-                    className="min-h-[38px] px-2.5 rounded-[8px] bg-[#155D43] hover:bg-[#1B7354] text-[#F1F5F3] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5"
+                    className="min-h-[38px] px-2.5 rounded-[8px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5"
                   >
                     <span>{isCurrent ? 'Viewing' : 'Open'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -313,10 +313,10 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
       </div>
 
       {/* Audit Logs */}
-      <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#26302C] flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[14px] font-semibold text-[#F1F5F3]">
-            <ScrollText className="w-4 h-4 text-[#4ADE80]" />
+      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#E3ECF2] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[14px] font-semibold text-[#001D39]">
+            <ScrollText className="w-4 h-4 text-[#0A4174]" />
             <span>Audit Logs ({auditLogs.length})</span>
           </div>
           <select
@@ -333,14 +333,14 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
         </div>
 
         {auditLogs.length === 0 ? (
-          <div className="p-6 text-center text-[13px] text-[#819189]">
+          <div className="p-6 text-center text-[13px] text-[#567C8E]">
             No audit events recorded yet.
           </div>
         ) : (
           <div className="overflow-x-auto max-h-80 overflow-y-auto">
             <table className="w-full text-left border-collapse min-w-[680px]">
-              <thead className="sticky top-0 bg-[#1D2421]">
-                <tr className="border-b border-[#26302C] text-[11px] font-semibold text-[#9AA8A1] uppercase tracking-wider">
+              <thead className="sticky top-0 bg-[#F3F6F9]">
+                <tr className="border-b border-[#E3ECF2] text-[11px] font-semibold text-[#567C8E] uppercase tracking-wider">
                   <th className="py-2.5 px-4">Time</th>
                   <th className="py-2.5 px-4">Actor</th>
                   <th className="py-2.5 px-4">Branch</th>
@@ -348,14 +348,14 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
                   <th className="py-2.5 px-4">Summary</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232B28] text-[12px]">
+              <tbody className="divide-y divide-[#E3ECF2] text-[12px]">
                 {auditLogs.map((log) => (
                   <tr key={log.id}>
-                    <td className="py-2 px-4 text-[#9AA8A1] whitespace-nowrap">{formatDateTime(log.createdAt)}</td>
-                    <td className="py-2 px-4 text-[#F1F5F3] font-medium">{log.actorName}</td>
-                    <td className="py-2 px-4 text-[#9AA8A1] capitalize">{log.branchId}</td>
-                    <td className="py-2 px-4 font-mono text-[11px] text-[#4ADE80]">{log.action}</td>
-                    <td className="py-2 px-4 text-[#F1F5F3]">{log.summary}</td>
+                    <td className="py-2 px-4 text-[#567C8E] whitespace-nowrap">{formatDateTime(log.createdAt)}</td>
+                    <td className="py-2 px-4 text-[#001D39] font-medium">{log.actorName}</td>
+                    <td className="py-2 px-4 text-[#567C8E] capitalize">{log.branchId}</td>
+                    <td className="py-2 px-4 font-mono text-[11px] text-[#0A4174] font-semibold">{log.action}</td>
+                    <td className="py-2 px-4 text-[#001D39]">{log.summary}</td>
                   </tr>
                 ))}
               </tbody>
@@ -384,27 +384,27 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
       >
         <form id="manage-branch-admin-form" onSubmit={handleSaveAdmin} className="space-y-3">
           {manageError && (
-            <div role="alert" className="p-2.5 rounded-[8px] bg-[#EF4444]/12 border border-[#EF4444]/30 text-[#FCA5A5] text-[12px] flex items-center gap-2">
+            <div role="alert" className="p-2.5 rounded-[8px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{manageError}</span>
             </div>
           )}
           <div>
-            <label htmlFor="ba-name" className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Admin Name *</label>
+            <label htmlFor="ba-name" className="block text-[12px] font-semibold text-[#567C8E] mb-1">Admin Name *</label>
             <input id="ba-name" type="text" required value={adminName} onChange={(e) => setAdminName(e.target.value)} className="tcn-input" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="ba-username" className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Username *</label>
+              <label htmlFor="ba-username" className="block text-[12px] font-semibold text-[#567C8E] mb-1">Username *</label>
               <input id="ba-username" type="text" required value={adminUsername} onChange={(e) => setAdminUsername(e.target.value)} className="tcn-input font-mono" />
             </div>
             <div>
-              <label htmlFor="ba-phone" className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Phone</label>
+              <label htmlFor="ba-phone" className="block text-[12px] font-semibold text-[#567C8E] mb-1">Phone</label>
               <input id="ba-phone" type="tel" value={adminPhone} onChange={(e) => setAdminPhone(e.target.value)} className="tcn-input font-mono" />
             </div>
           </div>
           <div>
-            <label htmlFor="ba-pin" className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">
+            <label htmlFor="ba-pin" className="block text-[12px] font-semibold text-[#567C8E] mb-1">
               New PIN (optional — 4–6 digits)
             </label>
             <input
@@ -441,13 +441,13 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
       >
         <form id="reset-admin-pin-form" onSubmit={handleResetPin} className="space-y-3">
           {resetError && (
-            <div role="alert" className="p-2.5 rounded-[8px] bg-[#EF4444]/12 border border-[#EF4444]/30 text-[#FCA5A5] text-[12px] flex items-center gap-2">
+            <div role="alert" className="p-2.5 rounded-[8px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{resetError}</span>
             </div>
           )}
           <div>
-            <label htmlFor="rp-new" className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">New PIN (4–6 digits)</label>
+            <label htmlFor="rp-new" className="block text-[12px] font-semibold text-[#567C8E] mb-1">New PIN (4–6 digits)</label>
             <input
               id="rp-new"
               type="password"
@@ -460,7 +460,7 @@ export const BranchManagement: React.FC<BranchManagementProps> = ({ onOpenBranch
             />
           </div>
           <div>
-            <label htmlFor="rp-confirm" className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Confirm New PIN</label>
+            <label htmlFor="rp-confirm" className="block text-[12px] font-semibold text-[#567C8E] mb-1">Confirm New PIN</label>
             <input
               id="rp-confirm"
               type="password"

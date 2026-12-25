@@ -38,9 +38,9 @@ export const StaffManager: React.FC = () => {
 
   if (!isAdmin) {
     return (
-      <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-8 text-center">
-        <ShieldCheck className="w-8 h-8 text-[#4ADE80] mx-auto mb-2" />
-        <p className="text-[14px] font-medium text-[#F1F5F3]">Admin access required to manage staff accounts.</p>
+      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-8 text-center">
+        <ShieldCheck className="w-8 h-8 text-[#15803D] mx-auto mb-2" />
+        <p className="text-[14px] font-medium text-[#001D39]">Admin access required to manage staff accounts.</p>
       </div>
     );
   }
@@ -150,10 +150,10 @@ export const StaffManager: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#F1F5F3]">
+          <h2 className="text-[20px] font-semibold text-[#001D39]">
             {isSuperAdmin ? 'Branch Managers & Staff Directory' : `${activeBranch.shortName} Staff Management`}
           </h2>
-          <p className="text-[13px] text-[#9AA8A1]">
+          <p className="text-[13px] text-[#567C8E]">
             {isSuperAdmin
               ? 'Create branch-specific Sub-Admins and floor staff across Gangadham, Camp & Katraj'
               : `Manage floor stewards and 4-digit terminal PINs for ${activeBranch.name}`}
@@ -179,8 +179,8 @@ export const StaffManager: React.FC = () => {
               onClick={() => setBranchFilter(pill.id as 'all' | BranchId)}
               className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium border transition-colors ${
                 branchFilter === pill.id
-                  ? 'bg-[#155D43] text-[#F1F5F3] border-[#22C55E]/50'
-                  : 'bg-[#161B19] text-[#F1F5F3] border-[#26302C] hover:bg-[#1D2421]'
+                  ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50'
+                  : 'bg-[#FFFFFF] text-[#001D39] border-[#E3ECF2] hover:bg-[#F3F6F9]'
               }`}
             >
               {pill.label}
@@ -189,11 +189,11 @@ export const StaffManager: React.FC = () => {
         </div>
       )}
 
-      <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] overflow-hidden">
+      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#26302C] bg-[#1D2421] text-[12px] font-semibold text-[#F1F5F3] uppercase tracking-wider">
+              <tr className="border-b border-[#E3ECF2] bg-[#F3F6F9] text-[12px] font-semibold text-[#001D39] uppercase tracking-wider">
                 <th className="py-3 px-4">Staff Member</th>
                 <th className="py-3 px-4">Branch</th>
                 <th className="py-3 px-4">Role</th>
@@ -203,7 +203,7 @@ export const StaffManager: React.FC = () => {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#232B28] text-[13px]">
+            <tbody className="divide-y divide-[#E3ECF2] text-[13px]">
               {visibleStaff.map((member) => {
                 const isSelf = currentUser?.id === member.id;
                 const memberBranchLabel =
@@ -217,17 +217,17 @@ export const StaffManager: React.FC = () => {
                     ? 'Branch Admin'
                     : 'Staff';
                 return (
-                  <tr key={member.id} className="hover:bg-[#1D2421]/70">
+                  <tr key={member.id} className="hover:bg-[#F3F6F9]/70">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#155D43] border border-[#E07A2F]/40 text-[#F1F5F3] text-xs font-semibold flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#0A4174] border border-[#0A4174]/40 text-[#FFFFFF] text-xs font-semibold flex items-center justify-center shrink-0">
                           {member.initials}
                         </div>
                         <div>
-                          <div className="font-medium text-[#F1F5F3]">
-                            {member.name} {isSelf && <span className="text-[11px] text-[#9AA8A1]">(You)</span>}
+                          <div className="font-medium text-[#001D39]">
+                            {member.name} {isSelf && <span className="text-[11px] text-[#567C8E]">(You)</span>}
                           </div>
-                          <div className="text-[12px] text-[#9AA8A1]">{member.designation}</div>
+                          <div className="text-[12px] text-[#567C8E]">{member.designation}</div>
                         </div>
                       </div>
                     </td>
@@ -250,10 +250,10 @@ export const StaffManager: React.FC = () => {
                         {roleLabel}
                       </Badge>
                     </td>
-                    <td className="py-3 px-4 text-[#9AA8A1]">{member.shift}</td>
+                    <td className="py-3 px-4 text-[#567C8E]">{member.shift}</td>
                     <td className="py-3 px-4">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#9AA8A1]">
-                        <Lock className="w-3 h-3 text-[#4ADE80]" aria-hidden="true" />
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#567C8E]">
+                        <Lock className="w-3 h-3 text-[#15803D]" aria-hidden="true" />
                         <span>•••• (Hashed)</span>
                       </div>
                     </td>
@@ -274,7 +274,7 @@ export const StaffManager: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openEdit(member)}
-                          className="p-1.5 rounded-[8px] border border-[#26302C] hover:bg-[#1D2421] text-[#9AA8A1] hover:text-[#F1F5F3]"
+                          className="p-1.5 rounded-[8px] border border-[#E3ECF2] hover:bg-[#F3F6F9] text-[#567C8E] hover:text-[#001D39]"
                           aria-label={`Edit ${member.name}`}
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -283,7 +283,7 @@ export const StaffManager: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleDelete(member)}
-                            className="p-1.5 rounded-[8px] border border-[#26302C] hover:bg-[#EF4444]/12 text-[#9AA8A1] hover:text-[#FCA5A5]"
+                            className="p-1.5 rounded-[8px] border border-[#E3ECF2] hover:bg-[#DC2626]/12 text-[#567C8E] hover:text-[#B91C1C]"
                             aria-label={`Delete ${member.name}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -308,7 +308,7 @@ export const StaffManager: React.FC = () => {
         <form onSubmit={handleSave} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Full Name</label>
+              <label className="block text-[12px] font-semibold text-[#567C8E] mb-1">Full Name</label>
               <input
                 type="text"
                 value={name}
@@ -319,7 +319,7 @@ export const StaffManager: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Role</label>
+              <label className="block text-[12px] font-semibold text-[#567C8E] mb-1">Role</label>
               <select
                 value={role}
                 onChange={(e) => {
@@ -340,7 +340,7 @@ export const StaffManager: React.FC = () => {
 
           {isSuperAdmin && role !== 'super_admin' && (
             <div>
-              <label className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Assigned Branch</label>
+              <label className="block text-[12px] font-semibold text-[#567C8E] mb-1">Assigned Branch</label>
               <select
                 value={assignedBranch}
                 onChange={(e) => setAssignedBranch(e.target.value as BranchId)}
@@ -357,7 +357,7 @@ export const StaffManager: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Designation</label>
+              <label className="block text-[12px] font-semibold text-[#567C8E] mb-1">Designation</label>
               <input
                 type="text"
                 value={designation}
@@ -366,7 +366,7 @@ export const StaffManager: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Shift</label>
+              <label className="block text-[12px] font-semibold text-[#567C8E] mb-1">Shift</label>
               <input
                 type="text"
                 value={shift}
@@ -378,7 +378,7 @@ export const StaffManager: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">Phone (Optional)</label>
+              <label className="block text-[12px] font-semibold text-[#567C8E] mb-1">Phone (Optional)</label>
               <input
                 type="tel"
                 value={phone}
@@ -387,7 +387,7 @@ export const StaffManager: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">
+              <label className="block text-[12px] font-semibold text-[#567C8E] mb-1">
                 {editingStaff ? 'New PIN (Optional, 4–6 Digits)' : 'Login PIN (4–6 Digits)'}
               </label>
               <input

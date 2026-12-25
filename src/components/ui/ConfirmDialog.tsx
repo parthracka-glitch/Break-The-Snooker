@@ -87,14 +87,14 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         <div
           className={`rounded-[10px] p-3.5 border flex items-start gap-3 ${
             isDanger
-              ? 'bg-[#EF4444]/10 border-[#EF4444]/30 text-[#FCA5A5]'
-              : 'bg-[#E07A2F]/10 border-[#E07A2F]/35 text-[#F29D5C]'
+              ? 'bg-[#DC2626]/10 border-[#DC2626]/30 text-[#B91C1C]'
+              : 'bg-[#0A4174]/10 border-[#0A4174]/35 text-[#0A4174]'
           }`}
         >
           {isDanger ? (
-            <ShieldAlert className="w-5 h-5 text-[#EF4444] shrink-0 mt-0.5" aria-hidden="true" />
+            <ShieldAlert className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" aria-hidden="true" />
           ) : (
-            <AlertTriangle className="w-5 h-5 text-[#E07A2F] shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertTriangle className="w-5 h-5 text-[#0A4174] shrink-0 mt-0.5" aria-hidden="true" />
           )}
           <p className="text-[13px] leading-relaxed font-medium prose-measure">{message}</p>
         </div>
@@ -103,9 +103,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           <div>
             <label
               htmlFor="confirm-typed-input"
-              className="block text-[12px] font-semibold text-[#F1F5F3] mb-1.5"
+              className="block text-[12px] font-semibold text-[#001D39] mb-1.5"
             >
-              Type <span className="font-mono text-[#FCA5A5]">{requireTypedText}</span> to enable
+              Type <span className="font-mono text-[#B91C1C]">{requireTypedText}</span> to enable
             </label>
             <input
               id="confirm-typed-input"

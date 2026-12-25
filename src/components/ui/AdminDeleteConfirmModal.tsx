@@ -118,26 +118,26 @@ export const AdminDeleteConfirmModal: React.FC<AdminDeleteConfirmModalProps> = (
       }
     >
       <form id={formId} onSubmit={handleSubmit} className="space-y-4">
-        <div className="bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-[10px] p-3.5 flex items-start gap-3 text-left">
-          <AlertTriangle className="w-5 h-5 text-[#EF4444] shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="text-[12px] text-[#FCA5A5] space-y-1">
-            <div className="font-bold text-[13px] text-[#FECACA]">Permanent Soft-Delete &amp; Audit Archive</div>
+        <div className="bg-[#DC2626]/10 border border-[#DC2626]/30 rounded-[10px] p-3.5 flex items-start gap-3 text-left">
+          <AlertTriangle className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="text-[12px] text-[#B91C1C] space-y-1">
+            <div className="font-bold text-[13px] text-[#DC2626]">Permanent Soft-Delete &amp; Audit Archive</div>
             <p className="text-[12px] leading-relaxed">
               This will exclude this {getEntityLabel().toLowerCase()} from all revenue totals, register reports, and graphs. An audit entry with your admin signature will be retained.
             </p>
           </div>
         </div>
 
-        <div className="bg-[#1D2421] border border-[#26302C] rounded-[10px] p-3 text-xs space-y-1">
-          <span className="text-[11px] uppercase font-semibold text-[#819189] tracking-wider">
+        <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[10px] p-3 text-xs space-y-1">
+          <span className="text-[11px] uppercase font-semibold text-[#567C8E] tracking-wider">
             Target Item
           </span>
-          <div className="font-semibold text-[#F1F5F3] text-[13px]">{itemDetails}</div>
+          <div className="font-semibold text-[#001D39] text-[13px]">{itemDetails}</div>
         </div>
 
         <div>
-          <label htmlFor="admin-delete-reason" className="block text-[12px] font-semibold text-[#F1F5F3] mb-1.5">
-            Reason for Deletion <span className="text-[#EF4444]">*</span>
+          <label htmlFor="admin-delete-reason" className="block text-[12px] font-semibold text-[#001D39] mb-1.5">
+            Reason for Deletion <span className="text-[#DC2626]">*</span>
           </label>
           <textarea
             id="admin-delete-reason"
@@ -151,11 +151,11 @@ export const AdminDeleteConfirmModal: React.FC<AdminDeleteConfirmModalProps> = (
         </div>
 
         <div>
-          <label htmlFor="admin-delete-pin" className="block text-[12px] font-semibold text-[#F1F5F3] mb-1.5 flex items-center justify-between gap-2">
+          <label htmlFor="admin-delete-pin" className="block text-[12px] font-semibold text-[#001D39] mb-1.5 flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5">
-              <KeyRound className="w-3.5 h-3.5 text-[#EF4444]" aria-hidden="true" /> Admin Authorization PIN <span className="text-[#EF4444]">*</span>
+              <KeyRound className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" /> Admin Authorization PIN <span className="text-[#DC2626]">*</span>
             </span>
-            <span className="text-[11px] text-[#819189] font-medium">Admin Required</span>
+            <span className="text-[11px] text-[#567C8E] font-medium">Admin Required</span>
           </label>
           <input
             id="admin-delete-pin"
@@ -171,7 +171,7 @@ export const AdminDeleteConfirmModal: React.FC<AdminDeleteConfirmModalProps> = (
         </div>
 
         {errorMessage && (
-          <div role="alert" className="text-[12px] text-[#FCA5A5] font-semibold bg-[#EF4444]/12 p-2.5 rounded-[8px] border border-[#EF4444]/30">
+          <div role="alert" className="text-[12px] text-[#B91C1C] font-semibold bg-[#DC2626]/12 p-2.5 rounded-[8px] border border-[#DC2626]/30">
             {errorMessage}
           </div>
         )}

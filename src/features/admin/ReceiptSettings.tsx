@@ -93,10 +93,10 @@ export const ReceiptSettings: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-medium text-[#F1F5F3] flex items-center gap-2">
-            <Printer className="w-5 h-5 text-[#4ADE80]" /> Receipt Template Customizer
+          <h2 className="text-xl font-medium text-[#001D39] flex items-center gap-2">
+            <Printer className="w-5 h-5 text-[#0A4174]" /> Receipt Template Customizer
           </h2>
-          <p className="text-xs text-[#9AA8A1] mt-0.5">
+          <p className="text-xs text-[#567C8E] mt-0.5">
             Customize header branding, store details, paper width, and footer notes printed on customer receipts
           </p>
         </div>
@@ -109,7 +109,7 @@ export const ReceiptSettings: React.FC = () => {
             onClick={handleReset}
             className="flex items-center gap-1.5"
           >
-            <RotateCcw className="w-4 h-4 text-[#9AA8A1]" aria-hidden="true" />
+            <RotateCcw className="w-4 h-4 text-[#567C8E]" aria-hidden="true" />
             <span>Reset Defaults</span>
           </Button>
 
@@ -118,9 +118,9 @@ export const ReceiptSettings: React.FC = () => {
             variant="outline"
             size="md"
             onClick={handleTestPrint}
-            className="flex items-center gap-1.5 bg-[#161B19] hover:bg-[#1D2421] text-[#F1F5F3]"
+            className="flex items-center gap-1.5 bg-[#FFFFFF] hover:bg-[#F3F6F9] text-[#001D39]"
           >
-            <Printer className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" />
+            <Printer className="w-4 h-4 text-[#0A4174]" aria-hidden="true" />
             <span>Test Print Receipt</span>
           </Button>
         </div>
@@ -131,15 +131,15 @@ export const ReceiptSettings: React.FC = () => {
         {/* Editor Form (7 cols) */}
         <form onSubmit={handleSave} className="lg:col-span-7 space-y-5">
           {/* Brand & Store Information */}
-          <div className="bg-[#161B19] border border-[#26302C] rounded-[8px] p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#F1F5F3] pb-2 border-b border-[#26302C]">
-              <Store className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" />
+          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#001D39] pb-2 border-b border-[#E3ECF2]">
+              <Store className="w-4 h-4 text-[#0A4174]" aria-hidden="true" />
               <span>Store &amp; Brand Header</span>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label htmlFor="rcpt-venue-name" className="block text-xs font-medium text-[#F1F5F3] mb-1">
+                <label htmlFor="rcpt-venue-name" className="block text-xs font-medium text-[#001D39] mb-1">
                   Venue / Business Name
                 </label>
                 <input
@@ -155,7 +155,7 @@ export const ReceiptSettings: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="rcpt-tagline" className="block text-xs font-medium text-[#F1F5F3] mb-1">
+                  <label htmlFor="rcpt-tagline" className="block text-xs font-medium text-[#001D39] mb-1">
                     Tagline / Sub-header
                   </label>
                   <input
@@ -169,7 +169,7 @@ export const ReceiptSettings: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="rcpt-contact-phone" className="block text-xs font-medium text-[#F1F5F3] mb-1">
+                  <label htmlFor="rcpt-contact-phone" className="block text-xs font-medium text-[#001D39] mb-1">
                     Contact Phone / Hotline
                   </label>
                   <input
@@ -185,8 +185,8 @@ export const ReceiptSettings: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="rcpt-address" className="block text-xs font-medium text-[#F1F5F3] mb-1 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#9AA8A1]" aria-hidden="true" />
+                <label htmlFor="rcpt-address" className="block text-xs font-medium text-[#001D39] mb-1 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#567C8E]" aria-hidden="true" />
                   <span>Address &amp; Branch Location</span>
                 </label>
                 <input
@@ -201,8 +201,8 @@ export const ReceiptSettings: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="rcpt-default-cashier" className="block text-xs font-medium text-[#F1F5F3] mb-1 flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-[#9AA8A1]" aria-hidden="true" />
+                  <label htmlFor="rcpt-default-cashier" className="block text-xs font-medium text-[#001D39] mb-1 flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 text-[#567C8E]" aria-hidden="true" />
                     <span>Default Cashier / Steward Label</span>
                   </label>
                   <input
@@ -215,7 +215,7 @@ export const ReceiptSettings: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="rcpt-tax-percent" className="block text-xs font-medium text-[#F1F5F3] mb-1">
+                  <label htmlFor="rcpt-tax-percent" className="block text-xs font-medium text-[#001D39] mb-1">
                     Configured Tax / GST (%)
                   </label>
                   <input
@@ -235,25 +235,25 @@ export const ReceiptSettings: React.FC = () => {
           </div>
 
           {/* Paper Width & Field Toggles */}
-          <div className="bg-[#161B19] border border-[#26302C] rounded-[8px] p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#F1F5F3] pb-2 border-b border-[#26302C]">
-              <Sliders className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" />
+          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#001D39] pb-2 border-b border-[#E3ECF2]">
+              <Sliders className="w-4 h-4 text-[#0A4174]" aria-hidden="true" />
               <span>Printer Roll &amp; Layout Configuration</span>
             </div>
 
             <div className="space-y-4">
               <div>
-                <span className="block text-xs font-medium text-[#F1F5F3] mb-1.5">
+                <span className="block text-xs font-medium text-[#001D39] mb-1.5">
                   Thermal Paper Width
                 </span>
-                <div className="grid grid-cols-2 gap-2 bg-[#1D2421] p-1 rounded-[8px] border border-[#26302C]">
+                <div className="grid grid-cols-2 gap-2 bg-[#F3F6F9] p-1 rounded-[8px] border border-[#E3ECF2]">
                   <button
                     type="button"
                     onClick={() => handleChange('paperWidth', '80mm')}
                     className={`min-h-[44px] px-2 rounded-[6px] text-xs font-medium transition-colors ${
                       config.paperWidth === '80mm'
-                        ? 'bg-[#161B19] text-[#4ADE80] font-semibold shadow-[0px_2px_8px_rgba(21,25,30,0.08)]'
-                        : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                        ? 'bg-[#FFFFFF] text-[#0A4174] font-semibold shadow-tcn-sm'
+                        : 'text-[#567C8E] hover:text-[#001D39]'
                     }`}
                   >
                     80mm (Standard POS Roll)
@@ -263,8 +263,8 @@ export const ReceiptSettings: React.FC = () => {
                     onClick={() => handleChange('paperWidth', '58mm')}
                     className={`min-h-[44px] px-2 rounded-[6px] text-xs font-medium transition-colors ${
                       config.paperWidth === '58mm'
-                        ? 'bg-[#161B19] text-[#4ADE80] font-semibold shadow-[0px_2px_8px_rgba(21,25,30,0.08)]'
-                        : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                        ? 'bg-[#FFFFFF] text-[#0A4174] font-semibold shadow-tcn-sm'
+                        : 'text-[#567C8E] hover:text-[#001D39]'
                     }`}
                   >
                     58mm (Compact Mobile Roll)
@@ -276,10 +276,10 @@ export const ReceiptSettings: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <label
                   htmlFor="rcpt-toggle-time"
-                  className={`relative flex items-center gap-3 p-3 min-h-[48px] rounded-[8px] border cursor-pointer transition-colors select-none focus-within:ring-2 focus-within:ring-[#E07A2F]/45 ${
+                  className={`relative flex items-center gap-3 p-3 min-h-[48px] rounded-[8px] border cursor-pointer transition-colors select-none focus-within:ring-2 focus-within:ring-[#0A4174]/45 ${
                     config.showStartEndTime
-                      ? 'bg-[#E07A2F]/14 border-[#22C55E]/35'
-                      : 'bg-[#121615]/80 border-[#26302C] hover:bg-[#1D2421]'
+                      ? 'bg-[#E3ECF2]/60 border-[#C7D9E5]'
+                      : 'bg-[#E3ECF2]/80 border-[#E3ECF2] hover:bg-[#F3F6F9]'
                   }`}
                 >
                   <input
@@ -292,25 +292,25 @@ export const ReceiptSettings: React.FC = () => {
                   <span
                     className={`w-5 h-5 rounded-[4px] border flex items-center justify-center shrink-0 ${
                       config.showStartEndTime
-                        ? 'bg-[#155D43] border-[#22C55E]/50 text-white'
-                        : 'bg-[#161B19] border-[#26302C]'
+                        ? 'bg-[#0A4174] border-[#0A4174] text-white'
+                        : 'bg-[#FFFFFF] border-[#E3ECF2]'
                     }`}
                     aria-hidden="true"
                   >
                     {config.showStartEndTime && <Check className="w-3.5 h-3.5" />}
                   </span>
                   <div>
-                    <div className="text-xs font-semibold text-[#F1F5F3]">Start &amp; End Timings</div>
-                    <div className="text-[12px] text-[#9AA8A1]">Print table duration proof times</div>
+                    <div className="text-xs font-semibold text-[#001D39]">Start &amp; End Timings</div>
+                    <div className="text-[12px] text-[#567C8E]">Print table duration proof times</div>
                   </div>
                 </label>
 
                 <label
                   htmlFor="rcpt-toggle-cashier"
-                  className={`relative flex items-center gap-3 p-3 min-h-[48px] rounded-[8px] border cursor-pointer transition-colors select-none focus-within:ring-2 focus-within:ring-[#E07A2F]/45 ${
+                  className={`relative flex items-center gap-3 p-3 min-h-[48px] rounded-[8px] border cursor-pointer transition-colors select-none focus-within:ring-2 focus-within:ring-[#0A4174]/45 ${
                     config.showCashier
-                      ? 'bg-[#E07A2F]/14 border-[#22C55E]/35'
-                      : 'bg-[#121615]/80 border-[#26302C] hover:bg-[#1D2421]'
+                      ? 'bg-[#E3ECF2]/60 border-[#C7D9E5]'
+                      : 'bg-[#E3ECF2]/80 border-[#E3ECF2] hover:bg-[#F3F6F9]'
                   }`}
                 >
                   <input
@@ -323,25 +323,25 @@ export const ReceiptSettings: React.FC = () => {
                   <span
                     className={`w-5 h-5 rounded-[4px] border flex items-center justify-center shrink-0 ${
                       config.showCashier
-                        ? 'bg-[#155D43] border-[#22C55E]/50 text-white'
-                        : 'bg-[#161B19] border-[#26302C]'
+                        ? 'bg-[#0A4174] border-[#0A4174] text-white'
+                        : 'bg-[#FFFFFF] border-[#E3ECF2]'
                     }`}
                     aria-hidden="true"
                   >
                     {config.showCashier && <Check className="w-3.5 h-3.5" />}
                   </span>
                   <div>
-                    <div className="text-xs font-medium text-[#F1F5F3]">Cashier Name</div>
-                    <div className="text-[12px] text-[#9AA8A1]">Display cashier on duty</div>
+                    <div className="text-xs font-medium text-[#001D39]">Cashier Name</div>
+                    <div className="text-[12px] text-[#567C8E]">Display cashier on duty</div>
                   </div>
                 </label>
 
                 <label
                   htmlFor="rcpt-toggle-pay"
-                  className={`relative flex items-center gap-3 p-3 min-h-[48px] rounded-[8px] border cursor-pointer transition-colors select-none focus-within:ring-2 focus-within:ring-[#E07A2F]/45 ${
+                  className={`relative flex items-center gap-3 p-3 min-h-[48px] rounded-[8px] border cursor-pointer transition-colors select-none focus-within:ring-2 focus-within:ring-[#0A4174]/45 ${
                     config.showPaymentMode
-                      ? 'bg-[#E07A2F]/14 border-[#22C55E]/35'
-                      : 'bg-[#121615]/80 border-[#26302C] hover:bg-[#1D2421]'
+                      ? 'bg-[#E3ECF2]/60 border-[#C7D9E5]'
+                      : 'bg-[#E3ECF2]/80 border-[#E3ECF2] hover:bg-[#F3F6F9]'
                   }`}
                 >
                   <input
@@ -354,25 +354,25 @@ export const ReceiptSettings: React.FC = () => {
                   <span
                     className={`w-5 h-5 rounded-[4px] border flex items-center justify-center shrink-0 ${
                       config.showPaymentMode
-                        ? 'bg-[#155D43] border-[#22C55E]/50 text-white'
-                        : 'bg-[#161B19] border-[#26302C]'
+                        ? 'bg-[#0A4174] border-[#0A4174] text-white'
+                        : 'bg-[#FFFFFF] border-[#E3ECF2]'
                     }`}
                     aria-hidden="true"
                   >
                     {config.showPaymentMode && <Check className="w-3.5 h-3.5" />}
                   </span>
                   <div>
-                    <div className="text-xs font-medium text-[#F1F5F3]">Payment Mode</div>
-                    <div className="text-[12px] text-[#9AA8A1]">Print UPI, Cash, Card method</div>
+                    <div className="text-xs font-medium text-[#001D39]">Payment Mode</div>
+                    <div className="text-[12px] text-[#567C8E]">Print UPI, Cash, Card method</div>
                   </div>
                 </label>
 
                 <label
                   htmlFor="rcpt-toggle-cust"
-                  className={`relative flex items-center gap-3 p-3 min-h-[48px] rounded-[8px] border cursor-pointer transition-colors select-none focus-within:ring-2 focus-within:ring-[#E07A2F]/45 ${
+                  className={`relative flex items-center gap-3 p-3 min-h-[48px] rounded-[8px] border cursor-pointer transition-colors select-none focus-within:ring-2 focus-within:ring-[#0A4174]/45 ${
                     config.showCustomerName
-                      ? 'bg-[#E07A2F]/14 border-[#22C55E]/35'
-                      : 'bg-[#121615]/80 border-[#26302C] hover:bg-[#1D2421]'
+                      ? 'bg-[#E3ECF2]/60 border-[#C7D9E5]'
+                      : 'bg-[#E3ECF2]/80 border-[#E3ECF2] hover:bg-[#F3F6F9]'
                   }`}
                 >
                   <input
@@ -385,16 +385,16 @@ export const ReceiptSettings: React.FC = () => {
                   <span
                     className={`w-5 h-5 rounded-[4px] border flex items-center justify-center shrink-0 ${
                       config.showCustomerName
-                        ? 'bg-[#155D43] border-[#22C55E]/50 text-white'
-                        : 'bg-[#161B19] border-[#26302C]'
+                        ? 'bg-[#0A4174] border-[#0A4174] text-white'
+                        : 'bg-[#FFFFFF] border-[#E3ECF2]'
                     }`}
                     aria-hidden="true"
                   >
                     {config.showCustomerName && <Check className="w-3.5 h-3.5" />}
                   </span>
                   <div>
-                    <div className="text-xs font-medium text-[#F1F5F3]">Customer Name</div>
-                    <div className="text-[12px] text-[#9AA8A1]">Show member/guest name</div>
+                    <div className="text-xs font-medium text-[#001D39]">Customer Name</div>
+                    <div className="text-[12px] text-[#567C8E]">Show member/guest name</div>
                   </div>
                 </label>
               </div>
@@ -402,15 +402,15 @@ export const ReceiptSettings: React.FC = () => {
           </div>
 
           {/* Footer Messages */}
-          <div className="bg-[#161B19] border border-[#26302C] rounded-[8px] p-4 sm:p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
-            <div className="flex items-center gap-2 text-sm font-medium text-[#F1F5F3] pb-2 border-b border-[#26302C]">
-              <FileText className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" />
+          <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[8px] p-4 sm:p-5 shadow-[0px_2px_8px_rgba(0,0,0,0.06)] space-y-4">
+            <div className="flex items-center gap-2 text-sm font-medium text-[#001D39] pb-2 border-b border-[#E3ECF2]">
+              <FileText className="w-4 h-4 text-[#0A4174]" aria-hidden="true" />
               <span>Receipt Footer &amp; Social Links</span>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label htmlFor="rcpt-footer-1" className="block text-xs font-medium text-[#F1F5F3] mb-1">
+                <label htmlFor="rcpt-footer-1" className="block text-xs font-medium text-[#001D39] mb-1">
                   Primary Footer Greeting
                 </label>
                 <input
@@ -424,7 +424,7 @@ export const ReceiptSettings: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="rcpt-footer-2" className="block text-xs font-medium text-[#F1F5F3] mb-1">
+                <label htmlFor="rcpt-footer-2" className="block text-xs font-medium text-[#001D39] mb-1">
                   Secondary Notice / Tournament Hotline
                 </label>
                 <input
@@ -452,7 +452,7 @@ export const ReceiptSettings: React.FC = () => {
             </Button>
 
             {isSaved && (
-              <span className="text-xs font-semibold text-[#4ADE80] flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-[#0A4174] flex items-center gap-1.5">
                 <Check className="w-4 h-4" aria-hidden="true" />
                 Template updated and synced!
               </span>
@@ -462,16 +462,16 @@ export const ReceiptSettings: React.FC = () => {
 
         {/* Live Thermal Receipt Preview (5 cols) */}
         <div className="lg:col-span-5 space-y-3 sticky top-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#9AA8A1]">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#567C8E]">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
+              <Sparkles className="w-3.5 h-3.5 text-[#4E8EA2]" aria-hidden="true" />
               <span>Live Thermal Print Preview ({config.paperWidth})</span>
             </span>
-            <span className="text-[12px] text-[#9AA8A1]">Instant WYSIWYG</span>
+            <span className="text-[12px] text-[#567C8E]">Instant WYSIWYG</span>
           </div>
 
           {/* The Physical Receipt Container */}
-          <div className="bg-[#FFFFFF] border border-[#E2E8E0] rounded-[8px] p-6 font-mono text-xs shadow-[0px_4px_16px_rgba(0,0,0,0.08)] space-y-3.5 max-w-[340px] mx-auto select-none">
+          <div className="bg-[#FFFFFF] border border-[#001D39] rounded-[8px] p-6 font-mono text-xs shadow-[0px_4px_16px_rgba(0,0,0,0.08)] space-y-3.5 max-w-[340px] mx-auto select-none">
             {/* Brand Header */}
             <div className="text-center space-y-1">
               <h2 className="text-sm font-medium text-[#18202C] font-sans tracking-wide uppercase">
@@ -564,7 +564,7 @@ export const ReceiptSettings: React.FC = () => {
 
               <div className="flex justify-between text-xs font-medium text-[#18202C] pt-1 font-sans items-baseline">
                 <span>TOTAL PAID:</span>
-                <span className="font-mono font-medium text-[#1B2436] text-sm">₹180</span>
+                <span className="font-mono font-medium text-[#001D39] text-sm">₹180</span>
               </div>
 
               {config.showPaymentMode && (

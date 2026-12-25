@@ -18,25 +18,25 @@ export const Badge: React.FC<BadgeProps> = ({
   className,
 }) => {
   const variantStyles = {
-    emerald: 'bg-[#22C55E]/15 text-[#4ADE80] border border-[#22C55E]/30',
-    amber: 'bg-[#F59E0B]/15 text-[#FBBF24] border border-[#F59E0B]/30',
-    rose: 'bg-[#EF4444]/15 text-[#FCA5A5] border border-[#EF4444]/30',
-    blue: 'bg-[#3B82F6]/15 text-[#60A5FA] border border-[#3B82F6]/30',
-    purple: 'bg-[#94A3B8]/15 text-[#CBD5E1] border border-[#94A3B8]/25',
-    slate: 'bg-[#6B7280]/15 text-[#9CA3AF] border border-[#6B7280]/30',
-    gold: 'bg-[#E07A2F]/15 text-[#F29D5C] border border-[#E07A2F]/35',
-    orange: 'bg-[#E07A2F]/15 text-[#F29D5C] border border-[#E07A2F]/35',
+    emerald: 'bg-[#16A34A]/10 text-[#15803D] border border-[#16A34A]/25',
+    amber: 'bg-[#D97706]/10 text-[#92400E] border border-[#D97706]/25',
+    rose: 'bg-[#DC2626]/10 text-[#B91C1C] border border-[#DC2626]/25',
+    blue: 'bg-[#E3ECF2] text-[#0A4174] border border-[#C7D9E5]',
+    purple: 'bg-[#E3ECF2] text-[#2F4157] border border-[#C7D9E5]',
+    slate: 'bg-[#E3ECF2] text-[#2F4157] border border-[#C7D9E5]',
+    gold: 'bg-[#BDD8E9]/55 text-[#0A4174] border border-[#C7D9E5]',
+    orange: 'bg-[#BDD8E9]/55 text-[#0A4174] border border-[#C7D9E5]',
   };
 
   const dotColors = {
-    emerald: 'bg-[#22C55E]',
-    amber: 'bg-[#F59E0B]',
-    rose: 'bg-[#EF4444]',
-    blue: 'bg-[#3B82F6]',
-    purple: 'bg-[#94A3B8]',
-    slate: 'bg-[#6B7280]',
-    gold: 'bg-[#E07A2F]',
-    orange: 'bg-[#E07A2F]',
+    emerald: 'bg-[#16A34A]',
+    amber: 'bg-[#D97706]',
+    rose: 'bg-[#DC2626]',
+    blue: 'bg-[#49769F]',
+    purple: 'bg-[#567C8E]',
+    slate: 'bg-[#567C8E]',
+    gold: 'bg-[#4E8EA2]',
+    orange: 'bg-[#4E8EA2]',
   };
 
   const sizeStyles = {

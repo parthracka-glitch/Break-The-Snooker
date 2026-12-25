@@ -206,7 +206,7 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
               <Button
                 variant="primary"
                 onClick={handleCheckIn}
-                icon={<CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />}
+                icon={<CheckCircle2 className="w-4 h-4 text-[#15803D]" />}
                 className="flex-1 font-semibold"
               >
                 Check In Reservation
@@ -261,7 +261,7 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
         }
       >
         <div className="space-y-4">
-          <div className="rounded-[12px] overflow-hidden border border-[#26302C] h-[185px]">
+          <div className="rounded-[12px] overflow-hidden border border-[#E3ECF2] h-[185px]">
             <BilliardTable3D type={table.type} status={visualStatus} shortCode={table.shortCode} />
           </div>
 
@@ -291,32 +291,32 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
                   ? 'Reserved'
                   : 'Maintenance'}
               </Badge>
-              <span className="text-[11px] px-2 py-0.5 rounded-[6px] bg-[#1D2421] border border-[#26302C] text-[#9AA8A1]">
+              <span className="text-[11px] px-2 py-0.5 rounded-[6px] bg-[#F3F6F9] border border-[#E3ECF2] text-[#567C8E]">
                 {getTableAreaLabel(getTableArea(table))}
               </span>
-              <span className="text-[11px] px-2 py-0.5 rounded-[6px] bg-[#1D2421] border border-[#26302C] text-[#9AA8A1]">
+              <span className="text-[11px] px-2 py-0.5 rounded-[6px] bg-[#F3F6F9] border border-[#E3ECF2] text-[#567C8E]">
                 {table.shortCode}
               </span>
             </div>
-            <span className="text-[14px] font-bold text-[#F1F5F3] tabular-nums">
+            <span className="text-[14px] font-bold text-[#001D39] tabular-nums">
               {formatINR(table.ratePerHour)}/hr
             </span>
           </div>
 
           {isOccupied && liveSession ? (
             <div className="space-y-3">
-              <div className="rounded-[12px] bg-[#1D2421] border border-[#26302C] p-3.5 space-y-3">
+              <div className="rounded-[12px] bg-[#F3F6F9] border border-[#E3ECF2] p-3.5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-[#819189] font-semibold">Customer</div>
-                    <div className="text-[15px] font-semibold text-[#F1F5F3] mt-0.5">{liveSession.primaryCustomerName}</div>
+                    <div className="text-[10px] uppercase tracking-wider text-[#567C8E] font-semibold">Customer</div>
+                    <div className="text-[15px] font-semibold text-[#001D39] mt-0.5">{liveSession.primaryCustomerName}</div>
                     {liveSession.primaryCustomerPhone && (
-                      <div className="text-[12px] text-[#9AA8A1] tabular-nums">{liveSession.primaryCustomerPhone}</div>
+                      <div className="text-[12px] text-[#567C8E] tabular-nums">{liveSession.primaryCustomerPhone}</div>
                     )}
                   </div>
                   <div className="text-right">
-                    <div className="text-[10px] uppercase tracking-wider text-[#819189] font-semibold">Current Bill</div>
-                    <div className="text-[20px] font-bold text-[#4ADE80] tabular-nums">
+                    <div className="text-[10px] uppercase tracking-wider text-[#567C8E] font-semibold">Current Bill</div>
+                    <div className="text-[20px] font-bold text-[#15803D] tabular-nums">
                       {formatINR(
                         metrics.tableCharge + metrics.extraFee + cafeTotal,
                         (liveSession.billingMode ?? (isExactSecondsBranch(activeBranchId) ? 'exact_seconds' : 'per_minute')) === 'exact_seconds'
@@ -325,24 +325,24 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#26302C] text-[12px]">
+                <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#E3ECF2] text-[12px]">
                   <div>
-                    <div className="text-[#819189]">Started</div>
-                    <div className="text-[#F1F5F3] font-medium mt-0.5 tabular-nums">{formatTimeOnly(liveSession.startTime)}</div>
+                    <div className="text-[#567C8E]">Started</div>
+                    <div className="text-[#001D39] font-medium mt-0.5 tabular-nums">{formatTimeOnly(liveSession.startTime)}</div>
                   </div>
                   <div>
-                    <div className="text-[#819189] flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[#E07A2F]" /> Timer
+                    <div className="text-[#567C8E] flex items-center gap-1">
+                      <Clock className="w-3 h-3 text-[#0A4174]" /> Timer
                     </div>
-                    <div className={`font-semibold mt-0.5 tabular-nums ${metrics.otMinutes > 0 ? 'text-[#F29D5C]' : 'text-[#F1F5F3]'}`}>
+                    <div className={`font-semibold mt-0.5 tabular-nums ${metrics.otMinutes > 0 ? 'text-[#0A4174]' : 'text-[#001D39]'}`}>
                       {formatDurationHMS(metrics.elapsed)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[#819189] flex items-center gap-1">
-                      <Users className="w-3 h-3 text-[#E07A2F]" /> Players
+                    <div className="text-[#567C8E] flex items-center gap-1">
+                      <Users className="w-3 h-3 text-[#0A4174]" /> Players
                     </div>
-                    <div className="text-[#F1F5F3] font-medium mt-0.5 tabular-nums">
+                    <div className="text-[#001D39] font-medium mt-0.5 tabular-nums">
                       {liveSession.playersCount}
                       {metrics.extraFee > 0 ? ` (+₹${metrics.extraFee})` : ''}
                     </div>
@@ -354,84 +354,84 @@ export const TableDetailModal: React.FC<TableDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => (isPaused ? resumeSession(table.id) : pauseSession(table.id))}
-                  className="min-h-[38px] rounded-[8px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#F1F5F3] text-[12px] font-medium flex items-center justify-center gap-1.5"
+                  className="min-h-[38px] rounded-[8px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[12px] font-medium flex items-center justify-center gap-1.5"
                 >
-                  {isPaused ? <Play className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Pause className="w-3.5 h-3.5 text-[#FBBF24]" />}
+                  {isPaused ? <Play className="w-3.5 h-3.5 text-[#15803D]" /> : <Pause className="w-3.5 h-3.5 text-[#92400E]" />}
                   {isPaused ? 'Resume' : 'Pause'}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleExtend(30)}
-                  className="min-h-[38px] rounded-[8px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#F1F5F3] text-[12px] font-medium flex items-center justify-center gap-1"
+                  className="min-h-[38px] rounded-[8px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[12px] font-medium flex items-center justify-center gap-1"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#E07A2F]" /> +30m
+                  <Plus className="w-3.5 h-3.5 text-[#0A4174]" /> +30m
                 </button>
                 <button
                   type="button"
                   onClick={() => handleExtend(60)}
-                  className="min-h-[38px] rounded-[8px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#F1F5F3] text-[12px] font-medium flex items-center justify-center gap-1"
+                  className="min-h-[38px] rounded-[8px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[12px] font-medium flex items-center justify-center gap-1"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#E07A2F]" /> +1h
+                  <Plus className="w-3.5 h-3.5 text-[#0A4174]" /> +1h
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsCafeOpen(true)}
-                  className="min-h-[38px] rounded-[8px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#F1F5F3] text-[12px] font-medium flex items-center justify-center gap-1.5"
+                  className="min-h-[38px] rounded-[8px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[12px] font-medium flex items-center justify-center gap-1.5"
                 >
-                  <Utensils className="w-3.5 h-3.5 text-[#4ADE80]" />
+                  <Utensils className="w-3.5 h-3.5 text-[#15803D]" />
                   Café{cafeCount > 0 ? ` (${cafeCount})` : ''}
                 </button>
               </div>
             </div>
           ) : upcomingBooking ? (
-            <div className="rounded-[12px] bg-[#3B82F6]/12 border border-[#3B82F6]/30 p-3.5 space-y-2 text-[13px]">
+            <div className="rounded-[12px] bg-[#49769F]/12 border border-[#49769F]/30 p-3.5 space-y-2 text-[13px]">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-[#60A5FA]">Reservation Details</span>
+                <span className="font-semibold text-[#49769F]">Reservation Details</span>
                 {upcomingBooking.bookingPin && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded bg-[#0E1110]/70 border border-[#3B82F6]/35 text-[#F1F5F3] tabular-nums">
-                    <KeyRound className="w-3 h-3 text-[#60A5FA]" /> PIN {upcomingBooking.bookingPin}
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded bg-[#F3F6F9]/70 border border-[#49769F]/35 text-[#001D39] tabular-nums">
+                    <KeyRound className="w-3 h-3 text-[#49769F]" /> PIN {upcomingBooking.bookingPin}
                   </span>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-2 text-[12px]">
                 <div>
-                  <span className="text-[#93C5FD]/75 block">Customer</span>
-                  <span className="font-semibold text-[#F1F5F3]">{upcomingBooking.customerName}</span>
+                  <span className="text-[#4E8EA2]/75 block">Customer</span>
+                  <span className="font-semibold text-[#001D39]">{upcomingBooking.customerName}</span>
                 </div>
                 <div>
-                  <span className="text-[#93C5FD]/75 block">Time &amp; Duration</span>
-                  <span className="font-semibold text-[#F1F5F3] tabular-nums">
+                  <span className="text-[#4E8EA2]/75 block">Time &amp; Duration</span>
+                  <span className="font-semibold text-[#001D39] tabular-nums">
                     {upcomingBooking.startTime} · {upcomingBooking.durationMinutes}m
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#93C5FD]/75 block">Phone</span>
-                  <span className="text-[#F1F5F3] tabular-nums">{upcomingBooking.customerPhone || '—'}</span>
+                  <span className="text-[#4E8EA2]/75 block">Phone</span>
+                  <span className="text-[#001D39] tabular-nums">{upcomingBooking.customerPhone || '—'}</span>
                 </div>
                 <div>
-                  <span className="text-[#93C5FD]/75 block">Advance Deposit</span>
-                  <span className="text-[#4ADE80] font-semibold tabular-nums">
+                  <span className="text-[#4E8EA2]/75 block">Advance Deposit</span>
+                  <span className="text-[#15803D] font-semibold tabular-nums">
                     {upcomingBooking.advanceDeposit > 0 ? formatINR(upcomingBooking.advanceDeposit) : 'Pay at desk'}
                   </span>
                 </div>
               </div>
             </div>
           ) : isMaintenance ? (
-            <div className="rounded-[10px] bg-[#6B7280]/15 border border-[#6B7280]/30 p-3.5 text-[13px] text-[#D1D5DB]">
-              <div className="font-semibold text-[#F1F5F3]">Under Maintenance</div>
-              <p className="text-[12px] text-[#9CA3AF] mt-1">
+            <div className="rounded-[10px] bg-[#6B7280]/15 border border-[#6B7280]/30 p-3.5 text-[13px] text-[#C7D9E5]">
+              <div className="font-semibold text-[#001D39]">Under Maintenance</div>
+              <p className="text-[12px] text-[#567C8E] mt-1">
                 This table is temporarily unavailable for walk-ins while cloth, rails, or lighting are serviced.
               </p>
             </div>
           ) : (
-            <div className="rounded-[10px] bg-[#155D43]/15 border border-[#22C55E]/25 p-3.5 flex items-center justify-between gap-2 text-[12px]">
-              <div className="text-[#9AA8A1]">
-                <div className="font-semibold text-[#4ADE80]">Available Now</div>
+            <div className="rounded-[10px] bg-[#0A4174]/15 border border-[#16A34A]/25 p-3.5 flex items-center justify-between gap-2 text-[12px]">
+              <div className="text-[#567C8E]">
+                <div className="font-semibold text-[#15803D]">Available Now</div>
                 <div>Cloth: {table.clothColor}</div>
               </div>
               <div className="text-right tabular-nums">
-                <div className="font-semibold text-[#F1F5F3]">{formatINR(table.ratePerHour)}/hr</div>
-                <div className="text-[#819189]">₹{(table.ratePerMinute ?? table.ratePerHour / 60).toFixed(2)}/min</div>
+                <div className="font-semibold text-[#001D39]">{formatINR(table.ratePerHour)}/hr</div>
+                <div className="text-[#567C8E]">₹{(table.ratePerMinute ?? table.ratePerHour / 60).toFixed(2)}/min</div>
               </div>
             </div>
           )}

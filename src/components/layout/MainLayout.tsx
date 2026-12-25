@@ -63,7 +63,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   };
 
   return (
-    <div className="flex h-screen h-[100dvh] w-full max-w-full overflow-x-clip bg-[#0E1110] text-[#F1F5F3]">
+    <div className="flex h-screen h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F3F6F9] text-[#001D39]">
       <SidebarNav
         currentTab={currentTab}
         onSelectTab={onSelectTab}
@@ -88,7 +88,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         {syncErrorMsg && (
           <div
             role="alert"
-            className="mx-4 mt-3 sm:mx-6 px-3.5 py-2.5 rounded-[10px] bg-[#EF4444]/15 border border-[#EF4444]/40 text-[#FCA5A5] text-[12px] flex flex-wrap items-center justify-between gap-2"
+            className="mx-4 mt-3 sm:mx-6 px-3.5 py-2.5 rounded-[10px] bg-[#DC2626]/10 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex flex-wrap items-center justify-between gap-2"
           >
             <div className="flex items-center gap-2 min-w-0">
               <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -98,7 +98,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
               type="button"
               onClick={handleRetryCloudSync}
               disabled={isRetryingSync}
-              className="px-2.5 py-1 rounded-[7px] bg-[#EF4444]/25 hover:bg-[#EF4444]/35 text-[#FEE2E2] text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0 disabled:opacity-50"
+              className="px-2.5 py-1 rounded-[7px] bg-[#DC2626] hover:bg-[#B91C1C] text-[#FFFFFF] text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0 disabled:opacity-50"
             >
               <RefreshCw className={`w-3 h-3 ${isRetryingSync ? 'animate-spin' : ''}`} aria-hidden="true" />
               {isRetryingSync ? 'Retrying...' : 'Retry Sync'}
@@ -108,14 +108,14 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
 
         <main
           ref={mainScrollRef}
-          className="flex-1 min-w-0 overflow-y-auto overflow-x-clip bg-[#0E1110] p-4 sm:p-6 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-8 flex flex-col"
+          className="flex-1 min-w-0 overflow-y-auto overflow-x-clip bg-[#F3F6F9] p-4 sm:p-6 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-8 flex flex-col"
         >
           <div className="max-w-[1440px] mx-auto w-full flex-1 scroll-mt-20">
             {children}
           </div>
 
-          <footer className="max-w-[1440px] mx-auto w-full mt-10 pt-4 pb-2 border-t border-[#1F2724] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#819189]">
-            <span className="font-medium text-[#9AA8A1]">{venueConfig.venueName}</span>
+          <footer className="max-w-[1440px] mx-auto w-full mt-10 pt-4 pb-2 border-t border-[#C7D9E5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#567C8E]">
+            <span className="font-medium text-[#2F4157]">{venueConfig.venueName}</span>
             <span>&copy; {new Date().getFullYear()} BREAK – The Snook Cafe</span>
           </footer>
         </main>
@@ -131,13 +131,13 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
       {/* Mobile Bottom Navigation (<768px) */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 min-h-[60px] px-2 pb-[max(env(safe-area-inset-bottom),6px)] pt-1 bg-[#121615]/95 backdrop-blur-md border-t border-[#232B28] grid grid-cols-5 gap-1 items-center z-[35] select-none tcn-landscape-compact-nav"
+        className="md:hidden fixed bottom-0 left-0 right-0 min-h-[60px] px-2 pb-[max(env(safe-area-inset-bottom),6px)] pt-1 bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#C7D9E5] grid grid-cols-5 gap-1 items-center z-[35] select-none tcn-landscape-compact-nav"
       >
         <button
           type="button"
           onClick={() => onSelectTab('dashboard')}
           className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] transition-colors ${
-            currentTab === 'dashboard' ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+            currentTab === 'dashboard' ? 'text-[#0A4174] bg-[#E3ECF2] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
           }`}
         >
           <LayoutDashboard className="w-5 h-5" />
@@ -148,13 +148,13 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
           type="button"
           onClick={() => onSelectTab('tables')}
           className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] relative transition-colors ${
-            currentTab === 'tables' ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+            currentTab === 'tables' ? 'text-[#0A4174] bg-[#E3ECF2] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
           }`}
         >
           <Grid className="w-5 h-5" />
           <span className="text-[10px] mt-0.5 font-medium leading-none">Tables</span>
           {activeTablesCount > 0 && (
-            <span className="absolute top-1.5 right-3 w-2 h-2 rounded-full bg-[#E07A2F]" />
+            <span className="absolute top-1.5 right-3 w-2 h-2 rounded-full bg-[#4E8EA2]" />
           )}
         </button>
 
@@ -162,7 +162,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
           type="button"
           onClick={() => onSelectTab('cafe')}
           className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] transition-colors ${
-            currentTab === 'cafe' || currentTab === 'billing' ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+            currentTab === 'cafe' || currentTab === 'billing' ? 'text-[#0A4174] bg-[#E3ECF2] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
           }`}
         >
           <Receipt className="w-5 h-5" />
@@ -173,13 +173,13 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
           type="button"
           onClick={() => onSelectTab('inventory')}
           className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] relative transition-colors ${
-            currentTab === 'inventory' ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+            currentTab === 'inventory' ? 'text-[#0A4174] bg-[#E3ECF2] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
           }`}
         >
           <Package className="w-5 h-5" />
           <span className="text-[10px] mt-0.5 font-medium leading-none">Stock</span>
           {lowStockItems.length > 0 && (
-            <span className="absolute top-1 right-2 min-w-[16px] h-[16px] px-1 text-[10px] font-bold text-[#0E1110] bg-[#E07A2F] rounded-full flex items-center justify-center">
+            <span className="absolute top-1 right-2 min-w-[16px] h-[16px] px-1 text-[10px] font-bold text-[#FFFFFF] bg-[#D97706] rounded-full flex items-center justify-center">
               {lowStockItems.length}
             </span>
           )}
@@ -189,7 +189,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
           type="button"
           onClick={() => setIsMobileNavOpen(true)}
           className={`flex flex-col items-center justify-center min-h-[48px] rounded-[8px] transition-colors ${
-            isMobileNavOpen ? 'text-[#4ADE80] bg-[#155D43]/25' : 'text-[#819189] hover:text-[#F1F5F3]'
+            isMobileNavOpen ? 'text-[#0A4174] bg-[#E3ECF2] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
           }`}
         >
           <Menu className="w-5 h-5" />

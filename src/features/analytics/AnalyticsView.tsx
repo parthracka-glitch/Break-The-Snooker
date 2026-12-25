@@ -47,15 +47,15 @@ const PERIOD_LABELS: Record<AnalyticsPeriod, string> = {
   all: 'All Time',
 };
 
-const CARD_STYLE = 'bg-[#161B19] border border-[#26302C] rounded-[14px] p-5 shadow-sm';
+const CARD_STYLE = 'bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 shadow-sm';
 
 const CHART_TOOLTIP_STYLE: React.CSSProperties = {
-  backgroundColor: '#161B19',
-  border: '1px solid #26302C',
+  backgroundColor: '#001D39',
+  border: '1px solid #2F4157',
   borderRadius: '10px',
-  boxShadow: '0 8px 24px rgba(23, 33, 30, 0.10)',
+  boxShadow: '0 8px 24px rgba(0, 29, 57, 0.22)',
   fontSize: '12px',
-  color: '#F1F5F3',
+  color: '#FFFFFF',
 };
 
 function getPeriodBounds(period: AnalyticsPeriod, todayStr: string): { startStr: string; prevStartStr: string; prevEndStr: string } {
@@ -322,10 +322,10 @@ export const AnalyticsView: React.FC = () => {
     });
 
     return [
-      { name: 'Snooker', value: snooker, color: '#22C55E' },
-      { name: 'Pool', value: pool, color: '#F1F5F3' },
-      { name: 'Cafe & POS', value: cafe, color: '#D97736' },
-      { name: 'Manual / Other', value: manual, color: '#CBD5E1' },
+      { name: 'Snooker', value: snooker, color: '#0A4174' },
+      { name: 'Pool', value: pool, color: '#49769F' },
+      { name: 'Cafe & POS', value: cafe, color: '#4E8EA2' },
+      { name: 'Manual / Other', value: manual, color: '#7BBDE8' },
     ];
   }, [periodBills, tables]);
 
@@ -357,10 +357,10 @@ export const AnalyticsView: React.FC = () => {
     });
 
     return [
-      { name: 'UPI', value: sums.upi, color: '#22C55E' },
-      { name: 'Cash', value: sums.cash, color: '#F1F5F3' },
-      { name: 'Card / Wallet', value: sums.cardOrWallet, color: '#D97736' },
-      { name: 'Other / Split', value: sums.split, color: '#CBD5E1' },
+      { name: 'UPI', value: sums.upi, color: '#0A4174' },
+      { name: 'Cash', value: sums.cash, color: '#49769F' },
+      { name: 'Card / Wallet', value: sums.cardOrWallet, color: '#4E8EA2' },
+      { name: 'Other / Split', value: sums.split, color: '#7BBDE8' },
     ];
   }, [periodBills]);
 
@@ -485,29 +485,29 @@ export const AnalyticsView: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Branded Analytics Header Card */}
-      <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+      <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#155D43]/20 border border-[#2C3732] text-[#F1F5F3] text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0A4174]/20 border border-[#C7D9E5] text-[#001D39] text-[11px] font-semibold uppercase tracking-wider mb-1.5">
             Live Cafe Intelligence
           </span>
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#F1F5F3] tracking-[-0.02em]">
+          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#001D39] tracking-[-0.02em]">
             Performance &amp; Cafe Analytics
           </h2>
-          <p className="text-[13px] text-[#9AA8A1] mt-0.5">
+          <p className="text-[13px] text-[#567C8E] mt-0.5">
             Consolidated revenue trends, table utilization, payment mix, and stock consumption
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Sub-view switcher */}
-          <div className="inline-flex bg-[#1D2421] border border-[#26302C] rounded-[10px] p-1">
+          <div className="inline-flex bg-[#F3F6F9] border border-[#E3ECF2] rounded-[10px] p-1">
             <button
               type="button"
               onClick={() => setAnalyticsSubView('overview')}
               className={`px-3 py-1.5 rounded-[7px] text-[12px] font-semibold transition-colors ${
                 analyticsSubView === 'overview'
-                  ? 'bg-[#155D43] text-[#F1F5F3]'
-                  : 'text-[#F1F5F3] hover:bg-[#155D43]/18'
+                  ? 'bg-[#0A4174] text-[#FFFFFF]'
+                  : 'text-[#001D39] hover:bg-[#0A4174]/18'
               }`}
             >
               Analytics Overview
@@ -517,8 +517,8 @@ export const AnalyticsView: React.FC = () => {
               onClick={() => setAnalyticsSubView('table-usage')}
               className={`px-3 py-1.5 rounded-[7px] text-[12px] font-semibold transition-colors ${
                 analyticsSubView === 'table-usage'
-                  ? 'bg-[#155D43] text-[#F1F5F3]'
-                  : 'text-[#F1F5F3] hover:bg-[#155D43]/18'
+                  ? 'bg-[#0A4174] text-[#FFFFFF]'
+                  : 'text-[#001D39] hover:bg-[#0A4174]/18'
               }`}
             >
               Table Usage &amp; Cloth Care
@@ -531,10 +531,10 @@ export const AnalyticsView: React.FC = () => {
               aria-label="Analytics Period"
               value={period}
               onChange={(e) => setPeriod(e.target.value as AnalyticsPeriod)}
-              className="appearance-none h-[38px] pl-3.5 pr-8 rounded-[10px] bg-[#155D43] hover:bg-[#1B7354] border border-[#22C55E]/50 text-[#FFFFFF] text-[12px] font-semibold cursor-pointer focus:outline-none transition-colors"
+              className="appearance-none h-[38px] pl-3.5 pr-8 rounded-[10px] bg-[#0A4174] hover:bg-[#001D39] border border-[#16A34A]/50 text-[#FFFFFF] text-[12px] font-semibold cursor-pointer focus:outline-none transition-colors"
             >
               {(Object.keys(PERIOD_LABELS) as AnalyticsPeriod[]).map((key) => (
-                <option key={key} value={key} className="bg-[#161B19] text-[#F1F5F3]">
+                <option key={key} value={key} className="bg-[#FFFFFF] text-[#001D39]">
                   {PERIOD_LABELS[key]}
                 </option>
               ))}
@@ -553,33 +553,33 @@ export const AnalyticsView: React.FC = () => {
             {/* KPI 1: Customers */}
             <div className={CARD_STYLE}>
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[12px] font-semibold text-[#9AA8A1]">
-                  <span className="w-7 h-7 rounded-[8px] bg-[#155D43]/22 text-[#4ADE80] flex items-center justify-center">
+                <div className="flex items-center gap-2 text-[12px] font-semibold text-[#567C8E]">
+                  <span className="w-7 h-7 rounded-[8px] bg-[#16A34A]/10 text-[#15803D] flex items-center justify-center">
                     <Users className="w-3.5 h-3.5" />
                   </span>
                   <span>Customers</span>
                 </div>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#1D2421] text-[#4ADE80]">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#F3F6F9] text-[#15803D]">
                   CRM
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
-                <span className="text-[26px] font-bold text-[#F1F5F3] tabular-nums tracking-[-0.02em]">
+                <span className="text-[26px] font-bold text-[#001D39] tabular-nums tracking-[-0.02em]">
                   {customers.length}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#9AA8A1]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#567C8E]">
                   {customerDelta.hasComparison ? (
                     <>
                       {customerDelta.isPositive ? (
-                        <TrendingUp className="w-3 h-3 text-[#4ADE80]" />
+                        <TrendingUp className="w-3 h-3 text-[#15803D]" />
                       ) : (
-                        <TrendingDown className="w-3 h-3 text-[#E07A2F]" />
+                        <TrendingDown className="w-3 h-3 text-[#0A4174]" />
                       )}
-                      <span className="text-[#4ADE80] font-semibold">{customerDelta.label}</span>
+                      <span className="text-[#15803D] font-semibold">{customerDelta.label}</span>
                       <span>{activeCustomersCount} active</span>
                     </>
                   ) : (
-                    <span className="text-[#4ADE80] font-medium">{activeCustomersCount} billed</span>
+                    <span className="text-[#15803D] font-medium">{activeCustomersCount} billed</span>
                   )}
                 </span>
               </div>
@@ -588,25 +588,25 @@ export const AnalyticsView: React.FC = () => {
             {/* KPI 2: Inventory Stock Value */}
             <div className={CARD_STYLE}>
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[12px] font-semibold text-[#9AA8A1]">
-                  <span className="w-7 h-7 rounded-[8px] bg-[#E07A2F]/16 text-[#F29D5C] flex items-center justify-center">
+                <div className="flex items-center gap-2 text-[12px] font-semibold text-[#567C8E]">
+                  <span className="w-7 h-7 rounded-[8px] bg-[#0A4174]/16 text-[#0A4174] flex items-center justify-center">
                     <Wallet className="w-3.5 h-3.5" />
                   </span>
                   <span>Stock Cost Value</span>
                 </div>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#1D2421] text-[#F29D5C]">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#F3F6F9] text-[#0A4174]">
                   Cost
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
-                <span className="text-[26px] font-bold text-[#F1F5F3] tabular-nums tracking-[-0.02em]">
+                <span className="text-[26px] font-bold text-[#001D39] tabular-nums tracking-[-0.02em]">
                   {formatINR(stockCostValue)}
                 </span>
                 <span
                   className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-[6px] ${
                     lowStockItems.length > 0
-                      ? 'bg-[#EF4444]/12 text-[#FCA5A5]'
-                      : 'bg-[#155D43]/20 text-[#4ADE80]'
+                      ? 'bg-[#DC2626]/12 text-[#B91C1C]'
+                      : 'bg-[#16A34A]/10 text-[#15803D]'
                   }`}
                 >
                   {lowStockItems.length > 0 ? `${lowStockItems.length} low stock` : 'Stock healthy'}
@@ -614,11 +614,11 @@ export const AnalyticsView: React.FC = () => {
               </div>
             </div>
 
-            {/* KPI 3: Revenue (Featured Sage Green Card) */}
-            <div className="bg-[#155D43] border border-[#2B3B58] rounded-[14px] p-5 shadow-sm text-[#FFFFFF]">
+            {/* KPI 3: Revenue (Consistent White Card with Primary Blue icon accent) */}
+            <div className={CARD_STYLE}>
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[12px] font-semibold text-[#FFFFFF]/90">
-                  <span className="w-7 h-7 rounded-[8px] bg-[#161B19] text-[#F1F5F3] flex items-center justify-center">
+                <div className="flex items-center gap-2 text-[12px] font-semibold text-[#567C8E]">
+                  <span className="w-7 h-7 rounded-[8px] bg-[#E3ECF2] border border-[#C7D9E5] text-[#0A4174] flex items-center justify-center">
                     <IndianRupee className="w-3.5 h-3.5" />
                   </span>
                   <span>Revenue ({PERIOD_LABELS[period]})</span>
@@ -629,32 +629,32 @@ export const AnalyticsView: React.FC = () => {
                     onClick={toggleRevenueVisibility}
                     title={isRevenueHidden ? 'Show total revenue' : 'Hide total revenue'}
                     aria-label={isRevenueHidden ? 'Show total revenue' : 'Hide total revenue'}
-                    className="w-7 h-7 rounded-[7px] bg-[#161B19]/20 hover:bg-[#161B19]/30 border border-[#FFFFFF]/35 text-[#FFFFFF] flex items-center justify-center transition-colors"
+                    className="w-7 h-7 rounded-[7px] bg-[#F3F6F9] hover:bg-[#E3ECF2] border border-[#C7D9E5] text-[#567C8E] hover:text-[#001D39] flex items-center justify-center transition-colors"
                   >
-                    {isRevenueHidden ? <EyeOff className="w-3.5 h-3.5 text-[#FFFFFF]" /> : <Eye className="w-3.5 h-3.5 text-[#FFFFFF]" />}
+                    {isRevenueHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#E07A2F] text-[#FFFFFF]">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#E3ECF2] text-[#0A4174]">
                     Live
                   </span>
                 </div>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
-                <span className="text-[26px] font-bold text-[#FFFFFF] tabular-nums tracking-[-0.02em]">
+                <span className="text-[26px] font-bold text-[#001D39] tabular-nums tracking-[-0.02em]">
                   {isRevenueHidden ? '₹ ••••••' : formatINR(periodRevenue)}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#FFFFFF]/90">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#567C8E]">
                   {revenueDelta.hasComparison ? (
                     <>
                       {revenueDelta.isPositive ? (
-                        <TrendingUp className="w-3 h-3 text-[#FFFFFF]" />
+                        <TrendingUp className="w-3 h-3 text-[#15803D]" />
                       ) : (
-                        <TrendingDown className="w-3 h-3 text-[#FFFFFF]" />
+                        <TrendingDown className="w-3 h-3 text-[#B91C1C]" />
                       )}
-                      <span className="font-semibold">{revenueDelta.label}</span>
+                      <span className="font-semibold text-[#001D39]">{revenueDelta.label}</span>
                       <span>vs prior</span>
                     </>
                   ) : (
-                    <span className="font-semibold">{periodBills.length} bills</span>
+                    <span className="font-semibold text-[#0A4174]">{periodBills.length} bills</span>
                   )}
                 </span>
               </div>
@@ -663,22 +663,22 @@ export const AnalyticsView: React.FC = () => {
             {/* KPI 4: Cafe Products & Units Sold */}
             <div className={CARD_STYLE}>
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[12px] font-semibold text-[#9AA8A1]">
-                  <span className="w-7 h-7 rounded-[8px] bg-[#1D2421] border border-[#26302C] text-[#4ADE80] flex items-center justify-center">
+                <div className="flex items-center gap-2 text-[12px] font-semibold text-[#567C8E]">
+                  <span className="w-7 h-7 rounded-[8px] bg-[#F3F6F9] border border-[#E3ECF2] text-[#15803D] flex items-center justify-center">
                     <Package className="w-3.5 h-3.5" />
                   </span>
                   <span>Products &amp; Units Sold</span>
                 </div>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#1D2421] text-[#4ADE80]">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[#F3F6F9] text-[#15803D]">
                   POS
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
-                <span className="text-[26px] font-bold text-[#F1F5F3] tabular-nums tracking-[-0.02em]">
+                <span className="text-[26px] font-bold text-[#001D39] tabular-nums tracking-[-0.02em]">
                   {menu.length}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#9AA8A1]">
-                  <span className="text-[#4ADE80] font-semibold">{unitsSoldInPeriod} sold</span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#567C8E]">
+                  <span className="text-[#15803D] font-semibold">{unitsSoldInPeriod} sold</span>
                   <span>in period</span>
                 </span>
               </div>
@@ -689,11 +689,11 @@ export const AnalyticsView: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Revenue Trend AreaChart */}
             <div className={`${CARD_STYLE} lg:col-span-6 flex flex-col`}>
-              <div className="flex items-center justify-between gap-2 mb-4 pb-2.5 border-b border-[#26302C]">
-                <h3 className="text-[15px] font-semibold text-[#F1F5F3]">
+              <div className="flex items-center justify-between gap-2 mb-4 pb-2.5 border-b border-[#E3ECF2]">
+                <h3 className="text-[15px] font-semibold text-[#001D39]">
                   Revenue Trend
                 </h3>
-                <span className="px-2.5 py-1 rounded-[8px] border border-[#26302C] bg-[#1D2421] text-[11px] font-semibold text-[#4ADE80]">
+                <span className="px-2.5 py-1 rounded-[8px] border border-[#E3ECF2] bg-[#F3F6F9] text-[11px] font-semibold text-[#15803D]">
                   {PERIOD_LABELS[period]}
                 </span>
               </div>
@@ -702,36 +702,36 @@ export const AnalyticsView: React.FC = () => {
                   <AreaChart data={dailySeriesData} margin={{ top: 6, right: 8, left: -14, bottom: 0 }}>
                     <defs>
                       <linearGradient id="brkRevenueGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#22C55E" stopOpacity={0.28} />
-                        <stop offset="95%" stopColor="#CBD5E1" stopOpacity={0.04} />
+                        <stop offset="5%" stopColor="#0A4174" stopOpacity={0.18} />
+                        <stop offset="95%" stopColor="#7BBDE8" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#26302C" />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E3ECF2" />
                     <XAxis
                       dataKey="label"
-                      tick={{ fontSize: 11, fill: '#64748B' }}
+                      tick={{ fontSize: 11, fill: '#567C8E' }}
                       axisLine={false}
                       tickLine={false}
                       interval="preserveStartEnd"
                     />
                     <YAxis
-                      tick={{ fontSize: 11, fill: '#64748B' }}
+                      tick={{ fontSize: 11, fill: '#567C8E' }}
                       axisLine={false}
                       tickLine={false}
                       tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}K` : String(v))}
                     />
                     <Tooltip
                       contentStyle={CHART_TOOLTIP_STYLE}
-                      itemStyle={{ color: '#F4F6FA' }}
+                      itemStyle={{ color: '#FFFFFF' }}
                       formatter={(value) => [formatINR(Number(value ?? 0)), 'Revenue']}
                     />
                     <Area
                       type="monotone"
                       dataKey="revenue"
-                      stroke="#22C55E"
+                      stroke="#0A4174"
                       strokeWidth={2.25}
                       fill="url(#brkRevenueGrad)"
-                      activeDot={{ r: 5, fill: '#D97736', stroke: '#18202C', strokeWidth: 2 }}
+                      activeDot={{ r: 5, fill: '#0A4174', stroke: '#FFFFFF', strokeWidth: 2 }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -740,16 +740,16 @@ export const AnalyticsView: React.FC = () => {
 
             {/* Income Sources Solid PieChart */}
             <div className={`${CARD_STYLE} lg:col-span-3 flex flex-col justify-between`}>
-              <div className="flex items-center justify-between gap-2 mb-2 pb-2.5 border-b border-[#26302C]">
-                <h3 className="text-[15px] font-semibold text-[#F1F5F3]">Income Mix</h3>
-                <span className="px-2 py-0.5 rounded-[7px] border border-[#26302C] bg-[#1D2421] text-[11px] font-semibold text-[#4ADE80]">
+              <div className="flex items-center justify-between gap-2 mb-2 pb-2.5 border-b border-[#E3ECF2]">
+                <h3 className="text-[15px] font-semibold text-[#001D39]">Income Mix</h3>
+                <span className="px-2 py-0.5 rounded-[7px] border border-[#E3ECF2] bg-[#F3F6F9] text-[11px] font-semibold text-[#15803D]">
                   {PERIOD_LABELS[period]}
                 </span>
               </div>
 
               <div className="h-[160px] w-full flex items-center justify-center">
                 {totalIncomeBreakdown === 0 ? (
-                  <div className="text-[12px] text-[#9AA8A1] bg-[#1D2421] px-3 py-2 rounded-[8px]">
+                  <div className="text-[12px] text-[#567C8E] bg-[#F3F6F9] px-3 py-2 rounded-[8px]">
                     No income recorded yet
                   </div>
                 ) : (
@@ -781,9 +781,9 @@ export const AnalyticsView: React.FC = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-[#26302C]">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-[#E3ECF2]">
                 {incomeBreakdownData.map((item) => (
-                  <div key={item.name} className="flex items-center gap-1.5 text-[11px] font-medium text-[#9AA8A1] min-w-0">
+                  <div key={item.name} className="flex items-center gap-1.5 text-[11px] font-medium text-[#567C8E] min-w-0">
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: item.color }}
@@ -796,16 +796,16 @@ export const AnalyticsView: React.FC = () => {
 
             {/* Payment Channels Donut PieChart */}
             <div className={`${CARD_STYLE} lg:col-span-3 flex flex-col justify-between`}>
-              <div className="flex items-center justify-between gap-2 mb-2 pb-2.5 border-b border-[#26302C]">
-                <h3 className="text-[15px] font-semibold text-[#F1F5F3]">Payments</h3>
-                <span className="px-2 py-0.5 rounded-[7px] border border-[#26302C] bg-[#1D2421] text-[11px] font-semibold text-[#4ADE80]">
+              <div className="flex items-center justify-between gap-2 mb-2 pb-2.5 border-b border-[#E3ECF2]">
+                <h3 className="text-[15px] font-semibold text-[#001D39]">Payments</h3>
+                <span className="px-2 py-0.5 rounded-[7px] border border-[#E3ECF2] bg-[#F3F6F9] text-[11px] font-semibold text-[#15803D]">
                   {PERIOD_LABELS[period]}
                 </span>
               </div>
 
               <div className="h-[160px] w-full relative flex items-center justify-center">
                 {totalPaymentChannels === 0 ? (
-                  <div className="text-[12px] text-[#9AA8A1] bg-[#1D2421] px-3 py-2 rounded-[8px]">
+                  <div className="text-[12px] text-[#567C8E] bg-[#F3F6F9] px-3 py-2 rounded-[8px]">
                     No payments recorded
                   </div>
                 ) : (
@@ -837,8 +837,8 @@ export const AnalyticsView: React.FC = () => {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-[10px] font-medium text-[#9AA8A1]">Total</span>
-                      <span className="text-[13px] font-bold text-[#F1F5F3] tabular-nums">
+                      <span className="text-[10px] font-medium text-[#567C8E]">Total</span>
+                      <span className="text-[13px] font-bold text-[#001D39] tabular-nums">
                         ₹{formatCompactMetric(totalPaymentChannels)}
                       </span>
                     </div>
@@ -846,9 +846,9 @@ export const AnalyticsView: React.FC = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-[#26302C]">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-[#E3ECF2]">
                 {paymentChannelsData.map((item) => (
-                  <div key={item.name} className="flex items-center gap-1.5 text-[11px] font-medium text-[#9AA8A1] min-w-0">
+                  <div key={item.name} className="flex items-center gap-1.5 text-[11px] font-medium text-[#567C8E] min-w-0">
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: item.color }}
@@ -864,16 +864,16 @@ export const AnalyticsView: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* 6-Table Performance BarChart */}
             <div className={`${CARD_STYLE} lg:col-span-6`}>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-[#26302C]">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-[#E3ECF2]">
                 <div>
-                  <h3 className="text-[15px] font-semibold text-[#F1F5F3]">
+                  <h3 className="text-[15px] font-semibold text-[#001D39]">
                     Table Performance (6 Tables)
                   </h3>
-                  <p className="text-[11px] text-[#9AA8A1]">
+                  <p className="text-[11px] text-[#567C8E]">
                     Pool Tables P1–P3 &amp; Snooker Tables S1–S3
                   </p>
                 </div>
-                <div className="inline-flex rounded-[8px] border border-[#26302C] p-0.5 bg-[#1D2421]">
+                <div className="inline-flex rounded-[8px] border border-[#E3ECF2] p-0.5 bg-[#F3F6F9]">
                   {(['revenue', 'sessions', 'minutes'] as TableMetric[]).map((m) => (
                     <button
                       key={m}
@@ -881,8 +881,8 @@ export const AnalyticsView: React.FC = () => {
                       onClick={() => setTableMetric(m)}
                       className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold capitalize transition-colors ${
                         tableMetric === m
-                          ? 'bg-[#155D43] text-[#F1F5F3]'
-                          : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                          ? 'bg-[#0A4174] text-[#FFFFFF]'
+                          : 'text-[#567C8E] hover:text-[#001D39]'
                       }`}
                     >
                       {m}
@@ -894,7 +894,7 @@ export const AnalyticsView: React.FC = () => {
               <div className="h-[220px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={sixTablesChartData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#26302C" />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E3ECF2" />
                     <XAxis
                       dataKey="code"
                       tick={{ fontSize: 12, fill: '#18202C', fontWeight: 600 }}
@@ -923,7 +923,7 @@ export const AnalyticsView: React.FC = () => {
                         return [label, item?.payload?.name || 'Table'];
                       }}
                     />
-                    <Bar dataKey="value" fill="#22C55E" radius={[8, 8, 4, 4]} maxBarSize={42} />
+                    <Bar dataKey="value" fill="#0A4174" radius={[8, 8, 4, 4]} maxBarSize={42} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -931,24 +931,24 @@ export const AnalyticsView: React.FC = () => {
 
             {/* Table vs Cafe vs Discounts Multi-Series Area Chart */}
             <div className={`${CARD_STYLE} lg:col-span-6`}>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-[#26302C]">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-[#E3ECF2]">
                 <div>
-                  <h3 className="text-[15px] font-semibold text-[#F1F5F3]">
+                  <h3 className="text-[15px] font-semibold text-[#001D39]">
                     Table vs Cafe Revenue
                   </h3>
-                  <p className="text-[11px] text-[#9AA8A1]">
+                  <p className="text-[11px] text-[#567C8E]">
                     Compare game time income against cafe sales and discounts
                   </p>
                 </div>
-                <div className="flex items-center gap-3 text-[11px] font-medium text-[#9AA8A1]">
+                <div className="flex items-center gap-3 text-[11px] font-medium text-[#567C8E]">
                   <span className="inline-flex items-center gap-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#155D43]" /> Table
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0A4174]" /> Table
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#E07A2F]" /> Cafe
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#4E8EA2]" /> Cafe
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#155D43]/24" /> Discount
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#7BBDE8]" /> Discount
                   </span>
                 </div>
               </div>
@@ -958,43 +958,43 @@ export const AnalyticsView: React.FC = () => {
                   <AreaChart data={dailySeriesData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                     <defs>
                       <linearGradient id="brkTableGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#22C55E" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#22C55E" stopOpacity={0.02} />
+                        <stop offset="5%" stopColor="#0A4174" stopOpacity={0.18} />
+                        <stop offset="95%" stopColor="#0A4174" stopOpacity={0.02} />
                       </linearGradient>
                       <linearGradient id="brkCafeGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#D97736" stopOpacity={0.28} />
-                        <stop offset="95%" stopColor="#D97736" stopOpacity={0.02} />
+                        <stop offset="5%" stopColor="#4E8EA2" stopOpacity={0.20} />
+                        <stop offset="95%" stopColor="#4E8EA2" stopOpacity={0.02} />
                       </linearGradient>
                       <linearGradient id="brkDiscGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#CBD5E1" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#CBD5E1" stopOpacity={0.02} />
+                        <stop offset="5%" stopColor="#7BBDE8" stopOpacity={0.22} />
+                        <stop offset="95%" stopColor="#7BBDE8" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#26302C" />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E3ECF2" />
                     <XAxis
                       dataKey="label"
-                      tick={{ fontSize: 11, fill: '#64748B' }}
+                      tick={{ fontSize: 11, fill: '#567C8E' }}
                       axisLine={false}
                       tickLine={false}
                       interval="preserveStartEnd"
                     />
                     <YAxis
-                      tick={{ fontSize: 11, fill: '#64748B' }}
+                      tick={{ fontSize: 11, fill: '#567C8E' }}
                       axisLine={false}
                       tickLine={false}
                       tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}K` : String(v))}
                     />
                     <Tooltip
                       contentStyle={CHART_TOOLTIP_STYLE}
-                      itemStyle={{ color: '#F4F6FA' }}
+                      itemStyle={{ color: '#FFFFFF' }}
                       formatter={(val, name) => [
                         formatINR(Number(val ?? 0)),
                         name === 'tableRev' ? 'Table Revenue' : name === 'cafeRev' ? 'Cafe Sales' : 'Discounts',
                       ]}
                     />
-                    <Area type="monotone" dataKey="tableRev" stroke="#22C55E" strokeWidth={2.2} fill="url(#brkTableGrad)" />
-                    <Area type="monotone" dataKey="cafeRev" stroke="#D97736" strokeWidth={2.2} fill="url(#brkCafeGrad)" />
-                    <Area type="monotone" dataKey="discount" stroke="#9AA8A1" strokeWidth={1.75} fill="url(#brkDiscGrad)" />
+                    <Area type="monotone" dataKey="tableRev" stroke="#0A4174" strokeWidth={2.2} fill="url(#brkTableGrad)" />
+                    <Area type="monotone" dataKey="cafeRev" stroke="#4E8EA2" strokeWidth={2.2} fill="url(#brkCafeGrad)" />
+                    <Area type="monotone" dataKey="discount" stroke="#7BBDE8" strokeWidth={1.75} fill="url(#brkDiscGrad)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -1005,21 +1005,21 @@ export const AnalyticsView: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Cafe Stock Consumption & Top Sellers */}
             <div className={`${CARD_STYLE} lg:col-span-7 space-y-4`}>
-              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#26302C]">
+              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E3ECF2]">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-[8px] bg-[#155D43] text-[#E07A2F] flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-[8px] bg-[#E3ECF2] text-[#0A4174] flex items-center justify-center">
                     <Coffee className="w-4 h-4" />
                   </span>
                   <div>
-                    <h3 className="text-[15px] font-semibold text-[#F1F5F3]">
+                    <h3 className="text-[15px] font-semibold text-[#001D39]">
                       Stock Consumption &amp; Top Sellers
                     </h3>
-                    <p className="text-[11px] text-[#9AA8A1]">
+                    <p className="text-[11px] text-[#567C8E]">
                       Daily and period-wide cafe product movement
                     </p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-[7px] bg-[#1D2421] border border-[#26302C] text-[11px] font-semibold text-[#4ADE80]">
+                <span className="px-2.5 py-1 rounded-[7px] bg-[#F3F6F9] border border-[#E3ECF2] text-[11px] font-semibold text-[#15803D]">
                   {consumptionRows.length} tracked items
                 </span>
               </div>
@@ -1028,7 +1028,7 @@ export const AnalyticsView: React.FC = () => {
                 <div className="h-[150px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={topConsumedChartData} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#26302C" />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E3ECF2" />
                       <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} allowDecimals={false} />
                       <Tooltip
@@ -1036,36 +1036,36 @@ export const AnalyticsView: React.FC = () => {
                         itemStyle={{ color: '#F4F6FA' }}
                         formatter={(val, _n, item) => [`${val ?? 0} units`, item?.payload?.fullName || 'Sold']}
                       />
-                      <Bar dataKey="sold" fill="#D97736" radius={[6, 6, 3, 3]} maxBarSize={36} />
+                      <Bar dataKey="sold" fill="#49769F" radius={[6, 6, 3, 3]} maxBarSize={36} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               )}
 
-              <div className="overflow-x-auto border border-[#26302C] rounded-[10px]">
+              <div className="overflow-x-auto border border-[#E3ECF2] rounded-[10px]">
                 <table className="w-full text-left border-collapse text-[12px]">
                   <thead>
-                    <tr className="bg-[#1D2421] border-b border-[#26302C] text-[11px] uppercase tracking-wider text-[#F1F5F3]">
+                    <tr className="bg-[#F3F6F9] border-b border-[#E3ECF2] text-[11px] uppercase tracking-wider text-[#001D39]">
                       <th className="py-2.5 px-3 font-semibold">Item</th>
                       <th className="py-2.5 px-3 font-semibold text-right">Today Sold</th>
                       <th className="py-2.5 px-3 font-semibold text-right">Period Sold</th>
                       <th className="py-2.5 px-3 font-semibold text-right">Stock Left</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#232B28]">
+                  <tbody className="divide-y divide-[#E3ECF2]">
                     {consumptionRows.slice(0, 6).map((row) => (
-                      <tr key={row.id} className="hover:bg-[#1D2421]/70">
+                      <tr key={row.id} className="hover:bg-[#F3F6F9]/70">
                         <td className="py-2 px-3">
-                          <span className="font-medium text-[#F1F5F3]">{row.name}</span>
-                          <span className="ml-1.5 text-[11px] text-[#9AA8A1] capitalize">({row.category})</span>
+                          <span className="font-medium text-[#001D39]">{row.name}</span>
+                          <span className="ml-1.5 text-[11px] text-[#567C8E] capitalize">({row.category})</span>
                         </td>
-                        <td className="py-2 px-3 text-right font-mono tabular-nums font-semibold text-[#4ADE80]">
+                        <td className="py-2 px-3 text-right font-mono tabular-nums font-semibold text-[#15803D]">
                           {row.todaySold}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono tabular-nums text-[#F1F5F3]">
+                        <td className="py-2 px-3 text-right font-mono tabular-nums text-[#001D39]">
                           {row.periodSold}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono tabular-nums text-[#9AA8A1]">
+                        <td className="py-2 px-3 text-right font-mono tabular-nums text-[#567C8E]">
                           {row.currentStock} {row.unit}
                         </td>
                       </tr>
@@ -1077,17 +1077,17 @@ export const AnalyticsView: React.FC = () => {
 
             {/* Peak Hours Activity + Quick Table Tracker Jump */}
             <div className={`${CARD_STYLE} lg:col-span-5 flex flex-col justify-between gap-4`}>
-              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#26302C]">
+              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E3ECF2]">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-[8px] bg-[#155D43] text-[#E07A2F] flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-[8px] bg-[#E3ECF2] text-[#0A4174] flex items-center justify-center">
                     <Clock className="w-4 h-4" />
                   </span>
                   <div>
-                    <h3 className="text-[15px] font-semibold text-[#F1F5F3]">Peak Hours</h3>
-                    <p className="text-[11px] text-[#9AA8A1]">Sessions &amp; bookings by time slot</p>
+                    <h3 className="text-[15px] font-semibold text-[#001D39]">Peak Hours</h3>
+                    <p className="text-[11px] text-[#567C8E]">Sessions &amp; bookings by time slot</p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-[7px] border border-[#26302C] bg-[#1D2421] text-[11px] font-semibold text-[#4ADE80]">
+                <span className="px-2 py-0.5 rounded-[7px] border border-[#E3ECF2] bg-[#F3F6F9] text-[11px] font-semibold text-[#15803D]">
                   {PERIOD_LABELS[period]}
                 </span>
               </div>
@@ -1095,7 +1095,7 @@ export const AnalyticsView: React.FC = () => {
               <div className="h-[220px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={peakHoursData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#26302C" />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E3ECF2" />
                     <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
                     <YAxis tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} allowDecimals={false} />
                     <Tooltip
@@ -1103,17 +1103,17 @@ export const AnalyticsView: React.FC = () => {
                       itemStyle={{ color: '#F4F6FA' }}
                       formatter={(val) => [`${val ?? 0} bookings/sessions`, 'Activity']}
                     />
-                    <Bar dataKey="count" fill="#CBD5E1" radius={[7, 7, 3, 3]} maxBarSize={32} />
+                    <Bar dataKey="count" fill="#49769F" radius={[7, 7, 3, 3]} maxBarSize={32} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
 
-              <div className="p-3.5 rounded-[10px] bg-[#1D2421] border border-[#26302C] flex items-center justify-between gap-3">
+              <div className="p-3.5 rounded-[10px] bg-[#F3F6F9] border border-[#E3ECF2] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Activity className="w-4 h-4 text-[#4ADE80] shrink-0" />
+                  <Activity className="w-4 h-4 text-[#15803D] shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-[12px] font-semibold text-[#F1F5F3]">Detailed Cloth Wear &amp; Usage Logs</div>
-                    <div className="text-[11px] text-[#9AA8A1] truncate">
+                    <div className="text-[12px] font-semibold text-[#001D39]">Detailed Cloth Wear &amp; Usage Logs</div>
+                    <div className="text-[11px] text-[#567C8E] truncate">
                       Inspect daily table minutes, ironing schedules, and wear levels
                     </div>
                   </div>
@@ -1121,7 +1121,7 @@ export const AnalyticsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAnalyticsSubView('table-usage')}
-                  className="px-3.5 py-2 rounded-[8px] bg-[#155D43] hover:bg-[#1B7354] text-[#F1F5F3] text-[12px] font-semibold shrink-0 transition-colors"
+                  className="px-3.5 py-2 rounded-[8px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[12px] font-semibold shrink-0 transition-colors"
                 >
                   Open Tracker
                 </button>

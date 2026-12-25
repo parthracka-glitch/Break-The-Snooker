@@ -1,70 +1,117 @@
-/* BREAK – The Snook Cafe Design System (Dark Charcoal, Deep Tournament Green & Subtle Orange) */
+/* BREAK – The Snook Cafe Design System (Deep Navy, Business Blue, Steel Blue & Soft Teal) */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Core Brand Tokens */
-  --brk-canvas: #0E1110;
-  --brk-sidebar: #121615;
-  --brk-surface: #161B19;
-  --brk-elevated: #1D2421;
-  --brk-hover: #252E2A;
-  --brk-border: #26302C;
-  --brk-border-strong: #33413B;
+  /* Master Business Blue Palette Tokens */
+  --color-primary: #0A4174;
+  --color-primary-hover: #001D39;
+  --color-navy: #001D39;
+  --color-slate: #2F4157;
+  --color-steel: #49769F;
+  --color-muted-blue: #567C8E;
+  --color-teal: #4E8EA2;
+  --color-soft-teal: #6EA2B3;
+  --color-sky: #7BBDE8;
 
-  --brk-green-deep: #0E3F2E;
-  --brk-green: #155D43;
-  --brk-green-bright: #1B7354;
-  --brk-orange: #E07A2F;
-  --brk-orange-hover: #EB8B43;
-  --brk-orange-soft: #F29D5C;
+  /* Surface & Border Palette Tokens */
+  --color-background: #F3F6F9;
+  --color-background-secondary: #E3ECF2;
+  --color-surface: #FFFFFF;
+  --color-surface-highlight: #BDD8E9;
+  --color-border: #C7D9E5;
+  --color-border-subtle: #E3ECF2;
 
-  --brk-ink: #F1F5F3;
-  --brk-secondary: #9AA8A1;
-  --brk-muted: #819189;
+  /* Typography Tokens */
+  --color-text-primary: #001D39;
+  --color-text-secondary: #567C8E;
+  --color-text-inverse: #FFFFFF;
+  --color-text-disabled: #8EA3B2;
 
-  /* Mapped Semantic Tokens */
-  --tcn-bg-canvas: #0E1110;
-  --tcn-bg-card: #161B19;
-  --tcn-bg-subtle: #1D2421;
-  --tcn-bg-accent-tint: rgba(21, 93, 67, 0.22);
-  --tcn-bg-hover: rgba(255, 255, 255, 0.04);
-  --tcn-bg-active: rgba(21, 93, 67, 0.28);
-  --tcn-backdrop: rgba(5, 8, 7, 0.72);
+  /* Sidebar Tokens */
+  --color-sidebar-bg: #001D39;
+  --color-sidebar-surface: #0A4174;
+  --color-sidebar-hover: #2F4157;
+  --color-sidebar-text: #C7D9E5;
+  --color-sidebar-icon: #A2C1D1;
+  --color-sidebar-indicator: #7BBDE8;
+  --color-sidebar-divider: rgba(199, 217, 229, 0.14);
 
-  --tcn-border-default: #26302C;
-  --tcn-border-soft: #1F2724;
+  /* Semantic Status Tokens (restrained & high-contrast on light surfaces) */
+  --color-success: #16A34A;
+  --color-success-text: #15803D;
+  --color-success-bg: rgba(22, 163, 74, 0.10);
+  --color-success-border: rgba(22, 163, 74, 0.28);
 
-  --tcn-ink-strong: #F7FAF8;
-  --tcn-ink-primary: #F1F5F3;
-  --tcn-ink-secondary: #9AA8A1;
-  --tcn-ink-disabled: #5C6B64;
+  --color-warning: #D97706;
+  --color-warning-text: #92400E;
+  --color-warning-bg: rgba(217, 119, 6, 0.10);
+  --color-warning-border: rgba(217, 119, 6, 0.28);
 
-  --tcn-accent: #155D43;
-  --tcn-accent-cta: #155D43;
-  --tcn-accent-cta-hover: #1B7354;
-  --tcn-accent-cta-active: #0E3F2E;
+  --color-danger: #DC2626;
+  --color-danger-hover: #B91C1C;
+  --color-danger-text: #B91C1C;
+  --color-danger-bg: rgba(220, 38, 38, 0.09);
+  --color-danger-border: rgba(220, 38, 38, 0.26);
 
-  /* Billiards Table Statuses */
-  --tcn-success: #22C55E;
-  --tcn-success-text: #4ADE80;
-  --tcn-success-tint: rgba(34, 197, 94, 0.14);
+  --color-info: #49769F;
+  --color-info-text: #0A4174;
+  --color-info-bg: #E3ECF2;
+  --color-info-border: #C7D9E5;
 
-  --tcn-info: #3B82F6;
-  --tcn-info-text: #60A5FA;
-  --tcn-info-tint: rgba(59, 130, 246, 0.14);
+  --color-neutral-bg: #E3ECF2;
+  --color-neutral-text: #2F4157;
+  --color-disabled-bg: #E3ECF2;
+  --color-focus-ring: rgba(73, 118, 159, 0.24);
 
-  --tcn-warning: #F59E0B;
-  --tcn-warning-text: #FBBF24;
-  --tcn-warning-tint: rgba(245, 158, 11, 0.14);
+  /* Legacy Alias Tokens (mapped to Business Blue tokens for full compatibility) */
+  --brk-canvas: var(--color-background);
+  --brk-sidebar: var(--color-sidebar-bg);
+  --brk-surface: var(--color-surface);
+  --brk-elevated: var(--color-background-secondary);
+  --brk-hover: var(--color-surface-highlight);
+  --brk-border: var(--color-border);
+  --brk-border-strong: var(--color-steel);
+  --brk-ink: var(--color-text-primary);
+  --brk-secondary: var(--color-text-secondary);
+  --brk-muted: var(--color-text-secondary);
 
-  --tcn-danger: #EF4444;
-  --tcn-danger-text: #FCA5A5;
-  --tcn-danger-hover: #DC2626;
-  --tcn-danger-tint: rgba(239, 68, 68, 0.14);
+  --tcn-bg-canvas: var(--color-background);
+  --tcn-bg-card: var(--color-surface);
+  --tcn-bg-subtle: var(--color-background-secondary);
+  --tcn-bg-accent-tint: var(--color-surface-highlight);
+  --tcn-bg-hover: rgba(10, 65, 116, 0.05);
+  --tcn-bg-active: rgba(10, 65, 116, 0.12);
+  --tcn-backdrop: rgba(0, 29, 57, 0.50);
 
-  --tcn-vip: #E07A2F;
-  --tcn-vip-tint: rgba(224, 122, 47, 0.14);
+  --tcn-border-default: var(--color-border);
+  --tcn-border-soft: var(--color-border-subtle);
+
+  --tcn-ink-strong: var(--color-navy);
+  --tcn-ink-primary: var(--color-text-primary);
+  --tcn-ink-secondary: var(--color-text-secondary);
+  --tcn-ink-disabled: var(--color-text-disabled);
+
+  --tcn-accent: var(--color-primary);
+  --tcn-accent-cta: var(--color-primary);
+  --tcn-accent-cta-hover: var(--color-primary-hover);
+  --tcn-accent-cta-active: var(--color-navy);
+
+  --tcn-success: var(--color-success);
+  --tcn-success-text: var(--color-success-text);
+  --tcn-success-tint: var(--color-success-bg);
+  --tcn-info: var(--color-info);
+  --tcn-info-text: var(--color-info-text);
+  --tcn-info-tint: var(--color-info-bg);
+  --tcn-warning: var(--color-warning);
+  --tcn-warning-text: var(--color-warning-text);
+  --tcn-warning-tint: var(--color-warning-bg);
+  --tcn-danger: var(--color-danger);
+  --tcn-danger-text: var(--color-danger-text);
+  --tcn-danger-hover: var(--color-danger-hover);
+  --tcn-danger-tint: var(--color-danger-bg);
+  --tcn-vip: var(--color-teal);
+  --tcn-vip-tint: rgba(78, 142, 162, 0.14);
 
   /* Radii */
   --tcn-r-xs: 6px;
@@ -73,11 +120,11 @@
   --tcn-r-lg: 14px;
   --tcn-r-sheet: 16px;
 
-  /* Elevation */
-  --tcn-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --tcn-shadow-accent: 0 4px 16px rgba(21, 93, 67, 0.30);
-  --tcn-shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.62);
-  --tcn-shadow-focus: 0 0 0 3px rgba(224, 122, 47, 0.28);
+  /* Elevation (restrained for Business Blue SaaS aesthetic) */
+  --tcn-shadow-sm: 0 1px 2px rgba(0, 29, 57, 0.06);
+  --tcn-shadow-accent: 0 4px 12px rgba(10, 65, 116, 0.18);
+  --tcn-shadow-overlay: 0 18px 42px rgba(0, 29, 57, 0.20);
+  --tcn-shadow-focus: 0 0 0 3px var(--color-focus-ring);
 
   --tcn-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --tcn-duration: 160ms;
@@ -89,7 +136,7 @@
 
 @layer base {
   * {
-    border-color: #26302C;
+    border-color: var(--color-border-subtle);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
@@ -101,12 +148,12 @@
     overflow-x: clip;
     max-width: 100%;
     scroll-behavior: smooth;
-    background-color: #0E1110;
+    background-color: var(--color-background);
   }
 
   body {
-    background-color: #0E1110;
-    color: #F1F5F3;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     font-size: 14px;
     letter-spacing: -0.005em;
@@ -134,7 +181,7 @@
     font-weight: 600;
     font-style: normal;
     text-wrap: balance;
-    color: #F1F5F3;
+    color: var(--color-text-primary);
   }
 
   p, li, dd {
@@ -142,8 +189,8 @@
   }
 
   select option {
-    background-color: #161B19;
-    color: #F1F5F3;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
   }
 
   button, a, input, select, textarea, [tabindex] {
@@ -151,7 +198,7 @@
   }
 
   :is(button, a, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid #E07A2F;
+    outline: 2px solid var(--color-steel);
     outline-offset: 2px;
   }
 
@@ -185,10 +232,10 @@
 }
 
 .brk-card {
-  background: #161B19;
-  border: 1px solid #26302C;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+  box-shadow: var(--tcn-shadow-sm);
   transition: box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
@@ -196,13 +243,13 @@
   .tcn-input {
     width: 100%;
     min-height: 44px;
-    background-color: #1D2421;
-    border: 1px solid #26302C;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 10px;
     padding: 0.5rem 0.75rem;
     font-size: 16px;
     line-height: 1.4;
-    color: #F1F5F3;
+    color: var(--color-text-primary);
     transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
   }
 
@@ -213,18 +260,24 @@
   }
 
   .tcn-input::placeholder {
-    color: #819189;
+    color: var(--color-text-secondary);
   }
 
   .tcn-input:hover:not(:disabled) {
-    border-color: #33413B;
+    border-color: var(--color-steel);
   }
 
   .tcn-input:focus {
     outline: none;
-    border-color: #E07A2F;
-    background-color: #1A211E;
+    border-color: var(--color-steel);
+    background-color: var(--color-surface);
     box-shadow: var(--tcn-shadow-focus);
+  }
+
+  .tcn-input:disabled {
+    background-color: var(--color-disabled-bg);
+    color: var(--color-text-secondary);
+    cursor: not-allowed;
   }
 }
 
@@ -254,27 +307,25 @@
   font-variant-numeric: tabular-nums slashed-zero;
 }
 
-/* Ensure subtle felt-texture stage for 3D billiard visuals */
+/* Clean cool slate stage framing untouched 3D pool & snooker tables */
 .brk-table-stage {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(27, 115, 84, 0.18) 0%, rgba(14, 17, 16, 0) 72%),
-    #111514;
+  background: #EBF1F6;
+  border-color: #E3ECF2;
 }
 
 .brk-table-stage-occupied {
-  background:
-    radial-gradient(ellipse 72% 58% at 50% 42%, rgba(224, 122, 47, 0.15) 0%, rgba(21, 93, 67, 0.10) 46%, rgba(14, 17, 16, 0) 78%),
-    #111514;
+  background: #F6ECEC;
+  border-color: rgba(220, 38, 38, 0.18);
 }
 
 .brk-table-stage-reserved {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(59, 130, 246, 0.16) 0%, rgba(14, 17, 16, 0) 72%),
-    #111514;
+  background: #E3ECF2;
+  border-color: #C7D9E5;
 }
 
 .brk-table-stage-maintenance {
-  background: #131716;
+  background: #EDF1F4;
+  border-color: #C7D9E5;
 }
 
 /* Keep physical receipts crisp black-on-white when printing */
@@ -306,12 +357,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2C3732;
+  background: #C7D9E5;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #42524B;
+  background: #567C8E;
 }
 
 @keyframes shimmerWave {
@@ -326,9 +377,9 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(29, 36, 33, 0.85) 0%,
-    rgba(42, 53, 48, 0.95) 50%,
-    rgba(29, 36, 33, 0.85) 100%
+    #E3ECF2 0%,
+    #F3F6F9 50%,
+    #E3ECF2 100%
   );
   background-size: 200% 100%;
   animation: shimmerWave 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;

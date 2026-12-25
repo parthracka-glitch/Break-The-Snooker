@@ -92,23 +92,23 @@ const ToastContainer: React.FC<{ toasts: ToastItem[]; onDismiss: (id: string) =>
         const config = {
           success: {
             icon: CheckCircle2,
-            iconClass: 'text-[#4ADE80]',
-            badgeBg: 'bg-[#22C55E]/15 border-[#22C55E]/30',
+            iconClass: 'text-[#15803D]',
+            badgeBg: 'bg-[#16A34A]/10 border-[#16A34A]/25',
           },
           error: {
             icon: AlertCircle,
-            iconClass: 'text-[#FCA5A5]',
-            badgeBg: 'bg-[#EF4444]/15 border-[#EF4444]/30',
+            iconClass: 'text-[#B91C1C]',
+            badgeBg: 'bg-[#DC2626]/10 border-[#DC2626]/25',
           },
           warning: {
             icon: AlertTriangle,
-            iconClass: 'text-[#F29D5C]',
-            badgeBg: 'bg-[#E07A2F]/15 border-[#E07A2F]/35',
+            iconClass: 'text-[#92400E]',
+            badgeBg: 'bg-[#D97706]/10 border-[#D97706]/25',
           },
           info: {
             icon: Info,
-            iconClass: 'text-[#60A5FA]',
-            badgeBg: 'bg-[#3B82F6]/15 border-[#3B82F6]/30',
+            iconClass: 'text-[#0A4174]',
+            badgeBg: 'bg-[#E3ECF2] border-[#C7D9E5]',
           },
         }[toast.type];
 
@@ -117,22 +117,22 @@ const ToastContainer: React.FC<{ toasts: ToastItem[]; onDismiss: (id: string) =>
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto bg-[#161B19] border border-[#2C3732] rounded-[12px] p-3 shadow-tcn-overlay flex items-start gap-2.5"
+            className="pointer-events-auto bg-[#FFFFFF] border border-[#C7D9E5] rounded-[12px] p-3 shadow-tcn-overlay flex items-start gap-2.5"
             role="alert"
           >
             <div className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 border ${config.badgeBg}`}>
               <IconComponent className={`w-4 h-4 ${config.iconClass}`} aria-hidden="true" />
             </div>
             <div className="flex-1 min-w-0 pr-1 pt-0.5">
-              <h4 className="text-[13px] font-semibold text-[#F1F5F3] leading-tight">{toast.title}</h4>
+              <h4 className="text-[13px] font-semibold text-[#001D39] leading-tight">{toast.title}</h4>
               {toast.message && (
-                <p className="text-[12px] text-[#9AA8A1] mt-0.5 leading-normal break-words">{toast.message}</p>
+                <p className="text-[12px] text-[#567C8E] mt-0.5 leading-normal break-words">{toast.message}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              className="min-w-[36px] min-h-[36px] -my-1 -mr-1 text-[#819189] hover:text-[#F1F5F3] rounded-[8px] hover:bg-[#1D2421] flex items-center justify-center transition-colors shrink-0"
+              className="min-w-[36px] min-h-[36px] -my-1 -mr-1 text-[#567C8E] hover:text-[#001D39] rounded-[8px] hover:bg-[#E3ECF2] flex items-center justify-center transition-colors shrink-0"
               aria-label="Dismiss notification"
             >
               <X className="w-4 h-4" aria-hidden="true" />

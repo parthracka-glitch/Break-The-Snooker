@@ -228,10 +228,10 @@ export const TableStudio: React.FC = () => {
       {/* Top Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#F1F5F3]">
+          <h2 className="text-[20px] font-semibold text-[#001D39]">
             Table Studio &amp; Configuration
           </h2>
-          <p className="text-[13px] text-[#9AA8A1] mt-0.5">
+          <p className="text-[13px] text-[#567C8E] mt-0.5">
             Separated into AC Area &amp; Non-AC Area. Pool tables stay grouped serially above Snooker tables.
           </p>
         </div>
@@ -239,7 +239,7 @@ export const TableStudio: React.FC = () => {
         <button
           type="button"
           onClick={handleOpenAdd}
-          className="min-h-[44px] px-4 rounded-[10px] bg-[#155D43] hover:bg-[#1B7354] text-[#FFFFFF] text-[13px] font-semibold transition-colors duration-150 flex items-center justify-center gap-2 shrink-0"
+          className="min-h-[44px] px-4 rounded-[10px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[13px] font-semibold transition-colors duration-150 flex items-center justify-center gap-2 shrink-0"
         >
           <Plus className="w-4 h-4 text-[#FFFFFF]" aria-hidden="true" /> Add New Table
         </button>
@@ -247,53 +247,53 @@ export const TableStudio: React.FC = () => {
 
       {/* Notifications */}
       {successMessage && (
-        <div className="bg-[#155D43]/20 border border-[#2C3732] rounded-[10px] p-3 text-xs font-semibold text-[#4ADE80] flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0" aria-hidden="true" /> {successMessage}
+        <div className="bg-[#0A4174]/20 border border-[#C7D9E5] rounded-[10px] p-3 text-xs font-semibold text-[#15803D] flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" /> {successMessage}
         </div>
       )}
       {errorMessage && (
-        <div className="bg-[#EF4444]/12 border border-[#EF4444]/30 rounded-[10px] p-3 text-xs font-semibold text-[#FCA5A5] flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-[#FCA5A5] shrink-0" aria-hidden="true" /> {errorMessage}
+        <div className="bg-[#DC2626]/12 border border-[#DC2626]/30 rounded-[10px] p-3 text-xs font-semibold text-[#B91C1C] flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0" aria-hidden="true" /> {errorMessage}
         </div>
       )}
 
       {/* Arena Inventory Statistics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-5 space-y-1">
-          <div className="text-xs text-[#9AA8A1] font-semibold uppercase tracking-wider">
+        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 space-y-1">
+          <div className="text-xs text-[#567C8E] font-semibold uppercase tracking-wider">
             Total Arena Tables
           </div>
-          <div className="text-2xl font-mono tabular-nums font-bold text-[#F1F5F3]">{tables.length}</div>
-          <div className="text-[12px] text-[#9AA8A1]">{acCount} AC · {nonAcCount} Non-AC</div>
+          <div className="text-2xl font-mono tabular-nums font-bold text-[#001D39]">{tables.length}</div>
+          <div className="text-[12px] text-[#567C8E]">{acCount} AC · {nonAcCount} Non-AC</div>
         </div>
 
-        <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-5 space-y-1">
-          <div className="text-xs text-[#9AA8A1] font-semibold uppercase tracking-wider">
+        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 space-y-1">
+          <div className="text-xs text-[#567C8E] font-semibold uppercase tracking-wider">
             Pool Tables
           </div>
-          <div className="text-2xl font-mono tabular-nums font-bold text-[#4ADE80]">{poolCount}</div>
-          <div className="text-[12px] text-[#9AA8A1]">{formatGameAreaRates('pool')}</div>
+          <div className="text-2xl font-mono tabular-nums font-bold text-[#15803D]">{poolCount}</div>
+          <div className="text-[12px] text-[#567C8E]">{formatGameAreaRates('pool')}</div>
         </div>
 
-        <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-5 space-y-1">
-          <div className="text-xs text-[#9AA8A1] font-semibold uppercase tracking-wider">
+        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 space-y-1">
+          <div className="text-xs text-[#567C8E] font-semibold uppercase tracking-wider">
             Snooker Tables
           </div>
-          <div className="text-2xl font-mono tabular-nums font-bold text-[#F29D5C]">{snookerCount}</div>
-          <div className="text-[12px] text-[#9AA8A1]">{formatGameAreaRates('snooker')}</div>
+          <div className="text-2xl font-mono tabular-nums font-bold text-[#0A4174]">{snookerCount}</div>
+          <div className="text-[12px] text-[#567C8E]">{formatGameAreaRates('snooker')}</div>
         </div>
 
-        <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-5 space-y-1">
-          <div className="text-xs text-[#9AA8A1] font-semibold uppercase tracking-wider">
+        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-5 space-y-1">
+          <div className="text-xs text-[#567C8E] font-semibold uppercase tracking-wider">
             Average Hourly Rate
           </div>
-          <div className="text-2xl font-mono tabular-nums font-bold text-[#4ADE80]">{formatINR(avgRate)}/hr</div>
-          <div className="text-[12px] text-[#9AA8A1]">Across all active inventory</div>
+          <div className="text-2xl font-mono tabular-nums font-bold text-[#15803D]">{formatINR(avgRate)}/hr</div>
+          <div className="text-[12px] text-[#567C8E]">Across all active inventory</div>
         </div>
       </div>
 
       {/* Area Filter Bar */}
-      <div className="inline-flex bg-[#161B19] border border-[#26302C] p-1 rounded-[10px] gap-1">
+      <div className="inline-flex bg-[#FFFFFF] border border-[#E3ECF2] p-1 rounded-[10px] gap-1">
         {[
           { id: 'all', label: `All Areas (${tables.length})` },
           { id: 'ac', label: `AC Area (${acCount})` },
@@ -305,8 +305,8 @@ export const TableStudio: React.FC = () => {
             onClick={() => setAreaFilter(pill.id as typeof areaFilter)}
             className={`px-3.5 py-2 rounded-[8px] text-[12px] font-semibold transition-colors ${
               areaFilter === pill.id
-                ? 'bg-[#155D43] text-[#F1F5F3]'
-                : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                ? 'bg-[#0A4174] text-[#FFFFFF]'
+                : 'text-[#567C8E] hover:text-[#001D39]'
             }`}
           >
             {pill.label}
@@ -318,30 +318,30 @@ export const TableStudio: React.FC = () => {
       {visibleAreaSections.map((section) => (
         <div
           key={section.area}
-          className="bg-[#161B19] border border-[#26302C] rounded-[14px] overflow-hidden shadow-sm"
+          className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] overflow-hidden shadow-sm"
         >
           <div
-            className={`px-4 sm:px-6 py-3.5 border-b border-[#26302C] flex flex-wrap items-center justify-between gap-2 ${
-              section.area === 'ac' ? 'bg-[#155D43] text-[#F1F5F3]' : 'bg-[#1D2421] text-[#F1F5F3]'
+            className={`px-4 sm:px-6 py-3.5 border-b border-[#E3ECF2] flex flex-wrap items-center justify-between gap-2 ${
+              section.area === 'ac' ? 'bg-[#0A4174] text-[#FFFFFF]' : 'bg-[#E3ECF2] text-[#2F4157]'
             }`}
           >
             <div className="flex items-center gap-2.5">
               <span
                 className={`w-2.5 h-2.5 rounded-full ${
-                  section.area === 'ac' ? 'bg-[#E07A2F]' : 'bg-[#155D43]'
+                  section.area === 'ac' ? 'bg-[#7BBDE8]' : 'bg-[#567C8E]'
                 }`}
               />
-              <h3 className={`text-[15px] font-semibold ${section.area === 'ac' ? 'text-[#FFFFFF]' : 'text-[#F1F5F3]'}`}>
+              <h3 className={`text-[15px] font-semibold ${section.area === 'ac' ? 'text-[#FFFFFF]' : 'text-[#001D39]'}`}>
                 {section.title} ({section.items.length})
               </h3>
             </div>
-            <span className={`text-[12px] font-medium ${section.area === 'ac' ? 'text-[#FFFFFF]/90' : 'text-[#9AA8A1]'}`}>
+            <span className={`text-[12px] font-medium ${section.area === 'ac' ? 'text-[#FFFFFF]/90' : 'text-[#567C8E]'}`}>
               {section.subtitle}
             </span>
           </div>
 
           {/* Mobile Cards View (< md) */}
-          <div className="md:hidden divide-y divide-[#232B28]">
+          <div className="md:hidden divide-y divide-[#E3ECF2]">
             {section.items.map((table) => {
               const hasSession = !!activeSessionsMap[table.id];
               return (
@@ -349,16 +349,16 @@ export const TableStudio: React.FC = () => {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-[#4ADE80]">{table.shortCode}</span>
-                        <span className="font-medium text-[#F1F5F3]">{table.name}</span>
+                        <span className="font-mono font-bold text-[#15803D]">{table.shortCode}</span>
+                        <span className="font-medium text-[#001D39]">{table.name}</span>
                       </div>
-                      <div className="text-[12px] text-[#9AA8A1] mt-0.5 capitalize">
+                      <div className="text-[12px] text-[#567C8E] mt-0.5 capitalize">
                         {table.type} · {table.size} · {table.clothColor}
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-mono tabular-nums font-medium text-[#F1F5F3]">{formatINR(table.ratePerHour)}/hr</div>
-                      <div className="text-[12px] font-mono tabular-nums text-[#F29D5C]">
+                      <div className="font-mono tabular-nums font-medium text-[#001D39]">{formatINR(table.ratePerHour)}/hr</div>
+                      <div className="text-[12px] font-mono tabular-nums text-[#0A4174]">
                         ₹{(table.ratePerMinute ?? (table.ratePerHour / 60)).toFixed(2)}/min
                       </div>
                     </div>
@@ -371,7 +371,7 @@ export const TableStudio: React.FC = () => {
                       {table.status === 'paused' && <Badge variant="amber" dot size="sm">Paused</Badge>}
                       {table.status === 'maintenance' && <Badge variant="slate" size="sm">Maintenance</Badge>}
                     </div>
-                    <span className="text-[12px] text-[#9AA8A1]">Min {table.minMinutes} mins</span>
+                    <span className="text-[12px] text-[#567C8E]">Min {table.minMinutes} mins</span>
                   </div>
 
                   <div className="flex items-center gap-2 pt-1">
@@ -379,7 +379,7 @@ export const TableStudio: React.FC = () => {
                       type="button"
                       onClick={() => handleToggleMaintenance(table)}
                       aria-label={`Toggle maintenance for ${table.name}`}
-                      className="flex-1 min-h-[44px] px-2.5 rounded-[8px] border border-[#26302C] bg-[#161B19] hover:bg-[#1D2421] text-[#F1F5F3] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="flex-1 min-h-[44px] px-2.5 rounded-[8px] border border-[#E3ECF2] bg-[#FFFFFF] hover:bg-[#F3F6F9] text-[#001D39] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <Wrench className="w-3.5 h-3.5" aria-hidden="true" /> Maint.
                     </button>
@@ -387,7 +387,7 @@ export const TableStudio: React.FC = () => {
                       type="button"
                       onClick={() => handleOpenEdit(table)}
                       aria-label={`Edit ${table.name}`}
-                      className="flex-1 min-h-[44px] px-2.5 rounded-[8px] bg-[#155D43]/20 hover:bg-[#155D43]/28 text-[#4ADE80] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="flex-1 min-h-[44px] px-2.5 rounded-[8px] bg-[#0A4174]/20 hover:bg-[#16A34A]/10 text-[#15803D] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <Edit2 className="w-3.5 h-3.5" aria-hidden="true" /> Edit
                     </button>
@@ -398,8 +398,8 @@ export const TableStudio: React.FC = () => {
                       aria-label={hasSession ? `Cannot delete ${table.name} while live` : `Delete ${table.name}`}
                       className={`min-w-[44px] min-h-[44px] rounded-[8px] inline-flex items-center justify-center transition-colors ${
                         hasSession
-                          ? 'bg-[#1D2421] text-[#9AA8A1] cursor-not-allowed opacity-60'
-                          : 'bg-[#EF4444]/12 hover:bg-[#DC2626] hover:text-white text-[#FCA5A5] border border-[#EF4444]/30'
+                          ? 'bg-[#F3F6F9] text-[#567C8E] cursor-not-allowed opacity-60'
+                          : 'bg-[#DC2626]/12 hover:bg-[#DC2626] hover:text-white text-[#B91C1C] border border-[#DC2626]/30'
                       }`}
                     >
                       <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -414,7 +414,7 @@ export const TableStudio: React.FC = () => {
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full min-w-[700px] text-left text-[13px]">
               <thead>
-                <tr className="bg-[#1D2421]/70 border-b border-[#26302C] text-[#9AA8A1] font-semibold text-[12px]">
+                <tr className="bg-[#F3F6F9]/70 border-b border-[#E3ECF2] text-[#567C8E] font-semibold text-[12px]">
                   <th className="px-6 py-3">Code</th>
                   <th className="px-6 py-3">Table Name</th>
                   <th className="px-6 py-3">Type &amp; Size</th>
@@ -425,37 +425,37 @@ export const TableStudio: React.FC = () => {
                   <th className="px-6 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232B28]">
+              <tbody className="divide-y divide-[#E3ECF2]">
                 {section.items.map((table) => {
                   const hasSession = !!activeSessionsMap[table.id];
                   return (
                     <tr
                       key={table.id}
-                      className="hover:bg-[#1D2421]/50 transition-colors duration-150"
+                      className="hover:bg-[#F3F6F9]/50 transition-colors duration-150"
                     >
-                      <td className="px-6 py-4 font-mono font-bold text-[#4ADE80]">
+                      <td className="px-6 py-4 font-mono font-bold text-[#15803D]">
                         {table.shortCode}
                       </td>
                       <td className="px-6 py-4">
-                        <div className="font-medium text-[#F1F5F3]">{table.name}</div>
-                        <div className="text-[12px] text-[#9AA8A1]">{getTableAreaLabel(getTableArea(table))}</div>
+                        <div className="font-medium text-[#001D39]">{table.name}</div>
+                        <div className="text-[12px] text-[#567C8E]">{getTableAreaLabel(getTableArea(table))}</div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="capitalize font-medium text-[#F1F5F3]">
+                        <span className="capitalize font-medium text-[#001D39]">
                           {table.type}
                         </span>
-                        <div className="text-[12px] text-[#9AA8A1]">{table.size}</div>
+                        <div className="text-[12px] text-[#567C8E]">{table.size}</div>
                       </td>
-                      <td className="px-6 py-4 text-[#9AA8A1]">
+                      <td className="px-6 py-4 text-[#567C8E]">
                         {table.clothColor}
                       </td>
-                      <td className="px-6 py-4 font-mono tabular-nums font-medium text-[#F1F5F3]">
+                      <td className="px-6 py-4 font-mono tabular-nums font-medium text-[#001D39]">
                         <div>{formatINR(table.ratePerHour)}/hr</div>
-                        <div className="text-[12px] text-[#F29D5C] font-normal">
+                        <div className="text-[12px] text-[#0A4174] font-normal">
                           ₹{(table.ratePerMinute ?? (table.ratePerHour / 60)).toFixed(2)}/min
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-[#9AA8A1] tabular-nums">
+                      <td className="px-6 py-4 text-[#567C8E] tabular-nums">
                         {table.minMinutes} mins
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -479,7 +479,7 @@ export const TableStudio: React.FC = () => {
                             onClick={() => handleToggleMaintenance(table)}
                             title="Toggle Maintenance"
                             aria-label={`Toggle maintenance for ${table.name}`}
-                            className="min-w-[40px] min-h-[40px] rounded-[8px] border border-[#26302C] bg-[#161B19] hover:bg-[#1D2421] text-[#9AA8A1] hover:text-[#F1F5F3] inline-flex items-center justify-center transition-colors"
+                            className="min-w-[40px] min-h-[40px] rounded-[8px] border border-[#E3ECF2] bg-[#FFFFFF] hover:bg-[#F3F6F9] text-[#567C8E] hover:text-[#001D39] inline-flex items-center justify-center transition-colors"
                           >
                             <Wrench className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -488,7 +488,7 @@ export const TableStudio: React.FC = () => {
                             onClick={() => handleOpenEdit(table)}
                             title="Edit Table Details"
                             aria-label={`Edit ${table.name}`}
-                            className="min-w-[40px] min-h-[40px] rounded-[8px] bg-[#155D43]/20 hover:bg-[#155D43]/28 text-[#4ADE80] inline-flex items-center justify-center transition-colors"
+                            className="min-w-[40px] min-h-[40px] rounded-[8px] bg-[#0A4174]/20 hover:bg-[#16A34A]/10 text-[#15803D] inline-flex items-center justify-center transition-colors"
                           >
                             <Edit2 className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -500,8 +500,8 @@ export const TableStudio: React.FC = () => {
                             aria-label={hasSession ? `Cannot delete ${table.name} while live` : `Delete ${table.name}`}
                             className={`min-w-[40px] min-h-[40px] rounded-[8px] inline-flex items-center justify-center transition-colors ${
                               hasSession
-                                ? 'bg-[#1D2421] text-[#9AA8A1] cursor-not-allowed opacity-60'
-                                : 'bg-[#EF4444]/12 hover:bg-[#DC2626] hover:text-white text-[#FCA5A5] border border-[#EF4444]/30'
+                                ? 'bg-[#F3F6F9] text-[#567C8E] cursor-not-allowed opacity-60'
+                                : 'bg-[#DC2626]/12 hover:bg-[#DC2626] hover:text-white text-[#B91C1C] border border-[#DC2626]/30'
                             }`}
                           >
                             <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -558,14 +558,14 @@ export const TableStudio: React.FC = () => {
           className="space-y-4 text-xs"
         >
           {errorMessage && (
-            <div className="bg-[#EF4444]/12 border border-[#EF4444]/30 text-[#FCA5A5] p-3 rounded-[6px] font-medium">
+            <div className="bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] p-3 rounded-[6px] font-medium">
               {errorMessage}
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="ts-table-name" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-table-name" className="block font-medium text-xs text-[#001D39] mb-1">
                 Table Name
               </label>
               <input
@@ -579,7 +579,7 @@ export const TableStudio: React.FC = () => {
               />
             </div>
             <div>
-              <label htmlFor="ts-short-code" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-short-code" className="block font-medium text-xs text-[#001D39] mb-1">
                 Short Code (2-3 chars)
               </label>
               <input
@@ -597,7 +597,7 @@ export const TableStudio: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="ts-game-type" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-game-type" className="block font-medium text-xs text-[#001D39] mb-1">
                 Game Type
               </label>
               <select
@@ -622,7 +622,7 @@ export const TableStudio: React.FC = () => {
               </select>
             </div>
             <div>
-              <label htmlFor="ts-table-size" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-table-size" className="block font-medium text-xs text-[#001D39] mb-1">
                 Table Size
               </label>
               <input
@@ -638,7 +638,7 @@ export const TableStudio: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label htmlFor="ts-rate-hour" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-rate-hour" className="block font-medium text-xs text-[#001D39] mb-1">
                 Hourly Rate (₹)
               </label>
               <input
@@ -660,7 +660,7 @@ export const TableStudio: React.FC = () => {
               />
             </div>
             <div>
-              <label htmlFor="ts-rate-min" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-rate-min" className="block font-medium text-xs text-[#001D39] mb-1">
                 Rate / Minute (₹)
               </label>
               <input
@@ -677,11 +677,11 @@ export const TableStudio: React.FC = () => {
                   }
                 }}
                 placeholder="e.g. 3.00"
-                className="tcn-input text-[#4ADE80] font-mono tabular-nums font-semibold"
+                className="tcn-input text-[#15803D] font-mono tabular-nums font-semibold"
               />
             </div>
             <div>
-              <label htmlFor="ts-min-duration" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-min-duration" className="block font-medium text-xs text-[#001D39] mb-1">
                 Min Duration (mins)
               </label>
               <input
@@ -699,7 +699,7 @@ export const TableStudio: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="ts-cloth-color" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-cloth-color" className="block font-medium text-xs text-[#001D39] mb-1">
                 Cloth / Felt Color
               </label>
               <input
@@ -712,7 +712,7 @@ export const TableStudio: React.FC = () => {
               />
             </div>
             <div>
-              <label htmlFor="ts-location-zone" className="block font-medium text-xs text-[#F1F5F3] mb-1">
+              <label htmlFor="ts-location-zone" className="block font-medium text-xs text-[#001D39] mb-1">
                 Table Area
               </label>
               <select

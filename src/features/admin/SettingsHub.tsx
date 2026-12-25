@@ -22,22 +22,22 @@ export const SettingsHub: React.FC<SettingsHubProps> = ({ initialSection = 'rece
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#F1F5F3]">
+          <h2 className="text-[20px] font-semibold text-[#001D39]">
             {isSuperAdmin ? 'Cafe Settings' : `${activeBranch.shortName} Branch Settings`}
           </h2>
-          <p className="text-[13px] text-[#9AA8A1]">
+          <p className="text-[13px] text-[#567C8E]">
             {isSuperAdmin
               ? 'Configure venue receipt branding, tax/GST rate, database sync, and terminal security'
               : `Configure receipt branding and tax/GST details for ${activeBranch.name}`}
           </p>
         </div>
 
-        <div className="inline-flex bg-[#161B19] border border-[#26302C] p-1 rounded-[10px] gap-1">
+        <div className="inline-flex bg-[#FFFFFF] border border-[#E3ECF2] p-1 rounded-[10px] gap-1">
           <button
             type="button"
             onClick={() => setSection('receipt')}
             className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
-              section === 'receipt' ? 'bg-[#155D43] text-[#F1F5F3] font-semibold' : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+              section === 'receipt' ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
             }`}
           >
             <Printer className="w-4 h-4" /> Receipt &amp; Tax
@@ -48,7 +48,7 @@ export const SettingsHub: React.FC<SettingsHubProps> = ({ initialSection = 'rece
                 type="button"
                 onClick={() => setSection('database')}
                 className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
-                  section === 'database' ? 'bg-[#155D43] text-[#F1F5F3] font-semibold' : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                  section === 'database' ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
                 }`}
               >
                 <Database className="w-4 h-4" /> Database
@@ -57,7 +57,7 @@ export const SettingsHub: React.FC<SettingsHubProps> = ({ initialSection = 'rece
                 type="button"
                 onClick={() => setSection('security')}
                 className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
-                  section === 'security' ? 'bg-[#155D43] text-[#F1F5F3] font-semibold' : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                  section === 'security' ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
                 }`}
               >
                 <KeyRound className="w-4 h-4" /> Security &amp; PINs

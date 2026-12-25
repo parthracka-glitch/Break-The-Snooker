@@ -468,87 +468,87 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
     <div className="space-y-5">
       {/* Phase 4 Billing Dashboard KPI Strip (Real Backend Data Only) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-[#161B19] border border-[#26302C] rounded-[12px] p-3.5 sm:p-4 flex items-start justify-between gap-2">
+        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[12px] p-3.5 sm:p-4 flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-[11px] font-medium text-[#9AA8A1] uppercase tracking-wider">
+            <div className="text-[11px] font-medium text-[#567C8E] uppercase tracking-wider">
               Active Sessions
             </div>
-            <div className="text-[22px] font-bold text-[#F1F5F3] tabular-nums mt-0.5 leading-tight">
+            <div className="text-[22px] font-bold text-[#001D39] tabular-nums mt-0.5 leading-tight">
               {billingStats.activeCount}
             </div>
-            <div className="text-[11px] text-[#4ADE80] tabular-nums mt-0.5">
+            <div className="text-[11px] text-[#15803D] tabular-nums mt-0.5">
               Running: {formatINR(billingStats.activeRunningTotal)}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-[9px] bg-[#155D43]/25 border border-[#22C55E]/30 flex items-center justify-center shrink-0">
-            <PlayCircle className="w-4 h-4 text-[#4ADE80]" />
+          <div className="w-9 h-9 rounded-[9px] bg-[#0A4174]/25 border border-[#16A34A]/30 flex items-center justify-center shrink-0">
+            <PlayCircle className="w-4 h-4 text-[#15803D]" />
           </div>
         </div>
 
         <button
           type="button"
           onClick={openPendingHistory}
-          className="text-left bg-[#161B19] border border-[#26302C] hover:border-[#E07A2F]/50 rounded-[12px] p-3.5 sm:p-4 flex items-start justify-between gap-2 transition-colors"
+          className="text-left bg-[#FFFFFF] border border-[#E3ECF2] hover:border-[#0A4174]/50 rounded-[12px] p-3.5 sm:p-4 flex items-start justify-between gap-2 transition-colors"
         >
           <div className="min-w-0">
-            <div className="text-[11px] font-medium text-[#9AA8A1] uppercase tracking-wider">
+            <div className="text-[11px] font-medium text-[#567C8E] uppercase tracking-wider">
               Pending Bills
             </div>
-            <div className="text-[22px] font-bold text-[#F1F5F3] tabular-nums mt-0.5 leading-tight">
+            <div className="text-[22px] font-bold text-[#001D39] tabular-nums mt-0.5 leading-tight">
               {billingStats.pendingCount}
             </div>
-            <div className="text-[11px] text-[#F29D5C] mt-0.5">
+            <div className="text-[11px] text-[#0A4174] mt-0.5">
               {billingStats.pendingCount > 0 ? 'Click to collect' : 'All settled'}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-[9px] bg-[#E07A2F]/15 border border-[#E07A2F]/35 flex items-center justify-center shrink-0">
-            <FileClock className="w-4 h-4 text-[#F29D5C]" />
+          <div className="w-9 h-9 rounded-[9px] bg-[#0A4174]/15 border border-[#0A4174]/35 flex items-center justify-center shrink-0">
+            <FileClock className="w-4 h-4 text-[#0A4174]" />
           </div>
         </button>
 
-        <div className="bg-[#161B19] border border-[#26302C] rounded-[12px] p-3.5 sm:p-4 flex items-start justify-between gap-2">
+        <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[12px] p-3.5 sm:p-4 flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-[11px] font-medium text-[#9AA8A1] uppercase tracking-wider">
+            <div className="text-[11px] font-medium text-[#567C8E] uppercase tracking-wider">
               Today&apos;s Collected
             </div>
-            <div className="text-[22px] font-bold text-[#4ADE80] tabular-nums mt-0.5 leading-tight font-mono">
+            <div className="text-[22px] font-bold text-[#15803D] tabular-nums mt-0.5 leading-tight font-mono">
               {formatINR(billingStats.todayCollectedRevenue)}
             </div>
-            <div className="text-[11px] text-[#819189] mt-0.5">Actual payments received</div>
+            <div className="text-[11px] text-[#567C8E] mt-0.5">Actual payments received</div>
           </div>
-          <div className="w-9 h-9 rounded-[9px] bg-[#155D43]/25 border border-[#22C55E]/30 flex items-center justify-center shrink-0">
-            <TrendingUp className="w-4 h-4 text-[#4ADE80]" />
+          <div className="w-9 h-9 rounded-[9px] bg-[#0A4174]/25 border border-[#16A34A]/30 flex items-center justify-center shrink-0">
+            <TrendingUp className="w-4 h-4 text-[#15803D]" />
           </div>
         </div>
 
         <button
           type="button"
           onClick={openPendingHistory}
-          className="text-left bg-[#161B19] border border-[#26302C] hover:border-[#E07A2F]/50 rounded-[12px] p-3.5 sm:p-4 flex items-start justify-between gap-2 transition-colors"
+          className="text-left bg-[#FFFFFF] border border-[#E3ECF2] hover:border-[#0A4174]/50 rounded-[12px] p-3.5 sm:p-4 flex items-start justify-between gap-2 transition-colors"
         >
           <div className="min-w-0">
-            <div className="text-[11px] font-medium text-[#9AA8A1] uppercase tracking-wider">
+            <div className="text-[11px] font-medium text-[#567C8E] uppercase tracking-wider">
               Unpaid Amounts
             </div>
-            <div className="text-[22px] font-bold text-[#F29D5C] tabular-nums mt-0.5 leading-tight font-mono">
+            <div className="text-[22px] font-bold text-[#0A4174] tabular-nums mt-0.5 leading-tight font-mono">
               {formatINR(billingStats.unpaidAmountTotal)}
             </div>
-            <div className="text-[11px] text-[#819189] mt-0.5">Pending &amp; partial dues</div>
+            <div className="text-[11px] text-[#567C8E] mt-0.5">Pending &amp; partial dues</div>
           </div>
-          <div className="w-9 h-9 rounded-[9px] bg-[#EF4444]/12 border border-[#EF4444]/30 flex items-center justify-center shrink-0">
-            <WalletCards className="w-4 h-4 text-[#FCA5A5]" />
+          <div className="w-9 h-9 rounded-[9px] bg-[#DC2626]/12 border border-[#DC2626]/30 flex items-center justify-center shrink-0">
+            <WalletCards className="w-4 h-4 text-[#B91C1C]" />
           </div>
         </button>
       </div>
 
       {/* Sub-navigation bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap bg-[#161B19] border border-[#26302C] p-1 rounded-[10px] gap-1">
+        <div className="inline-flex flex-wrap bg-[#FFFFFF] border border-[#E3ECF2] p-1 rounded-[10px] gap-1">
           <button
             type="button"
             onClick={() => setSubTab('pos')}
             className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
-              subTab === 'pos' ? 'bg-[#155D43] text-[#F1F5F3] font-semibold' : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+              subTab === 'pos' ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
             }`}
           >
             <Receipt className="w-4 h-4" /> POS Terminal
@@ -557,12 +557,12 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
             type="button"
             onClick={() => setSubTab('kitchen')}
             className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
-              subTab === 'kitchen' ? 'bg-[#155D43] text-[#F1F5F3] font-semibold' : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+              subTab === 'kitchen' ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
             }`}
           >
             <ChefHat className="w-4 h-4" /> Kitchen KOT
             {activeKitchenOrders.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full text-[11px] bg-[#E07A2F] text-[#0E1110] font-bold">
+              <span className="px-1.5 py-0.5 rounded-full text-[11px] bg-[#0A4174] text-[#FFFFFF] font-bold">
                 {activeKitchenOrders.length}
               </span>
             )}
@@ -574,12 +574,12 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
               setSubTab('history');
             }}
             className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
-              subTab === 'history' ? 'bg-[#155D43] text-[#F1F5F3] font-semibold' : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+              subTab === 'history' ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
             }`}
           >
             <History className="w-4 h-4" /> Bill History
             {billingStats.pendingCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full text-[11px] bg-[#E07A2F] text-[#0E1110] font-bold">
+              <span className="px-1.5 py-0.5 rounded-full text-[11px] bg-[#0A4174] text-[#FFFFFF] font-bold">
                 {billingStats.pendingCount}
               </span>
             )}
@@ -589,7 +589,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
               type="button"
               onClick={() => setSubTab('menu')}
               className={`px-3.5 py-2 rounded-[8px] text-[13px] font-medium flex items-center gap-1.5 ${
-                subTab === 'menu' ? 'bg-[#155D43] text-[#F1F5F3] font-semibold' : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                subTab === 'menu' ? 'bg-[#0A4174] text-[#FFFFFF] font-semibold' : 'text-[#567C8E] hover:text-[#001D39]'
               }`}
             >
               <Coffee className="w-4 h-4" /> Menu Setup
@@ -610,15 +610,15 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
           {/* LEFT SECTION: Active Sessions Strip, Search, Categories, Real Menu Product Cards */}
           <div className="lg:col-span-7 xl:col-span-8 space-y-4">
             {/* Active Table Sessions Quick-Bill Strip */}
-            <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 space-y-3">
+            <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#E07A2F]" />
-                  <h3 className="text-[13px] font-semibold text-[#F1F5F3]">
+                  <Clock className="w-4 h-4 text-[#0A4174]" />
+                  <h3 className="text-[13px] font-semibold text-[#001D39]">
                     Active Table Sessions ({activeTables.length})
                   </h3>
                 </div>
-                <span className="text-[11px] text-[#819189]">
+                <span className="text-[11px] text-[#567C8E]">
                   {activeTables.length > 0
                     ? 'Click a session to load live billing'
                     : 'No occupied tables right now'}
@@ -653,33 +653,33 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                               }}
                               className={`text-left p-3 rounded-[10px] border transition-all ${
                                 isSelected
-                                  ? 'bg-[#155D43]/25 border-[#E07A2F] ring-1 ring-[#E07A2F]/40'
-                                  : 'bg-[#1D2421] border-[#26302C] hover:border-[#33413B]'
+                                  ? 'bg-[#0A4174]/25 border-[#0A4174] ring-1 ring-[#0A4174]/40'
+                                  : 'bg-[#F3F6F9] border-[#E3ECF2] hover:border-[#C7D9E5]'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#0E1110] border border-[#2C3732] text-[#F1F5F3]">
+                                <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F3F6F9] border border-[#C7D9E5] text-[#001D39]">
                                   {t.shortCode} · {t.type === 'snooker' ? 'Snooker' : 'Pool'}
                                 </span>
-                                <span className="font-mono text-[13px] font-bold text-[#4ADE80]">
+                                <span className="font-mono text-[13px] font-bold text-[#15803D]">
                                   {folio ? formatINR(folio.estimatedTotal, folio.billingMode === 'exact_seconds') : '₹0'}
                                 </span>
                               </div>
-                              <div className="text-[13px] font-semibold text-[#F1F5F3] truncate mt-1.5">
+                              <div className="text-[13px] font-semibold text-[#001D39] truncate mt-1.5">
                                 {sess?.primaryCustomerName || 'Walk-in Guest'}
                               </div>
-                              <div className="flex items-center justify-between text-[11px] text-[#9AA8A1] mt-1 gap-2">
-                                <span className="font-mono tabular-nums text-[#F29D5C] font-semibold">
+                              <div className="flex items-center justify-between text-[11px] text-[#567C8E] mt-1 gap-2">
+                                <span className="font-mono tabular-nums text-[#0A4174] font-semibold">
                                   {folio ? formatDurationHMS(folio.elapsedSeconds) : '00:00'}
                                 </span>
-                                <span className="font-mono tabular-nums text-[#9AA8A1]">
+                                <span className="font-mono tabular-nums text-[#567C8E]">
                                   {formatINR(t.ratePerHour)}/hr
                                 </span>
                                 <span className="inline-flex items-center gap-1 shrink-0">
                                   {area === 'ac' ? (
-                                    <Snowflake className="w-3 h-3 text-[#60A5FA]" />
+                                    <Snowflake className="w-3 h-3 text-[#49769F]" />
                                   ) : (
-                                    <Wind className="w-3 h-3 text-[#9AA8A1]" />
+                                    <Wind className="w-3 h-3 text-[#567C8E]" />
                                   )}
                                   {area === 'ac' ? 'AC' : 'Non-AC'}
                                 </span>
@@ -694,7 +694,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
               )}
             </div>
 
-            <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 space-y-3">
+            <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 space-y-3">
               <SearchInput
                 value={search}
                 onChange={setSearch}
@@ -708,8 +708,8 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium border transition-colors ${
                       selectedCategory === cat.id
-                        ? 'bg-[#155D43] text-[#F1F5F3] border-[#22C55E]/50'
-                        : 'bg-[#1D2421] text-[#F1F5F3] border-[#26302C] hover:border-[#22C55E]/50'
+                        ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50'
+                        : 'bg-[#F3F6F9] text-[#001D39] border-[#E3ECF2] hover:border-[#16A34A]/50'
                     }`}
                   >
                     {cat.label}
@@ -719,7 +719,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
             </div>
 
             {filteredMenu.length === 0 ? (
-              <div className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-8 text-center text-[13px] text-[#9AA8A1]">
+              <div className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-8 text-center text-[13px] text-[#567C8E]">
                 No menu products match your current filter.
               </div>
             ) : (
@@ -733,21 +733,21 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                   return (
                     <div
                       key={item.id}
-                      className="bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 flex flex-col justify-between gap-3"
+                      className="bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 flex flex-col justify-between gap-3"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h3 className="text-[14px] font-semibold text-[#F1F5F3]">{item.name}</h3>
-                          <div className="text-[12px] text-[#9AA8A1] capitalize mt-0.5">
+                          <h3 className="text-[14px] font-semibold text-[#001D39]">{item.name}</h3>
+                          <div className="text-[12px] text-[#567C8E] capitalize mt-0.5">
                             {item.category.replace('_', ' ')}
                           </div>
                         </div>
-                        <span className="font-mono font-semibold text-[14px] text-[#4ADE80]">
+                        <span className="font-mono font-semibold text-[14px] text-[#15803D]">
                           {formatINR(item.price)}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between pt-2 border-t border-[#26302C]">
+                      <div className="flex items-center justify-between pt-2 border-t border-[#E3ECF2]">
                         <Badge
                           variant={outOfStock ? 'rose' : stockLeft <= (item.minStockThreshold ?? 5) ? 'amber' : 'emerald'}
                           size="sm"
@@ -760,7 +760,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                             <button
                               type="button"
                               onClick={() => handleUpdateCartQty(cartEntry.id, qtyInCart - 1)}
-                              className="w-8 h-8 rounded-[8px] border border-[#26302C] bg-[#1D2421] flex items-center justify-center text-[#F1F5F3]"
+                              className="w-8 h-8 rounded-[8px] border border-[#E3ECF2] bg-[#F3F6F9] flex items-center justify-center text-[#001D39]"
                               aria-label={`Decrease ${item.name}`}
                             >
                               <Minus className="w-3.5 h-3.5" />
@@ -770,7 +770,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                               type="button"
                               disabled={item.trackStock !== false && qtyInCart >= stockLeft}
                               onClick={() => handleAddToCart(item)}
-                              className="w-8 h-8 rounded-[8px] bg-[#155D43] text-[#F1F5F3] flex items-center justify-center disabled:opacity-40"
+                              className="w-8 h-8 rounded-[8px] bg-[#0A4174] text-[#FFFFFF] flex items-center justify-center disabled:opacity-40"
                               aria-label={`Increase ${item.name}`}
                             >
                               <Plus className="w-3.5 h-3.5" />
@@ -781,7 +781,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                             type="button"
                             disabled={outOfStock || !item.isAvailable}
                             onClick={() => handleAddToCart(item)}
-                            className="px-3 py-1.5 rounded-[8px] bg-[#155D43]/20 hover:bg-[#155D43]/28 text-[#4ADE80] text-[12px] font-semibold disabled:opacity-40 inline-flex items-center gap-1"
+                            className="px-3 py-1.5 rounded-[8px] bg-[#0A4174]/20 hover:bg-[#16A34A]/10 text-[#15803D] text-[12px] font-semibold disabled:opacity-40 inline-flex items-center gap-1"
                           >
                             <Plus className="w-3.5 h-3.5" /> Add
                           </button>
@@ -795,14 +795,14 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
           </div>
 
           {/* RIGHT SECTION: Live Session Billing, Additional Items, Breakdown, Payment, Generate Bill */}
-          <div className="lg:col-span-5 xl:col-span-4 bg-[#161B19] border border-[#26302C] rounded-[14px] p-4 sm:p-5 space-y-4 lg:sticky lg:top-20">
-            <div className="flex items-center justify-between pb-3 border-b border-[#26302C]">
-              <h3 className="text-[16px] font-semibold text-[#F1F5F3]">Billing &amp; Checkout</h3>
+          <div className="lg:col-span-5 xl:col-span-4 bg-[#FFFFFF] border border-[#E3ECF2] rounded-[14px] p-4 sm:p-5 space-y-4 lg:sticky lg:top-20">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E3ECF2]">
+              <h3 className="text-[16px] font-semibold text-[#001D39]">Billing &amp; Checkout</h3>
               {cart.length > 0 && (
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="text-[12px] text-[#FCA5A5] hover:underline font-medium"
+                  className="text-[12px] text-[#B91C1C] hover:underline font-medium"
                 >
                   Clear Cart
                 </button>
@@ -812,7 +812,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
             {checkoutError && (
               <div
                 role="alert"
-                className="p-3 rounded-[10px] bg-[#EF4444]/12 border border-[#EF4444]/30 text-[#FCA5A5] text-[12px] flex items-start gap-2 font-medium"
+                className="p-3 rounded-[10px] bg-[#DC2626]/12 border border-[#DC2626]/30 text-[#B91C1C] text-[12px] flex items-start gap-2 font-medium"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{checkoutError}</span>
@@ -820,7 +820,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
             )}
 
             {/* Destination */}
-            <div className="grid grid-cols-3 gap-1.5 bg-[#1D2421] p-1 rounded-[10px] border border-[#26302C]">
+            <div className="grid grid-cols-3 gap-1.5 bg-[#F3F6F9] p-1 rounded-[10px] border border-[#E3ECF2]">
               {([
                 { id: 'counter', label: 'Counter' },
                 { id: 'table', label: 'Table' },
@@ -835,8 +835,8 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                   }}
                   className={`py-2 rounded-[8px] text-[12px] font-semibold transition-colors ${
                     cartDestination === d.id
-                      ? 'bg-[#155D43] text-[#F1F5F3]'
-                      : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                      ? 'bg-[#0A4174] text-[#FFFFFF]'
+                      : 'text-[#567C8E] hover:text-[#001D39]'
                   }`}
                 >
                   {d.label}
@@ -846,7 +846,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
 
             {cartDestination === 'table' ? (
               <div>
-                <label htmlFor="pos-active-table" className="block text-[12px] font-medium text-[#9AA8A1] mb-1">
+                <label htmlFor="pos-active-table" className="block text-[12px] font-medium text-[#567C8E] mb-1">
                   Active Table
                 </label>
                 <select
@@ -891,54 +891,54 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
 
             {/* Full Live Session Billing Card (Req #2) */}
             {selectedTable && selectedSession && selectedTableFolio && (
-              <div className="p-3.5 rounded-[12px] bg-[#155D43]/16 border border-[#22C55E]/30 space-y-2 text-[12px]">
+              <div className="p-3.5 rounded-[12px] bg-[#0A4174]/16 border border-[#16A34A]/30 space-y-2 text-[12px]">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-semibold text-[#F1F5F3] flex items-center gap-1.5 flex-wrap">
-                      <span className="px-1.5 py-0.5 rounded bg-[#0E1110] border border-[#2C3732] font-mono text-[10px]">
+                    <div className="font-semibold text-[#001D39] flex items-center gap-1.5 flex-wrap">
+                      <span className="px-1.5 py-0.5 rounded bg-[#F3F6F9] border border-[#C7D9E5] font-mono text-[10px]">
                         {selectedTable.shortCode}
                       </span>
                       <span>{selectedTable.name}</span>
-                      <span className="capitalize text-[#4ADE80] text-[11px] font-medium">
+                      <span className="capitalize text-[#15803D] text-[11px] font-medium">
                         {selectedTable.type}
                       </span>
                     </div>
-                    <div className="text-[11px] text-[#9AA8A1] mt-1 flex items-center gap-2 flex-wrap">
+                    <div className="text-[11px] text-[#567C8E] mt-1 flex items-center gap-2 flex-wrap">
                       <span className="inline-flex items-center gap-1">
                         {getTableArea(selectedTable) === 'ac' ? (
-                          <Snowflake className="w-3 h-3 text-[#60A5FA]" />
+                          <Snowflake className="w-3 h-3 text-[#49769F]" />
                         ) : (
-                          <Wind className="w-3 h-3 text-[#9AA8A1]" />
+                          <Wind className="w-3 h-3 text-[#567C8E]" />
                         )}
                         {getTableAreaLabel(getTableArea(selectedTable))}
                       </span>
                       <span>·</span>
                       <span className="inline-flex items-center gap-1">
-                        <Users className="w-3 h-3 text-[#E07A2F]" />
+                        <Users className="w-3 h-3 text-[#0A4174]" />
                         {selectedSession.playersCount} players
                       </span>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono font-bold text-[#4ADE80] text-[15px] tabular-nums">
+                    <div className="font-mono font-bold text-[#15803D] text-[15px] tabular-nums">
                       {formatINR(
                         selectedTableFolio.tableCharge,
                         selectedTableFolio.billingMode === 'exact_seconds'
                       )}
                     </div>
-                    <div className="font-mono text-[11px] text-[#F29D5C] font-semibold tabular-nums">
+                    <div className="font-mono text-[11px] text-[#0A4174] font-semibold tabular-nums">
                       {formatDurationHMS(selectedTableFolio.elapsedSeconds)}
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-[#22C55E]/20 grid grid-cols-2 gap-1.5 text-[11px]">
-                  <div className="text-[#9AA8A1] truncate">
-                    Guest: <span className="text-[#F1F5F3] font-medium">{selectedSession.primaryCustomerName}</span>
+                <div className="pt-2 border-t border-[#16A34A]/20 grid grid-cols-2 gap-1.5 text-[11px]">
+                  <div className="text-[#567C8E] truncate">
+                    Guest: <span className="text-[#001D39] font-medium">{selectedSession.primaryCustomerName}</span>
                   </div>
-                  <div className="text-right text-[#9AA8A1] font-mono truncate">
+                  <div className="text-right text-[#567C8E] font-mono truncate">
                     {selectedSession.primaryCustomerPhone ? (
-                      <span className="inline-flex items-center gap-1 text-[#4ADE80]">
+                      <span className="inline-flex items-center gap-1 text-[#15803D]">
                         <Phone className="w-2.5 h-2.5" />
                         {selectedSession.primaryCustomerPhone}
                       </span>
@@ -946,10 +946,10 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                       'No phone'
                     )}
                   </div>
-                  <div className="text-[#9AA8A1]">
-                    Start: <span className="text-[#F1F5F3] font-mono">{formatTimeOnly(selectedSession.startTime)}</span>
+                  <div className="text-[#567C8E]">
+                    Start: <span className="text-[#001D39] font-mono">{formatTimeOnly(selectedSession.startTime)}</span>
                   </div>
-                  <div className="text-right text-[#9AA8A1] font-mono">
+                  <div className="text-right text-[#567C8E] font-mono">
                     {formatINR(selectedTable.ratePerHour)}/hr (
                     {selectedTableFolio.billingMode === 'exact_seconds'
                       ? `${selectedTableFolio.elapsedSeconds}s exact`
@@ -959,7 +959,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                 </div>
 
                 {extraPlayerCharge > 0 && (
-                  <div className="flex items-center justify-between text-[#F29D5C] text-[11px] font-medium pt-1 border-t border-dashed border-[#22C55E]/20">
+                  <div className="flex items-center justify-between text-[#0A4174] text-[11px] font-medium pt-1 border-t border-dashed border-[#16A34A]/20">
                     <span>Additional players ({extraPlayersCount} above 4)</span>
                     <span className="font-mono">+{formatINR(extraPlayerCharge)}</span>
                   </div>
@@ -969,26 +969,26 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
 
             {/* Additional Items List (Product name, qty, unit price, subtotal) */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#819189]">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#567C8E]">
                 <span>Additional Items ({combinedItems.length})</span>
                 <span className="font-mono">{formatINR(additionalItemsCharge)}</span>
               </div>
-              <div className="max-h-52 overflow-y-auto divide-y divide-[#232B28] border border-[#26302C] rounded-[10px]">
+              <div className="max-h-52 overflow-y-auto divide-y divide-[#E3ECF2] border border-[#E3ECF2] rounded-[10px]">
                 {cart.length === 0 && (!selectedTableFolio || selectedTableFolio.cafeItems.length === 0) ? (
-                  <div className="p-4 text-center text-[12px] text-[#9AA8A1]">
+                  <div className="p-4 text-center text-[12px] text-[#567C8E]">
                     No additional items added. Pick products on the left if needed.
                   </div>
                 ) : (
                   <>
                     {selectedTableFolio?.cafeItems.map((item, idx) => (
-                      <div key={`linked_${idx}`} className="px-3 py-2 flex items-center justify-between text-[12px] bg-[#1D2421]/60 gap-2">
+                      <div key={`linked_${idx}`} className="px-3 py-2 flex items-center justify-between text-[12px] bg-[#F3F6F9]/60 gap-2">
                         <div className="min-w-0">
-                          <div className="font-medium text-[#F1F5F3] truncate">{item.name}</div>
-                          <div className="text-[#9AA8A1] font-mono text-[11px]">
+                          <div className="font-medium text-[#001D39] truncate">{item.name}</div>
+                          <div className="text-[#567C8E] font-mono text-[11px]">
                             {formatINR(item.price)} × {item.quantity} · On tab
                           </div>
                         </div>
-                        <span className="font-mono font-semibold text-[#F1F5F3] shrink-0">
+                        <span className="font-mono font-semibold text-[#001D39] shrink-0">
                           {formatINR(item.price * item.quantity)}
                         </span>
                       </div>
@@ -1002,8 +1002,8 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                       return (
                       <div key={item.id} className="px-3 py-2 flex items-center justify-between gap-2 text-[12px]">
                         <div className="min-w-0 flex-1">
-                          <div className="font-medium text-[#F1F5F3] truncate">{item.name}</div>
-                          <div className="text-[#9AA8A1] font-mono text-[11px]">
+                          <div className="font-medium text-[#001D39] truncate">{item.name}</div>
+                          <div className="text-[#567C8E] font-mono text-[11px]">
                             {formatINR(item.price)} each
                           </div>
                         </div>
@@ -1011,7 +1011,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                           <button
                             type="button"
                             onClick={() => handleUpdateCartQty(item.id, item.quantity - 1)}
-                            className="w-6 h-6 rounded bg-[#1D2421] border border-[#26302C] flex items-center justify-center text-[#F1F5F3]"
+                            className="w-6 h-6 rounded bg-[#F3F6F9] border border-[#E3ECF2] flex items-center justify-center text-[#001D39]"
                             aria-label={`Decrease cart ${item.name}`}
                           >
                             <Minus className="w-3 h-3" />
@@ -1021,18 +1021,18 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                             type="button"
                             disabled={totalForItem >= maxAvail}
                             onClick={() => handleUpdateCartQty(item.id, item.quantity + 1)}
-                            className="w-6 h-6 rounded bg-[#155D43] flex items-center justify-center text-[#F1F5F3] disabled:opacity-40"
+                            className="w-6 h-6 rounded bg-[#0A4174] flex items-center justify-center text-[#FFFFFF] disabled:opacity-40"
                             aria-label={`Increase cart ${item.name}`}
                           >
                             <Plus className="w-3 h-3" />
                           </button>
-                          <span className="font-mono font-semibold text-[#F1F5F3] w-14 text-right">
+                          <span className="font-mono font-semibold text-[#001D39] w-14 text-right">
                             {formatINR(item.price * item.quantity)}
                           </span>
                           <button
                             type="button"
                             onClick={() => removeFromCart(item.id)}
-                            className="p-1 text-[#9AA8A1] hover:text-[#FCA5A5]"
+                            className="p-1 text-[#567C8E] hover:text-[#B91C1C]"
                             aria-label={`Remove ${item.name}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1049,7 +1049,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
             {/* Discount & Tax */}
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label htmlFor="pos-discount-amt" className="block text-[11px] font-semibold text-[#9AA8A1] mb-1">
+                <label htmlFor="pos-discount-amt" className="block text-[11px] font-semibold text-[#567C8E] mb-1">
                   Discount (₹)
                 </label>
                 <input
@@ -1062,7 +1062,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                 />
               </div>
               <div>
-                <label htmlFor="pos-discount-reason" className="block text-[11px] font-semibold text-[#9AA8A1] mb-1">
+                <label htmlFor="pos-discount-reason" className="block text-[11px] font-semibold text-[#567C8E] mb-1">
                   Reason (if any)
                 </label>
                 <input
@@ -1077,51 +1077,51 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
             </div>
 
             {/* Clear Bill Summary Breakdown (Req #5) */}
-            <div className="p-3.5 rounded-[10px] bg-[#1D2421] border border-[#26302C] space-y-1.5 text-[12px]">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#819189] mb-1">
+            <div className="p-3.5 rounded-[10px] bg-[#F3F6F9] border border-[#E3ECF2] space-y-1.5 text-[12px]">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#567C8E] mb-1">
                 Bill Summary
               </div>
               {selectedTableFolio && (
                 <>
-                  <div className="flex justify-between text-[#9AA8A1]">
+                  <div className="flex justify-between text-[#567C8E]">
                     <span>Session Charges</span>
-                    <span className="font-mono text-[#F1F5F3]">{formatINR(sessionBaseCharge, preservePaise)}</span>
+                    <span className="font-mono text-[#001D39]">{formatINR(sessionBaseCharge, preservePaise)}</span>
                   </div>
                   {extraPlayerCharge > 0 && (
-                    <div className="flex justify-between text-[#F29D5C]">
+                    <div className="flex justify-between text-[#0A4174]">
                       <span>Extra-Player Charges ({extraPlayersCount})</span>
                       <span className="font-mono">+{formatINR(extraPlayerCharge, preservePaise)}</span>
                     </div>
                   )}
                 </>
               )}
-              <div className="flex justify-between text-[#9AA8A1]">
+              <div className="flex justify-between text-[#567C8E]">
                 <span>Additional Items</span>
-                <span className="font-mono text-[#F1F5F3]">{formatINR(additionalItemsCharge, preservePaise)}</span>
+                <span className="font-mono text-[#001D39]">{formatINR(additionalItemsCharge, preservePaise)}</span>
               </div>
               {totals.discountAmount > 0 && (
-                <div className="flex justify-between text-[#4ADE80]">
+                <div className="flex justify-between text-[#15803D]">
                   <span>Discount{tierDiscount > 0 ? ' (incl. Member)' : ''}</span>
                   <span className="font-mono">-{formatINR(totals.discountAmount, preservePaise)}</span>
                 </div>
               )}
               {taxPercent > 0 && (
-                <div className="flex justify-between text-[#9AA8A1]">
+                <div className="flex justify-between text-[#567C8E]">
                   <span>Tax / GST ({taxPercent}%)</span>
                   <span className="font-mono">+{formatINR(totals.taxGstAmount, preservePaise)}</span>
                 </div>
               )}
-              <div className="flex justify-between pt-1.5 border-t border-[#26302C] text-[15px] font-bold text-[#F1F5F3]">
+              <div className="flex justify-between pt-1.5 border-t border-[#E3ECF2] text-[15px] font-bold text-[#001D39]">
                 <span>Final Payable</span>
-                <span className="font-mono text-[#4ADE80]">{formatINR(totals.finalTotal, preservePaise)}</span>
+                <span className="font-mono text-[#15803D]">{formatINR(totals.finalTotal, preservePaise)}</span>
               </div>
-              <div className="flex justify-between text-[12px] text-[#9AA8A1]">
+              <div className="flex justify-between text-[12px] text-[#567C8E]">
                 <span>Amount Paid</span>
-                <span className="font-mono font-semibold text-[#F1F5F3]">{formatINR(totals.paidAmount, preservePaise)}</span>
+                <span className="font-mono font-semibold text-[#001D39]">{formatINR(totals.paidAmount, preservePaise)}</span>
               </div>
               <div className="flex justify-between text-[12px]">
-                <span className="text-[#9AA8A1]">Remaining Balance</span>
-                <span className={`font-mono font-bold ${totals.balanceDue > 0 ? 'text-[#F29D5C]' : 'text-[#4ADE80]'}`}>
+                <span className="text-[#567C8E]">Remaining Balance</span>
+                <span className={`font-mono font-bold ${totals.balanceDue > 0 ? 'text-[#0A4174]' : 'text-[#15803D]'}`}>
                   {formatINR(totals.balanceDue, preservePaise)}
                 </span>
               </div>
@@ -1130,7 +1130,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
             {/* Payment Collection (Req #4) */}
             <div className="space-y-2.5">
               {/* Payment Timing: Full / Partial / Unpaid */}
-              <div className="grid grid-cols-3 gap-1 bg-[#121615] p-1 rounded-[9px] border border-[#26302C]">
+              <div className="grid grid-cols-3 gap-1 bg-[#E3ECF2] p-1 rounded-[9px] border border-[#E3ECF2]">
                 {([
                   { id: 'full', label: 'Paid Full' },
                   { id: 'partial', label: 'Partial' },
@@ -1149,9 +1149,9 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                     className={`py-1.5 rounded-[7px] text-[11px] font-semibold transition-colors ${
                       paymentTiming === opt.id
                         ? opt.id === 'unpaid'
-                          ? 'bg-[#E07A2F]/25 text-[#F29D5C] border border-[#E07A2F]/40'
-                          : 'bg-[#155D43] text-[#F1F5F3]'
-                        : 'text-[#9AA8A1] hover:text-[#F1F5F3]'
+                          ? 'bg-[#0A4174]/25 text-[#0A4174] border border-[#0A4174]/40'
+                          : 'bg-[#0A4174] text-[#FFFFFF]'
+                        : 'text-[#567C8E] hover:text-[#001D39]'
                     }`}
                   >
                     {opt.label}
@@ -1161,7 +1161,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
 
               {paymentTiming === 'partial' && (
                 <div>
-                  <label htmlFor="pos-partial-paid" className="block text-[11px] text-[#9AA8A1] mb-1">
+                  <label htmlFor="pos-partial-paid" className="block text-[11px] text-[#567C8E] mb-1">
                     Amount Paid Now (₹)
                   </label>
                   <input
@@ -1197,8 +1197,8 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                         aria-pressed={paymentMethod === id}
                         className={`py-2.5 rounded-[8px] border text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                           paymentMethod === id
-                            ? 'bg-[#155D43] text-[#F1F5F3] border-[#22C55E]/55'
-                            : 'bg-[#1D2421] text-[#F1F5F3] border-[#26302C] hover:border-[#33413B]'
+                            ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/55'
+                            : 'bg-[#F3F6F9] text-[#001D39] border-[#E3ECF2] hover:border-[#C7D9E5]'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -1222,8 +1222,8 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                         aria-pressed={paymentMethod === id}
                         className={`py-1.5 rounded-[8px] border text-[11px] font-medium flex items-center justify-center gap-1.5 transition-colors ${
                           paymentMethod === id
-                            ? 'bg-[#155D43]/40 text-[#4ADE80] border-[#22C55E]/50'
-                            : 'bg-[#161B19] text-[#9AA8A1] border-[#26302C] hover:text-[#F1F5F3]'
+                            ? 'bg-[#0A4174]/40 text-[#15803D] border-[#16A34A]/50'
+                            : 'bg-[#FFFFFF] text-[#567C8E] border-[#E3ECF2] hover:text-[#001D39]'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -1235,10 +1235,10 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
               )}
 
               {paymentTiming !== 'unpaid' && paymentMethod === 'split' && (
-                <div className="p-2.5 rounded-[9px] bg-[#121615] border border-[#26302C] space-y-2">
+                <div className="p-2.5 rounded-[9px] bg-[#E3ECF2] border border-[#E3ECF2] space-y-2">
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label htmlFor="pos-split-cash" className="block text-[10px] text-[#9AA8A1] mb-1">
+                      <label htmlFor="pos-split-cash" className="block text-[10px] text-[#567C8E] mb-1">
                         Cash ₹
                       </label>
                       <input
@@ -1252,7 +1252,7 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="pos-split-upi" className="block text-[10px] text-[#9AA8A1] mb-1">
+                      <label htmlFor="pos-split-upi" className="block text-[10px] text-[#567C8E] mb-1">
                         UPI ₹
                       </label>
                       <input
@@ -1267,8 +1267,8 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                     </div>
                   </div>
                   <div className="flex justify-between text-[11px] font-medium">
-                    <span className="text-[#9AA8A1]">Combined Split</span>
-                    <span className={`font-mono font-bold ${splitIsValid ? 'text-[#4ADE80]' : 'text-[#FCA5A5]'}`}>
+                    <span className="text-[#567C8E]">Combined Split</span>
+                    <span className={`font-mono font-bold ${splitIsValid ? 'text-[#15803D]' : 'text-[#B91C1C]'}`}>
                       {formatINR(splitSum)} / {formatINR(totals.paidAmount)}
                     </span>
                   </div>
@@ -1287,12 +1287,12 @@ export const CafePOS: React.FC<CafePOSProps> = ({ initialSubTab = 'pos' }) => {
                     className="tcn-input font-mono text-[12px]"
                   />
                   {needsUpiConfirm && (
-                    <label className="flex items-start gap-2 text-[11px] text-[#F1F5F3] bg-[#E07A2F]/10 border border-[#E07A2F]/35 rounded-[8px] p-2 cursor-pointer">
+                    <label className="flex items-start gap-2 text-[11px] text-[#001D39] bg-[#0A4174]/10 border border-[#0A4174]/35 rounded-[8px] p-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={upiConfirmed}
                         onChange={(e) => setUpiConfirmed(e.target.checked)}
-                        className="mt-0.5 accent-[#155D43]"
+                        className="mt-0.5 accent-[#0A4174]"
                       />
                       <span>I confirm the UPI payment has been received in the cafe account.</span>
                     </label>

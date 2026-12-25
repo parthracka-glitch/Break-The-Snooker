@@ -140,8 +140,8 @@ export const StartSessionDialog: React.FC<StartSessionDialogProps> = ({
         />
 
         <div>
-          <label className="block text-[12px] font-semibold text-[#9AA8A1] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-[#4ADE80]" /> Expected Duration
+          <label className="block text-[12px] font-semibold text-[#567C8E] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-[#15803D]" /> Expected Duration
           </label>
           <div className="grid grid-cols-5 gap-2">
             {[
@@ -157,25 +157,25 @@ export const StartSessionDialog: React.FC<StartSessionDialogProps> = ({
                 onClick={() => setPlannedDuration(opt.mins)}
                 className={`min-h-[40px] rounded-[8px] text-[12px] font-semibold border transition-colors ${
                   plannedDuration === opt.mins
-                    ? 'bg-[#155D43] text-[#F1F5F3] border-[#22C55E]/50'
-                    : 'bg-[#161B19] text-[#F1F5F3] border-[#26302C] hover:bg-[#1D2421]'
+                    ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50'
+                    : 'bg-[#FFFFFF] text-[#001D39] border-[#E3ECF2] hover:bg-[#F3F6F9]'
                 }`}
               >
                 {opt.label}
               </button>
             ))}
           </div>
-          <p className="text-[11px] text-[#9AA8A1] mt-1">
+          <p className="text-[11px] text-[#567C8E] mt-1">
             Playing past your slot auto-calculates extra charges at ₹{perMinuteDisplay}/min.
           </p>
         </div>
 
         <div>
           <div className="flex items-center justify-between gap-2 mb-1.5">
-            <label className="text-[12px] font-semibold text-[#9AA8A1] uppercase tracking-wider flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5 text-[#4ADE80]" /> Players
+            <label className="text-[12px] font-semibold text-[#567C8E] uppercase tracking-wider flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-[#15803D]" /> Players
             </label>
-            <span className="text-[11px] font-medium text-[#9AA8A1]">
+            <span className="text-[11px] font-medium text-[#567C8E]">
               ₹{EXTRA_PLAYER_FEE} per extra player above {EXTRA_PLAYER_THRESHOLD}
             </span>
           </div>
@@ -187,33 +187,33 @@ export const StartSessionDialog: React.FC<StartSessionDialogProps> = ({
                 onClick={() => setPlayersCount(count)}
                 className={`min-h-[40px] rounded-[8px] text-[12px] font-semibold border transition-colors ${
                   playersCount === count
-                    ? 'bg-[#155D43] text-[#F1F5F3] border-[#22C55E]/50'
-                    : 'bg-[#161B19] text-[#F1F5F3] border-[#26302C] hover:bg-[#1D2421]'
+                    ? 'bg-[#0A4174] text-[#FFFFFF] border-[#16A34A]/50'
+                    : 'bg-[#FFFFFF] text-[#001D39] border-[#E3ECF2] hover:bg-[#F3F6F9]'
                 }`}
               >
                 {count === 1 ? '1 Solo' : `${count}P`}
               </button>
             ))}
           </div>
-          <div className="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] bg-[#1D2421] border border-[#26302C]">
+          <div className="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-[10px] bg-[#F3F6F9] border border-[#E3ECF2]">
             <div className="flex items-center gap-2">
-              <span className="text-[12px] font-medium text-[#F1F5F3]">Total Players:</span>
+              <span className="text-[12px] font-medium text-[#001D39]">Total Players:</span>
               <div className="inline-flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setPlayersCount((p) => Math.max(1, p - 1))}
-                  className="w-7 h-7 rounded-[6px] bg-[#161B19] border border-[#26302C] flex items-center justify-center text-[#F1F5F3] hover:border-[#22C55E]/50"
+                  className="w-7 h-7 rounded-[6px] bg-[#FFFFFF] border border-[#E3ECF2] flex items-center justify-center text-[#001D39] hover:border-[#16A34A]/50"
                   aria-label="Decrease players"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="w-7 text-center font-mono font-bold text-[13px] text-[#F1F5F3] tabular-nums">
+                <span className="w-7 text-center font-mono font-bold text-[13px] text-[#001D39] tabular-nums">
                   {playersCount}
                 </span>
                 <button
                   type="button"
                   onClick={() => setPlayersCount((p) => Math.min(12, p + 1))}
-                  className="w-7 h-7 rounded-[6px] bg-[#155D43] text-[#F1F5F3] flex items-center justify-center hover:bg-[#1B7354]"
+                  className="w-7 h-7 rounded-[6px] bg-[#0A4174] text-[#FFFFFF] flex items-center justify-center hover:bg-[#001D39]"
                   aria-label="Increase players"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -222,11 +222,11 @@ export const StartSessionDialog: React.FC<StartSessionDialogProps> = ({
             </div>
 
             {extraPlayers > 0 ? (
-              <span className="text-[12px] font-semibold text-[#F29D5C] bg-[#E07A2F]/16 border border-[#E07A2F]/38 px-2.5 py-0.5 rounded-[6px] tabular-nums">
+              <span className="text-[12px] font-semibold text-[#0A4174] bg-[#0A4174]/16 border border-[#0A4174]/38 px-2.5 py-0.5 rounded-[6px] tabular-nums">
                 +{extraPlayers} Extra ({formatINR(extraPlayerFee)})
               </span>
             ) : (
-              <span className="text-[11px] text-[#4ADE80] font-medium">
+              <span className="text-[11px] text-[#15803D] font-medium">
                 Up to 4 players included
               </span>
             )}
@@ -234,18 +234,18 @@ export const StartSessionDialog: React.FC<StartSessionDialogProps> = ({
         </div>
 
         {/* Auto-Calculated Rate Preview */}
-        <div className="px-3.5 py-2.5 rounded-[10px] bg-[#155D43]/18 border border-[#2C3732] flex items-center justify-between gap-2 text-[12px]">
-          <span className="text-[#F1F5F3] font-medium">
+        <div className="px-3.5 py-2.5 rounded-[10px] bg-[#0A4174]/18 border border-[#C7D9E5] flex items-center justify-between gap-2 text-[12px]">
+          <span className="text-[#001D39] font-medium">
             {plannedDuration > 0 ? `Est. ${plannedDuration}m slot` : 'Open timer'}
             {extraPlayers > 0 ? ` + ${extraPlayers} extra player(s)` : ''}
           </span>
-          <span className="font-mono font-bold text-[#4ADE80] tabular-nums">
+          <span className="font-mono font-bold text-[#15803D] tabular-nums">
             {plannedDuration > 0 ? formatINR(estimatedStartTotal) : extraPlayerFee > 0 ? `+${formatINR(extraPlayerFee)} + ₹${perMinuteDisplay}/m` : `₹${perMinuteDisplay}/min`}
           </span>
         </div>
 
         <div>
-          <label htmlFor="session-notes" className="block text-[12px] font-semibold text-[#9AA8A1] mb-1">
+          <label htmlFor="session-notes" className="block text-[12px] font-semibold text-[#567C8E] mb-1">
             Notes (Optional)
           </label>
           <input

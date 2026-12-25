@@ -184,14 +184,14 @@ export const TableCard: React.FC<TableCardProps> = ({
 
   const borderAccent =
     visualStatus === 'occupied'
-      ? 'border-[#EF4444]/40 hover:border-[#EF4444]/65'
+      ? 'border-[#DC2626]/40 hover:border-[#DC2626]/65'
       : visualStatus === 'paused'
-      ? 'border-[#F59E0B]/40 hover:border-[#F59E0B]/65'
+      ? 'border-[#D97706]/40 hover:border-[#D97706]/65'
       : visualStatus === 'reserved'
-      ? 'border-[#3B82F6]/40 hover:border-[#3B82F6]/65'
+      ? 'border-[#49769F]/40 hover:border-[#49769F]/65'
       : visualStatus === 'maintenance'
-      ? 'border-[#26302C] hover:border-[#4B5563]'
-      : 'border-[#26302C] hover:border-[#22C55E]/45';
+      ? 'border-[#E3ECF2] hover:border-[#4B5563]'
+      : 'border-[#E3ECF2] hover:border-[#16A34A]/45';
 
   const handleExtend = (mins: number) => {
     if (extendSession(table.id, mins)) {
@@ -202,8 +202,8 @@ export const TableCard: React.FC<TableCardProps> = ({
 
   return (
     <article
-      className={`group h-full bg-[#161B19] border rounded-[14px] overflow-hidden flex flex-col sm:flex-row transition-all duration-200 shadow-brk-card ${borderAccent} ${
-        onCardClick ? 'hover:bg-[#191F1D]' : ''
+      className={`group h-full bg-[#FFFFFF] border rounded-[14px] overflow-hidden flex flex-col sm:flex-row transition-all duration-200 shadow-brk-card ${borderAccent} ${
+        onCardClick ? 'hover:bg-[#F3F6F9]' : ''
       }`}
     >
       {/* Left: Crisp Full Unclipped 3D Billiard Table Visual (click opens details) */}
@@ -211,7 +211,7 @@ export const TableCard: React.FC<TableCardProps> = ({
         type="button"
         onClick={onCardClick ? () => onCardClick(table) : undefined}
         aria-label={`Inspect ${table.name} (${visualStatus})`}
-        className={`relative w-full sm:w-[46%] lg:w-[45%] h-[156px] sm:h-auto sm:min-h-[188px] shrink-0 border-b sm:border-b-0 sm:border-r border-[#232B28] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E07A2F] ${
+        className={`relative w-full sm:w-[46%] lg:w-[45%] h-[156px] sm:h-auto sm:min-h-[188px] shrink-0 border-b sm:border-b-0 sm:border-r border-[#E3ECF2] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A4174] ${
           onCardClick ? 'cursor-pointer' : 'cursor-default'
         }`}
       >
@@ -232,20 +232,20 @@ export const TableCard: React.FC<TableCardProps> = ({
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h3 className="text-[14px] font-semibold text-[#F1F5F3] truncate leading-tight">
+                <h3 className="text-[14px] font-semibold text-[#001D39] truncate leading-tight">
                   {table.name}
                 </h3>
               </div>
-              <div className="flex items-center gap-1.5 mt-1 flex-wrap text-[11px] text-[#819189]">
-                <span className="font-medium text-[#9AA8A1]">
+              <div className="flex items-center gap-1.5 mt-1 flex-wrap text-[11px] text-[#567C8E]">
+                <span className="font-medium text-[#567C8E]">
                   {table.type === 'snooker' ? 'Snooker' : 'Pool'}
                 </span>
                 <span>·</span>
-                <span className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-[4px] bg-[#1D2421] border border-[#26302C] text-[#CBD5E1] text-[10px] font-semibold">
+                <span className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-[4px] bg-[#F3F6F9] border border-[#E3ECF2] text-[#2F4157] text-[10px] font-semibold">
                   {area === 'ac' ? (
-                    <Snowflake className="w-2.5 h-2.5 text-[#60A5FA]" aria-hidden="true" />
+                    <Snowflake className="w-2.5 h-2.5 text-[#49769F]" aria-hidden="true" />
                   ) : (
-                    <Wind className="w-2.5 h-2.5 text-[#9AA8A1]" aria-hidden="true" />
+                    <Wind className="w-2.5 h-2.5 text-[#567C8E]" aria-hidden="true" />
                   )}
                   {getTableAreaLabel(area).replace(' Area', '')}
                 </span>
@@ -257,32 +257,32 @@ export const TableCard: React.FC<TableCardProps> = ({
           {/* Row 2: State-specific middle body (fixed min-height for uniform alignment) */}
           <div className="min-h-[62px] flex flex-col justify-center">
             {isOccupied && session ? (
-              <div className="bg-[#1D2421] border border-[#26302C] rounded-[9px] px-2.5 py-2 space-y-1 text-[11px]">
+              <div className="bg-[#F3F6F9] border border-[#E3ECF2] rounded-[9px] px-2.5 py-2 space-y-1 text-[11px]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#F1F5F3] truncate inline-flex items-center gap-1 min-w-0">
-                    <User className="w-3 h-3 text-[#E07A2F] shrink-0" aria-hidden="true" />
+                  <span className="font-semibold text-[#001D39] truncate inline-flex items-center gap-1 min-w-0">
+                    <User className="w-3 h-3 text-[#0A4174] shrink-0" aria-hidden="true" />
                     <span className="truncate">{session.primaryCustomerName}</span>
                     {extraPlayers > 0 && (
-                      <span className="text-[10px] px-1 rounded bg-[#E07A2F]/20 text-[#F29D5C] shrink-0">
+                      <span className="text-[10px] px-1 rounded bg-[#0A4174]/20 text-[#0A4174] shrink-0">
                         {session.playersCount}P
                       </span>
                     )}
                   </span>
-                  <span className="font-bold text-[13px] text-[#4ADE80] tabular-nums shrink-0">
+                  <span className="font-bold text-[13px] text-[#15803D] tabular-nums shrink-0">
                     {formatINR(
                       totalRunning,
                       (session.billingMode ?? (isExactSecondsBranch(activeBranchId) ? 'exact_seconds' : 'per_minute')) === 'exact_seconds'
                     )}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-2 text-[#9AA8A1]">
-                  <span className="inline-flex items-center gap-1 tabular-nums font-semibold text-[#F1F5F3]">
-                    <Clock className="w-3 h-3 text-[#E07A2F]" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-2 text-[#567C8E]">
+                  <span className="inline-flex items-center gap-1 tabular-nums font-semibold text-[#001D39]">
+                    <Clock className="w-3 h-3 text-[#0A4174]" aria-hidden="true" />
                     {formatDurationHMS(elapsedSeconds)}
                   </span>
                   <span
                     className={`tabular-nums truncate ${
-                      overtimeMinutes > 0 ? 'text-[#F29D5C] font-semibold' : 'text-[#819189]'
+                      overtimeMinutes > 0 ? 'text-[#0A4174] font-semibold' : 'text-[#567C8E]'
                     }`}
                   >
                     {remainingLabel || `Started ${formatTimeOnly(session.startTime)}`}
@@ -291,41 +291,41 @@ export const TableCard: React.FC<TableCardProps> = ({
                 </div>
               </div>
             ) : visualStatus === 'reserved' && upcomingBooking ? (
-              <div className="bg-[#3B82F6]/12 border border-[#3B82F6]/30 rounded-[9px] px-2.5 py-2 space-y-0.5 text-[11px]">
+              <div className="bg-[#49769F]/12 border border-[#49769F]/30 rounded-[9px] px-2.5 py-2 space-y-0.5 text-[11px]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#F1F5F3] truncate inline-flex items-center gap-1">
-                    <CalendarClock className="w-3 h-3 text-[#60A5FA] shrink-0" aria-hidden="true" />
+                  <span className="font-semibold text-[#001D39] truncate inline-flex items-center gap-1">
+                    <CalendarClock className="w-3 h-3 text-[#49769F] shrink-0" aria-hidden="true" />
                     <span className="truncate">{upcomingBooking.customerName}</span>
                   </span>
-                  <span className="font-semibold text-[#93C5FD] tabular-nums shrink-0">
+                  <span className="font-semibold text-[#4E8EA2] tabular-nums shrink-0">
                     {upcomingBooking.startTime}
                   </span>
                 </div>
-                <div className="text-[#93C5FD]/85 flex items-center justify-between">
+                <div className="text-[#4E8EA2]/85 flex items-center justify-between">
                   <span>{upcomingBooking.durationMinutes} min booking</span>
                   <span className="tabular-nums">{formatINR(table.ratePerHour)}/hr</span>
                 </div>
               </div>
             ) : isMaintenance ? (
-              <div className="bg-[#6B7280]/12 border border-[#6B7280]/28 rounded-[9px] px-2.5 py-2 flex items-center justify-between gap-2 text-[11px] text-[#D1D5DB]">
+              <div className="bg-[#6B7280]/12 border border-[#6B7280]/28 rounded-[9px] px-2.5 py-2 flex items-center justify-between gap-2 text-[11px] text-[#C7D9E5]">
                 <span className="inline-flex items-center gap-1.5 min-w-0">
-                  <Wrench className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" aria-hidden="true" />
+                  <Wrench className="w-3.5 h-3.5 text-[#567C8E] shrink-0" aria-hidden="true" />
                   <span className="truncate">Offline · Maintenance</span>
                 </span>
-                <span className="text-[#9CA3AF] tabular-nums shrink-0">{formatINR(table.ratePerHour)}/hr</span>
+                <span className="text-[#567C8E] tabular-nums shrink-0">{formatINR(table.ratePerHour)}/hr</span>
               </div>
             ) : (
-              <div className="bg-[#121615] border border-[#232B28] rounded-[9px] px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+              <div className="bg-[#E3ECF2] border border-[#E3ECF2] rounded-[9px] px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
                 <div>
-                  <div className="text-[#4ADE80] font-semibold leading-tight">Ready for play</div>
-                  <div className="text-[#819189] tabular-nums mt-0.5">
+                  <div className="text-[#15803D] font-semibold leading-tight">Ready for play</div>
+                  <div className="text-[#567C8E] tabular-nums mt-0.5">
                     ₹{perMinDisplay}/min · Up to 4P
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="text-[14px] font-bold text-[#F1F5F3] tabular-nums leading-tight">
+                  <div className="text-[14px] font-bold text-[#001D39] tabular-nums leading-tight">
                     {formatINR(table.ratePerHour)}
-                    <span className="text-[10px] font-medium text-[#819189]">/hr</span>
+                    <span className="text-[10px] font-medium text-[#567C8E]">/hr</span>
                   </div>
                 </div>
               </div>
@@ -342,46 +342,46 @@ export const TableCard: React.FC<TableCardProps> = ({
                 <button
                   type="button"
                   onClick={() => (isPaused ? resumeSession(table.id) : pauseSession(table.id))}
-                  className="h-[30px] rounded-[7px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#F1F5F3] text-[10px] font-medium flex items-center justify-center gap-1"
+                  className="h-[30px] rounded-[7px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[10px] font-medium flex items-center justify-center gap-1"
                 >
-                  {isPaused ? <Play className="w-3 h-3 text-[#4ADE80]" /> : <Pause className="w-3 h-3 text-[#FBBF24]" />}
+                  {isPaused ? <Play className="w-3 h-3 text-[#15803D]" /> : <Pause className="w-3 h-3 text-[#92400E]" />}
                   <span>{isPaused ? 'Resume' : 'Pause'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowExtendMenu((v) => !v)}
-                  className="h-[30px] rounded-[7px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#F1F5F3] text-[10px] font-medium flex items-center justify-center gap-0.5"
+                  className="h-[30px] rounded-[7px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[10px] font-medium flex items-center justify-center gap-0.5"
                 >
-                  <Plus className="w-3 h-3 text-[#E07A2F]" />
+                  <Plus className="w-3 h-3 text-[#0A4174]" />
                   <span>Extend</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsCafeModalOpen(true)}
-                  className="h-[30px] rounded-[7px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#F1F5F3] text-[10px] font-medium flex items-center justify-center gap-1"
+                  className="h-[30px] rounded-[7px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[10px] font-medium flex items-center justify-center gap-1"
                 >
-                  <Utensils className="w-3 h-3 text-[#4ADE80]" />
+                  <Utensils className="w-3 h-3 text-[#15803D]" />
                   <span>{cafeCount > 0 ? cafeCount : 'Café'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onTransfer(table)}
-                  className="h-[30px] rounded-[7px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#F1F5F3] text-[10px] font-medium flex items-center justify-center gap-1"
+                  className="h-[30px] rounded-[7px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#001D39] text-[10px] font-medium flex items-center justify-center gap-1"
                 >
-                  <ArrowRightLeft className="w-3 h-3 text-[#9AA8A1]" />
+                  <ArrowRightLeft className="w-3 h-3 text-[#567C8E]" />
                   <span>Move</span>
                 </button>
               </div>
               {showExtendMenu && (
-                <div className="px-2 py-1.5 rounded-[7px] bg-[#121615] border border-[#2C3732] flex items-center justify-between gap-1">
-                  <span className="text-[10px] text-[#9AA8A1]">Extend:</span>
+                <div className="px-2 py-1.5 rounded-[7px] bg-[#E3ECF2] border border-[#C7D9E5] flex items-center justify-between gap-1">
+                  <span className="text-[10px] text-[#567C8E]">Extend:</span>
                   <div className="flex gap-1">
                     {[30, 60, 90].map((m) => (
                       <button
                         key={m}
                         type="button"
                         onClick={() => handleExtend(m)}
-                        className="px-2 py-0.5 rounded-[5px] bg-[#155D43] hover:bg-[#1B7354] text-[#F1F5F3] text-[10px] font-semibold tabular-nums"
+                        className="px-2 py-0.5 rounded-[5px] bg-[#0A4174] hover:bg-[#001D39] text-[#FFFFFF] text-[10px] font-semibold tabular-nums"
                       >
                         +{m}m
                       </button>
@@ -417,7 +417,7 @@ export const TableCard: React.FC<TableCardProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsDeletingSession(true)}
-                  className="w-[36px] h-[36px] rounded-[8px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#EF4444]/15 text-[#819189] hover:text-[#FCA5A5] flex items-center justify-center shrink-0 transition-colors"
+                  className="w-[36px] h-[36px] rounded-[8px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#DC2626]/15 text-[#567C8E] hover:text-[#B91C1C] flex items-center justify-center shrink-0 transition-colors"
                   title="Void Session"
                   aria-label="Void session"
                 >
@@ -430,7 +430,7 @@ export const TableCard: React.FC<TableCardProps> = ({
               <Button
                 variant="secondary"
                 size="sm"
-                className="flex-1 h-[36px] min-h-[36px] text-[12px] border-[#3B82F6]/35 text-[#93C5FD] hover:bg-[#3B82F6]/15"
+                className="flex-1 h-[36px] min-h-[36px] text-[12px] border-[#49769F]/40 text-[#0A4174] hover:bg-[#BDD8E9]/50"
                 icon={<CalendarClock className="w-3.5 h-3.5" />}
                 onClick={() => onCardClick?.(table)}
               >
@@ -468,7 +468,7 @@ export const TableCard: React.FC<TableCardProps> = ({
                 variant="primary"
                 size="sm"
                 onClick={() => onStartSession(table)}
-                icon={<CalendarPlus className="w-3.5 h-3.5 text-[#F29D5C]" />}
+                icon={<CalendarPlus className="w-3.5 h-3.5 text-[#0A4174]" />}
                 className="flex-1 h-[36px] min-h-[36px] text-[12px] font-semibold"
               >
                 Book Now
@@ -482,7 +482,7 @@ export const TableCard: React.FC<TableCardProps> = ({
                   }}
                   title="Set Maintenance"
                   aria-label="Set table maintenance"
-                  className="w-[36px] h-[36px] rounded-[8px] border border-[#2C3732] bg-[#1D2421] hover:bg-[#252E2A] text-[#819189] hover:text-[#F1F5F3] flex items-center justify-center shrink-0 transition-colors"
+                  className="w-[36px] h-[36px] rounded-[8px] border border-[#C7D9E5] bg-[#F3F6F9] hover:bg-[#E3ECF2] text-[#567C8E] hover:text-[#001D39] flex items-center justify-center shrink-0 transition-colors"
                 >
                   <Wrench className="w-3.5 h-3.5" />
                 </button>
