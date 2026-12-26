@@ -15,19 +15,19 @@
   "dir": "ltr",
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "/icons/icon-192.png?v=bts2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icons/icon-512.png?v=bts2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-maskable-512.png",
+      "src": "/icons/icon-maskable-512.png?v=bts2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -39,21 +39,21 @@
       "short_name": "Tables",
       "description": "Live 6-table snooker and pool floor",
       "url": "/?tab=tables",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/icons/icon-192.png?v=bts2", "sizes": "192x192" }]
     },
     {
       "name": "Billing & POS",
       "short_name": "POS",
       "description": "Cafe & session billing terminal",
       "url": "/?tab=cafe",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/icons/icon-192.png?v=bts2", "sizes": "192x192" }]
     },
     {
       "name": "Bookings",
       "short_name": "Bookings",
       "description": "Reservations and PIN verification",
       "url": "/?tab=bookings",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/icons/icon-192.png?v=bts2", "sizes": "192x192" }]
     }
   ]
 }

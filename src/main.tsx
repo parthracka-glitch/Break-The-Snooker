@@ -48,6 +48,9 @@ if (typeof window !== 'undefined') {
     window.addEventListener('load', () => {
       navigator.serviceWorker
         .register('/sw.js')
+        .then((registration) => {
+          registration.update().catch(() => {});
+        })
         .catch((error) => {
           console.warn('[BREAK PWA] ServiceWorker registration failed:', error);
         });

@@ -3,7 +3,7 @@
  * Provides offline shell caching, instant launch on iOS/iPadOS, and resilient network fallbacks.
  */
 
-const CACHE_NAME = 'bts-suite-v2.6.0';
+const CACHE_NAME = 'bts-suite-v2.7.0';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -90,7 +90,28 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Static assets (JS, CSS, fonts, icons): Stale-While-Revalidate
+  // 2b. Branding icons, favicon & manifest: Network-first so updated icons never flash stale
+  if (
+    url.pathname === '/favicon.svg' ||
+    url.pathname === '/apple-touch-icon.png' ||
+    url.pathname === '/manifest.webmanifest' ||
+    url.pathname.startsWith('/icons/')
+  ) {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // 3. Static assets (JS, CSS, fonts): Stale-While-Revalidate
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       const fetchPromise = fetch(request)
