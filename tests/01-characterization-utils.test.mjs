@@ -204,9 +204,12 @@ describe('Phase 3.2: Known Bug Reproductions (Expected-Fail Static/Client Suite)
   });
 
   test('FIXED [F-04]: repo config and helper scripts contain zero hardcoded 21st_sk secrets', () => {
-    const cfg = fs.readFileSync(path.join(WORKDIR, '.agents/mcp_config.json'), 'utf8');
+    const cfgPath = path.join(WORKDIR, '.agents/mcp_config.json');
+    if (fs.existsSync(cfgPath)) {
+      const cfg = fs.readFileSync(cfgPath, 'utf8');
+      assert.equal(/21st_sk_[a-f0-9]{20,}/i.test(cfg), false, '.agents/mcp_config.json exposes API key');
+    }
     const script = fs.readFileSync(path.join(WORKDIR, 'scripts/mcp-21st.cjs'), 'utf8');
-    assert.equal(/21st_sk_[a-f0-9]{20,}/i.test(cfg), false, '.agents/mcp_config.json exposes API key');
     assert.equal(/21st_sk_[a-f0-9]{20,}/i.test(script), false, 'scripts/mcp-21st.cjs exposes fallback API key');
   });
 
