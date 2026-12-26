@@ -1,9 +1,9 @@
 /**
- * The Cue Nation Operations Suite - Service Worker (v2.4)
+ * BTS (BREAK – The Snook Cafe) Operations Suite - Service Worker (v2.6)
  * Provides offline shell caching, instant launch on iOS/iPadOS, and resilient network fallbacks.
  */
 
-const CACHE_NAME = 'tcn-suite-v2.5.0';
+const CACHE_NAME = 'bts-suite-v2.6.0';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -24,7 +24,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(PRECACHE_ASSETS).catch((err) => {
-        console.warn('[TCN SW] Precache partial error (ignoring non-critical):', err);
+        console.warn('[BTS SW] Precache partial error (ignoring non-critical):', err);
       });
     })
   );
@@ -38,7 +38,7 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         keys.map((key) => {
           if (key !== CACHE_NAME) {
-            console.log('[TCN SW] Purging legacy cache:', key);
+            console.log('[BTS SW] Purging legacy cache:', key);
             return caches.delete(key);
           }
         })

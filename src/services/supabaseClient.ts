@@ -65,7 +65,7 @@ export const getSupabaseClient = (): SupabaseClient | null => {
       });
       clientConfigKey = nextKey;
     } catch (e) {
-      console.warn('[TCN Database] Failed to initialize Supabase client:', e);
+      console.warn('[BTS Database] Failed to initialize Supabase client:', e);
       return null;
     }
   }

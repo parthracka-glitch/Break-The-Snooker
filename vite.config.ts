@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
-// Clean Industrial configuration for TCN Operations Suite
+// Clean Industrial configuration for BTS (BREAK – The Snook Cafe) Operations Suite
 export default defineConfig({
   plugins: [react()],
   resolve: {

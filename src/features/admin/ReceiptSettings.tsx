@@ -147,7 +147,7 @@ export const ReceiptSettings: React.FC = () => {
                   type="text"
                   value={config.venueName}
                   onChange={(e) => handleChange('venueName', e.target.value)}
-                  placeholder="THE CUE NATION"
+                  placeholder="BREAK – THE SNOOK CAFE"
                   required
                   className="tcn-input font-semibold uppercase"
                 />
@@ -418,7 +418,7 @@ export const ReceiptSettings: React.FC = () => {
                   type="text"
                   value={config.footerMessage1}
                   onChange={(e) => handleChange('footerMessage1', e.target.value)}
-                  placeholder="Visit Again! Keep cueing at TCN"
+                  placeholder="Visit Again! Keep cueing at BTS"
                   className="tcn-input"
                 />
               </div>
@@ -594,7 +594,7 @@ export const ReceiptSettings: React.FC = () => {
         onClose={() => setIsResetConfirmOpen(false)}
         onConfirm={confirmResetReceipt}
         title="Reset Receipt Template"
-        message="Reset receipt header, timings, and footer lines back to default TCN factory settings?"
+        message="Reset receipt header, timings, and footer lines back to default BTS factory settings?"
         confirmLabel="Reset Template"
         variant="warning"
       />

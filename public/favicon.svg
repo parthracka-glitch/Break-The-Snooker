@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="22" fill="#0D0F14"/>
-  <rect x="18" y="18" width="64" height="64" rx="16" fill="#FF5900"/>
-  <circle cx="50" cy="50" r="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
-  <text x="50" y="58" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="900" fill="#FFFFFF" text-anchor="middle">TCN</text>
-  <circle cx="72" cy="28" r="5" fill="#10B981" stroke="#0D0F14" stroke-width="2"/>
+  <defs>
+    <linearGradient id="btsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001D39"/>
+      <stop offset="100%" stop-color="#10243A"/>
+    </linearGradient>
+    <linearGradient id="btsBadge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1769AA"/>
+      <stop offset="100%" stop-color="#2685B5"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#btsBg)"/>
+  <rect x="14" y="14" width="72" height="72" rx="18" fill="url(#btsBadge)" stroke="#68B8C5" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="50" cy="50" r="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.75"/>
+  <text x="50" y="58.5" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="0.8" fill="#FFFFFF" text-anchor="middle">BTS</text>
+  <circle cx="76" cy="24" r="6" fill="#16A765" stroke="#10243A" stroke-width="2.5"/>
 </svg>

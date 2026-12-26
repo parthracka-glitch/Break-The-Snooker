@@ -772,7 +772,7 @@ export const AdminTableUsageTracker: React.FC = () => {
       {/* Hidden Printable Section for Maintenance Staff */}
       <div className="hidden print:block text-black p-4 space-y-4">
         <div className="text-center pb-2 border-b">
-          <h2 className="text-xl font-bold">The Q Nation – Daily Table Ironing & Maintenance Sheet</h2>
+          <h2 className="text-xl font-bold">BTS · BREAK – The Snook Cafe – Daily Table Ironing & Maintenance Sheet</h2>
           <p className="text-xs">Date: {selectedDate} · Generated for Floor Staff & Table Stewards</p>
         </div>
         <table className="w-full text-left text-xs border border-collapse">

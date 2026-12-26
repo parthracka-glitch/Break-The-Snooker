@@ -1,4 +1,4 @@
-/* Brex & Thermal POS Design System – Exact Match to TCN Production Thermal Bill */
+/* Brex & Thermal POS Design System – Exact Match to BTS Production Thermal Bill */
 
 import React, { useState, useEffect } from 'react';
 import { Bill } from '../../types/billing.types';
@@ -137,7 +137,7 @@ ${config.footerMessage1}`;
 
         {/* Thermal Receipt Paper Card */}
         <div
-          id="tcn-thermal-receipt-card"
+          id="bts-thermal-receipt-card"
           className="bg-[#FFFFFF] text-[#18202C] border border-[#10243A] rounded-[8px] p-5 sm:p-7 font-mono text-xs shadow-[0px_4px_16px_rgba(0,0,0,0.06)] space-y-3.5 max-w-[380px] mx-auto print:border-none print:shadow-none print:p-0 print:m-0 print:w-full"
         >
           {/* Brand Header */}

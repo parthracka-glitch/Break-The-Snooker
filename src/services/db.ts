@@ -287,7 +287,7 @@ function broadcastLocally(type: string, data: unknown, action: SyncAction) {
       });
     }
   } catch (e) {
-    console.warn('[TCN Realtime] Broadcast failed:', e);
+    console.warn('[BTS Realtime] Broadcast failed:', e);
   }
 }
 

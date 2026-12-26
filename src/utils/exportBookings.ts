@@ -1,5 +1,5 @@
 /**
- * The Cue Nation - Bookings Audit Export Utilities
+ * BTS (BREAK – The Snook Cafe) - Bookings Audit Export Utilities
  * Provides RFC 4180 CSV (Excel compatible with UTF-8 BOM) and structured printable PDF audit reports.
  */
 
@@ -128,7 +128,7 @@ export function exportBookingsToCSV(bookings: TableBooking[]): void {
   const link = document.createElement('a');
   link.setAttribute('href', url);
   const today = getLocalDateString();
-  link.setAttribute('download', `TCN_Bookings_Audit_${today}.csv`);
+  link.setAttribute('download', `BTS_Bookings_Audit_${today}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -191,7 +191,7 @@ export function exportBookingsToPDF(bookings: TableBooking[]): void {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>TCN Bookings Audit Ledger - ${exportTimestamp}</title>
+  <title>BTS Bookings Audit Ledger - ${exportTimestamp}</title>
   <style>
     @page {
       size: A4 landscape;
@@ -445,10 +445,10 @@ export function exportBookingsToPDF(bookings: TableBooking[]): void {
 
   // 1. Try hidden iframe first - 100% bypasses browser popup blockers
   try {
-    let iframe = document.getElementById('tcn-bookings-print-frame') as HTMLIFrameElement | null;
+    let iframe = document.getElementById('bts-bookings-print-frame') as HTMLIFrameElement | null;
     if (!iframe) {
       iframe = document.createElement('iframe');
-      iframe.id = 'tcn-bookings-print-frame';
+      iframe.id = 'bts-bookings-print-frame';
       iframe.style.position = 'fixed';
       iframe.style.right = '0';
       iframe.style.bottom = '0';
